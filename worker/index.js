@@ -57,7 +57,7 @@ export default {
 
     let context;
     try {
-      context = await loadKnowledge();
+      context = await loadKnowledge(env.KNOWLEDGE_URL || KNOWLEDGE_URL);
     } catch (_) {
       return reply({ error: 'Knowledge unavailable' }, 502);
     }
@@ -101,9 +101,9 @@ function tooMany(ip) {
   return recent.length > MAX_PER_WINDOW;
 }
 
-async function loadKnowledge() {
+async function loadKnowledge(url = KNOWLEDGE_URL) {
   if (knowledge.text && Date.now() - knowledge.at < KNOWLEDGE_TTL_MS) return knowledge.text;
-  const res = await fetch(KNOWLEDGE_URL);
+  const res = await fetch(url);
   if (!res.ok) throw new Error('knowledge ' + res.status);
   knowledge = { text: await res.text(), at: Date.now() };
   return knowledge.text;
