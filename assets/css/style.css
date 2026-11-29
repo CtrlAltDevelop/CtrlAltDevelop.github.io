@@ -1614,3 +1614,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 #work .story--dense .road__date { display: block; margin: 0; }
 #work .story--dense .road__role { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) { #work .story__grid { grid-template-columns: 1fr; } #work .story--dense .road__role { white-space: normal; } }
+/* phones and tablets: every stack tile is already visible, so no tab strip */
+@media (max-width: 900px) { .story--bento .road { display: none; } .story--bento .story__stage > .card { opacity: 1; } }
+
+/* touch screens: tap targets of at least 40px */
+@media (pointer: coarse), (max-width: 900px) {
+  .pkg__link { display: inline-flex; align-items: center; min-height: 40px; padding-inline: .15rem; }
+  .pkg__links { gap: .1rem 1rem; }
+  .footer__note a, .calm-toggle { display: inline-flex; align-items: center; min-height: 40px; padding-inline: .6rem; }
+  .brand { min-height: 44px; }
+  .chip-link { min-height: 42px; display: inline-flex; align-items: center; }
+  .nav__toggle { min-width: 44px; min-height: 44px; }
+}
