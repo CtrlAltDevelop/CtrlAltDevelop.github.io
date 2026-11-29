@@ -1257,3 +1257,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .intro__bar { display: block; width: 8rem; height: 2px; border-radius: 2px; background: rgba(255,255,255,.1); position: relative; overflow: hidden; }
 .intro__bar::after { content: ''; position: absolute; inset: 0; background: var(--accent); transform: translateX(-100%); animation: intro-load 1.1s var(--ease) infinite; }
 @keyframes intro-load { to { transform: translateX(100%); } }
+
+/* pub.dev downloads, 3D bars */
+.pubbars { position: relative; margin: 0 0 clamp(2rem, 4vw, 3rem); padding: 1rem 1rem .9rem; border-radius: var(--radius); border: 1px solid var(--glass-line); background: rgba(14, 18, 30, .5); box-shadow: inset 1px 1px 0 rgba(255,255,255,.12); }
+.pubbars canvas { width: 100%; height: clamp(11rem, 26vw, 15rem); }
+.pubbars figcaption { margin-top: .5rem; font-size: .8rem; color: var(--txt-faint); text-align: center; }
+.pubbars__tip { position: absolute; transform: translate(-50%, -140%); padding: .3rem .6rem; border-radius: 8px; font-family: var(--font-mono); font-size: .7rem; white-space: nowrap; pointer-events: none; color: var(--txt); background: rgba(8,10,17,.9); border: 1px solid var(--glass-line-hi); }

@@ -43,7 +43,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129i">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129j">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -931,6 +931,13 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
       <li><b><span class="count" data-to="32" data-live="repos">32</span></b><span>public repositories</span></li>
     </ul>
 
+    <figure class="pubbars reveal" id="pubbars" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <div class="pubbars__tip" hidden></div>
+      <figcaption>Downloads in the last 30 days for my Dart &amp; Flutter packages on pub.dev (log scale, hover a bar).</figcaption>
+      <ul class="sr-only"></ul>
+    </figure>
+
     <h3 class="pkg-group reveal">Flagship projects</h3>
     <div class="pkgs pkgs--flagship">
 
@@ -1688,6 +1695,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 </footer>
 
 <script type="module" src="assets/js/gallery-scene.js?v=20261129b"></script>
+<script type="module" src="assets/js/pub-bars.js?v=20261129a"></script>
 <script type="module" src="assets/js/name-scene.js?v=20261129a"></script>
 <script src="assets/js/main.js?v=20261129c" defer></script>
 <script src="assets/js/live-meta.js?v=20261129a" defer></script>
