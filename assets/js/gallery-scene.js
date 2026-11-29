@@ -95,8 +95,14 @@ function boot(target) {
     exhibits.push(exhibit);
   }
 
+  const dust = addSectionDust(world, spacing, sectionIds.length, seeded, accent);
+  const orb = addContactOrb(world, 4 - (sectionIds.length - 1) * spacing - 2, accent, ice);
+
   const pointer = new THREE.Vector2();
   const cameraGoal = new THREE.Vector3(0, 0, 16);
+  let baseFov = 47;
+  let lastScrollY = window.scrollY;
+  let scrollSpeed = 0;
   let scrollProgress = 0;
   let activeIndex = -1;
   let cameraYawGoal = 0;
@@ -155,7 +161,8 @@ function boot(target) {
     const height = window.innerHeight;
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(height, 1);
-    camera.fov = width < 760 ? 55 : 47;
+    baseFov = width < 760 ? 55 : 47;
+    camera.fov = baseFov;
     camera.updateProjectionMatrix();
     if (reduced) renderStatic();
   }
@@ -177,7 +184,29 @@ function boot(target) {
     camera.rotation.y += ((cameraYawGoal - pointer.x * 0.018) - camera.rotation.y) * ease;
     camera.rotation.x += ((pointer.y * 0.012) - camera.rotation.x) * ease;
 
+    // scroll camera: fast scrolling stretches the field of view and rolls the
+    // camera a touch, then it settles back as the scroll slows
+    const speed = (window.scrollY - lastScrollY) / Math.max(dt, 0.001);
+    lastScrollY = window.scrollY;
+    scrollSpeed += (Math.max(-4000, Math.min(4000, speed)) - scrollSpeed) * ease;
+    const fovGoal = baseFov + Math.min(9, Math.abs(scrollSpeed) / 380);
+    if (Math.abs(camera.fov - fovGoal) > 0.02) {
+      camera.fov += (fovGoal - camera.fov) * ease;
+      camera.updateProjectionMatrix();
+    }
+    camera.rotation.z += ((-scrollSpeed * 0.000045) - camera.rotation.z) * ease;
+
     const time = now * 0.001;
+    dust.forEach((layer, i) => {
+      const near = Math.max(0, 1 - Math.abs((camera.position.z - 12) - layer.z) / 22);
+      layer.points.material.opacity = 0.05 + near * 0.5;
+      layer.points.rotation.y = time * 0.02 * (i % 2 ? 1 : -1);
+      layer.points.rotation.z = time * 0.012;
+    });
+    orb.rotation.y = time * 0.25;
+    orb.rotation.x = Math.sin(time * 0.3) * 0.25 + pointer.y * 0.2;
+    orb.userData.rings.forEach((ring, i) => { ring.rotation.z = time * (0.2 + i * 0.12) * (i % 2 ? -1 : 1); });
+    orb.userData.core.scale.setScalar(1 + Math.sin(time * 1.4) * 0.05);
     for (let i = 0; i < exhibits.length; i++) {
       const exhibit = exhibits[i];
       const near = Math.max(0, 1 - Math.abs((camera.position.z - 12) - exhibit.position.z) / 19);
@@ -777,6 +806,68 @@ function addParticleField(world, random, ice, accent) {
       depthWrite: false
     })
   ));
+}
+
+/* One drifting dust cloud per section, brighter as the camera reaches it, so
+   each section has its own backdrop depth rather than one shared field. */
+function addSectionDust(world, spacing, count, random, accent) {
+  const violet = new THREE.Color(0xa78bfa);
+  const base = new THREE.Color(accent);
+  const layers = [];
+  for (let i = 0; i < count; i++) {
+    const n = 260;
+    const positions = new Float32Array(n * 3);
+    for (let j = 0; j < n; j++) {
+      positions[j * 3] = (random() - 0.5) * 30;
+      positions[j * 3 + 1] = (random() - 0.5) * 16;
+      positions[j * 3 + 2] = (random() - 0.5) * 16;
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const points = new THREE.Points(geometry, new THREE.PointsMaterial({
+      size: 0.06, color: i % 3 === 2 ? violet : base, transparent: true, opacity: 0.1,
+      depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    const z = 4 - i * spacing - 4;
+    points.position.z = z;
+    world.add(points);
+    layers.push({ points, z });
+  }
+  return layers;
+}
+
+/* A glassy orb for the closing section: faceted shell, glowing core, two rings. */
+function addContactOrb(world, z, accent, ice) {
+  const group = new THREE.Group();
+  const shell = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.1, 1),
+    new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide })
+  );
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.1, 1)),
+    new THREE.LineBasicMaterial({ color: ice, transparent: true, opacity: 0.28, depthWrite: false })
+  );
+  const core = new THREE.Mesh(
+    new THREE.SphereGeometry(0.55, 24, 24),
+    new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending })
+  );
+  const glow = makeGlow(accent);
+  glow.scale.setScalar(9);
+  glow.position.z = 0;
+  const rings = [2.9, 3.4].map((radius, i) => {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(radius, 0.012, 8, 96),
+      new THREE.MeshBasicMaterial({ color: i ? 0xa78bfa : ice, transparent: true, opacity: 0.35, depthWrite: false })
+    );
+    ring.rotation.x = Math.PI / 2.6 + i * 0.5;
+    return ring;
+  });
+  group.add(shell, edges, core, glow, ...rings);
+  group.userData.rings = rings;
+  group.userData.core = core;
+  group.position.set(0, 0.2, z);
+  world.add(group);
+  return group;
 }
 
 function addFloor(world, ice, accent) {
