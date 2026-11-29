@@ -85,7 +85,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
@@ -149,6 +149,7 @@ a:focus-visible, button:focus-visible {
 
 .hero, .section, .footer {
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 .section { position: relative; padding-block: clamp(5rem, 11vw, 9rem); }
 .section + .section { border-top: 1px solid var(--line); }
@@ -1170,7 +1171,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* phones: free scrolling, lighter blur */
 @media (max-width: 768px) {
-  html { scroll-snap-type: none; }
+  html { scroll-snap-type: y proximity; }
   .card, .tl, .panel, .paper, .ap, .pkg--flagship {
     backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
   }
@@ -1310,3 +1311,96 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nav__links { gap: .65rem; }
   .nav__links > a:not(.btn) { font-size: .84rem; }
 }
+
+/* ---------- work & experience: one pinned section ----------
+   .story is n viewports tall; .story__pin sticks for the whole length, and
+   main.js maps scroll progress to the selected role. The road (left) lists
+   every role, the stage (right) shows the matching work card. */
+.section--story { padding-block: 0; }
+.anchor-alias { position: absolute; top: 0; }
+.story { height: calc(var(--n) * 100svh); position: relative; }
+.story__pin {
+  position: sticky; top: 0; height: 100svh; display: flex; align-items: center;
+  padding-top: 4.2rem; overflow: hidden;
+}
+.story__pin .section__head { margin-bottom: clamp(1rem, 2.5vh, 2rem); }
+.story__pin .section__sub { font-size: .95rem; margin-top: .5rem; }
+.story__pin .section__title { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+.story__grid { display: grid; grid-template-columns: minmax(16rem, 23rem) 1fr; gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: start; }
+
+/* the road */
+.road { list-style: none; margin: 0; padding: 0 0 0 1.4rem; position: relative; display: grid; gap: .25rem; }
+.road::before { content: ''; position: absolute; left: 5px; top: .6rem; bottom: .6rem; width: 2px; border-radius: 2px; background: var(--line-hi); }
+.road::after {
+  content: ''; position: absolute; left: 5px; top: .6rem; width: 2px; border-radius: 2px; background: var(--accent);
+  height: calc((100% - 1.2rem) * var(--road-p, 0)); transition: height .5s var(--ease);
+  box-shadow: 0 0 10px rgba(var(--accent-soft), .6);
+}
+.road__item { position: relative; }
+.road__item::before {
+  content: ''; position: absolute; left: -1.4rem; top: .95rem; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line-hi); transition: border-color .3s, background .3s, box-shadow .3s;
+}
+.road__item.is-done::before { border-color: var(--accent); }
+.road__item.is-active::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(var(--accent-soft), .2); }
+.road__btn {
+  display: grid; gap: .1rem; width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--txt-dim);
+  padding: .55rem .8rem; border-radius: 12px; border: 1px solid transparent; background: transparent;
+  transition: background .3s, border-color .3s, color .3s;
+}
+.road__btn:hover { background: rgba(var(--ink-rgb), .04); }
+.road__item.is-active .road__btn { background: rgba(var(--surf-rgb), .55); border-color: var(--glass-line-hi); color: var(--txt); box-shadow: inset 1px 1px 0 rgba(var(--ink-rgb), .12); }
+.road__date { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--txt-faint); }
+.road__item.is-active .road__date { color: var(--accent); }
+.road__role { font-family: var(--font-display); font-weight: 600; font-size: .95rem; line-height: 1.3; }
+.road__role .tl__tag { font-family: var(--font-mono); font-weight: 500; font-size: .62rem; letter-spacing: .06em; color: var(--txt-faint); margin-left: .3rem; }
+.road__org { font-size: .82rem; color: var(--txt-faint); }
+.road__org span { color: var(--txt-faint); }
+.road__sum { display: block; max-height: 0; overflow: hidden; opacity: 0; font-size: .8rem; line-height: 1.5; color: var(--txt-dim); transition: max-height .5s var(--ease), opacity .4s, margin .4s; }
+.road__item.is-active .road__sum { max-height: 8rem; opacity: 1; margin-top: .35rem; }
+
+/* the stage: cards stacked in one cell, only the active one shows */
+.story__stage { display: grid; min-width: 0; }
+.story__stage > .card {
+  grid-area: 1 / 1; max-height: calc(100svh - 11.5rem); overflow: auto; margin: 0;
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985);
+  transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+}
+.story__stage > .card.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.story__stage > .card::-webkit-scrollbar { width: 6px; }
+.story__stage > .card::-webkit-scrollbar-thumb { background: var(--line-hi); border-radius: 6px; }
+.story__stage .card__list li { font-size: .86rem; line-height: 1.5; }
+
+/* tablets and phones: no pinning; pick a role from the strip, one card at a time */
+@media (max-width: 900px) {
+  .story { height: auto; }
+  .story__pin { position: static; height: auto; display: block; padding-block: 5rem 3rem; overflow: visible; }
+  .story__grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  .road { display: flex; gap: .5rem; overflow-x: auto; padding: 0 0 .6rem; scroll-snap-type: x proximity; }
+  .road::before, .road::after, .road__item::before { display: none; }
+  .road__item { flex: none; width: min(16rem, 72vw); scroll-snap-align: start; }
+  .road__btn { border-color: var(--glass-line); background: rgba(var(--surf-rgb), .4); }
+  .road__sum { display: none; }
+  .story__stage > .card { max-height: none; overflow: visible; }
+  .story__stage > .card:not(.is-active) { display: none; }
+}
+@media (max-height: 640px) and (min-width: 901px) {
+  .story__pin .section__sub { display: none; }
+}
+.calm .story__stage > .card, .calm .road__sum { transition: none; }
+
+/* fit the pinned view into short laptop screens */
+.story__pin { padding-top: 4.6rem; align-items: flex-start; }
+.story__pin .section__head { margin-bottom: .9rem; }
+.story__pin .section__num { margin-bottom: .3rem; }
+.story__pin .section__title { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.story__pin .section__sub { display: none; }
+@media (min-height: 900px) { .story__pin .section__sub { display: block; } .story__pin { align-items: center; } }
+.road__role .tl__tag { display: none; }
+.road__btn { padding: .4rem .8rem; }
+.road__item::before { top: .75rem; }
+.road__sum { font-size: .76rem; }
+.story__stage > .card { max-height: calc(100svh - 9rem); }
+@media (min-height: 900px) { .story__stage > .card { max-height: calc(100svh - 13rem); } }
+@media (max-width: 900px) { .story__pin { align-items: stretch; } .story__pin .section__sub { display: block; } .story__stage > .card { max-height: none; } }
+.story__stage > .card { align-self: start; }

@@ -44,7 +44,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129l">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129o">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -588,7 +588,6 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
     <nav class="nav__links" id="nav-links" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
       <a href="#open-source">Open&nbsp;source</a>
       <a href="#collaborations">Collaborations</a>
       <a href="#approach">Approach</a>
@@ -701,18 +700,70 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
   </div>
 </section>
 
-<!-- ─────────────────────────────  WORK  ───────────────────────────── -->
-<section class="section" id="work">
-  <div class="wrap">
-    <header class="section__head reveal">
-      <span class="section__num">02</span>
-      <h2 class="section__title">Selected work</h2>
-      <p class="section__sub">Six engagements that best represent the work: what was built, how it was architected, and what it changed.</p>
-    </header>
-
-    <div class="cards">
-
-      <article class="card card--feature reveal">
+<!-- ─────────────────────────────  WORK & EXPERIENCE  ───────────────────────────── -->
+<section class="section section--story" id="work">
+  <span id="experience" class="anchor-alias"></span>
+  <div class="story" id="story" style="--n:6">
+    <div class="story__pin">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num">02</span>
+          <h2 class="section__title">Work &amp; experience</h2>
+          <p class="section__sub">Iran · UAE · Germany · Turkey, predominantly remote. Move through the roles; each one opens the work behind it.</p>
+        </header>
+        <div class="story__grid">
+          <ol class="road" id="road" aria-label="Career timeline">
+          <li class="road__item" data-i="0">
+            <button type="button" class="road__btn" aria-controls="story-card-0" aria-label="Show: Senior Full-Stack Developer Flutter &amp;amp; Django, DeltaFX Broker · Mashhad, Iran">
+              <span class="road__date">Apr 2026 — Present</span>
+              <span class="road__role">Senior Full-Stack Developer <span class="tl__tag">Flutter &amp; Django</span></span>
+              <span class="road__org">DeltaFX Broker <span>· Mashhad, Iran</span></span>
+              <span class="road__sum">Full-stack on the DeltaFX CRM brokerage portal: the 118K-LOC Flutter app and the Django Ninja backend behind its social feed — architecture, networking, feature delivery, design system, CI and engineering standards.</span>
+            </button>
+          </li>
+<li class="road__item" data-i="1">
+            <button type="button" class="road__btn" aria-controls="story-card-1" aria-label="Show: Senior Flutter Developer Remote contract, BTCB — Amatis Dadeh Exchange · Dubai, UAE">
+              <span class="road__date">Aug 2025 — Mar 2026</span>
+              <span class="road__role">Senior Flutter Developer <span class="tl__tag">Remote contract</span></span>
+              <span class="road__org">BTCB — Amatis Dadeh Exchange <span>· Dubai, UAE</span></span>
+              <span class="road__sum">Multi-platform crypto trading app: Futures/Spot/OTC markets, real-time data and charting, and the full secure-authentication surface.</span>
+            </button>
+          </li>
+<li class="road__item" data-i="2">
+            <button type="button" class="road__btn" aria-controls="story-card-2" aria-label="Show: Senior Backend Developer Remote, Alpha Niro · Berlin, Germany">
+              <span class="road__date">Nov 2024 — Aug 2025</span>
+              <span class="road__role">Senior Backend Developer <span class="tl__tag">Remote</span></span>
+              <span class="road__org">Alpha Niro <span>· Berlin, Germany</span></span>
+              <span class="road__sum">Encrypted REST API and admin panel, MQL↔backend bridges, and the analytics pipeline rebuild that cut a 7-day job to 2 hours.</span>
+            </button>
+          </li>
+<li class="road__item" data-i="3">
+            <button type="button" class="road__btn" aria-controls="story-card-3" aria-label="Show: Software Developer Mobile &amp;amp; Backend, Freelance · Mashhad, Iran">
+              <span class="road__date">Jul 2023 — Nov 2024</span>
+              <span class="road__role">Software Developer <span class="tl__tag">Mobile &amp; Backend</span></span>
+              <span class="road__org">Freelance <span>· Mashhad, Iran</span></span>
+              <span class="road__sum">Traia copy-trading platform with an AI trading assistant, and Vu1, an event-oriented social platform on Flutter + Python.</span>
+            </button>
+          </li>
+<li class="road__item" data-i="4">
+            <button type="button" class="road__btn" aria-controls="story-card-4" aria-label="Show: Application &amp;amp; Backend Developer, Bull-x-Bear Holding · Istanbul, Turkey">
+              <span class="road__date">Mar 2020 — Jul 2023</span>
+              <span class="road__role">Application &amp; Backend Developer</span>
+              <span class="road__org">Bull-x-Bear Holding <span>· Istanbul, Turkey</span></span>
+              <span class="road__sum">Full accounting suite in Python and C#, a Flutter investor portfolio app, and an employee performance automation system.</span>
+            </button>
+          </li>
+<li class="road__item" data-i="5">
+            <button type="button" class="road__btn" aria-controls="story-card-5" aria-label="Show: Backend Developer, Katana Co. · Mashhad, Iran">
+              <span class="road__date">Sep 2018 — Mar 2020</span>
+              <span class="road__role">Backend Developer</span>
+              <span class="road__org">Katana Co. <span>· Mashhad, Iran</span></span>
+              <span class="road__sum">MQL and Python trading robots that lifted company profit by up to 15%, plus the accounting application tracking their financial activity.</span>
+            </button>
+          </li>
+          </ol>
+          <div class="story__stage" id="story-stage">
+          <article class="card story__card" id="story-card-0" role="region" aria-label="DeltaFX CRM">
         <div class="card__top">
           <div>
             <h3 class="card__title">DeltaFX CRM</h3>
@@ -742,8 +793,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <li>Flutter</li><li>Dart</li><li>BLoC</li><li>Clean Architecture</li><li>Django Ninja</li><li>PostgreSQL</li><li>Redis</li><li>Codegen</li><li>GitHub Actions</li>
         </ul>
       </article>
-
-      <article class="card reveal" style="--d:.05s">
+<article class="card story__card" id="story-card-1" role="region" aria-label="BTCB Exchange">
         <div class="card__top">
           <div>
             <h3 class="card__title">BTCB Exchange</h3>
@@ -771,8 +821,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </article>
-
-      <article class="card reveal" style="--d:.1s">
+<article class="card story__card" id="story-card-2" role="region" aria-label="Analytics pipeline rebuild">
         <div class="card__top">
           <div>
             <h3 class="card__title">Analytics pipeline rebuild</h3>
@@ -796,14 +845,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>Python</li><li>REST</li><li>MQL</li><li>Automation</li><li>DevOps</li></ul>
       </article>
-
-    </div>
-
-    <details class="more reveal">
-      <summary class="more__toggle">3 more engagements</summary>
-    <div class="cards">
-
-      <article class="card reveal" style="--d:.15s">
+<article class="card story__card" id="story-card-3" role="region" aria-label="Traia">
         <div class="card__top">
           <div>
             <h3 class="card__title">Traia</h3>
@@ -825,8 +867,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>Flutter</li><li>Python</li><li>Neural networks</li><li>Analytics</li></ul>
       </article>
-
-      <article class="card reveal" style="--d:.2s">
+<article class="card story__card" id="story-card-4" role="region" aria-label="Business systems">
         <div class="card__top">
           <div>
             <h3 class="card__title">Business systems</h3>
@@ -849,8 +890,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>Python</li><li>C# / .NET</li><li>Flutter</li><li>Accounting</li></ul>
       </article>
-
-      <article class="card reveal" style="--d:.25s">
+<article class="card story__card" id="story-card-5" role="region" aria-label="Trading robots">
         <div class="card__top">
           <div>
             <h3 class="card__title">Trading robots</h3>
@@ -872,71 +912,10 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>MQL 4/5</li><li>Python</li><li>Backtesting</li><li>Risk</li></ul>
       </article>
-
+          </div>
+        </div>
+      </div>
     </div>
-    </details>
-  </div>
-</section>
-
-<!-- ─────────────────────────────  EXPERIENCE  ───────────────────────────── -->
-<section class="section" id="experience">
-  <div class="wrap">
-    <header class="section__head reveal">
-      <span class="section__num">03</span>
-      <h2 class="section__title">Experience</h2>
-      <p class="section__sub">Iran · UAE · Germany · Turkey — predominantly remote, across product and contract teams.</p>
-    </header>
-
-    <ol class="timeline">
-      <li class="tl reveal">
-        <div class="tl__date">Apr 2026 — Present</div>
-        <div class="tl__body">
-          <h3>Senior Full-Stack Developer <span class="tl__tag">Flutter &amp; Django</span></h3>
-          <p class="tl__org">DeltaFX Broker <span>· Mashhad, Iran</span></p>
-          <p>Full-stack on the DeltaFX CRM brokerage portal: the 118K-LOC Flutter app and the Django Ninja backend behind its social feed — architecture, networking, feature delivery, design system, CI and engineering standards.</p>
-        </div>
-      </li>
-      <li class="tl reveal">
-        <div class="tl__date">Aug 2025 — Mar 2026</div>
-        <div class="tl__body">
-          <h3>Senior Flutter Developer <span class="tl__tag">Remote contract</span></h3>
-          <p class="tl__org">BTCB — Amatis Dadeh Exchange <span>· Dubai, UAE</span></p>
-          <p>Multi-platform crypto trading app: Futures/Spot/OTC markets, real-time data and charting, and the full secure-authentication surface.</p>
-        </div>
-      </li>
-      <li class="tl reveal">
-        <div class="tl__date">Nov 2024 — Aug 2025</div>
-        <div class="tl__body">
-          <h3>Senior Backend Developer <span class="tl__tag">Remote</span></h3>
-          <p class="tl__org">Alpha Niro <span>· Berlin, Germany</span></p>
-          <p>Encrypted REST API and admin panel, MQL↔backend bridges, and the analytics pipeline rebuild that cut a 7-day job to 2 hours.</p>
-        </div>
-      </li>
-      <li class="tl reveal">
-        <div class="tl__date">Jul 2023 — Nov 2024</div>
-        <div class="tl__body">
-          <h3>Software Developer <span class="tl__tag">Mobile &amp; Backend</span></h3>
-          <p class="tl__org">Freelance <span>· Mashhad, Iran</span></p>
-          <p>Traia copy-trading platform with an AI trading assistant, and Vu1, an event-oriented social platform on Flutter + Python.</p>
-        </div>
-      </li>
-      <li class="tl reveal">
-        <div class="tl__date">Mar 2020 — Jul 2023</div>
-        <div class="tl__body">
-          <h3>Application &amp; Backend Developer</h3>
-          <p class="tl__org">Bull-x-Bear Holding <span>· Istanbul, Turkey</span></p>
-          <p>Full accounting suite in Python and C#, a Flutter investor portfolio app, and an employee performance automation system.</p>
-        </div>
-      </li>
-      <li class="tl reveal">
-        <div class="tl__date">Sep 2018 — Mar 2020</div>
-        <div class="tl__body">
-          <h3>Backend Developer</h3>
-          <p class="tl__org">Katana Co. <span>· Mashhad, Iran</span></p>
-          <p>MQL and Python trading robots that lifted company profit by up to 15%, plus the accounting application tracking their financial activity.</p>
-        </div>
-      </li>
-    </ol>
   </div>
 </section>
 
@@ -944,7 +923,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <section class="section" id="open-source">
   <div class="wrap">
     <header class="section__head reveal">
-      <span class="section__num">04</span>
+      <span class="section__num">03</span>
       <h2 class="section__title">Open source</h2>
       <p class="section__sub">
         Libraries, reference services and full projects. The packages are MIT licensed with their
@@ -1463,7 +1442,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <section class="section" id="collaborations">
   <div class="wrap">
     <header class="section__head reveal">
-      <span class="section__num">05</span>
+      <span class="section__num">04</span>
       <h2 class="section__title">Collaborations</h2>
       <p class="section__sub">Work selected or contributed to outside my own repositories.</p>
     </header>
@@ -1508,7 +1487,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <section class="section" id="approach">
   <div class="wrap">
     <header class="section__head reveal">
-      <span class="section__num">06</span>
+      <span class="section__num">05</span>
       <h2 class="section__title">How I work</h2>
       <p class="section__sub">
         Four practices present in every codebase I own — the reason a large production
@@ -1573,7 +1552,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <section class="section" id="stack">
   <div class="wrap">
     <header class="section__head reveal">
-      <span class="section__num">07</span>
+      <span class="section__num">06</span>
       <h2 class="section__title">Stack</h2>
       <p class="section__sub">
         The tools I reach for by default.
@@ -1617,7 +1596,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <section class="section section--research" id="research">
   <div class="wrap">
     <header class="section__head reveal">
-      <span class="section__num">08</span>
+      <span class="section__num">07</span>
       <h2 class="section__title">Education</h2>
       <p class="section__sub">B.Sc. in Biomedical Engineering, with five peer-reviewed papers on signal analysis and neural networks before moving into software full time.</p>
     </header>
@@ -1684,7 +1663,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <section class="section section--contact" id="contact">
   <div class="wrap">
     <div class="contact reveal">
-      <span class="section__num">09</span>
+      <span class="section__num">08</span>
       <h2 class="contact__title">Let’s build something <br>that has to stay up.</h2>
       <p class="contact__sub">
         Available for freelance and contract engagements: cross-platform Flutter applications,
@@ -1727,7 +1706,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <script type="module" src="assets/js/gallery-scene.js?v=20261129b"></script>
 <script type="module" src="assets/js/pub-bars.js?v=20261129a"></script>
 <script type="module" src="assets/js/name-scene.js?v=20261129a"></script>
-<script src="assets/js/main.js?v=20261129d" defer></script>
+<script src="assets/js/main.js?v=20261129e" defer></script>
 <script src="assets/js/live-meta.js?v=20261129a" defer></script>
 </body>
 </html>
