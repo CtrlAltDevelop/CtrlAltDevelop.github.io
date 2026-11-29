@@ -44,7 +44,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129o">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129s">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -671,31 +671,44 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
     </header>
 
     <div class="about">
-      <div class="about__lead reveal">
-        <p>
-          Eight years delivering software professionally, end to end: Flutter on the client, Python and .NET
-          services on the server, across in-house teams and independent engagements. Most of
-          that work has been in financial products — an environment that enforces the
-          disciplines every other domain benefits from: correctness, availability, and failure
-          paths you can reason about.
+      <div class="about__intro reveal">
+        <p class="about__statement">
+          Eight years delivering software professionally, end to end: <em>Flutter</em> on the client,
+          <em>Python</em> and <em>.NET</em> services on the server, across in-house teams and
+          independent engagements.
         </p>
-        <p>
-          I build architecture that holds up in its second year: typed boundaries instead of
+        <ul class="about__facts" aria-label="Quick facts">
+          <li><b>2017</b><span>started writing software</span></li>
+          <li><b>2018</b><span>went professional</span></li>
+          <li><b>FinTech</b><span>main domain</span></li>
+        </ul>
+      </div>
+
+      <div class="about__cards">
+        <article class="about__card reveal">
+          <span class="about__k">Domain</span>
+          <p>Most of that work has been in financial products — an environment that enforces the
+          disciplines every other domain benefits from: correctness, availability, and failure
+          paths you can reason about.</p>
+        </article>
+        <article class="about__card reveal" style="--d:.08s">
+          <span class="about__k">Approach</span>
+          <p>I build architecture that holds up in its second year: typed boundaries instead of
           exceptions thrown across layers, generated clients instead of hand-written ones, and
           a static-analysis baseline held at zero warnings. I started writing software
           in 2017, mid-degree, building the signal-processing and neural-network code behind my
-          biomedical-engineering research, and went professional in 2018 with trading systems.
-        </p>
-        <p>
-          Outside client work I maintain open-source libraries: Flutter packages on pub.dev and
+          biomedical-engineering research, and went professional in 2018 with trading systems.</p>
+        </article>
+        <article class="about__card reveal" style="--d:.16s">
+          <span class="about__k">Open source</span>
+          <p>Outside client work I maintain open-source libraries: Flutter packages on pub.dev and
           Python packages on PyPI. The main ones are <code>ohlcv_chart</code>, a trading-terminal
           charting engine, and two reference backends: <code>oauth-dpop-server</code> for
           sender-constrained tokens and <code>ledger-service</code> for double-entry money movement.
           Larger projects such as <code>taskforge</code> and <code>summa</code> have their own landing pages.
-          The packages are MIT licensed and public on GitHub.
-        </p>
+          The packages are MIT licensed and public on GitHub.</p>
+        </article>
       </div>
-
     </div>
   </div>
 </section>
