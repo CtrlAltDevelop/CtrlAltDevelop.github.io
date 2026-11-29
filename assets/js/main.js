@@ -318,4 +318,26 @@
     }, { rootMargin: '-45% 0px -45% 0px' });   // the section under the viewport's midline
     sections.forEach(function (sec) { io.observe(sec); });
   })();
+
+  /* ---------- glass spotlight + back-to-top ---------- */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.card, .pkg, .tl, .panel, .paper, .ap');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.textContent = '\u2191';
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(toTop);
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('is-on', window.scrollY > 1200);
+  }, { passive: true });
 })();

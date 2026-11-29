@@ -82,7 +82,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
@@ -146,7 +146,6 @@ a:focus-visible, button:focus-visible {
 
 .hero, .section, .footer {
   scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 .section { position: relative; padding-block: clamp(5rem, 11vw, 9rem); }
 .section + .section { border-top: 1px solid var(--line); }
@@ -1080,3 +1079,98 @@ body.no-webgl .gallery-stage { display: none; }
   #experience .tl__body > p:last-child { font-size: .86rem; }
   #experience .tl__date { font-size: .72rem; padding-top: 0; }
 }
+
+
+/* ---------- modern glass pass ----------
+   Appended last so it layers over the base surfaces. Cards become genuinely
+   translucent (the fixed 3D stage shows through), get a lit top-left edge,
+   and pick up a cursor-following spotlight (--mx/--my/--spot set by main.js).
+   Blur is applied to the larger cards only: twenty-nine overlapping blurred
+   layers on the mini package cards would cost frames for no visible gain. */
+@property --spot { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.card, .pkg, .tl, .panel, .paper, .ap {
+  --spot: 0;
+  background-color: rgba(12, 16, 27, .72);
+  background-image:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(174, 196, 255, calc(var(--spot) * .14)), transparent 62%),
+    var(--glass-sheen);
+  border-color: rgba(255, 255, 255, .09);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, .14),
+    inset -1px -1px 0 rgba(124, 154, 255, .07),
+    inset 0 0 28px rgba(124, 154, 255, .035),
+    0 18px 40px -26px rgba(0, 0, 0, .7);
+  transition: --spot .35s var(--ease), background-color .35s, border-color .35s, box-shadow .35s, transform .35s var(--ease);
+}
+.card, .tl, .panel, .paper, .ap, .pkg--flagship {
+  backdrop-filter: blur(30px) saturate(1.5);
+  -webkit-backdrop-filter: blur(30px) saturate(1.5);
+}
+.pkg--mini { background-color: rgba(12, 16, 27, .8); }
+.card:hover, .pkg:hover, .tl:hover, .panel:hover, .paper:hover, .ap:hover {
+  --spot: 1;
+  background-color: rgba(18, 24, 40, .68);
+  border-color: rgba(174, 196, 255, .36);
+  box-shadow:
+    inset 1px 1px 0 rgba(214, 226, 255, .26),
+    inset -1px -1px 0 rgba(124, 154, 255, .12),
+    inset 0 0 34px rgba(124, 154, 255, .06),
+    0 22px 48px -24px rgba(124, 154, 255, .55);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .card, .tl, .panel, .paper, .ap, .pkg--flagship { background-color: rgba(14, 18, 30, .86); }
+}
+
+/* richer colour behind the glass, so it has something to refract */
+.section::before {
+  background:
+    radial-gradient(52% 40% at 12% 6%,  rgba(124, 154, 255, .10), transparent 72%),
+    radial-gradient(44% 38% at 90% 46%, rgba(167, 139, 250, .09), transparent 72%),
+    radial-gradient(50% 36% at 30% 98%, rgba(96, 165, 250, .07), transparent 72%);
+}
+
+/* calmer, roomier rhythm */
+.section { padding-block: clamp(5.5rem, 12vw, 10rem); }
+.section__title { letter-spacing: -.03em; }
+.section__sub { font-size: 1.06rem; line-height: 1.7; }
+
+/* glass nav: stronger blur, soft shadow instead of a hard rule */
+.nav.is-stuck {
+  background: rgba(8, 10, 17, .5);
+  backdrop-filter: blur(24px) saturate(1.7);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .8), inset 0 -1px 0 rgba(255, 255, 255, .07);
+}
+
+/* a clearer focus ring: accent line plus a soft halo */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(124, 154, 255, .18);
+}
+
+/* back to top (added by main.js) */
+.to-top {
+  position: fixed; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 80;
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+  color: var(--txt); cursor: pointer; font-size: 1.1rem; line-height: 1;
+  border: 1px solid var(--glass-line); border-radius: 50%;
+  background: rgba(14, 18, 30, .5);
+  backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .14);
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity .3s, transform .3s var(--ease), border-color .25s;
+}
+.to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { border-color: var(--accent); }
+
+/* phones: free scrolling, lighter blur */
+@media (max-width: 768px) {
+  html { scroll-snap-type: none; }
+  .card, .tl, .panel, .paper, .ap, .pkg--flagship {
+    backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  }
+}
+@media (hover: none) { .card, .pkg, .tl, .panel, .paper, .ap { --spot: 0 !important; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
