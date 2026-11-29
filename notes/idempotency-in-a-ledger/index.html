@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idempotency keys and row locks in a double-entry ledger — Mohammad Zarif</title>
+<meta name="description" content="How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#06070A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="Idempotency keys and row locks in a double-entry ledger — Mohammad Zarif">
+<meta property="og:description" content="How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.">
+<meta property="og:url" content="https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/">
+<meta property="og:image" content="https://ctrlaltdevelop.github.io/assets/img/og-cover.png?v=5">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261129j">
+<style>html{scroll-snap-type:none}.notes{max-width:44rem;margin:0 auto;padding:7rem var(--pad) 5rem}.notes h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;margin:.3rem 0 1rem}.notes h2{font-size:1.35rem;margin:2.2rem 0 .6rem}.notes p,.notes li{color:var(--txt-dim);line-height:1.75;font-size:1.05rem}.notes ul{padding-left:1.2rem}.notes a{color:var(--accent)}.notes .meta{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-faint)}.crumbs{font-family:var(--font-mono);font-size:.75rem;color:var(--txt-faint)}.postlist{list-style:none;padding:0;display:grid;gap:1rem}.postlist a{display:block;padding:1.2rem 1.3rem;border-radius:var(--radius);border:1px solid var(--glass-line);background:rgba(14,18,30,.5);box-shadow:inset 1px 1px 0 rgba(255,255,255,.12);color:var(--txt)}.postlist a:hover{border-color:var(--accent)}.postlist small{display:block;margin-top:.3rem;color:var(--txt-dim);font-size:.9rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdevelop.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://ctrlaltdevelop.github.io/notes/"}, {"@type": "ListItem", "position": 3, "name": "Idempotency in a ledger", "item": "https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Idempotency keys and row locks in a double-entry ledger", "description": "How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Mohammad Zarif", "url": "https://ctrlaltdevelop.github.io/"}, "mainEntityOfPage": "https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/", "image": "https://ctrlaltdevelop.github.io/assets/img/og-cover.png?v=5"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / Idempotency in a ledger</p>
+<p class="meta">29 Nov 2026 · Python · Django · PostgreSQL</p>
+<h1>Idempotency keys and row locks in a double-entry ledger</h1>
+<p>A ledger has one job that cannot bend: money posted twice, or posted half, is a bug that someone eventually has to explain to an auditor. <a href="https://github.com/CtrlAltDevelop/ledger-service">ledger-service</a> is my reference implementation of that job over HTTP. These are the four decisions that carry most of the weight.</p>
+<h2>1. Every write takes an idempotency key</h2>
+<p>Networks retry. A client that times out cannot know whether its posting landed, so the only safe contract is one where sending the same request again does nothing new. Every write carries an <code>Idempotency-Key</code>, and the second arrival of a key returns the first result instead of posting again.</p>
+<h2>2. Concurrent postings serialize on row locks, in a fixed order</h2>
+<p>Two postings that touch the same accounts must not interleave. The service takes row locks on the accounts involved, always in the same order. A fixed order means two transactions can never each hold what the other wants, so there are no deadlocks and no retry loops to paper over them.</p>
+<h2>3. The database refuses an unbalanced transaction</h2>
+<p>Every transaction's entries must sum to zero in every currency. That rule is enforced by the database at commit, not only by application code, so a bug in a handler cannot persist a transaction that does not balance.</p>
+<h2>4. Events leave through an outbox, and a job checks the books</h2>
+<p>Downstream systems learn about postings through a transactional outbox: the event is written in the same transaction as the entries, so a crash cannot produce one without the other. Separately, a reconciliation job re-checks every invariant against the raw tables, because a guarantee you never verify is only a hope.</p>
+<h2>What I would tell my past self</h2>
+<ul><li>Decide the idempotency contract before the first endpoint exists.</li><li>Pick the lock order once and write it down.</li><li>Let the database be the last line of defence, not the first.</li></ul>
+
+<p style="margin-top:3rem"><a href="/">← Back to the portfolio</a></p>
+</main>
+</body></html>
