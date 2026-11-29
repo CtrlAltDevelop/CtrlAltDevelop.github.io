@@ -16,7 +16,7 @@ covers Gemini Flash. The worker also caps each visitor at 8 messages a minute.
    ```bash
    cd worker
    npx wrangler login
-   npx wrangler secret put GEMINI_API_KEY   # paste the key when asked
+   npx wrangler secret put GEMINI_API_KEY   # type this name exactly; Wrangler then asks for the value: paste your key there
    npx wrangler deploy
    ```
 
