@@ -100,8 +100,7 @@ same route, so every Dart and Flutter package has one or the other.
 
 Demo and landing links are plain links. A route 404s until its repository's Pages workflow
 has run on `main` (the widget demos deploy when `develop` is merged), then starts working with
-no edit here. `oauth2-identity-platform` is private at the time of writing, so both its links
-404 until it is made public.
+no edit here. `oauth2-identity-platform` is public and its landing page is live.
 
 ## License
 
