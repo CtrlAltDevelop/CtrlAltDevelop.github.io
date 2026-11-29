@@ -91,10 +91,12 @@ counted from registry links, so a card with only a GitHub link is not counted as
 Each repository publishes its own GitHub Pages site under this domain, so the routes are
 `/<repo>/`. Projects link to their landing page (`/taskforge/`, `/summa/`,
 `/secure-letter-signing/`, `/uptime-monitor/`, plus `/uptime-monitor/demo/`). The nine
-widget packages with an example app link it as **Live demo** at `/<package>/`
-(`ohlcv_chart`, `capsule_nav_bar`, `toast_overlay`, `queued_toast`,
-`sliding_segmented_control`, `ruler_scrubber`, `indicator_tab_bar`,
-`diamond_percent_slider`, `anchored_popover`).
+widget packages with an example app (`ohlcv_chart`, `capsule_nav_bar`, `toast_overlay`,
+`queued_toast`, `sliding_segmented_control`, `ruler_scrubber`, `indicator_tab_bar`,
+`diamond_percent_slider`, `anchored_popover`) link it as **Live demo** at `/<package>/`. The
+seven other Dart packages (`verdict`, `verdict_bloc`, `dpop_client`, `socket_hub`,
+`safe_json_cast`, `openapi_enum_patch`, `figma_tokens_gen`) link a **Landing page** at the
+same route, so every Dart and Flutter package has one or the other.
 
 Demo and landing links are plain links. A route 404s until its repository's Pages workflow
 has run on `main` (the widget demos deploy when `develop` is merged), then starts working with
