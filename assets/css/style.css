@@ -1247,7 +1247,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 520px) { .case dl { grid-template-columns: 1fr; gap: .2rem; } .case dd { margin-bottom: .5rem; } }
 
 /* short loading intro: shown once per session, removed by the inline script */
-.intro {
+.intro { display: none; }
+.js .intro {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; align-content: center; gap: 1.4rem;
   background: radial-gradient(60% 50% at 50% 45%, #0e1424, var(--bg) 75%);
   transition: opacity .6s var(--ease), visibility .6s;
@@ -1357,6 +1358,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .story__stage { display: grid; min-width: 0; }
 .story__stage > * {
   grid-area: 1 / 1; max-height: calc(100svh - 11.5rem); overflow: auto; margin: 0;
+}
+.js .story__stage > * {
   opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985);
   transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s;
 }
@@ -1635,3 +1638,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .pkgstat__n { text-align: right; font-family: var(--font-mono); color: var(--txt-dim); font-size: .78rem; }
 .pkgstat__note { margin: .8rem 0 0; font-size: .74rem; color: var(--txt-faint); }
 @media (max-width: 560px) { .pkgstat__row { grid-template-columns: 7.5rem 1fr 3rem; gap: .5rem; } .pkgstat__totals { gap: .5rem; } .pkgstat__totals div { padding: .55rem .6rem; } }
+
+/* no JavaScript: show every roadmap step stacked, unpinned, and no loading overlay */
+html:not(.js) .story { height: auto; }
+html:not(.js) .story__pin { position: static; height: auto; display: block; padding-block: 5rem 3rem; overflow: visible; }
+html:not(.js) .story__grid { grid-template-columns: 1fr; }
+html:not(.js) .story__stage { display: block; }
+html:not(.js) .story__stage > * { margin-bottom: 1rem; max-height: none; overflow: visible; }
+html:not(.js) .road { display: none; }
+html:not(.js) .section--story { padding-block: 0; }
