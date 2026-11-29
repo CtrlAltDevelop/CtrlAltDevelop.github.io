@@ -32,13 +32,16 @@ covers Gemini Flash. The worker also caps each visitor at 8 messages a minute.
 
 ## Keeping it current
 
-The assistant's knowledge is generated from the page. After you edit `index.html`:
+The assistant's knowledge is generated from the page, your public GitHub repositories, live version
+and download data from pub.dev and PyPI, and the posts in `/notes/`. After you edit `index.html`, publish a
+package, or add a note, rebuild it (needs internet and `curl`):
 
 ```bash
 python3 scripts/build-knowledge.py
 ```
 
-Commit `assets/knowledge.txt` and push. The worker re-reads the published file every 10 minutes,
+The registry numbers are a snapshot from the moment you run it, so rebuild now and then. Commit
+`assets/knowledge.txt` and push. The worker re-reads the published file every 10 minutes,
 so the worker itself is never redeployed for content changes.
 
 ## Local checks

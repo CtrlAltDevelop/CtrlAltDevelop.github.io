@@ -4,7 +4,7 @@
 Run after editing the page:  python3 scripts/build-knowledge.py
 The Cloudflare Worker fetches the published file, so no redeploy is needed.
 """
-import re, sys
+import json, re, subprocess, sys
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -52,6 +52,85 @@ class Text(HTMLParser):
             self.out.append(data)
 
 
+def get_json(url):
+    """Public JSON over HTTPS via curl (uses the system certificates); None on any failure,
+    so the build never breaks offline."""
+    try:
+        out = subprocess.run(["curl", "-fsSL", "-m", "20", "-H", "Accept: application/json",
+                              "-A", "portfolio-knowledge-build", url],
+                             capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+    except Exception as e:  # noqa: BLE001
+        print(f"warning: {url}: {e}", file=sys.stderr)
+        return None
+
+
+def day(iso):
+    return (iso or "")[:10]
+
+
+def github_section():
+    repos = get_json("https://api.github.com/users/CtrlAltDevelop/repos?per_page=100&type=owner")
+    if not repos:
+        return ""
+    out = ["", "ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:"]
+    for r in sorted(repos, key=lambda r: r["name"].lower()):
+        if r["name"] in (".github", "CtrlAltDevelop") or r["name"].endswith(".github.io"):
+            continue
+        flags = [f for f, on in (("archived", r.get("archived")), ("fork", r.get("fork"))) if on]
+        lic = (r.get("license") or {}).get("spdx_id")
+        bits = [r.get("language"), lic if lic and lic != "NOASSERTION" else None, ", ".join(flags) or None,
+                "topics: " + ", ".join(r["topics"]) if r.get("topics") else None, "last push " + day(r.get("pushed_at"))]
+        out.append(f"- {r['name']} ({'; '.join(b for b in bits if b)}): {r.get('description') or 'no description'} https://github.com/CtrlAltDevelop/{r['name']}")
+    out.append("Repositories marked archived are older, retired projects kept for reference.")
+    return "\n".join(out)
+
+
+def registry_section(page):
+    # only my own packages: the open-source section, not the collaborations after it
+    page = page[page.index('id="open-source"'):page.index('id="collaborations"')]
+    dart = sorted(set(re.findall(r"pub\.dev/packages/([\w]+)", page)))
+    py = sorted(set(re.findall(r"pypi\.org/project/([\w.\-]+)", page)))
+    out = ["", "LIVE PACKAGE DATA from pub.dev and PyPI (at build time):"]
+    for n in dart:
+        info = get_json(f"https://pub.dev/api/packages/{n}")
+        score = get_json(f"https://pub.dev/api/packages/{n}/score")
+        if not info or not score:
+            continue
+        latest = info.get("latest", {})
+        pub = latest.get("pubspec", {})
+        sdk = [t.split(":")[1] for t in score.get("tags", []) if t.startswith("sdk:")]
+        plat = [t.split(":")[1] for t in score.get("tags", []) if t.startswith("platform:")]
+        out.append(f"- {n} (Dart/Flutter, pub.dev): version {latest.get('version')}, published {day(latest.get('published'))}; "
+                   f"{score.get('downloadCount30Days', 0)} downloads in 30 days, {score.get('likeCount', 0)} likes, "
+                   f"{score.get('grantedPoints', 0)}/{score.get('maxPoints', 0)} pub points; SDK: {', '.join(sdk) or 'dart'}; "
+                   f"platforms: {', '.join(plat) or 'n/a'}. {pub.get('description', '')} https://pub.dev/packages/{n}")
+    for n in py:
+        d = get_json(f"https://pypi.org/pypi/{n}/json")
+        if not d:
+            continue
+        i = d["info"]
+        files = d["releases"].get(i["version"]) or []
+        out.append(f"- {n} (Python, PyPI): version {i['version']}, published {day(files[0]['upload_time_iso_8601']) if files else 'n/a'}; "
+                   f"requires Python {i.get('requires_python') or 'n/a'}. {i.get('summary') or ''} https://pypi.org/project/{n}/")
+    return "\n".join(out) if len(out) > 2 else ""
+
+
+def notes_section():
+    out = []
+    for f in sorted((ROOT / "notes").glob("*/index.html")):
+        html = f.read_text(encoding="utf-8")
+        m = re.search(r'<main[^>]*>(.*?)</main>', html, re.S)
+        if not m:
+            continue
+        t = Text()
+        t.feed(m.group(1))
+        lines = [re.sub(r"\s+", " ", x).strip() for x in "".join(t.out).splitlines()]
+        title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+        out.append(f"\nNOTE (blog post) '{title}' at {SITE}/notes/{f.parent.name}/:\n" + "\n".join(x for x in lines if x and not x.startswith("Home /") and "Back to the portfolio" not in x))
+    return "\n".join(out)
+
+
 def main():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     main_html = re.search(r"<main[^>]*>(.*)</main>", page, re.S).group(1)
@@ -72,7 +151,8 @@ Each package or project may also have a page at {SITE}/<repository-name>/ (live 
 The content below is copied from the portfolio page.
 """
     out = ROOT / "assets" / "knowledge.txt"
-    body = head + "\n" + "\n".join(lines) + "\n"
+    extras = [github_section(), registry_section(page), notes_section()]
+    body = head + "\n" + "\n".join(lines) + "\n" + "\n".join(e for e in extras if e) + "\n"
     out.write_text(body, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)}: {len(body):,} chars, {len(lines)} lines")
 
