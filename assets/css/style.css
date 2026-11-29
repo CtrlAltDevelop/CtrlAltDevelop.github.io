@@ -1545,17 +1545,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .story--ledger .story__stage > .card { padding-block: 1.1rem; }
 
 /* open source: Dart packages as a compact grid so each group fits the screen */
-#open-source-p4 .pkgs, #open-source-p5 .pkgs, #open-source-p6 .pkgs, #open-source-p7 .pkgs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .7rem; }
-#open-source-p4 .pkg, #open-source-p5 .pkg, #open-source-p6 .pkg, #open-source-p7 .pkg { padding: .8rem .95rem; display: flex; flex-direction: column; gap: .3rem; }
-#open-source-p4 .pkg__top, #open-source-p5 .pkg__top, #open-source-p6 .pkg__top, #open-source-p7 .pkg__top { margin: 0; }
-#open-source-p4 .pkg__desc, #open-source-p5 .pkg__desc, #open-source-p6 .pkg__desc, #open-source-p7 .pkg__desc {
+#open-source-p4 .pkgs, #open-source-p5 .pkgs, #open-source-p6 .pkgs, #open-source-p7 .pkgs, #open-source-p8 .pkgs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .7rem; }
+#open-source-p4 .pkg, #open-source-p5 .pkg, #open-source-p6 .pkg, #open-source-p7 .pkg, #open-source-p8 .pkg { padding: .8rem .95rem; display: flex; flex-direction: column; gap: .3rem; }
+#open-source-p4 .pkg__top, #open-source-p5 .pkg__top, #open-source-p6 .pkg__top, #open-source-p7 .pkg__top, #open-source-p8 .pkg__top { margin: 0; }
+#open-source-p4 .pkg__desc, #open-source-p5 .pkg__desc, #open-source-p6 .pkg__desc, #open-source-p7 .pkg__desc, #open-source-p8 .pkg__desc {
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .8rem; line-height: 1.45;
 }
-#open-source-p4 .tags, #open-source-p5 .tags, #open-source-p6 .tags, #open-source-p7 .tags { display: none; }
-#open-source-p4 .pkg__links, #open-source-p5 .pkg__links, #open-source-p6 .pkg__links, #open-source-p7 .pkg__links { margin-top: auto; padding-top: .3rem; }
-#open-source-p4 .pkg-group, #open-source-p5 .pkg-group, #open-source-p6 .pkg-group, #open-source-p7 .pkg-group { display: none; }
+#open-source-p4 .tags, #open-source-p5 .tags, #open-source-p6 .tags, #open-source-p7 .tags, #open-source-p8 .tags { display: none; }
+#open-source-p4 .pkg__links, #open-source-p5 .pkg__links, #open-source-p6 .pkg__links, #open-source-p7 .pkg__links, #open-source-p8 .pkg__links { margin-top: auto; padding-top: .3rem; }
+#open-source-p4 .pkg-group, #open-source-p5 .pkg-group, #open-source-p6 .pkg-group, #open-source-p7 .pkg-group, #open-source-p8 .pkg-group { display: none; }
 /* flagship and project cards: tighter so more is visible without inner scrolling */
 #open-source-p1 .pkg__list li, #open-source-p3 .pkg__list li { font-size: .8rem; line-height: 1.45; }
 #open-source-p1 .pkg__list { margin: .6rem 0 .8rem; gap: .35rem; }
-#open-source-p7 .pkg__desc { -webkit-line-clamp: 2; }
-#open-source-p7 .pkg { padding: .65rem .85rem; gap: .2rem; }
+#open-source-p9 .pkgs, #open-source-p9 .pkg { }
+#open-source-p9 .pkgs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .7rem; }
+#open-source-p9 .pkg { padding: .8rem .95rem; display: flex; flex-direction: column; gap: .3rem; }
+#open-source-p9 .pkg__top { margin: 0; }
+#open-source-p9 .pkg__desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .8rem; line-height: 1.45; }
+#open-source-p9 .tags { display: none; }
+#open-source-p9 .pkg__links { margin-top: auto; padding-top: .3rem; }
