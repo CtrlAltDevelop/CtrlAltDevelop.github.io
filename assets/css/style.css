@@ -350,6 +350,15 @@ body.no-webgl .hero { background: radial-gradient(80% 60% at 50% 40%, #0B1220, v
 .hero__tagline {
   max-width: 56ch; color: var(--txt-dim);
   font-size: clamp(1rem, 1.9vw, 1.15rem); line-height: 1.7;
+  text-shadow: 0 0 14px rgba(6, 7, 10, .9), 0 0 4px rgba(6, 7, 10, .8);
+}
+/* narrower viewports: the text spans most of the width, so the dark wash must too */
+@media (max-width: 1100px) {
+  .hero__fade {
+    background:
+      linear-gradient(102deg, rgba(6, 7, 10, .94) 4%, rgba(6, 7, 10, .8) 45%, rgba(6, 7, 10, .5) 80%, rgba(6, 7, 10, .3)),
+      linear-gradient(to bottom, rgba(6, 7, 10, .7) 0%, transparent 16%, transparent 76%, var(--bg) 99%);
+  }
 }
 
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.1rem; }
