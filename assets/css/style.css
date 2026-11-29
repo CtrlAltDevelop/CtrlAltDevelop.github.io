@@ -1227,3 +1227,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .term__out { max-height: 11rem; overflow: auto; color: var(--txt-dim); line-height: 1.6; white-space: pre-wrap; }
 .term__row { display: flex; gap: .5rem; align-items: center; margin-top: .4rem; color: var(--accent); }
 .term__in { flex: 1; background: none; border: 0; outline: none; color: var(--txt); font: inherit; }
+
+/* case study disclosure on work cards */
+.case { margin: .2rem 0 1rem; }
+.case summary {
+  display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+}
+.case summary::-webkit-details-marker { display: none; }
+.case summary::after { content: '+'; font-size: 1rem; line-height: 1; transition: transform .3s var(--ease); }
+.case[open] summary::after { transform: rotate(45deg); }
+.case dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .55rem 1rem; margin: .8rem 0 0; padding: .9rem 1rem; border-radius: 10px; border: 1px solid var(--glass-line); background: rgba(255, 255, 255, .03); }
+.case dt { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--txt-faint); padding-top: .15rem; }
+.case dd { margin: 0; font-size: .88rem; line-height: 1.55; color: var(--txt-dim); }
+@media (max-width: 520px) { .case dl { grid-template-columns: 1fr; gap: .2rem; } .case dd { margin-bottom: .5rem; } }

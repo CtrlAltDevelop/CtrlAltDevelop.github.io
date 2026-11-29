@@ -43,7 +43,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129h">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -699,6 +699,10 @@
           <li>1,715 localization keys with zero hardcoded strings, and a Figma-token-driven design system generated into typed Dart theme code.</li>
           <li>Dev/sandbox/production build flavors, GitHub Actions CI running <code>flutter analyze</code> + tests on every PR, per-branch APK/iOS artifacts, a custom Dart analyzer plugin for project lint rules, 132 unit/BLoC test suites, and 488 backend tests running against Docker-based sandbox and production stacks.</li>
         </ul>
+        <details class="case">
+          <summary>Case study</summary>
+          <dl><dt>Goal</dt><dd>A cross-platform client portal for a forex brokerage, plus the backend for its social feed.</dd><dt>Approach</dt><dd>Clean Architecture and BLoC over generated, type-safe API clients; one OpenAPI contract shared by the Django Ninja backend and the app.</dd><dt>Result</dt><dd>11 feature modules, 151 use cases and 90 endpoints, held to standard by CI and a custom analyzer plugin.</dd></dl>
+        </details>
         <ul class="tags">
           <li>Flutter</li><li>Dart</li><li>BLoC</li><li>Clean Architecture</li><li>Django Ninja</li><li>PostgreSQL</li><li>Redis</li><li>Codegen</li><li>GitHub Actions</li>
         </ul>
@@ -720,6 +724,10 @@
           <li>Registration, login, Apple &amp; Google Sign-In, JWT, 2FA, DPoP token security and passkey support.</li>
           <li>Clean Architecture with BLoC, dark/light theming, motion design, and 9-language localization.</li>
         </ul>
+        <details class="case">
+          <summary>Case study</summary>
+          <dl><dt>Goal</dt><dd>Futures, Spot and OTC markets in one secure multi-platform trading app.</dd><dt>Approach</dt><dd>Clean Architecture with BLoC, real-time market data over WebSocket, and a full authentication surface: DPoP, 2FA and passkeys.</dd><dt>Result</dt><dd>Shipped on Google Play, localized into 9 languages.</dd></dl>
+        </details>
         <ul class="tags">
           <li>Flutter</li><li>Real-time</li><li>WebSocket</li><li>Passkeys</li><li>DPoP</li><li>2FA</li>
         </ul>
@@ -747,6 +755,10 @@
           <li>MQL scripts bridging trading platforms to the backend — extracting market data and triggering server-side actions.</li>
           <li>Automated data processing, test workflows and documentation generation to standardize output across environments.</li>
         </ul>
+        <details class="case">
+          <summary>Case study</summary>
+          <dl><dt>Goal</dt><dd>A secured API, an admin panel and faster heavy analytics for a trading-technology company.</dd><dt>Approach</dt><dd>A REST API behind a two-way encrypted token system, and re-engineered background data processing.</dd><dt>Result</dt><dd>Heavy analytics dropped from 7 days to 2 hours.</dd></dl>
+        </details>
         <ul class="tags"><li>Python</li><li>REST</li><li>MQL</li><li>Automation</li><li>DevOps</li></ul>
       </article>
 
@@ -772,6 +784,10 @@
           <li>AI assistant analyzing trade history across 1,500+ factors with neural-network models to produce insights and recommendations.</li>
           <li>Secure data pipelines and behavioral analytics feeding prediction accuracy and performance tracking.</li>
         </ul>
+        <details class="case">
+          <summary>Case study</summary>
+          <dl><dt>Goal</dt><dd>Copy-trading with an AI assistant that reads a user's own history back to them.</dd><dt>Approach</dt><dd>Neural-network models over 1,500+ factors, fed by secure data pipelines and behavioral analytics.</dd><dt>Result</dt><dd>Insights and recommendations, with prediction accuracy and performance tracked.</dd></dl>
+        </details>
         <ul class="tags"><li>Flutter</li><li>Python</li><li>Neural networks</li><li>Analytics</li></ul>
       </article>
 
@@ -792,6 +808,10 @@
           <li>An employee performance automation system tracking KPIs and turning activity data into management insight.</li>
           <li><b>Vu1</b> — an event-oriented social platform for weddings, birthdays and parties, Flutter front-end on a Python backend with real-time interactions.</li>
         </ul>
+        <details class="case">
+          <summary>Case study</summary>
+          <dl><dt>Goal</dt><dd>Ledgers, portfolios and performance tracking for a holding company and freelance clients.</dd><dt>Approach</dt><dd>A Python and C# accounting suite, a Flutter investor app and a KPI automation system.</dd><dt>Result</dt><dd>A full accounting suite with admin and management panels, and an investor app with real-time data.</dd></dl>
+        </details>
         <ul class="tags"><li>Python</li><li>C# / .NET</li><li>Flutter</li><li>Accounting</li></ul>
       </article>
 
@@ -811,6 +831,10 @@
           <li>Extensive backtesting and parameter optimization to maximize performance and cap risk.</li>
           <li>A dedicated accounting application collecting platform data in real time for P&amp;L, capital management and performance reporting.</li>
         </ul>
+        <details class="case">
+          <summary>Case study</summary>
+          <dl><dt>Goal</dt><dd>Automate proprietary trading strategies and keep an honest record of their results.</dd><dt>Approach</dt><dd>Robots in MQL and Python, backtested and parameter-optimized, with a dedicated accounting app fed in real time.</dd><dt>Result</dt><dd>Company profit improved by up to 15%.</dd></dl>
+        </details>
         <ul class="tags"><li>MQL 4/5</li><li>Python</li><li>Backtesting</li><li>Risk</li></ul>
       </article>
 
