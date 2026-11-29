@@ -1192,3 +1192,38 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   transition: border-color .25s, color .25s, transform .25s var(--ease);
 }
 .chip-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* heading wipe: the title is revealed left to right with its section */
+.js .section__head.reveal .section__title { clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease) .15s; }
+.js .section__head.reveal.is-in .section__title { clip-path: inset(0 0 0 0); }
+.js .section__head.reveal .section__num::after {
+  content: ''; display: inline-block; width: 0; height: 1px; margin-left: .75rem; vertical-align: middle;
+  background: var(--accent); transition: width 1s var(--ease) .1s;
+}
+.js .section__head.reveal.is-in .section__num::after { width: 3rem; }
+
+/* reduce-effects mode (user toggle): no blur, no motion, static scenes */
+.calm *, .calm *::before, .calm *::after {
+  animation: none !important; transition: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.calm .reveal { opacity: 1 !important; transform: none !important; }
+.calm .section__title { clip-path: none !important; }
+.calm-toggle {
+  margin-left: .9rem; padding: .25rem .7rem; cursor: pointer; border-radius: 999px;
+  font: inherit; color: var(--txt-dim); background: transparent; border: 1px solid var(--line-hi);
+}
+.calm-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+/* mini terminal */
+.term {
+  position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 120;
+  width: min(34rem, calc(100vw - 2rem)); padding: .9rem 1rem; border-radius: var(--radius);
+  font-family: var(--font-mono); font-size: .8rem; color: var(--txt);
+  background: rgba(8, 10, 17, .88); border: 1px solid var(--glass-line-hi);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8), inset 1px 1px 0 rgba(255, 255, 255, .12);
+}
+.term__out { max-height: 11rem; overflow: auto; color: var(--txt-dim); line-height: 1.6; white-space: pre-wrap; }
+.term__row { display: flex; gap: .5rem; align-items: center; margin-top: .4rem; color: var(--accent); }
+.term__in { flex: 1; background: none; border: 0; outline: none; color: var(--txt); font: inherit; }

@@ -25,7 +25,7 @@ function supportsWebGL() {
 }
 
 function boot(target) {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
   const accent = 0x7c9aff;
   const ice = 0xe9edf5;
   const slate = 0x646d80;
@@ -59,7 +59,7 @@ function boot(target) {
   }
 
   renderer.setClearColor(0x06070a, 0);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.25 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const world = new THREE.Group();

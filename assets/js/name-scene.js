@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 
 const title = document.querySelector('.hero__name');
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
 
 // The static text is hidden by CSS from the first paint; any path that can't
 // draw particles must give it back.

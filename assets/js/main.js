@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
 
   /* ---------- footer year ---------- */
   var yearEl = document.getElementById('year');
@@ -343,4 +343,64 @@
   window.addEventListener('scroll', function () {
     toTop.classList.toggle('is-on', window.scrollY > 1200);
   }, { passive: true });
+
+  /* ---------- reduce-effects toggle (reloads so the 3D scenes honour it) ---------- */
+  var calmBtn = document.getElementById('calm-toggle');
+  if (calmBtn) {
+    var calmOn = document.documentElement.classList.contains('calm');
+    calmBtn.setAttribute('aria-pressed', String(calmOn));
+    calmBtn.textContent = calmOn ? 'Restore effects' : 'Reduce effects';
+    calmBtn.addEventListener('click', function () {
+      try { localStorage.setItem('calm', calmOn ? '0' : '1'); } catch (e) {}
+      location.reload();
+    });
+  }
+
+  /* ---------- mini terminal: press ` (backtick) ---------- */
+  var COMMANDS = {
+    help: 'commands: about, work, source, stack, contact, hire, clear, exit',
+    about: 'Senior Flutter & Python engineer. FinTech: brokerage, exchange, trading.',
+    work: 'Selected work: DeltaFX CRM, BTCB Exchange, analytics pipeline rebuild...',
+    source: '20 packages on pub.dev and PyPI + full projects. github.com/CtrlAltDevelop',
+    stack: 'Flutter, Dart, BLoC, Python, Django, PostgreSQL, Redis, Docker',
+    contact: 'me.ctrlaltdev@proton.me'
+  };
+  var GO = { work: '#work', source: '#open-source', stack: '#stack', contact: '#contact', about: '#about', hire: '#contact' };
+  var term;
+  function openTerm() {
+    if (term) return closeTerm();
+    term = document.createElement('div');
+    term.className = 'term';
+    term.setAttribute('role', 'dialog');
+    term.setAttribute('aria-label', 'Terminal');
+    term.innerHTML = '<div class="term__out"></div><label class="term__row">$ <input class="term__in" autocomplete="off" spellcheck="false" aria-label="Command"></label>';
+    document.body.appendChild(term);
+    var out = term.querySelector('.term__out');
+    var input = term.querySelector('input');
+    function print(text) {
+      var line = document.createElement('div');
+      line.textContent = text;
+      out.appendChild(line);
+      out.scrollTop = out.scrollHeight;
+    }
+    print("type 'help'");
+    input.focus();
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') return closeTerm();
+      if (e.key !== 'Enter') return;
+      var cmd = input.value.trim().toLowerCase();
+      input.value = '';
+      print('$ ' + cmd);
+      if (cmd === 'clear') { out.textContent = ''; return; }
+      if (cmd === 'exit') return closeTerm();
+      if (COMMANDS[cmd]) print(COMMANDS[cmd]);
+      else if (cmd) print('command not found: ' + cmd);
+      if (GO[cmd]) { closeTerm(); location.hash = GO[cmd]; }
+    });
+  }
+  function closeTerm() { if (term) { term.remove(); term = null; } }
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (e.key === '`' && tag !== 'input' && tag !== 'textarea') { e.preventDefault(); openTerm(); }
+  });
 })();

@@ -43,8 +43,8 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129f">
-<script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129g">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
      min build is ~35% smaller over the wire than the unminified default. -->
@@ -1653,13 +1653,14 @@
 <footer class="footer">
   <div class="wrap footer__inner">
     <p>© <span id="year">2026</span> Mohammad Zarif</p>
-    <p class="footer__note">Built with Three.js and no framework at all.</p>
+    <p class="footer__note">Built with Three.js and no framework at all.
+      <button type="button" class="calm-toggle" id="calm-toggle" aria-pressed="false">Reduce effects</button></p>
   </div>
 </footer>
 
-<script type="module" src="assets/js/gallery-scene.js?v=20261129a"></script>
-<script type="module" src="assets/js/name-scene.js?v=20260930c"></script>
-<script src="assets/js/main.js?v=20261129b" defer></script>
+<script type="module" src="assets/js/gallery-scene.js?v=20261129b"></script>
+<script type="module" src="assets/js/name-scene.js?v=20261129a"></script>
+<script src="assets/js/main.js?v=20261129c" defer></script>
 <script src="assets/js/live-meta.js?v=20261129a" defer></script>
 </body>
 </html>
