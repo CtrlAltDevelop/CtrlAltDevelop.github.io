@@ -102,6 +102,14 @@ Demo and landing links are plain links. A route 404s until its repository's Page
 has run on `main` (the widget demos deploy when `develop` is merged), then starts working with
 no edit here. `oauth2-identity-platform` is public and its landing page is live.
 
+## AI chat
+
+An "Ask AI" button answers visitors' questions about experience, projects and packages using
+Gemini, from the text in `assets/knowledge.txt`. The API key lives in a free Cloudflare Worker
+(`worker/`), never in the page. Setup and costs are in [`worker/README.md`](worker/README.md);
+rebuild the knowledge after editing the page with `python3 scripts/build-knowledge.py`. The
+button stays hidden until `<meta name="chat-endpoint">` in `index.html` is filled in.
+
 ## License
 
 Licensed under the AGPL-3.0 — see [LICENSE](LICENSE).
