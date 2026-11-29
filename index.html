@@ -43,7 +43,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129h">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129i">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -528,6 +528,11 @@
 </head>
 
 <body>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__mark">MZ</span><i class="intro__bar"></i></div>
+<script>(function(){var i=document.getElementById('intro'),h=document.documentElement,s=0;try{s=sessionStorage.getItem('intro')}catch(e){}
+if(!i||s||h.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches){if(i)i.remove();return}
+h.classList.add('intro-on');var t0=Date.now();function done(){var w=Math.max(0,700-(Date.now()-t0));setTimeout(function(){i.classList.add('is-out');h.classList.remove('intro-on');try{sessionStorage.setItem('intro','1')}catch(e){}setTimeout(function(){i.remove()},700)},w)}
+var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');if((c&&c.classList.contains('is-live')&&document.readyState==='complete')||Date.now()-t0>3000)return done();setTimeout(poll,80)})()})();</script>
 <div class="grain" aria-hidden="true"></div>
 
 <div class="gallery-stage" aria-hidden="true">

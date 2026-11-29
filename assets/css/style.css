@@ -1241,3 +1241,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .case dt { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--txt-faint); padding-top: .15rem; }
 .case dd { margin: 0; font-size: .88rem; line-height: 1.55; color: var(--txt-dim); }
 @media (max-width: 520px) { .case dl { grid-template-columns: 1fr; gap: .2rem; } .case dd { margin-bottom: .5rem; } }
+
+/* short loading intro: shown once per session, removed by the inline script */
+.intro {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; align-content: center; gap: 1.4rem;
+  background: radial-gradient(60% 50% at 50% 45%, #0e1424, var(--bg) 75%);
+  transition: opacity .6s var(--ease), visibility .6s;
+}
+.intro.is-out { opacity: 0; visibility: hidden; }
+.intro__mark {
+  font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; letter-spacing: -.03em; color: var(--txt);
+  padding: .55rem 1rem; border-radius: 16px; border: 1px solid var(--glass-line-hi);
+  background: rgba(14, 18, 30, .5); box-shadow: inset 1px 1px 0 rgba(255,255,255,.14), 0 0 60px -10px rgba(124,154,255,.5);
+}
+.intro__bar { display: block; width: 8rem; height: 2px; border-radius: 2px; background: rgba(255,255,255,.1); position: relative; overflow: hidden; }
+.intro__bar::after { content: ''; position: absolute; inset: 0; background: var(--accent); transform: translateX(-100%); animation: intro-load 1.1s var(--ease) infinite; }
+@keyframes intro-load { to { transform: translateX(100%); } }
