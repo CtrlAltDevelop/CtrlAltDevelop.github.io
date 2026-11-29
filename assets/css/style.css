@@ -1588,3 +1588,29 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 @media (max-width: 560px) { .story--bento .story__stage { grid-template-columns: 1fr; } .story--bento .story__stage > .card:nth-child(n) { grid-column: auto; } }
 .story--bento .story__stage > .card { align-self: stretch; }
+
+
+/* readability pass: a quieter 3D backdrop and more solid surfaces */
+.gallery-stage__canvas.is-live { opacity: .3; }
+@media (max-width: 900px) { .gallery-stage__canvas.is-live { opacity: .22; } }
+:root[data-theme="light"] .gallery-stage__canvas.is-live { opacity: .22; }
+.gallery-stage::after {
+  background:
+    linear-gradient(90deg, rgba(var(--bg-rgb), .6), rgba(var(--bg-rgb), .25) 30%, rgba(var(--bg-rgb), .25) 70%, rgba(var(--bg-rgb), .55)),
+    radial-gradient(circle at 50% 50%, transparent 30%, rgba(var(--bg-rgb), .3) 100%);
+}
+.card, .pkg, .tl, .panel, .paper, .ap, .about__card, .pubbars, .chip-link, .about__facts li { background-color: rgba(var(--surf-rgb), .9); }
+.pkg--mini { background-color: rgba(var(--surf-rgb), .94); }
+.card:hover, .pkg:hover, .tl:hover, .panel:hover, .paper:hover, .ap:hover { background-color: rgba(var(--surf-rgb), .95); }
+.road__btn { background: rgba(var(--surf-rgb), .55); }
+.road__item.is-active .road__btn { background: rgba(var(--surf-rgb), .92); }
+.story--bento .story__stage > .card { opacity: .72; }
+.story--bento .story__stage > .card.is-active { opacity: 1; }
+.hero__tagline { color: var(--txt); }
+.hero__fade { opacity: 1; }
+.about__statement, .section__sub, .contact__sub { text-shadow: 0 0 18px rgba(var(--bg-rgb), .9); }
+.nav.is-stuck { background: rgba(var(--bg-rgb), .78); }
+#work .story__grid { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); }
+#work .story--dense .road__date { display: block; margin: 0; }
+#work .story--dense .road__role { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) { #work .story__grid { grid-template-columns: 1fr; } #work .story--dense .road__role { white-space: normal; } }

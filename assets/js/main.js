@@ -429,7 +429,7 @@
     var roadItems = [].slice.call(story.querySelectorAll('.road__item'));
     var panels = [].slice.call(story.querySelectorAll('.story__stage > *'));
     var current = -1;
-    if (roadItems.length > 6) story.classList.add('story--dense');
+    if (roadItems.length > 5) story.classList.add('story--dense');
 
     function selectStep(i) {
       if (i === current) return;
