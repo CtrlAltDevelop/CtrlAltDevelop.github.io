@@ -403,4 +403,23 @@
     var tag = (e.target.tagName || '').toLowerCase();
     if (e.key === '`' && tag !== 'input' && tag !== 'textarea') { e.preventDefault(); openTerm(); }
   });
+
+  /* ---------- light / dark theme ---------- */
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    var root = document.documentElement;
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    function syncTheme() {
+      var light = root.getAttribute('data-theme') === 'light';
+      themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+      if (metaTheme) metaTheme.setAttribute('content', light ? '#F5F7FC' : '#06070A');
+    }
+    syncTheme();
+    themeBtn.addEventListener('click', function () {
+      var light = root.getAttribute('data-theme') !== 'light';
+      if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+      syncTheme();
+    });
+  }
 })();

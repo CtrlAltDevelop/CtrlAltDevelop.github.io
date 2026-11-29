@@ -43,8 +43,8 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129j">
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129l">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
      min build is ~35% smaller over the wire than the unminified default. -->
@@ -575,6 +575,10 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
       <a href="#stack">Stack</a>
       <a href="#research">Education</a>
       <a href="#contact">Contact</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light / dark">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+      </button>
       <a class="btn btn--ghost nav__cta" href="assets/Mohammad-Zarif-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </nav>
 
@@ -1703,7 +1707,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 <script type="module" src="assets/js/gallery-scene.js?v=20261129b"></script>
 <script type="module" src="assets/js/pub-bars.js?v=20261129a"></script>
 <script type="module" src="assets/js/name-scene.js?v=20261129a"></script>
-<script src="assets/js/main.js?v=20261129c" defer></script>
+<script src="assets/js/main.js?v=20261129d" defer></script>
 <script src="assets/js/live-meta.js?v=20261129a" defer></script>
 </body>
 </html>
