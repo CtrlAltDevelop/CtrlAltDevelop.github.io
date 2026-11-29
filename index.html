@@ -44,7 +44,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129x">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026113a">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -1461,22 +1461,15 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 </section>
 
 <!-- ─────────────────────────────  COLLABORATIONS  ───────────────────────────── -->
-<section class="section section--story" id="collaborations">
-  <div class="story" style="--n:2">
-    <div class="story__pin">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="section__num">04</span>
-          <h2 class="section__title">Collaborations</h2>
-          <p class="section__sub">Work selected or contributed to outside my own repositories.</p>
-        </header>
-        <div class="story__grid">
-          <ol class="road" aria-label="Collaborations">
-            <li class="road__item" data-i="0"><button type="button" class="road__btn" aria-controls="collaborations-p0" aria-label="Show: XERJ Corpus Hub"><span class="road__date">01</span><span class="road__role">XERJ Corpus Hub</span><span class="road__org">Flutter · Selected</span><span class="road__sum">A tested ProgressCard change to ohlcv_chart was selected for this open reference corpus that AI coding agents consult for working implementations.</span></button></li>
-            <li class="road__item" data-i="1"><button type="button" class="road__btn" aria-controls="collaborations-p1" aria-label="Show: refresh_loadmore"><span class="road__date">02</span><span class="road__role">refresh_loadmore</span><span class="road__org">Flutter · Contributor</span><span class="road__sum">A Flutter component for pull-down refresh and pull-up load-more.</span></button></li>
-          </ol>
-          <div class="story__stage">
-<div class="story__panel" id="collaborations-p0"><div class="pkgs"><article class="pkg pkg--mini">
+<section class="section section--collab" id="collaborations">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <span class="section__num">04</span>
+      <h2 class="section__title">Collaborations</h2>
+      <p class="section__sub">Work selected or contributed to outside my own repositories.</p>
+    </header>
+    <div class="collab">
+<article class="pkg pkg--collab reveal">
         <div class="pkg__top">
           <h4 class="pkg__name">XERJ Corpus Hub</h4>
         </div>
@@ -1488,8 +1481,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         <div class="pkg__links">
           <a class="pkg__link" href="https://hub.xerj.org/contributors/CtrlAltDevelop" target="_blank" rel="noopener" aria-label="XERJ Corpus Hub on Contributor page">Contributor page</a>
         </div>
-      </article></div></div>
-<div class="story__panel" id="collaborations-p1"><div class="pkgs"><article class="pkg pkg--mini">
+      </article>
+<article class="pkg pkg--collab reveal" style="--d:.10s">
         <div class="pkg__top">
           <h4 class="pkg__name">refresh_loadmore</h4>
         </div>
@@ -1502,10 +1495,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link" href="https://pub.dev/packages/refresh_loadmore" target="_blank" rel="noopener" aria-label="refresh_loadmore on pub.dev">pub.dev</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/shareven/refresh_loadmore" target="_blank" rel="noopener" aria-label="refresh_loadmore on GitHub">GitHub</a>
         </div>
-      </article></div></div>
-          </div>
-        </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1570,7 +1560,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 
 <!-- ─────────────────────────────  STACK  ───────────────────────────── -->
 <section class="section section--story" id="stack">
-  <div class="story" style="--n:6">
+  <div class="story story--tabs" style="--n:6">
     <div class="story__pin">
       <div class="wrap">
         <header class="section__head">
@@ -1613,7 +1603,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 
 <!-- ─────────────────────────────  RESEARCH  ───────────────────────────── -->
 <section class="section section--story" id="research">
-  <div class="story" style="--n:3">
+  <div class="story story--ledger" style="--n:3">
     <div class="story__pin">
       <div class="wrap">
         <header class="section__head">
