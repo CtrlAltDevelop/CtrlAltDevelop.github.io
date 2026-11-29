@@ -443,7 +443,7 @@
       panels.forEach(function (c, k) {
         var on = k === i;
         c.classList.toggle('is-active', on);
-        if (on) { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); }
+        if (on || story.classList.contains('story--bento')) { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); }
         else { c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); }
         if (on) c.scrollTop = 0;
       });

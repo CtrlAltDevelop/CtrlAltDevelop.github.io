@@ -1564,3 +1564,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 #open-source-p9 .pkg__desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .8rem; line-height: 1.45; }
 #open-source-p9 .tags { display: none; }
 #open-source-p9 .pkg__links { margin-top: auto; padding-top: .3rem; }
+
+
+/* ---------- stack: bento grid, every category visible, scroll lights one ---------- */
+.story--bento .story__stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; grid-auto-rows: minmax(8.5rem, auto); }
+.story--bento .story__stage > .card {
+  grid-area: auto; display: block; opacity: .5; visibility: visible; transform: none; max-height: none; overflow: visible;
+  padding: clamp(1rem, 2vw, 1.5rem); transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .5s, box-shadow .5s;
+}
+.story--bento .story__stage > .card:nth-child(1), .story--bento .story__stage > .card:nth-child(2) { grid-column: span 2; }
+.story--bento .story__stage > .card.is-active {
+  opacity: 1; transform: translateY(-4px); border-color: var(--accent); z-index: 1;
+  box-shadow: inset 1px 1px 0 rgba(var(--ink-rgb), .2), 0 18px 48px -20px rgba(var(--accent-soft), .6);
+}
+.story--bento .panel__title { font-size: clamp(1.3rem, 2.4vw, 1.9rem); margin: 0 0 .9rem; }
+.story--bento .chips { gap: .45rem; }
+.story--bento .chips li { opacity: 1; transform: none; font-size: .88rem; padding: .45rem .8rem; border-radius: 10px; transition: none; }
+.story--bento .langs li { font-size: .9rem; }
+@media (max-width: 900px) {
+  .story--bento .story__stage { grid-template-columns: 1fr 1fr; }
+  .story--bento .story__stage > .card:nth-child(1), .story--bento .story__stage > .card:nth-child(2) { grid-column: span 2; }
+  .story--bento .story__stage > .card:not(.is-active) { display: block; }
+}
+@media (max-width: 560px) { .story--bento .story__stage { grid-template-columns: 1fr; } .story--bento .story__stage > .card:nth-child(n) { grid-column: auto; } }
+.story--bento .story__stage > .card { align-self: stretch; }
