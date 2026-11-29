@@ -406,10 +406,11 @@
   }
 
   // The package tallies are counted from the cards on the page, so they cannot
-  // drift from what is shown — including cards added or removed below.
+  // drift from what is shown — including cards added or removed below. Scoped to
+  // the open-source section: collaboration cards are other people's packages.
   function tally() {
     var counts = { pub: 0, pypi: 0 };
-    [].slice.call(document.querySelectorAll('.pkg')).forEach(function (card) {
+    [].slice.call(document.querySelectorAll('#open-source .pkg')).forEach(function (card) {
       var id = registryOf(card);
       if (id) counts[id.reg]++;
     });

@@ -43,7 +43,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261029p">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125a">
 <script>document.documentElement.classList.add('js');</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -235,6 +235,58 @@
         "@id": "https://ctrlaltdevelop.github.io/#person"
       },
       "description": "A double-entry ledger over HTTP: atomic, idempotent, append-only. Django + PostgreSQL."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/CtrlAltDevelop/taskforge#software",
+      "name": "taskforge",
+      "url": "https://ctrlaltdevelop.github.io/taskforge/",
+      "codeRepository": "https://github.com/CtrlAltDevelop/taskforge",
+      "programmingLanguage": ["Dart", "Python"],
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "author": {
+        "@id": "https://ctrlaltdevelop.github.io/#person"
+      },
+      "description": "A free, self-hostable alternative to Jira and ClickUp, built with Flutter, Django and gRPC."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/CtrlAltDevelop/summa#software",
+      "name": "summa",
+      "url": "https://ctrlaltdevelop.github.io/summa/",
+      "codeRepository": "https://github.com/CtrlAltDevelop/summa",
+      "programmingLanguage": ["Dart", "Python"],
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "author": {
+        "@id": "https://ctrlaltdevelop.github.io/#person"
+      },
+      "description": "Personal accounting for Iran: expenses, instalments and assets in one place. Flutter and Django."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/CtrlAltDevelop/secure-letter-signing#software",
+      "name": "secure-letter-signing",
+      "url": "https://ctrlaltdevelop.github.io/secure-letter-signing/",
+      "codeRepository": "https://github.com/CtrlAltDevelop/secure-letter-signing",
+      "programmingLanguage": ["Python", "Dart"],
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "author": {
+        "@id": "https://ctrlaltdevelop.github.io/#person"
+      },
+      "description": "A self-hosted company workspace for signed, confidential letters. Django, Flutter and Docker."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/CtrlAltDevelop/uptime-monitor#software",
+      "name": "uptime-monitor",
+      "url": "https://ctrlaltdevelop.github.io/uptime-monitor/",
+      "codeRepository": "https://github.com/CtrlAltDevelop/uptime-monitor",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://ctrlaltdevelop.github.io/#person"
+      },
+      "description": "A small self-hosted uptime monitor with 11 check types and a public status page. Django and Django Ninja."
     },
     {
       "@type": "SoftwareSourceCode",
@@ -605,7 +657,8 @@
           Python packages on PyPI. The main ones are <code>ohlcv_chart</code>, a trading-terminal
           charting engine, and two reference backends: <code>oauth-dpop-server</code> for
           sender-constrained tokens and <code>ledger-service</code> for double-entry money movement.
-          All are MIT licensed and public on GitHub.
+          Larger projects such as <code>taskforge</code> and <code>summa</code> have their own landing pages.
+          The packages are MIT licensed and public on GitHub.
         </p>
       </div>
 
@@ -835,8 +888,10 @@
       <span class="section__num">04</span>
       <h2 class="section__title">Open source</h2>
       <p class="section__sub">
-        Libraries and reference services, MIT licensed with every source public on GitHub.
-        The larger projects come first; the smaller Flutter packages are listed after them.
+        Libraries, reference services and full projects. The packages are MIT licensed with their
+        source on GitHub; each project states its licence in its repository. Flagships come first,
+        then projects with a landing page, then the smaller packages. Packages with an example app
+        link to it as a live demo.
       </p>
     </header>
 
@@ -879,9 +934,9 @@
           <h4 class="pkg__name">ohlcv_chart</h4>
         </div>
         <p class="pkg__desc">
-          A candlestick and market-depth charting engine for Flutter, drawn entirely with
-          <code>CustomPainter</code> — no WebView, no JavaScript bridge. The whole trading-terminal
-          surface, written once instead of per app.
+          Candlestick charts for Flutter with 31 indicators, 29 drawing tools and 55 more chart
+          types, drawn entirely with <code>CustomPainter</code> — no WebView, no JavaScript bridge.
+          The whole trading-terminal surface, written once instead of per app.
         </p>
         <ul class="pkg__list">
           <li>Candles, OHLC bars, line, step, area, baseline and columns, plus Heikin-Ashi, Renko, Kagi, point &amp; figure and range-bar transforms.</li>
@@ -892,7 +947,84 @@
         <ul class="tags"><li>Flutter</li><li>CustomPainter</li><li>Market data</li><li>Technical analysis</li><li>Drawing tools</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/ohlcv_chart/" target="_blank" rel="noopener" aria-label="ohlcv_chart live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on GitHub">GitHub</a>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="pkg-group reveal">Projects</h3>
+    <div class="pkgs pkgs--mini">
+
+      <article class="pkg pkg--mini reveal">
+        <div class="pkg__top">
+          <h4 class="pkg__name">taskforge</h4>
+        </div>
+        <p class="pkg__desc">
+          A free, self-hostable alternative to Jira and ClickUp: sprints and workflows with views, docs and automations. Fast, offline-capable and keyboard-first on web, iOS, Android, macOS, Windows and Linux.
+        </p>
+        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li><li>Self-hosted</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/taskforge/" target="_blank" rel="noopener" aria-label="TaskForge landing page">Landing page</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/taskforge" target="_blank" rel="noopener" aria-label="taskforge on GitHub">GitHub</a>
+        </div>
+      </article>
+
+      <article class="pkg pkg--mini reveal" style="--d:.5s">
+        <div class="pkg__top">
+          <h4 class="pkg__name">summa</h4>
+        </div>
+        <p class="pkg__desc">
+          Personal accounting for Iran: expenses, instalments and assets in one place. Persian-first, multi-currency and fed by bank SMS.
+        </p>
+        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li><li>Persian RTL</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/summa/" target="_blank" rel="noopener" aria-label="Summa landing page">Landing page</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/summa" target="_blank" rel="noopener" aria-label="summa on GitHub">GitHub</a>
+        </div>
+      </article>
+
+      <article class="pkg pkg--mini reveal" style="--d:.10s">
+        <div class="pkg__top">
+          <h4 class="pkg__name">secure-letter-signing</h4>
+        </div>
+        <p class="pkg__desc">
+          A self-hosted company workspace built around signed, confidential letters with tamper-evident replies, plus tasks, projects, meetings and chat. Persian UI, Flutter apps and an offline HTML signer.
+        </p>
+        <ul class="tags"><li>Django</li><li>Flutter</li><li>Node</li><li>Docker</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/secure-letter-signing/" target="_blank" rel="noopener" aria-label="Secure Letter Signing landing page">Landing page</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/secure-letter-signing" target="_blank" rel="noopener" aria-label="secure-letter-signing on GitHub">GitHub</a>
+        </div>
+      </article>
+
+      <article class="pkg pkg--mini reveal">
+        <div class="pkg__top">
+          <h4 class="pkg__name">uptime-monitor</h4>
+        </div>
+        <p class="pkg__desc">
+          A small self-hosted uptime monitor: 11 check types, a TV-friendly public status page and a JSON API, on Django, Django Ninja and the Unfold admin.
+        </p>
+        <ul class="tags"><li>Django</li><li>Django Ninja</li><li>Unfold admin</li><li>Status page</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/uptime-monitor/" target="_blank" rel="noopener" aria-label="Uptime Monitor landing page">Landing page</a>
+          <a class="pkg__link" href="/uptime-monitor/demo/" target="_blank" rel="noopener" aria-label="Uptime Monitor live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/uptime-monitor" target="_blank" rel="noopener" aria-label="uptime-monitor on GitHub">GitHub</a>
+        </div>
+      </article>
+
+      <article class="pkg pkg--mini reveal" style="--d:.5s">
+        <div class="pkg__top">
+          <h4 class="pkg__name">oauth2-identity-platform</h4>
+        </div>
+        <p class="pkg__desc">
+          An OAuth 2.1 and OpenID Connect identity provider built to show how modern token security fits together: PKCE, DPoP, PAR, token exchange, passkeys and MFA, with an audited admin plane. Educational, not production-hardened.
+        </p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li><li>OpenID Connect</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/oauth2-identity-platform/" target="_blank" rel="noopener" aria-label="oauth2-identity-platform landing page">Landing page</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/oauth2-identity-platform" target="_blank" rel="noopener" aria-label="oauth2-identity-platform on GitHub">GitHub</a>
         </div>
       </article>
 
@@ -920,7 +1052,7 @@
           <li>RFC 9068 JWT access tokens on rotating ES256 keys, plus metadata, introspection, revocation and pushed authorization requests.</li>
           <li><code>ninja_dpop</code>, a reusable Django Ninja auth class for resource servers. No hand-rolled cryptography.</li>
         </ul>
-        <ul class="tags"><li>Python</li><li>Django</li><li>OAuth 2.0</li><li>RFC 9449</li><li>PostgreSQL</li></ul>
+        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li><li>OAuth 2.0</li><li>RFC 9449</li><li>PostgreSQL</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://github.com/CtrlAltDevelop/oauth-dpop-server" target="_blank" rel="noopener" aria-label="oauth-dpop-server on GitHub">GitHub</a>
         </div>
@@ -942,7 +1074,7 @@
           <li>Every write takes an <code>Idempotency-Key</code>; concurrent postings serialize on row locks taken in a fixed order, without deadlocks or retry loops.</li>
           <li>Events leave through a transactional outbox, and a reconciliation job re-checks every invariant against the raw tables.</li>
         </ul>
-        <ul class="tags"><li>Python</li><li>Django</li><li>Double entry</li><li>Idempotency</li><li>PostgreSQL</li></ul>
+        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li><li>Double entry</li><li>Idempotency</li><li>PostgreSQL</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://github.com/CtrlAltDevelop/ledger-service" target="_blank" rel="noopener" aria-label="ledger-service on GitHub">GitHub</a>
         </div>
@@ -1139,6 +1271,7 @@
         <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Theming</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/toast_overlay/" target="_blank" rel="noopener" aria-label="toast_overlay live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on GitHub">GitHub</a>
         </div>
       </article>
@@ -1154,6 +1287,7 @@
         <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Queueing</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/queued_toast/" target="_blank" rel="noopener" aria-label="queued_toast live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on GitHub">GitHub</a>
         </div>
       </article>
@@ -1169,6 +1303,7 @@
         <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Positioning</li><li>a11y</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/anchored_popover/" target="_blank" rel="noopener" aria-label="anchored_popover live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on GitHub">GitHub</a>
         </div>
       </article>
@@ -1184,6 +1319,7 @@
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Animation</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/sliding_segmented_control/" target="_blank" rel="noopener" aria-label="sliding_segmented_control live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on GitHub">GitHub</a>
         </div>
       </article>
@@ -1199,6 +1335,7 @@
         <ul class="tags"><li>Flutter</li><li>Tab bar</li><li>Slivers</li><li>Zero deps</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/indicator_tab_bar/" target="_blank" rel="noopener" aria-label="indicator_tab_bar live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on GitHub">GitHub</a>
         </div>
       </article>
@@ -1214,6 +1351,7 @@
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Navigation</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/capsule_nav_bar/" target="_blank" rel="noopener" aria-label="capsule_nav_bar live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on GitHub">GitHub</a>
         </div>
       </article>
@@ -1229,6 +1367,7 @@
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Accessibility</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/ruler_scrubber/" target="_blank" rel="noopener" aria-label="ruler_scrubber live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on GitHub">GitHub</a>
         </div>
       </article>
@@ -1244,6 +1383,7 @@
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>RTL</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/diamond_percent_slider/" target="_blank" rel="noopener" aria-label="diamond_percent_slider live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on GitHub">GitHub</a>
         </div>
       </article>

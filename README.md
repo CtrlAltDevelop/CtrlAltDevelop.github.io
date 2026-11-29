@@ -1,5 +1,12 @@
 # ctrlaltdevelop.github.io
 
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg?style=flat)](LICENSE)
+[![Live site](https://img.shields.io/badge/site-live-brightgreen?style=flat)](https://ctrlaltdevelop.github.io)
+![HTML](https://img.shields.io/badge/HTML-CSS%20%7C%20ES%20modules-E34F26?style=flat&logo=html5&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL-black?style=flat&logo=threedotjs&logoColor=white)
+![Build](https://img.shields.io/badge/build-none-lightgrey?style=flat)
+[![Last commit](https://img.shields.io/github/last-commit/CtrlAltDevelop/CtrlAltDevelop.github.io?style=flat)](https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io/commits)
+
 Personal résumé site for **Mohammad Zarif** — senior mobile & backend developer.
 
 Live at **[ctrlaltdevelop.github.io](https://ctrlaltdevelop.github.io)**.
@@ -65,15 +72,35 @@ Count-up numbers carry their real value in the HTML (`<span class="count"
 data-to="8">8</span>`) and are only animated by `main.js`, so reader mode, print, ATS
 parsers and link previews never see a zero.
 
-## Open-source packages
+## Open source
 
 The `#open-source` section lists twenty packages — sixteen Dart/Flutter packages on
 pub.dev and four Python packages on PyPI (`django-ninja-starter`, `matching-engine`,
-`mdp-outbox`, `django-reliable-outbox`) — plus two backend services with no registry
-release (`oauth-dpop-server`, `ledger-service`), each mirrored at
+`mdp-outbox`, `django-reliable-outbox`) — plus the projects, each mirrored at
 `github.com/CtrlAltDevelop/<name>`. The flagship entries (`django-ninja-starter`,
-`ohlcv_chart`) and the two services use `.pkg--flagship`, two to a row with feature
-bullets. The Python packages follow as `.pkg--mini`; the remaining fifteen Dart
-packages sit inside a closed `<details class="more">`, so they stay in the HTML for
-search engines but don't lengthen the page. The package tallies are counted from
-registry links, so a card with only a GitHub link is not counted as a package.
+`ohlcv_chart`) use `.pkg--flagship`, two to a row with feature bullets. Below them a
+**Projects** group (`taskforge`, `summa`, `secure-letter-signing`, `uptime-monitor`,
+`oauth2-identity-platform`) is always visible as `.pkg--mini` cards. Two backend services
+(`oauth-dpop-server`, `ledger-service`) and the Python packages sit in a closed
+`<details class="more">`, and the remaining fifteen Dart packages in another, so they stay
+in the HTML for search engines without lengthening the page. The package tallies are
+counted from registry links, so a card with only a GitHub link is not counted as a package.
+
+### Landing pages and live demos
+
+Each repository publishes its own GitHub Pages site under this domain, so the routes are
+`/<repo>/`. Projects link to their landing page (`/taskforge/`, `/summa/`,
+`/secure-letter-signing/`, `/uptime-monitor/`, plus `/uptime-monitor/demo/`). The nine
+widget packages with an example app link it as **Live demo** at `/<package>/`
+(`ohlcv_chart`, `capsule_nav_bar`, `toast_overlay`, `queued_toast`,
+`sliding_segmented_control`, `ruler_scrubber`, `indicator_tab_bar`,
+`diamond_percent_slider`, `anchored_popover`).
+
+Demo and landing links are plain links. A route 404s until its repository's Pages workflow
+has run on `main` (the widget demos deploy when `develop` is merged), then starts working with
+no edit here. `oauth2-identity-platform` is private at the time of writing, so both its links
+404 until it is made public.
+
+## License
+
+Licensed under the AGPL-3.0 — see [LICENSE](LICENSE).
