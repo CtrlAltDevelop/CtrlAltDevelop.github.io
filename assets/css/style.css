@@ -1180,3 +1180,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 @media (hover: none) { .card, .pkg, .tl, .panel, .paper, .ap { --spot: 0 !important; } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
+/* start-a-project email chips */
+.contact__start { margin-top: 2rem; }
+.contact__start-label { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--txt-faint); }
+.contact__start-links { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: .85rem; }
+.chip-link {
+  padding: .5rem 1rem; border-radius: 999px; font-size: .86rem; color: var(--txt);
+  border: 1px solid var(--glass-line); background: rgba(14, 18, 30, .5);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .12);
+  transition: border-color .25s, color .25s, transform .25s var(--ease);
+}
+.chip-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
