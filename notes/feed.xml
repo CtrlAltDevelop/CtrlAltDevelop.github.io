@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Notes — Mohammad Zarif</title>
+<link>https://ctrlaltdevelop.github.io/notes/</link>
+<atom:link href="https://ctrlaltdevelop.github.io/notes/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Short engineering notes on Flutter, Python backends and money-moving systems.</description>
+<language>en</language>
+<lastBuildDate>Sun, 29 Nov 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>Idempotency keys and row locks in a double-entry ledger</title>
+<link>https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/</link>
+<guid isPermaLink="true">https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/</guid>
+<pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+<description>How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.</description>
+</item>
+</channel>
+</rss>

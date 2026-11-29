@@ -10,25 +10,40 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-29">
+<meta property="article:author" content="https://ctrlaltdevelop.github.io/">
+<meta property="article:tag" content="Django">
+<meta property="article:tag" content="PostgreSQL">
+<meta property="article:tag" content="Idempotency">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="Idempotency keys and row locks in a double-entry ledger — Mohammad Zarif">
 <meta property="og:description" content="How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.">
 <meta property="og:url" content="https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/">
 <meta property="og:image" content="https://ctrlaltdevelop.github.io/assets/img/og-cover.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Notes — Mohammad Zarif" href="/notes/feed.xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammad Zarif — senior software engineer, FinTech systems, Flutter and Python.">
+<meta name="twitter:image:alt" content="Mohammad Zarif — senior software engineer, FinTech systems, Flutter and Python.">
+<meta property="og:locale" content="en_US">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=20261129j">
 <style>html{scroll-snap-type:none}.notes{max-width:44rem;margin:0 auto;padding:7rem var(--pad) 5rem}.notes h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;margin:.3rem 0 1rem}.notes h2{font-size:1.35rem;margin:2.2rem 0 .6rem}.notes p,.notes li{color:var(--txt-dim);line-height:1.75;font-size:1.05rem}.notes ul{padding-left:1.2rem}.notes a{color:var(--accent)}.notes .meta{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-faint)}.crumbs{font-family:var(--font-mono);font-size:.75rem;color:var(--txt-faint)}.postlist{list-style:none;padding:0;display:grid;gap:1rem}.postlist a{display:block;padding:1.2rem 1.3rem;border-radius:var(--radius);border:1px solid var(--glass-line);background:rgba(14,18,30,.5);box-shadow:inset 1px 1px 0 rgba(255,255,255,.12);color:var(--txt)}.postlist a:hover{border-color:var(--accent)}.postlist small{display:block;margin-top:.3rem;color:var(--txt-dim);font-size:.9rem}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdevelop.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://ctrlaltdevelop.github.io/notes/"}, {"@type": "ListItem", "position": 3, "name": "Idempotency in a ledger", "item": "https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Idempotency keys and row locks in a double-entry ledger", "description": "How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Mohammad Zarif", "url": "https://ctrlaltdevelop.github.io/"}, "mainEntityOfPage": "https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/", "image": "https://ctrlaltdevelop.github.io/assets/img/og-cover.png?v=5"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/#post", "isPartOf": {"@id": "https://ctrlaltdevelop.github.io/notes/#blog"}, "inLanguage": "en", "keywords": "idempotency, double-entry ledger, PostgreSQL, Django, row locks, transactional outbox", "wordCount": 330, "publisher": {"@type": "Person", "name": "Mohammad Zarif"}, "headline": "Idempotency keys and row locks in a double-entry ledger", "description": "How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Mohammad Zarif", "url": "https://ctrlaltdevelop.github.io/"}, "mainEntityOfPage": "https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/", "image": "https://ctrlaltdevelop.github.io/assets/img/og-cover.png?v=5"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <main id="main" class="notes">
 <p class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / Idempotency in a ledger</p>
-<p class="meta">29 Nov 2026 · Python · Django · PostgreSQL</p>
+<p class="meta"><time datetime="2026-11-29">29 Nov 2026</time> · Python · Django · PostgreSQL</p>
 <h1>Idempotency keys and row locks in a double-entry ledger</h1>
 <p>A ledger has one job that cannot bend: money posted twice, or posted half, is a bug that someone eventually has to explain to an auditor. <a href="https://github.com/CtrlAltDevelop/ledger-service">ledger-service</a> is my reference implementation of that job over HTTP. These are the four decisions that carry most of the weight.</p>
 <h2>1. Every write takes an idempotency key</h2>
