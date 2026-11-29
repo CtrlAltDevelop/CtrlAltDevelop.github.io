@@ -137,6 +137,18 @@
     } catch (e) { return String(iso).slice(0, 10); }
   }
 
+  // "today", "5d ago", "3mo ago", "2y ago"; fresh = released within 30 days.
+  function relativeAge(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return null;
+    var days = Math.max(0, Math.floor((Date.now() - t) / 864e5));
+    var text = days < 1 ? 'today'
+      : days < 30 ? days + 'd ago'
+      : days < 365 ? Math.floor(days / 30) + 'mo ago'
+      : Math.floor(days / 365) + 'y ago';
+    return { text: text, fresh: days < 30 };
+  }
+
   // A pill-shaped placeholder that shimmers while a lookup is in flight. It
   // carries no text, so a screen reader is not told about a pending fetch.
   function skeleton(card) {
@@ -169,12 +181,15 @@
     badge.removeAttribute('aria-hidden');
 
     var when = published && formatDate(published);
+    var ago = published && relativeAge(published);
     badge.textContent = String(version).charAt(0) === 'v' ? version : 'v' + version;
     badge.title = when ? 'Latest release, published ' + when : 'Latest release';
-    if (when) {
-      var sub = document.createElement('i');
-      sub.textContent = when;
+    if (ago) {
+      var sub = document.createElement('time');
+      sub.dateTime = new Date(published).toISOString();
+      sub.textContent = ago.text;
       badge.appendChild(sub);
+      if (ago.fresh) badge.classList.add('pkg__ver--fresh');
     }
     card.classList.add('pkg--live');
   }
