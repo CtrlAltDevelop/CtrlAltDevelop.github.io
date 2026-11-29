@@ -423,15 +423,15 @@
     });
   }
 
-  /* ---------- work & experience: scroll drives the selected role ---------- */
-  var story = document.getElementById('story');
-  if (story) {
+  /* ---------- pinned roadmap sections: scroll drives the selected step ---------- */
+  var wide = window.matchMedia('(min-width: 901px)');
+  [].slice.call(document.querySelectorAll('.story')).forEach(function (story) {
     var roadItems = [].slice.call(story.querySelectorAll('.road__item'));
-    var storyCards = [].slice.call(story.querySelectorAll('.story__card'));
-    var wide = window.matchMedia('(min-width: 901px)');
+    var panels = [].slice.call(story.querySelectorAll('.story__stage > *'));
     var current = -1;
+    if (roadItems.length > 6) story.classList.add('story--dense');
 
-    function selectRole(i) {
+    function selectStep(i) {
       if (i === current) return;
       current = i;
       roadItems.forEach(function (el, k) {
@@ -440,7 +440,7 @@
         var btn = el.querySelector('.road__btn');
         if (k === i) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current');
       });
-      storyCards.forEach(function (c, k) {
+      panels.forEach(function (c, k) {
         var on = k === i;
         c.classList.toggle('is-active', on);
         if (on) { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); }
@@ -450,33 +450,34 @@
       story.style.setProperty('--road-p', roadItems.length > 1 ? (i / (roadItems.length - 1)).toFixed(3) : 0);
     }
 
-    function storyIndex() {
+    function stepIndex() {
       var total = story.offsetHeight - window.innerHeight;
       var p = total > 0 ? -story.getBoundingClientRect().top / total : 0;
       return Math.min(roadItems.length - 1, Math.max(0, Math.floor(Math.min(0.9999, Math.max(0, p)) * roadItems.length)));
     }
 
-    var storyTick = false;
+    var tick = false;
     function onStoryScroll() {
-      if (storyTick || !wide.matches) return;
-      storyTick = true;
-      requestAnimationFrame(function () { storyTick = false; selectRole(storyIndex()); });
+      if (tick || !wide.matches) return;
+      tick = true;
+      requestAnimationFrame(function () { tick = false; selectStep(stepIndex()); });
     }
 
     roadItems.forEach(function (el, k) {
       el.querySelector('.road__btn').addEventListener('click', function () {
         if (wide.matches) {
-          // scroll to the middle of that role's slot, so the selection lands on it
+          // land in the middle of that step's share of the scroll
           var top = story.getBoundingClientRect().top + window.scrollY;
-          window.scrollTo({ top: top + (k + 0.5) * window.innerHeight, behavior: 'smooth' });
+          var total = story.offsetHeight - window.innerHeight;
+          window.scrollTo({ top: top + ((k + 0.5) / roadItems.length) * total, behavior: 'smooth' });
         } else {
-          selectRole(k);
+          selectStep(k);
         }
       });
     });
 
     window.addEventListener('scroll', onStoryScroll, { passive: true });
-    wide.addEventListener ? wide.addEventListener('change', function () { current = -1; selectRole(wide.matches ? storyIndex() : 0); }) : null;
-    selectRole(wide.matches ? storyIndex() : 0);
-  }
+    if (wide.addEventListener) wide.addEventListener('change', function () { current = -1; selectStep(wide.matches ? stepIndex() : 0); });
+    selectStep(wide.matches ? stepIndex() : 0);
+  });
 })();

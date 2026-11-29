@@ -1318,7 +1318,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    every role, the stage (right) shows the matching work card. */
 .section--story { padding-block: 0; }
 .anchor-alias { position: absolute; top: 0; }
-.story { height: calc(var(--n) * 100svh); position: relative; }
+.story { height: calc(100svh + (var(--n) - 1) * 80svh); position: relative; }
 .story__pin {
   position: sticky; top: 0; height: 100svh; display: flex; align-items: center;
   padding-top: 4.2rem; overflow: hidden;
@@ -1361,14 +1361,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* the stage: cards stacked in one cell, only the active one shows */
 .story__stage { display: grid; min-width: 0; }
-.story__stage > .card {
+.story__stage > * {
   grid-area: 1 / 1; max-height: calc(100svh - 11.5rem); overflow: auto; margin: 0;
   opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985);
   transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s;
 }
-.story__stage > .card.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.story__stage > .card::-webkit-scrollbar { width: 6px; }
-.story__stage > .card::-webkit-scrollbar-thumb { background: var(--line-hi); border-radius: 6px; }
+.story__stage > *.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.story__stage > *::-webkit-scrollbar { width: 6px; }
+.story__stage > *::-webkit-scrollbar-thumb { background: var(--line-hi); border-radius: 6px; }
 .story__stage .card__list li { font-size: .86rem; line-height: 1.5; }
 
 /* tablets and phones: no pinning; pick a role from the strip, one card at a time */
@@ -1381,13 +1381,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .road__item { flex: none; width: min(16rem, 72vw); scroll-snap-align: start; }
   .road__btn { border-color: var(--glass-line); background: rgba(var(--surf-rgb), .4); }
   .road__sum { display: none; }
-  .story__stage > .card { max-height: none; overflow: visible; }
-  .story__stage > .card:not(.is-active) { display: none; }
+  .story__stage > * { max-height: none; overflow: visible; }
+  .story__stage > *:not(.is-active) { display: none; }
 }
 @media (max-height: 640px) and (min-width: 901px) {
   .story__pin .section__sub { display: none; }
 }
-.calm .story__stage > .card, .calm .road__sum { transition: none; }
+.calm .story__stage > *, .calm .road__sum { transition: none; }
 
 /* fit the pinned view into short laptop screens */
 .story__pin { padding-top: 4.6rem; align-items: flex-start; }
@@ -1400,10 +1400,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .road__btn { padding: .4rem .8rem; }
 .road__item::before { top: .75rem; }
 .road__sum { font-size: .76rem; }
-.story__stage > .card { max-height: calc(100svh - 9rem); }
-@media (min-height: 900px) { .story__stage > .card { max-height: calc(100svh - 13rem); } }
-@media (max-width: 900px) { .story__pin { align-items: stretch; } .story__pin .section__sub { display: block; } .story__stage > .card { max-height: none; } }
-.story__stage > .card { align-self: start; }
+.story__stage > * { max-height: calc(100svh - 9rem); }
+@media (min-height: 900px) { .story__stage > * { max-height: calc(100svh - 13rem); } }
+@media (max-width: 900px) { .story__pin { align-items: stretch; } .story__pin .section__sub { display: block; } .story__stage > * { max-height: none; } }
+.story__stage > * { align-self: start; }
 
 /* about: a statement on the left, three short cards on the right */
 .about { max-width: none; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
@@ -1434,3 +1434,41 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 #about { padding-block: 4.4rem 1.25rem; }
 #about .section__head { margin-bottom: .8rem; }
 .about__facts { margin-top: 1.8rem; }
+
+/* generic panels (open source, stack, approach, education, collaborations) */
+.story__stage > .story__panel { min-width: 0; }
+.story__stage > .story__panel .pkgs { margin: 0; }
+.story__stage > .story__panel .pkg-group:first-child { margin-top: 0; }
+.story__stage > .story__panel .pkg-facts { margin-bottom: 1rem; }
+.story__stage > .story__panel .pubbars { margin-bottom: 0; }
+.story__stage > .card.story__panel { padding: clamp(1.1rem, 2.2vw, 1.8rem); }
+.story__panel--ap { position: relative; }
+.story__panel--ap .ap__idx { display: block; font-family: var(--font-mono); font-size: 2.4rem; font-weight: 700; color: var(--accent); opacity: .8; margin-bottom: .4rem; }
+.story__panel--ap h3 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); letter-spacing: -.02em; margin-bottom: .8rem; }
+.story__panel--ap p { font-size: 1rem; line-height: 1.7; color: var(--txt-dim); }
+.story__stage > .card.story__panel .chips { margin-top: .9rem; }
+.story__stage > .card.story__panel .chips li { font-size: .95rem; padding: .5rem .9rem; }
+.story__stage > .card.story__panel .paper-list { max-height: none; }
+@media (min-width: 901px) { .story__stage > .story__panel:not(.card) { max-height: calc(100svh - 9rem); overflow: auto; } }
+@media (min-width: 901px) and (min-height: 900px) { .story__stage > .story__panel:not(.card) { max-height: calc(100svh - 13rem); } }
+@media (max-width: 900px) { .story__stage > .story__panel:not(.is-active) { display: none; } }
+/* roadmap sections: narrower road, packages two to a row inside the stage */
+.story__grid { grid-template-columns: minmax(14rem, clamp(14rem, 22vw, 19rem)) minmax(0, 1fr); }
+.story__stage .pkgs, .story__stage .pkgs--mini, .story__stage .pkgs--flagship { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .9rem; }
+.story__stage .pkg { padding: 1rem 1.1rem; }
+.story__stage .pkg__desc { font-size: .86rem; line-height: 1.5; }
+@media (max-width: 900px) { .story__grid { grid-template-columns: 1fr; } }
+
+/* long roads (more than six steps): one line each, details only on the active step */
+.story--dense .road__btn { padding: .3rem .8rem; }
+.story--dense .road__date { display: inline; margin-right: .5rem; }
+.story--dense .road__btn { display: block; }
+.story--dense .road__role { display: inline; font-size: .88rem; }
+.story--dense .road__org { display: none; }
+.story--dense .road__item.is-active .road__org { display: block; }
+.story--dense .road__item::before { top: .6rem; }
+@media (max-width: 900px) { .story--dense .road__btn { display: block; } .story--dense .road__role { display: inline; } }
+
+/* contact fits one screen */
+.section--contact { padding-block: 4.8rem 1.5rem; min-height: 100svh; display: flex; align-items: center; }
+@media (max-width: 900px) { .section--contact { display: block; min-height: 0; padding-block: 5rem 3rem; } }
