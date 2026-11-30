@@ -237,3 +237,7 @@
 .pkg__preview::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(var(--bg-rgb), .35)); }
 .pkg__preview:hover, .pkg__preview:focus-visible { border-color: var(--accent); }
 .pkg__preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- products: three cards ---------- */
+.collab--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+@media (max-width: 900px) { .collab--3 { grid-template-columns: 1fr; } }

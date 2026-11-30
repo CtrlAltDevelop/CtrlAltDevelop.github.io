@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BTCB Exchange — Spot · Futures · OTC</title>
+    <meta
+      name="description"
+      content="BTCB Exchange — a cross-platform Flutter trading app for spot, futures and OTC markets."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">₿</span>
+        <span>BTCB<em>Exchange</em></span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#start">Get started</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <p class="eyebrow">Flutter · BLoC · Clean Architecture</p>
+        <h1>Trade spot, futures and OTC<br />from a single codebase.</h1>
+        <p class="lede">
+          BTCB Exchange is a cross-platform trading client with native
+          candlestick charts, a live order book, leverage with SL/TP, a
+          three-wallet balance system and instant OTC conversion — on iOS,
+          Android, Web and Windows.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#screens">See the app</a>
+          <a class="btn ghost" href="#start">Run it locally</a>
+        </div>
+        <dl class="stats">
+          <div><dt>4</dt><dd>platforms</dd></div>
+          <div><dt>3</dt><dd>market types</dd></div>
+          <div><dt>32</dt><dd>listed assets in demo mode</dd></div>
+          <div><dt>0</dt><dd>backend needed</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel" id="features">
+        <h2>What is inside</h2>
+        <div class="grid">
+          <article>
+            <h3>Spot &amp; Futures</h3>
+            <p>
+              Market and limit orders, leverage, stop-loss and take-profit,
+              position lines drawn straight on the chart.
+            </p>
+          </article>
+          <article>
+            <h3>Native charts</h3>
+            <p>
+              A hand-written candlestick renderer with crosshair, watermark,
+              indicators and fully customisable settings — no WebView.
+            </p>
+          </article>
+          <article>
+            <h3>Three wallets</h3>
+            <p>
+              Funding, spot and futures balances with transfers between them,
+              deposits and withdrawals per network, and Auto-Earn rewards.
+            </p>
+          </article>
+          <article>
+            <h3>OTC quick convert</h3>
+            <p>
+              Instant asset swaps with live quotes, expiry countdown,
+              conversion history and generated invoices.
+            </p>
+          </article>
+          <article>
+            <h3>Real-time data</h3>
+            <p>
+              WebSocket tickers, order book and trade tape, with a mark-price
+              stream feeding the futures account.
+            </p>
+          </article>
+          <article>
+            <h3>Security</h3>
+            <p>
+              JWT with DPoP proof-of-possession, 2FA, pattern and biometric
+              screen lock, secrets in secure storage.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="screens">
+        <h2>The app itself</h2>
+        <p class="sub">
+          Captured on an iPhone simulator with <code>USE_MOCK_DATA=true</code> —
+          every figure comes from the coherent demo dataset.
+        </p>
+        <div class="shots" id="shots"></div>
+      </section>
+
+      <section class="panel" id="architecture">
+        <h2>Architecture</h2>
+        <div class="layers">
+          <div class="layer">
+            <h3>Presentation</h3>
+            <p>Flutter widgets · BLoC · GoRouter</p>
+          </div>
+          <div class="layer">
+            <h3>Domain</h3>
+            <p>Entities · Use cases · Repository contracts</p>
+          </div>
+          <div class="layer">
+            <h3>Data</h3>
+            <p>REST &amp; WebSocket sources · DTOs · Repositories</p>
+          </div>
+        </div>
+        <p class="sub">
+          Unidirectional data flow, immutable state, dependency injection with
+          <code>get_it</code>, functional error handling with
+          <code>dartz</code>. Mock mode swaps only the data sources, so the
+          domain and presentation layers never know the backend is absent.
+        </p>
+      </section>
+
+      <section class="panel" id="start">
+        <h2>Run it in a minute</h2>
+        <pre><code>git clone &lt;this-repo&gt; &amp;&amp; cd btcb
+flutter pub get
+flutter run --dart-define=USE_MOCK_DATA=true</code></pre>
+        <p class="sub">
+          Mock mode needs no API keys and no server: the demo exchange lives in
+          <code>lib/core/mock/</code>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>BTCB Exchange · MIT licensed · Beta software, not financial advice.</span>
+    </footer>
+
+    <script type="module" src="src/scene.js"></script>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
