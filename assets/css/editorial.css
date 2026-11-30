@@ -149,9 +149,8 @@
 }
 
 /* ---------- professional polish ---------- */
-/* the 3D code backdrop belongs to the hero; content sections sit on a calm, solid ground */
-.section, .story { background: rgba(var(--bg-rgb), .94); position: relative; }
-.footer { background: rgba(var(--bg-rgb), .96); }
+/* sections use a half-transparent ground: the 3D backdrop stays visible but quiet */
+.section, .story { background: rgba(var(--bg-rgb), .36); }
 
 /* tags and chips: plain mono text, spacing only (a slash separator orphans when a row wraps) */
 .tags, .chips { gap: .35rem 1.15rem; }
