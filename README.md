@@ -107,7 +107,8 @@ no edit here. `oauth2-identity-platform` is public and its landing page is live.
 An "Ask AI" button answers visitors' questions about experience, projects and packages using
 Gemini, from the text in `assets/knowledge.txt`. The API key lives in a free Cloudflare Worker
 (`worker/`), never in the page. Setup and costs are in [`worker/README.md`](worker/README.md);
-rebuild the knowledge after editing the page with `python3 scripts/build-knowledge.py`. The
+rebuild the knowledge after editing the page, a note or a product landing page (`btcb`, `business-os`,
+`cheshmak`) with `python3 scripts/build-knowledge.py`. The
 button stays hidden until `<meta name="chat-endpoint">` in `index.html` is filled in.
 
 ## License

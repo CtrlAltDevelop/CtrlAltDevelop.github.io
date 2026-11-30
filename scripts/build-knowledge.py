@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild assets/knowledge.txt, the text the chat assistant answers from, out of index.html.
+"""Rebuild assets/knowledge.txt, the text the chat assistant answers from, out of index.html, the notes and the product landing pages.
 
 Run after editing the page:  python3 scripts/build-knowledge.py
 The Cloudflare Worker fetches the published file, so no redeploy is needed.
@@ -101,9 +101,13 @@ def registry_section(page):
         pub = latest.get("pubspec", {})
         sdk = [t.split(":")[1] for t in score.get("tags", []) if t.startswith("sdk:")]
         plat = [t.split(":")[1] for t in score.get("tags", []) if t.startswith("platform:")]
+        if score.get("maxPoints"):
+            stats = (f"{score.get('downloadCount30Days') or 0} downloads in 30 days, {score.get('likeCount') or 0} likes, "
+                     f"{score.get('grantedPoints')}/{score.get('maxPoints')} pub points; ")
+        else:  # a package pub.dev has not finished analysing yet reports no points and no downloads
+            stats = "pub.dev analysis pending; "
         out.append(f"- {n} (Dart/Flutter, pub.dev): version {latest.get('version')}, published {day(latest.get('published'))}; "
-                   f"{score.get('downloadCount30Days', 0)} downloads in 30 days, {score.get('likeCount', 0)} likes, "
-                   f"{score.get('grantedPoints', 0)}/{score.get('maxPoints', 0)} pub points; SDK: {', '.join(sdk) or 'dart'}; "
+                   f"{stats}SDK: {', '.join(sdk) or 'dart'}; "
                    f"platforms: {', '.join(plat) or 'n/a'}. {pub.get('description', '')} https://pub.dev/packages/{n}")
     for n in py:
         d = get_json(f"https://pypi.org/pypi/{n}/json")
@@ -131,6 +135,28 @@ def notes_section():
     return "\n".join(out)
 
 
+# Products have their own landing pages, which index.html only links to.
+PRODUCTS = ("btcb", "business-os", "cheshmak")
+
+
+def products_section():
+    out = []
+    for name in PRODUCTS:
+        f = ROOT / name / "index.html"
+        if not f.exists():
+            continue
+        html = f.read_text(encoding="utf-8")
+        m = re.search(r"<main[^>]*>(.*)</main>", html, re.S) or re.search(r"<body[^>]*>(.*)</body>", html, re.S)
+        if not m:
+            continue
+        t = Text()
+        t.feed(m.group(1))
+        lines = [re.sub(r"\s+", " ", x).strip() for x in "".join(t.out).splitlines()]
+        title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+        out.append(f"\nPRODUCT (landing page) '{title}' at {SITE}/{name}/:\n" + "\n".join(x for x in lines if x))
+    return "\n".join(out)
+
+
 def main():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     main_html = re.search(r"<main[^>]*>(.*)</main>", page, re.S).group(1)
@@ -151,7 +177,7 @@ Each package or project may also have a page at {SITE}/<repository-name>/ (live 
 The content below is copied from the portfolio page.
 """
     out = ROOT / "assets" / "knowledge.txt"
-    extras = [github_section(), registry_section(page), notes_section()]
+    extras = [github_section(), registry_section(page), notes_section(), products_section()]
     body = head + "\n" + "\n".join(lines) + "\n" + "\n".join(e for e in extras if e) + "\n"
     out.write_text(body, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)}: {len(body):,} chars, {len(lines)} lines")
