@@ -6,8 +6,8 @@
    accessible way in, so the frame is hidden from assistive tech and unfocusable. */
 (function () {
   'use strict';
-  var grid = document.getElementById('osx-grid');
-  if (!grid || !('IntersectionObserver' in window)) return;
+  var cards = document.querySelectorAll('#osx-grid .pkg, #products .pkg');
+  if (!cards.length || !('IntersectionObserver' in window)) return;
   var conn = navigator.connection;
   if (conn && conn.saveData) return;
 
@@ -30,7 +30,7 @@
     });
   }, { rootMargin: '300px 0px' });
 
-  [].slice.call(grid.querySelectorAll('.pkg')).forEach(function (card) {
+  [].slice.call(cards).forEach(function (card) {
     var link = [].slice.call(card.querySelectorAll('.pkg__link')).filter(function (a) {
       return /^\/[^/]+\/$/.test(a.getAttribute('href') || '');
     })[0];
@@ -50,7 +50,9 @@
     frame.tabIndex = -1;
     frame.setAttribute('aria-hidden', 'true');
     frame.setAttribute('loading', 'lazy');
-    frame.setAttribute('sandbox', 'allow-scripts');
+    // Products are first-party pages that read localStorage and load module
+    // scripts, which an opaque (same-origin-less) sandbox blocks.
+    frame.setAttribute('sandbox', card.closest('#products') ? 'allow-scripts allow-same-origin' : 'allow-scripts');
     frame.setAttribute('referrerpolicy', 'no-referrer');
     frame.dataset.src = link.getAttribute('href');
     box.appendChild(frame);
