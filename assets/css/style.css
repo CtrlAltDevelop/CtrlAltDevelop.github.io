@@ -1307,17 +1307,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nav__links > a:not(.btn) { font-size: .84rem; }
 }
 
-/* ---------- work & experience: one pinned section ----------
-   .story is n viewports tall; .story__pin sticks for the whole length, and
-   main.js maps scroll progress to the selected role. The road (left) lists
+/* ---------- work & experience: one section at a time ----------
+   Normal page flow; main.js selects the role on click. The road (left) lists
    every role, the stage (right) shows the matching work card. */
 .section--story { padding-block: 0; }
 .anchor-alias { position: absolute; top: 0; }
-.story { height: calc(100svh + (var(--n) - 1) * 80svh); position: relative; }
-.story__pin {
-  position: sticky; top: 0; height: 100svh; display: flex; align-items: center;
-  padding-top: 4.2rem; overflow: hidden;
-}
+.story { position: relative; }
+.story__pin { padding-block: clamp(4.5rem, 9vh, 6rem) clamp(2rem, 5vh, 4rem); }
 .story__pin .section__head { margin-bottom: clamp(1rem, 2.5vh, 2rem); }
 .story__pin .section__sub { font-size: .95rem; margin-top: .5rem; }
 .story__pin .section__title { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
@@ -1357,54 +1353,38 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* the stage: cards stacked in one cell, only the active one shows */
 .story__stage { display: grid; min-width: 0; }
 .story__stage > * {
-  grid-area: 1 / 1; max-height: calc(100svh - 11.5rem); overflow: auto; margin: 0;
+  grid-area: 1 / 1; margin: 0;
 }
-.js .story__stage > * {
-  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985);
-  transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s;
-}
-.story__stage > *.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.story__stage > *::-webkit-scrollbar { width: 6px; }
-.story__stage > *::-webkit-scrollbar-thumb { background: var(--line-hi); border-radius: 6px; }
+.js .story__stage > *:not(.is-active) { display: none; }
+.js .story__stage > *.is-active { animation: stage-in .45s var(--ease); }
+@keyframes stage-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .story__stage .card__list li { font-size: .86rem; line-height: 1.5; }
 
 /* tablets and phones: no pinning; pick a role from the strip, one card at a time */
 @media (max-width: 900px) {
-  .story { height: auto; }
-  .story__pin { position: static; height: auto; display: block; padding-block: 5rem 3rem; overflow: visible; }
   .story__grid { grid-template-columns: 1fr; gap: 1.2rem; }
   .road { display: flex; gap: .5rem; overflow-x: auto; padding: 0 0 .6rem; scroll-snap-type: x proximity; }
   .road::before, .road::after, .road__item::before { display: none; }
   .road__item { flex: none; width: min(16rem, 72vw); scroll-snap-align: start; }
   .road__btn { border-color: var(--glass-line); background: rgba(var(--surf-rgb), .4); }
   .road__sum { display: none; }
-  .story__stage > * { max-height: none; overflow: visible; }
-  .story__stage > *:not(.is-active) { display: none; }
-}
-@media (max-height: 640px) and (min-width: 901px) {
-  .story__pin .section__sub { display: none; }
 }
 .calm .story__stage > *, .calm .road__sum { transition: none; }
 
 /* fit the pinned view into short laptop screens */
-.story__pin { padding-top: 4.6rem; align-items: flex-start; }
 .story__pin .section__head { margin-bottom: .9rem; }
 .story__pin .section__num { margin-bottom: .3rem; }
 .story__pin .section__title { font-size: clamp(1.5rem, 3vw, 2.1rem); }
-.story__pin .section__sub { display: none; }
-@media (min-height: 900px) { .story__pin .section__sub { display: block; } .story__pin { align-items: center; } }
+.story__pin .section__sub { display: block; }
 .road__role .tl__tag { display: none; }
 .road__btn { padding: .4rem .8rem; }
 .road__item::before { top: .75rem; }
 .road__sum { font-size: .76rem; }
-.story__stage > * { max-height: calc(100svh - 9rem); }
-@media (min-height: 900px) { .story__stage > * { max-height: calc(100svh - 13rem); } }
-@media (max-width: 900px) { .story__pin { align-items: stretch; } .story__pin .section__sub { display: block; } .story__stage > * { max-height: none; } }
 .story__stage > * { align-self: start; }
 
 /* about: a statement on the left, three short cards on the right */
 .about { max-width: none; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
-.about__intro { position: sticky; top: 6rem; }
+.about__intro { }
 .about__statement { font-family: var(--font-display); font-size: clamp(1.45rem, 2.9vw, 2.3rem); line-height: 1.28; letter-spacing: -.02em; color: var(--txt); font-weight: 500; }
 .about__statement em { font-style: normal; color: var(--accent); }
 .about__facts { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -1445,8 +1425,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .story__stage > .card.story__panel .chips { margin-top: .9rem; }
 .story__stage > .card.story__panel .chips li { font-size: .95rem; padding: .5rem .9rem; }
 .story__stage > .card.story__panel .paper-list { max-height: none; }
-@media (min-width: 901px) { .story__stage > .story__panel:not(.card) { max-height: calc(100svh - 9rem); overflow: auto; } }
-@media (min-width: 901px) and (min-height: 900px) { .story__stage > .story__panel:not(.card) { max-height: calc(100svh - 13rem); } }
 @media (max-width: 900px) { .story__stage > .story__panel:not(.is-active) { display: none; } }
 /* roadmap sections: narrower road, packages two to a row inside the stage */
 .story__grid { grid-template-columns: minmax(14rem, clamp(14rem, 22vw, 19rem)) minmax(0, 1fr); }
@@ -1515,7 +1493,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .story--ledger .road__item.is-done .road__btn::after { opacity: .45; }
 .story--ledger .road__role { font-size: 1.15rem; }
 .story--ledger .road__sum { max-height: none; opacity: 1; margin: .2rem 0 0; font-size: .8rem; }
-.story--ledger .story__stage > .card { padding: clamp(1.4rem, 3vw, 2.4rem); max-height: calc(100svh - 17rem); border-left: 3px solid var(--accent); }
+.story--ledger .story__stage > .card { padding: clamp(1.4rem, 3vw, 2.4rem); border-left: 3px solid var(--accent); }
 .story--ledger .panel__title { font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -.03em; text-transform: none; color: var(--txt); margin-bottom: 1rem; }
 .story--ledger .paper-list { columns: 2; column-gap: 2rem; }
 .story--ledger .paper { break-inside: avoid; }
@@ -1523,11 +1501,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 900px) {
   .story--ledger .road { display: flex; overflow-x: auto; }
   .story--ledger .road__item { flex: none; width: min(15rem, 70vw); }
-  .story--ledger .story__stage > .card { max-height: none; }
   .story--ledger .paper-list { columns: 1; }
 }
 .story--ledger .road__org { display: none; }
-.story--ledger .story__stage > .card { max-height: calc(100svh - 17.5rem); }
 .story--ledger .paper-list { display: block; columns: 2; column-gap: 1.2rem; border: 0; background: none; }
 .story--ledger .paper { break-inside: avoid; margin-bottom: .8rem; border: 1px solid var(--glass-line); border-radius: 12px; padding: .8rem 1rem; }
 .story--ledger .paper__title { font-size: .95rem; }
@@ -1580,10 +1556,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 900px) {
   .story--bento .story__stage { grid-template-columns: 1fr 1fr; }
   .story--bento .story__stage > .card:nth-child(1), .story--bento .story__stage > .card:nth-child(2) { grid-column: span 2; }
-  .story--bento .story__stage > .card:not(.is-active) { display: block; }
 }
 @media (max-width: 560px) { .story--bento .story__stage { grid-template-columns: 1fr; } .story--bento .story__stage > .card:nth-child(n) { grid-column: auto; } }
 .story--bento .story__stage > .card { align-self: stretch; }
+.js .story--bento .story__stage > .card:not(.is-active) { display: block; }
+.js .story--bento .story__stage > .card.is-active { animation: none; }
 
 
 /* readability pass: a quieter 3D backdrop and more solid surfaces */
@@ -1640,8 +1617,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 560px) { .pkgstat__row { grid-template-columns: 7.5rem 1fr 3rem; gap: .5rem; } .pkgstat__totals { gap: .5rem; } .pkgstat__totals div { padding: .55rem .6rem; } }
 
 /* no JavaScript: show every roadmap step stacked, unpinned, and no loading overlay */
-html:not(.js) .story { height: auto; }
-html:not(.js) .story__pin { position: static; height: auto; display: block; padding-block: 5rem 3rem; overflow: visible; }
 html:not(.js) .story__grid { grid-template-columns: 1fr; }
 html:not(.js) .story__stage { display: block; }
 html:not(.js) .story__stage > * { margin-bottom: 1rem; max-height: none; overflow: visible; }

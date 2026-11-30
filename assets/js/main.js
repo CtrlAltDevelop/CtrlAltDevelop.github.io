@@ -423,8 +423,7 @@
     });
   }
 
-  /* ---------- pinned roadmap sections: scroll drives the selected step ---------- */
-  var wide = window.matchMedia('(min-width: 901px)');
+  /* ---------- roadmap sections: click a step to show its panel ---------- */
   [].slice.call(document.querySelectorAll('.story')).forEach(function (story) {
     var roadItems = [].slice.call(story.querySelectorAll('.road__item'));
     var panels = [].slice.call(story.querySelectorAll('.story__stage > *'));
@@ -445,39 +444,14 @@
         c.classList.toggle('is-active', on);
         if (on || story.classList.contains('story--bento')) { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); }
         else { c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); }
-        if (on) c.scrollTop = 0;
       });
       story.style.setProperty('--road-p', roadItems.length > 1 ? (i / (roadItems.length - 1)).toFixed(3) : 0);
     }
 
-    function stepIndex() {
-      var total = story.offsetHeight - window.innerHeight;
-      var p = total > 0 ? -story.getBoundingClientRect().top / total : 0;
-      return Math.min(roadItems.length - 1, Math.max(0, Math.floor(Math.min(0.9999, Math.max(0, p)) * roadItems.length)));
-    }
-
-    var tick = false;
-    function onStoryScroll() {
-      if (tick || !wide.matches) return;
-      tick = true;
-      requestAnimationFrame(function () { tick = false; selectStep(stepIndex()); });
-    }
-
     roadItems.forEach(function (el, k) {
-      el.querySelector('.road__btn').addEventListener('click', function () {
-        if (wide.matches) {
-          // land in the middle of that step's share of the scroll
-          var top = story.getBoundingClientRect().top + window.scrollY;
-          var total = story.offsetHeight - window.innerHeight;
-          window.scrollTo({ top: top + ((k + 0.5) / roadItems.length) * total, behavior: 'smooth' });
-        } else {
-          selectStep(k);
-        }
-      });
+      el.querySelector('.road__btn').addEventListener('click', function () { selectStep(k); });
     });
 
-    window.addEventListener('scroll', onStoryScroll, { passive: true });
-    if (wide.addEventListener) wide.addEventListener('change', function () { current = -1; selectStep(wide.matches ? stepIndex() : 0); });
-    selectStep(wide.matches ? stepIndex() : 0);
+    selectStep(0);
   });
 })();

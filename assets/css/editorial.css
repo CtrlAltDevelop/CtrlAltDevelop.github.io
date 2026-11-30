@@ -1,0 +1,149 @@
+/* ===========================================================
+   Editorial layer — loaded after style.css.
+   Section design: numbered headings over a hairline rule, content set
+   as ruled lists instead of boxed glass cards. Hero and the 3D scenes
+   are untouched. Theme-safe: only existing colour tokens are used.
+   =========================================================== */
+
+:root {
+  --ed-rule:  1px solid var(--line-hi);
+  --ed-hair:  1px solid var(--line);
+  --ed-gap:   clamp(2rem, 4vw, 3.5rem);
+  --ed-head:  clamp(14rem, 24vw, 21rem);
+}
+
+/* ---------- section frame ---------- */
+.section { padding-block: clamp(4rem, 9vh, 7rem); }
+.section--story { padding-block: 0; }
+.section > .wrap, .story__pin > .wrap { position: relative; }
+.section > .wrap::before, .story__pin > .wrap::before {
+  content: ''; position: absolute; top: calc(-1 * clamp(1.5rem, 4vh, 2.5rem)); left: var(--pad); right: var(--pad);
+  border-top: var(--ed-rule);
+}
+.story__pin { padding-block: clamp(5rem, 11vh, 7.5rem) clamp(2.5rem, 6vh, 4.5rem); }
+
+/* ---------- section heading ---------- */
+.section__head { display: grid; gap: .6rem; margin-bottom: var(--ed-gap); max-width: 46rem; }
+.section__num {
+  font-family: var(--font-mono); font-size: .8rem; letter-spacing: .14em; color: var(--accent);
+}
+.section__num::after { content: ' /'; color: var(--txt-faint); }
+.section__title {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; line-height: 1.02;
+  font-size: clamp(2.2rem, 5.2vw, 4rem); text-shadow: none;
+}
+.section__sub { font-size: 1.02rem; line-height: 1.65; color: var(--txt-dim); max-width: 40rem; }
+.story__pin .section__title { font-size: clamp(2.2rem, 5.2vw, 4rem); }
+.story__pin .section__head { margin-bottom: var(--ed-gap); }
+.story__pin .section__num { margin-bottom: 0; }
+
+/* ---------- flat surfaces: drop glass, radius, shadow ---------- */
+.card, .pkg, .tl, .panel, .paper, .ap, .about__card, .pkgstat, .about__facts li {
+  background: none; background-color: transparent; border: 0; border-radius: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.card:hover, .pkg:hover, .tl:hover, .panel:hover, .paper:hover, .ap:hover {
+  background: none; background-color: transparent; transform: none; box-shadow: none;
+}
+.pkg, .pkg--mini { background-color: transparent; }
+
+/* ---------- roadmap: stepper on the left, work on the right ---------- */
+.story__grid { gap: var(--ed-gap); align-items: start; }
+#work .story__grid, .story__grid { grid-template-columns: minmax(13rem, var(--ed-head)) minmax(0, 1fr); }
+.road { border-top: var(--ed-hair); }
+.road::before, .road::after, .road__item::before { display: none; }
+.road__item { border-bottom: var(--ed-hair); }
+.road__btn {
+  width: 100%; background: none; border: 0; border-radius: 0; padding: .85rem 0 .85rem 1rem;
+  position: relative; text-align: left; transition: color .25s var(--ease), padding .3s var(--ease);
+}
+.road__btn::before {
+  content: ''; position: absolute; left: 0; top: .8rem; bottom: .8rem; width: 2px;
+  background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .35s var(--ease);
+}
+.road__btn:hover, .road__btn:focus-visible { background: none; }
+.road__item.is-active .road__btn { background: none; padding-left: 1.2rem; }
+.road__item.is-active .road__btn::before { transform: scaleY(1); }
+.road__role { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: -.01em; }
+.road__item:not(.is-active) .road__role { color: var(--txt-dim); }
+.road__sum { margin-left: 1rem; }
+
+/* stage panels: no frame, a single top rule */
+.story__stage > .card, .story__stage > .story__panel { padding: 0; }
+.story__stage > .card.story__panel { padding: 0; }
+.story__stage > .story__panel .pkg-group, .pkg-group {
+  font-family: var(--font-mono); font-size: .74rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--txt-faint); margin: 0 0 1rem; padding-bottom: .7rem; border-bottom: var(--ed-hair);
+}
+.story__stage > .story__panel .pkg-group:not(:first-child) { margin-top: 2.2rem; }
+
+/* ---------- packages & projects: ruled rows ---------- */
+.pkgs { display: grid; gap: 0; grid-template-columns: 1fr; }
+.pkgs--flagship, .pkgs--mini { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ed-gap); }
+.pkg { padding: 1.25rem 0 1.4rem; border-top: var(--ed-hair); }
+.pkg__name { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -.015em; }
+.pkg--flagship .pkg__name { font-size: 1.6rem; letter-spacing: -.025em; }
+.pkg__badge {
+  display: inline-block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); background: none; border: 0; padding: 0; margin-bottom: .5rem;
+}
+.pkg__desc { color: var(--txt-dim); line-height: 1.65; }
+.pkg__links { gap: 1.1rem; margin-top: .9rem; }
+.pkg__link, .pkg__link--quiet {
+  background: none; border: 0; border-bottom: 1px solid var(--line-hi); border-radius: 0; padding: 0 0 .1rem;
+  font-family: var(--font-mono); font-size: .78rem; letter-spacing: .02em; color: var(--txt);
+  transition: border-color .2s, color .2s;
+}
+.pkg__link:hover, .pkg__link:focus-visible { border-bottom-color: var(--accent); color: var(--accent); background: none; }
+.pkg__link--quiet { color: var(--txt-dim); }
+
+/* ---------- tags, chips: plain mono text with a slash separator ---------- */
+.tags, .chips { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.tags li, .chips li {
+  background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none;
+  font-family: var(--font-mono); font-size: .76rem; letter-spacing: .02em; color: var(--txt-faint);
+}
+.tags li + li::before, .chips li + li::before { content: '/'; margin-right: 1rem; color: var(--line-hi); }
+.story--tabs .chips li, .story--bento .chips li, .story__stage > .card.story__panel .chips li {
+  font-size: .95rem; padding: 0; background: none; border: 0; box-shadow: none; color: var(--txt);
+}
+
+/* ---------- about: statement left, three facts right ---------- */
+.about { gap: var(--ed-gap); }
+.about__card { padding: 1.2rem 0; border-top: var(--ed-hair); }
+.about__facts li { padding: .9rem 0; border-top: var(--ed-hair); }
+
+/* ---------- stack: ruled grid, no tiles ---------- */
+.story--bento .story__stage { gap: 0 var(--ed-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.story--bento .story__stage > .card:nth-child(n) { grid-column: auto; opacity: 1; transform: none; box-shadow: none; border: 0; border-top: var(--ed-hair); padding: 1.25rem 0 1.8rem; }
+.story--bento .story__stage > .card.is-active { border-top-color: var(--accent); transform: none; box-shadow: none; }
+.story--bento .panel__title, .story--tabs .panel__title { font-size: 1.05rem; letter-spacing: -.01em; margin: 0 0 .8rem; }
+@media (max-width: 900px) { .story--bento .story__stage { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .story--bento .story__stage { grid-template-columns: 1fr; } }
+
+/* ---------- education: ruled entries ---------- */
+.story--ledger .story__stage > .card { border: 0; border-top: var(--ed-hair); padding: 1.4rem 0; }
+.story--ledger .road__btn { border: 0; background: none; padding: .85rem 0 .85rem 1rem; }
+.story--ledger .road { display: block; border-top: var(--ed-hair); }
+
+/* ---------- collaborations ---------- */
+.collab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ed-gap); }
+.pkg--collab { padding: 1.4rem 0 1.6rem; border-top: var(--ed-hair); }
+
+/* ---------- contact ---------- */
+.section--contact { padding-block: clamp(5rem, 11vh, 8rem) clamp(2rem, 5vh, 3rem); }
+
+/* ---------- focus ---------- */
+.road__btn:focus-visible, .pkg__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- tablets & phones ---------- */
+@media (max-width: 900px) {
+  .story__grid, #work .story__grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .road { display: flex; overflow-x: auto; border-top: 0; border-bottom: var(--ed-hair); gap: 1.4rem; }
+  .road__item { flex: none; border-bottom: 0; width: auto; }
+  .road__btn { padding: .6rem 0; width: auto; }
+  .road__btn::before { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 2px; transform: scaleX(0); transform-origin: left; }
+  .road__item.is-active .road__btn { padding-left: 0; }
+  .road__item.is-active .road__btn::before { transform: scaleX(1); }
+  .pkgs--flagship, .pkgs--mini, .collab { grid-template-columns: 1fr; }
+}
