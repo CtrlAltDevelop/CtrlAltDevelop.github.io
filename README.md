@@ -1,6 +1,6 @@
 # ctrlaltdevelop.github.io
 
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg?style=flat)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
 [![Live site](https://img.shields.io/badge/site-live-brightgreen?style=flat)](https://ctrlaltdevelop.github.io)
 ![HTML](https://img.shields.io/badge/HTML-CSS%20%7C%20ES%20modules-E34F26?style=flat&logo=html5&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-black?style=flat&logo=threedotjs&logoColor=white)
@@ -113,4 +113,4 @@ button stays hidden until `<meta name="chat-endpoint">` in `index.html` is fille
 
 ## License
 
-Licensed under the AGPL-3.0 — see [LICENSE](LICENSE).
+Source code is MIT licensed; the resume content (text, images, knowledge base) is proprietary, all rights reserved. See [LICENSE](LICENSE).
