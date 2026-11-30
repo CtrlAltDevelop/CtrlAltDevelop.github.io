@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=2026113q">
-  <link rel="stylesheet" href="assets/css/editorial.css?v=8">
+  <link rel="stylesheet" href="assets/css/editorial.css?v=11">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}</script>
 
 <!-- Minified build: only the core module is imported (no addons), and the
@@ -949,35 +949,21 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 </section>
 
 <!-- ─────────────────────────────  OPEN SOURCE  ───────────────────────────── -->
-<section class="section section--story" id="open-source">
-  <div class="story">
-    <div class="story__pin">
-      <div class="wrap">
-        <header class="section__head">
+<section class="section" id="open-source">
+  <div class="wrap">
+    <header class="section__head">
           <span class="section__num">03</span>
           <h2 class="section__title">Open source</h2>
           <p class="section__sub">Libraries, reference services and full projects. The packages are MIT licensed with their source on GitHub; each project states its licence in its repository. Flagships come first, then projects with a landing page, then the smaller packages. Every Dart and Flutter package links to a live demo or a landing page.</p>
         </header>
-        <div class="story__grid">
-          <ol class="road" aria-label="Open source">
-            <li class="road__item" data-i="0"><button type="button" class="road__btn" aria-controls="open-source-p0" aria-label="Show: Overview"><span class="road__date">01</span><span class="road__role">Overview</span><span class="road__org">20 packages</span><span class="road__sum">16 on pub.dev, 4 on PyPI, plus projects</span></button></li>
-            <li class="road__item" data-i="1"><button type="button" class="road__btn" aria-controls="open-source-p1" aria-label="Show: Flagship projects"><span class="road__date">02</span><span class="road__role">Flagship projects</span><span class="road__org">django-ninja-starter · ohlcv_chart</span><span class="road__sum">The two largest packages</span></button></li>
-            <li class="road__item" data-i="2"><button type="button" class="road__btn" aria-controls="open-source-p2" aria-label="Show: Projects"><span class="road__date">03</span><span class="road__role">Projects</span><span class="road__org">5 full projects</span><span class="road__sum">taskforge, summa, secure-letter-signing and more</span></button></li>
-            <li class="road__item" data-i="3"><button type="button" class="road__btn" aria-controls="open-source-p3" aria-label="Show: Services &amp; Python"><span class="road__date">04</span><span class="road__role">Services &amp; Python</span><span class="road__org">2 services · 4 packages</span><span class="road__sum">oauth-dpop-server, ledger-service, matching-engine and more</span></button></li>
-            <li class="road__item" data-i="4"><button type="button" class="road__btn" aria-controls="open-source-p4" aria-label="Show: Architecture &amp;amp; error handling"><span class="road__date">05</span><span class="road__role">Architecture &amp; error handling</span><span class="road__org">2 Dart &amp; Flutter packages</span></button></li>
-            <li class="road__item" data-i="5"><button type="button" class="road__btn" aria-controls="open-source-p5" aria-label="Show: Networking, security &amp;amp; data boundaries"><span class="road__date">06</span><span class="road__role">Networking, security &amp; data boundaries</span><span class="road__org">3 Dart &amp; Flutter packages</span></button></li>
-            <li class="road__item" data-i="6"><button type="button" class="road__btn" aria-controls="open-source-p6" aria-label="Show: Code generation &amp;amp; tooling"><span class="road__date">07</span><span class="road__role">Code generation &amp; tooling</span><span class="road__org">2 Dart &amp; Flutter packages</span></button></li>
-            <li class="road__item" data-i="7"><button type="button" class="road__btn" aria-controls="open-source-p7" aria-label="Show: Overlays &amp; popovers"><span class="road__date">08</span><span class="road__role">Overlays &amp; popovers</span><span class="road__org">3 Dart &amp; Flutter packages</span></button></li>
-            <li class="road__item" data-i="8"><button type="button" class="road__btn" aria-controls="open-source-p8" aria-label="Show: Tabs &amp;amp; navigation"><span class="road__date">09</span><span class="road__role">Tabs &amp; navigation</span><span class="road__org">3 Dart &amp; Flutter packages</span></button></li>
-            <li class="road__item" data-i="9"><button type="button" class="road__btn" aria-controls="open-source-p9" aria-label="Show: Inputs &amp;amp; sliders"><span class="road__date">10</span><span class="road__role">Inputs &amp; sliders</span><span class="road__org">2 Dart &amp; Flutter packages</span></button></li>
-          </ol>
-          <div class="story__stage">
-<div class="story__panel" id="open-source-p0"><ul class="pkg-facts">
+    <div class="os__overview">
+      <ul class="pkg-facts">
       <li><b><span class="count" data-to="20">20</span></b><span>packages published</span></li>
       <li><b><span class="count" data-to="16">16</span></b><span>Dart &amp; Flutter on pub.dev</span></li>
       <li><b><span class="count" data-to="4">4</span></b><span>Python on PyPI</span></li>
       <li><b><span class="count" data-to="32" data-live="repos">32</span></b><span>public repositories</span></li>
-    </ul><section class="pkgstat" id="pkgstat" aria-label="Live pub.dev statistics" hidden>
+    </ul>
+      <section class="pkgstat" id="pkgstat" aria-label="Live pub.dev statistics" hidden>
         <div class="pkgstat__totals">
           <div><b data-stat="downloads">0</b><span>downloads, last 30 days</span></div>
           <div><b data-stat="likes">0</b><span>likes on pub.dev</span></div>
@@ -986,202 +972,127 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         <h4 class="pkgstat__title">Most downloaded, last 30 days</h4>
         <ol class="pkgstat__list"></ol>
         <p class="pkgstat__note">Live from pub.dev for my Dart &amp; Flutter packages.</p>
-      </section></div>
-<div class="story__panel" id="open-source-p1"><h3 class="pkg-group">Flagship projects</h3>
-    <div class="pkgs pkgs--flagship">
-
-      <article class="pkg pkg--flagship">
-        <span class="pkg__badge">Flagship · Python</span>
+      </section>
+    </div>
+    <div class="osx" id="osx" role="group" aria-label="Filter open source work">
+      <div class="osx__chips">
+        <button type="button" class="osx__chip is-on" data-filter="all" aria-pressed="true">All <span>27</span></button>
+        <button type="button" class="osx__chip" data-filter="project" aria-pressed="false">Projects <span>7</span></button>
+        <button type="button" class="osx__chip" data-filter="python" aria-pressed="false">Python <span>4</span></button>
+        <button type="button" class="osx__chip" data-filter="flutter" aria-pressed="false">Flutter <span>16</span></button>
+      </div>
+      <label class="osx__search"><span class="sr-only">Search packages and projects</span>
+        <input type="search" id="osx-q" placeholder="Search by name or topic" autocomplete="off" spellcheck="false"></label>
+      <p class="osx__count" id="osx-count" aria-live="polite"></p>
+    </div>
+    <div class="pkgs pkgs--mini pkgs--grid" id="osx-grid">
+      <article class="pkg pkg--mini pkg--flagship" data-kind="project" data-name="oauth-dpop-server">
+        <div class="pkg__top">
+          <h4 class="pkg__name">oauth-dpop-server</h4>
+        </div>
+        <p class="pkg__desc">An OAuth 2.1 authorization server where every access token is sender-constrained with DPoP (RFC 9449): a token lifted from a log or a proxy is inert…</p>
+        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/oauth-dpop-server/" target="_blank" rel="noopener" aria-label="oauth-dpop-server landing page">Landing page</a>
+          <a class="pkg__link" href="https://github.com/CtrlAltDevelop/oauth-dpop-server" target="_blank" rel="noopener" aria-label="oauth-dpop-server on GitHub">GitHub</a>
+        </div>
+      </article>
+      <article class="pkg pkg--mini pkg--flagship" data-kind="project" data-name="ledger-service">
+        <div class="pkg__top">
+          <h4 class="pkg__name">ledger-service</h4>
+        </div>
+        <p class="pkg__desc">A double-entry ledger over HTTP that moves money atomically, idempotently and append-only, so money is never created or lost, whatever the…</p>
+        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/ledger-service/" target="_blank" rel="noopener" aria-label="ledger-service landing page">Landing page</a>
+          <a class="pkg__link" href="https://github.com/CtrlAltDevelop/ledger-service" target="_blank" rel="noopener" aria-label="ledger-service on GitHub">GitHub</a>
+        </div>
+      </article>
+      <article class="pkg pkg--mini pkg--flagship" data-kind="python" data-name="django-ninja-starter">
         <div class="pkg__top">
           <h4 class="pkg__name">django-ninja-starter</h4>
         </div>
-        <p class="pkg__desc">
-          A production-oriented Django&nbsp;+&nbsp;Django Ninja API template and project generator:
-          authentication, OAuth token storage, versioned APIs, typing, tests and CI wired together
-          from the first commit.
-        </p>
-        <ul class="pkg__list">
-          <li>Password, emailed-code, SMS and magic-link logins, with TOTP, SMS, email and recovery-code second factors — each a separate app that installs nothing until you name it.</li>
-          <li>OAuth token strategy chosen by one environment variable: sliding expiry, server-side device sessions, or refresh rotation with family-wide revocation on reuse.</li>
-          <li>Social sign-in for Google, Apple and Microsoft; every login mints a signed JWT, and secrets are persisted only as hashes.</li>
-          <li>Environment-split settings, secure production defaults, health checks, Swagger docs, coverage and linting in the generated project.</li>
-        </ul>
-        <ul class="tags"><li>Python</li><li>Django 5 / 6</li><li>Django Ninja</li><li>OAuth 2.0</li><li>OpenAPI</li></ul>
+        <p class="pkg__desc">A production-oriented Django + Django Ninja API template and project generator: authentication, OAuth token storage, versioned APIs, typing, tests…</p>
+        <ul class="tags"><li>Python</li><li>Django 5 / 6</li><li>Django Ninja</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pypi.org/project/django-ninja-starter/" target="_blank" rel="noopener" aria-label="django-ninja-starter on PyPI">PyPI</a>
           <a class="pkg__link" href="/django-ninja-starter/" target="_blank" rel="noopener" aria-label="django-ninja-starter landing page">Landing page</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/django-ninja-starter" target="_blank" rel="noopener" aria-label="django-ninja-starter on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--flagship">
-        <span class="pkg__badge">Flagship · Flutter</span>
+      <article class="pkg pkg--mini pkg--flagship" data-kind="flutter" data-name="ohlcv_chart">
         <div class="pkg__top">
           <h4 class="pkg__name">ohlcv_chart</h4>
         </div>
-        <p class="pkg__desc">
-          Candlestick charts for Flutter with 31 indicators, 29 drawing tools and 55 more chart
-          types, drawn entirely with <code>CustomPainter</code> — no WebView, no JavaScript bridge.
-          The whole trading-terminal surface, written once instead of per app.
-        </p>
-        <ul class="pkg__list">
-          <li>Candles, OHLC bars, line, step, area, baseline and columns, plus Heikin-Ashi, Renko, Kagi, point &amp; figure and range-bar transforms.</li>
-          <li>A full indicator set — MA, Bollinger, SAR, VWAP, Ichimoku, Supertrend and the rest — each a configured instance rather than a flag, across overlays and draggable, reorderable sub-chart panes.</li>
-          <li>Drawing tools from trend lines and channels to pitchforks, Gann fans, Fibonacci sets and XABCD patterns, with multi-select, exact-coordinate editing and undo/redo.</li>
-          <li>Bar replay, linked crosshairs, non-repainting higher-timeframe indicators, a separate order-book <code>DepthChart</code>, and layouts that serialize to JSON.</li>
-        </ul>
-        <ul class="tags"><li>Flutter</li><li>CustomPainter</li><li>Market data</li><li>Technical analysis</li><li>Drawing tools</li></ul>
+        <p class="pkg__desc">Candlestick charts for Flutter with 31 indicators, 29 drawing tools and 55 more chart types, drawn entirely with CustomPainter — no WebView, no…</p>
+        <ul class="tags"><li>Flutter</li><li>CustomPainter</li><li>Market data</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on pub.dev">pub.dev</a>
           <a class="pkg__link" href="/ohlcv_chart/" target="_blank" rel="noopener" aria-label="ohlcv_chart live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on GitHub">GitHub</a>
         </div>
       </article>
-
-    </div>
-
-    </div>
-<div class="story__panel" id="open-source-p2"><h3 class="pkg-group">Projects</h3>
-    <div class="pkgs pkgs--mini">
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="project" data-name="taskforge">
         <div class="pkg__top">
           <h4 class="pkg__name">taskforge</h4>
         </div>
-        <p class="pkg__desc">
-          A free, self-hostable alternative to Jira and ClickUp: sprints and workflows with views, docs and automations. Fast, offline-capable and keyboard-first on web, iOS, Android, macOS, Windows and Linux.
-        </p>
-        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li><li>Self-hosted</li></ul>
+        <p class="pkg__desc">A free, self-hostable alternative to Jira and ClickUp: sprints and workflows with views, docs and automations.</p>
+        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="/taskforge/" target="_blank" rel="noopener" aria-label="TaskForge landing page">Landing page</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/taskforge" target="_blank" rel="noopener" aria-label="taskforge on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="project" data-name="summa">
         <div class="pkg__top">
           <h4 class="pkg__name">summa</h4>
         </div>
-        <p class="pkg__desc">
-          Personal accounting for Iran: expenses, instalments and assets in one place. Persian-first, multi-currency and fed by bank SMS.
-        </p>
-        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li><li>Persian RTL</li></ul>
+        <p class="pkg__desc">Personal accounting for Iran: expenses, instalments and assets in one place.</p>
+        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="/summa/" target="_blank" rel="noopener" aria-label="Summa landing page">Landing page</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/summa" target="_blank" rel="noopener" aria-label="summa on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="project" data-name="secure-letter-signing">
         <div class="pkg__top">
           <h4 class="pkg__name">secure-letter-signing</h4>
         </div>
-        <p class="pkg__desc">
-          A self-hosted company workspace built around signed, confidential letters with tamper-evident replies, plus tasks, projects, meetings and chat. Persian UI, Flutter apps and an offline HTML signer.
-        </p>
-        <ul class="tags"><li>Django</li><li>Flutter</li><li>Node</li><li>Docker</li></ul>
+        <p class="pkg__desc">A self-hosted company workspace built around signed, confidential letters with tamper-evident replies, plus tasks, projects, meetings and chat.</p>
+        <ul class="tags"><li>Django</li><li>Flutter</li><li>Node</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="/secure-letter-signing/" target="_blank" rel="noopener" aria-label="Secure Letter Signing landing page">Landing page</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/secure-letter-signing" target="_blank" rel="noopener" aria-label="secure-letter-signing on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="project" data-name="uptime-monitor">
         <div class="pkg__top">
           <h4 class="pkg__name">uptime-monitor</h4>
         </div>
-        <p class="pkg__desc">
-          A small self-hosted uptime monitor: 11 check types, a TV-friendly public status page and a JSON API, on Django, Django Ninja and the Unfold admin.
-        </p>
-        <ul class="tags"><li>Django</li><li>Django Ninja</li><li>Unfold admin</li><li>Status page</li></ul>
+        <p class="pkg__desc">A small self-hosted uptime monitor: 11 check types, a TV-friendly public status page and a JSON API, on Django, Django Ninja and the Unfold admin.</p>
+        <ul class="tags"><li>Django</li><li>Django Ninja</li><li>Unfold admin</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="/uptime-monitor/" target="_blank" rel="noopener" aria-label="Uptime Monitor landing page">Landing page</a>
           <a class="pkg__link" href="/uptime-monitor/demo/" target="_blank" rel="noopener" aria-label="Uptime Monitor live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/uptime-monitor" target="_blank" rel="noopener" aria-label="uptime-monitor on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="project" data-name="oauth2-identity-platform">
         <div class="pkg__top">
           <h4 class="pkg__name">oauth2-identity-platform</h4>
         </div>
-        <p class="pkg__desc">
-          An OAuth 2.1 and OpenID Connect identity provider built to show how modern token security fits together: PKCE, DPoP, PAR, token exchange, passkeys and MFA, with an audited admin plane. Educational, not production-hardened.
-        </p>
-        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li><li>OpenID Connect</li></ul>
+        <p class="pkg__desc">An OAuth 2.1 and OpenID Connect identity provider built to show how modern token security fits together: PKCE, DPoP, PAR, token exchange, passkeys…</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="/oauth2-identity-platform/" target="_blank" rel="noopener" aria-label="oauth2-identity-platform landing page">Landing page</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/oauth2-identity-platform" target="_blank" rel="noopener" aria-label="oauth2-identity-platform on GitHub">GitHub</a>
         </div>
       </article>
-
-    </div>
-
-    </div>
-<div class="story__panel" id="open-source-p3">
-
-    <h3 class="pkg-group">Backend services</h3>
-    <div class="pkgs pkgs--flagship">
-
-      <article class="pkg pkg--flagship">
-        <span class="pkg__badge">Project · Django</span>
-        <div class="pkg__top">
-          <h4 class="pkg__name">oauth-dpop-server</h4>
-        </div>
-        <p class="pkg__desc">
-          An OAuth&nbsp;2.1 authorization server where every access token is sender-constrained
-          with DPoP (RFC&nbsp;9449): a token lifted from a log or a proxy is inert without the key
-          it is bound to. The server-side counterpart of <code>dpop_client</code>, tested against it in CI.
-        </p>
-        <ul class="pkg__list">
-          <li>Authorization Code with mandatory S256 PKCE, Client Credentials, and refresh tokens rotated on every use, with reuse revoking the whole family.</li>
-          <li>The full RFC 9449 proof checklist: <code>jti</code> replay cache, server nonces, <code>cnf.jkt</code> thumbprint binding and authorization-code binding.</li>
-          <li>RFC 9068 JWT access tokens on rotating ES256 keys, plus metadata, introspection, revocation and pushed authorization requests.</li>
-          <li><code>ninja_dpop</code>, a reusable Django Ninja auth class for resource servers. No hand-rolled cryptography.</li>
-        </ul>
-        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li><li>OAuth 2.0</li><li>RFC 9449</li><li>PostgreSQL</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/oauth-dpop-server/" target="_blank" rel="noopener" aria-label="oauth-dpop-server landing page">Landing page</a>
-          <a class="pkg__link" href="https://github.com/CtrlAltDevelop/oauth-dpop-server" target="_blank" rel="noopener" aria-label="oauth-dpop-server on GitHub">GitHub</a>
-        </div>
-      </article>
-
-      <article class="pkg pkg--flagship">
-        <span class="pkg__badge">Project · Django</span>
-        <div class="pkg__top">
-          <h4 class="pkg__name">ledger-service</h4>
-        </div>
-        <p class="pkg__desc">
-          A double-entry ledger over HTTP that moves money atomically, idempotently and
-          append-only, so money is never created or lost, whatever the concurrency, the retries
-          or the crashes.
-        </p>
-        <ul class="pkg__list">
-          <li>Every transaction's entries sum to zero in every currency, and the database refuses to commit one that does not.</li>
-          <li>Balances are derived from entries, never stored; entries are never updated or deleted, and mistakes are undone with reversals.</li>
-          <li>Every write takes an <code>Idempotency-Key</code>; concurrent postings serialize on row locks taken in a fixed order, without deadlocks or retry loops.</li>
-          <li>Events leave through a transactional outbox, and a reconciliation job re-checks every invariant against the raw tables.</li>
-        </ul>
-        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li><li>Double entry</li><li>Idempotency</li><li>PostgreSQL</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/ledger-service/" target="_blank" rel="noopener" aria-label="ledger-service landing page">Landing page</a>
-          <a class="pkg__link" href="https://github.com/CtrlAltDevelop/ledger-service" target="_blank" rel="noopener" aria-label="ledger-service on GitHub">GitHub</a>
-        </div>
-      </article>
-
-    </div>
-
-    <h3 class="pkg-group">Python packages</h3>
-    <div class="pkgs pkgs--mini">
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="python" data-name="matching-engine">
         <div class="pkg__top">
           <h4 class="pkg__name">matching-engine</h4>
         </div>
-        <p class="pkg__desc">
-          A deterministic price-time priority order book with a checksummed write-ahead log,
-          snapshots and a FastAPI gateway. Nothing is acknowledged before it is on disk.
-        </p>
+        <p class="pkg__desc">A deterministic price-time priority order book with a checksummed write-ahead log, snapshots and a FastAPI gateway.</p>
         <ul class="tags"><li>Python</li><li>Order book</li><li>Write-ahead log</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pypi.org/project/matching-engine/" target="_blank" rel="noopener" aria-label="matching-engine on PyPI">PyPI</a>
@@ -1189,15 +1100,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/matching-engine" target="_blank" rel="noopener" aria-label="matching-engine on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="python" data-name="mdp-outbox">
         <div class="pkg__top">
           <h4 class="pkg__name">mdp-outbox</h4>
         </div>
-        <p class="pkg__desc">
-          Ingests trades from exchanges and a matching engine, builds OHLCV candles live and
-          historically with event-time watermarks, and serves them over REST and WebSocket.
-        </p>
+        <p class="pkg__desc">Ingests trades from exchanges and a matching engine, builds OHLCV candles live and historically with event-time watermarks, and serves them over REST…</p>
         <ul class="tags"><li>Python</li><li>Market data</li><li>Redis Streams</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pypi.org/project/mdp-outbox/" target="_blank" rel="noopener" aria-label="mdp-outbox on PyPI">PyPI</a>
@@ -1205,15 +1112,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/mdp-outbox" target="_blank" rel="noopener" aria-label="mdp-outbox on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="python" data-name="django-reliable-outbox">
         <div class="pkg__top">
           <h4 class="pkg__name">django-reliable-outbox</h4>
         </div>
-        <p class="pkg__desc">
-          A transactional outbox and reliable background jobs for Django on PostgreSQL: publish or
-          enqueue in the same transaction as the data, with retries and per-key ordering.
-        </p>
+        <p class="pkg__desc">A transactional outbox and reliable background jobs for Django on PostgreSQL: publish or enqueue in the same transaction as the data, with retries…</p>
         <ul class="tags"><li>Django</li><li>Outbox pattern</li><li>Background jobs</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pypi.org/project/django-reliable-outbox/" target="_blank" rel="noopener" aria-label="django-reliable-outbox on PyPI">PyPI</a>
@@ -1221,21 +1124,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/django-reliable-outbox" target="_blank" rel="noopener" aria-label="django-reliable-outbox on GitHub">GitHub</a>
         </div>
       </article>
-
-    </div>
-
-    </div>
-<div class="story__panel" id="open-source-p4"><h3 class="pkg-group">Architecture &amp; error handling</h3>
-    <div class="pkgs pkgs--mini">
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="verdict">
         <div class="pkg__top">
           <h4 class="pkg__name">verdict</h4>
         </div>
-        <p class="pkg__desc">
-          A sealed <code>Result&lt;T&gt;</code> and a five-variant <code>Failure</code> hierarchy, so a
-          <code>switch</code> over either is exhaustive and the error path is back in the signature.
-        </p>
+        <p class="pkg__desc">A sealed Result&lt;T&gt; and a five-variant Failure hierarchy, so a switch over either is exhaustive and the error path is back in the signature.</p>
         <ul class="tags"><li>Pure Dart</li><li>Sealed types</li><li>Error handling</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/verdict" target="_blank" rel="noopener" aria-label="verdict on pub.dev">pub.dev</a>
@@ -1243,15 +1136,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/verdict" target="_blank" rel="noopener" aria-label="verdict on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="verdict_bloc">
         <div class="pkg__top">
           <h4 class="pkg__name">verdict_bloc</h4>
         </div>
-        <p class="pkg__desc">
-          BLoC state where transient states carry the last known good data — a failed refresh
-          raises a toast instead of blanking the list. Plus <code>GenericListBloc</code> for paginated endpoints.
-        </p>
+        <p class="pkg__desc">BLoC state where transient states carry the last known good data — a failed refresh raises a toast instead of blanking the list.</p>
         <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Pagination</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/verdict_bloc" target="_blank" rel="noopener" aria-label="verdict_bloc on pub.dev">pub.dev</a>
@@ -1259,21 +1148,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/verdict_bloc" target="_blank" rel="noopener" aria-label="verdict_bloc on GitHub">GitHub</a>
         </div>
       </article>
-
-    </div>
-
-    </div>
-<div class="story__panel" id="open-source-p5"><h3 class="pkg-group">Networking, security &amp; data boundaries</h3>
-    <div class="pkgs pkgs--mini">
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="dpop_client">
         <div class="pkg__top">
           <h4 class="pkg__name">dpop_client</h4>
         </div>
-        <p class="pkg__desc">
-          DPoP proof JWTs for Dart — RFC 9449 with ES256 keys, JWK thumbprints, access-token
-          binding and server nonces. The unforgiving details: <code>htu</code>, <code>ath</code>, <code>iat</code>.
-        </p>
+        <p class="pkg__desc">DPoP proof JWTs for Dart — RFC 9449 with ES256 keys, JWK thumbprints, access-token binding and server nonces.</p>
         <ul class="tags"><li>Pure Dart</li><li>RFC 9449</li><li>Security</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/dpop_client" target="_blank" rel="noopener" aria-label="dpop_client on pub.dev">pub.dev</a>
@@ -1281,15 +1160,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/dpop_client" target="_blank" rel="noopener" aria-label="dpop_client on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="socket_hub">
         <div class="pkg__top">
           <h4 class="pkg__name">socket_hub</h4>
         </div>
-        <p class="pkg__desc">
-          One WebSocket, many channels: listening subscribes, cancelling unsubscribes, and everything
-          asked for in one microtask leaves as a single frame. Streams survive a drop and resubscribe.
-        </p>
+        <p class="pkg__desc">One WebSocket, many channels: listening subscribes, cancelling unsubscribes, and everything asked for in one microtask leaves as a single frame.</p>
         <ul class="tags"><li>Pure Dart</li><li>WebSocket</li><li>Realtime</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/socket_hub" target="_blank" rel="noopener" aria-label="socket_hub on pub.dev">pub.dev</a>
@@ -1297,15 +1172,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/socket_hub" target="_blank" rel="noopener" aria-label="socket_hub on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="safe_json_cast">
         <div class="pkg__top">
           <h4 class="pkg__name">safe_json_cast</h4>
         </div>
-        <p class="pkg__desc">
-          Typed casts for decoded JSON that throw a <code>FormatException</code> quoting the field
-          and the value — so a bad payload fails at the parse site, not as a <code>NaN</code> in a chart.
-        </p>
+        <p class="pkg__desc">Typed casts for decoded JSON that throw a FormatException quoting the field and the value — so a bad payload fails at the parse site, not as a NaN in…</p>
         <ul class="tags"><li>Pure Dart</li><li>JSON</li><li>Zero deps</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/safe_json_cast" target="_blank" rel="noopener" aria-label="safe_json_cast on pub.dev">pub.dev</a>
@@ -1313,21 +1184,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/safe_json_cast" target="_blank" rel="noopener" aria-label="safe_json_cast on GitHub">GitHub</a>
         </div>
       </article>
-
-    </div>
-
-    </div>
-<div class="story__panel" id="open-source-p6"><h3 class="pkg-group">Code generation &amp; tooling</h3>
-    <div class="pkgs pkgs--mini">
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="openapi_enum_patch">
         <div class="pkg__top">
           <h4 class="pkg__name">openapi_enum_patch</h4>
         </div>
-        <p class="pkg__desc">
-          A five-command CLI wrapped around <code>swagger_parser</code>: it shapes the export, names the
-          integer enums OpenAPI leaves nameless — <code>value2</code> becomes <code>disabled</code> — and audits the rest.
-        </p>
+        <p class="pkg__desc">A five-command CLI wrapped around swagger_parser: it shapes the export, names the integer enums OpenAPI leaves nameless — value2 becomes disabled —…</p>
         <ul class="tags"><li>Dart CLI</li><li>OpenAPI</li><li>Codegen</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/openapi_enum_patch" target="_blank" rel="noopener" aria-label="openapi_enum_patch on pub.dev">pub.dev</a>
@@ -1335,15 +1196,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/openapi_enum_patch" target="_blank" rel="noopener" aria-label="openapi_enum_patch on GitHub">GitHub</a>
         </div>
       </article>
-
-      <article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="figma_tokens_gen">
         <div class="pkg__top">
           <h4 class="pkg__name">figma_tokens_gen</h4>
         </div>
-        <p class="pkg__desc">
-          Turns a Figma design-token export into checked-in Dart <code>Color</code> constants and palette
-          maps. Reads DTCG, legacy and bare formats, so upgrading the Figma plugin changes nothing.
-        </p>
+        <p class="pkg__desc">Turns a Figma design-token export into checked-in Dart Color constants and palette maps.</p>
         <ul class="tags"><li>Dart CLI</li><li>Design tokens</li><li>Theming</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/figma_tokens_gen" target="_blank" rel="noopener" aria-label="figma_tokens_gen on pub.dev">pub.dev</a>
@@ -1351,19 +1208,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/figma_tokens_gen" target="_blank" rel="noopener" aria-label="figma_tokens_gen on GitHub">GitHub</a>
         </div>
       </article>
-
-    </div>
-
-    </div>
-<div class="story__panel" id="open-source-p7"><div class="pkgs pkgs--mini">
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="toast_overlay">
         <div class="pkg__top">
           <h4 class="pkg__name">toast_overlay</h4>
         </div>
-        <p class="pkg__desc">
-          An overlay toast with an auto-dismiss countdown ring and a copyable support reference ID.
-          It renders into the root <code>Overlay</code>, so it sits above dialogs and survives route changes.
-        </p>
+        <p class="pkg__desc">An overlay toast with an auto-dismiss countdown ring and a copyable support reference ID.</p>
         <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Theming</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on pub.dev">pub.dev</a>
@@ -1371,14 +1220,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on GitHub">GitHub</a>
         </div>
       </article>
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="queued_toast">
         <div class="pkg__top">
           <h4 class="pkg__name">queued_toast</h4>
         </div>
-        <p class="pkg__desc">
-          The dependency-light sibling: overlay toasts that queue per position, de-duplicate identical
-          messages, stack up to five, and need no <code>BuildContext</code> at the call site.
-        </p>
+        <p class="pkg__desc">The dependency-light sibling: overlay toasts that queue per position, de-duplicate identical messages, stack up to five, and need no BuildContext at…</p>
         <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Queueing</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on pub.dev">pub.dev</a>
@@ -1386,31 +1232,23 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on GitHub">GitHub</a>
         </div>
       </article>
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="anchored_popover">
         <div class="pkg__top">
           <h4 class="pkg__name">anchored_popover</h4>
         </div>
-        <p class="pkg__desc">
-          A popover anchored to a widget rather than a screen edge. It follows its anchor as the list
-          scrolls, flips and clamps to stay on screen, then fades itself back out.
-        </p>
-        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Positioning</li><li>a11y</li></ul>
+        <p class="pkg__desc">A popover anchored to a widget rather than a screen edge.</p>
+        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Positioning</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on pub.dev">pub.dev</a>
           <a class="pkg__link" href="/anchored_popover/" target="_blank" rel="noopener" aria-label="anchored_popover live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on GitHub">GitHub</a>
         </div>
       </article>
-</div></div>
-<div class="story__panel" id="open-source-p8"><div class="pkgs pkgs--mini">
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="sliding_segmented_control">
         <div class="pkg__top">
           <h4 class="pkg__name">sliding_segmented_control</h4>
         </div>
-        <p class="pkg__desc">
-          A segmented control marked by a pill that slides between segments, plus <code>SegmentedBody</code>,
-          which pairs it with a body that cross-fades as the pill moves. No assets, no dependencies.
-        </p>
+        <p class="pkg__desc">A segmented control marked by a pill that slides between segments, plus SegmentedBody, which pairs it with a body that cross-fades as the pill moves.</p>
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Animation</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on pub.dev">pub.dev</a>
@@ -1418,29 +1256,23 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on GitHub">GitHub</a>
         </div>
       </article>
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="indicator_tab_bar">
         <div class="pkg__top">
           <h4 class="pkg__name">indicator_tab_bar</h4>
         </div>
-        <p class="pkg__desc">
-          A tab indicator that draws a short bar of fixed width, whatever the tab beneath it measures,
-          plus a sliver <code>AnimatedSwitcher</code>. Imports no Material at all.
-        </p>
-        <ul class="tags"><li>Flutter</li><li>Tab bar</li><li>Slivers</li><li>Zero deps</li></ul>
+        <p class="pkg__desc">A tab indicator that draws a short bar of fixed width, whatever the tab beneath it measures, plus a sliver AnimatedSwitcher.</p>
+        <ul class="tags"><li>Flutter</li><li>Tab bar</li><li>Slivers</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on pub.dev">pub.dev</a>
           <a class="pkg__link" href="/indicator_tab_bar/" target="_blank" rel="noopener" aria-label="indicator_tab_bar live demo">Live demo</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on GitHub">GitHub</a>
         </div>
       </article>
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="capsule_nav_bar">
         <div class="pkg__top">
           <h4 class="pkg__name">capsule_nav_bar</h4>
         </div>
-        <p class="pkg__desc">
-          A bottom navigation bar floating over content as a rounded capsule, its selection marked by a
-          sliding pill. Each destination carries a line and a filled icon, swapped as the pill arrives.
-        </p>
+        <p class="pkg__desc">A bottom navigation bar floating over content as a rounded capsule, its selection marked by a sliding pill.</p>
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Navigation</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on pub.dev">pub.dev</a>
@@ -1448,16 +1280,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on GitHub">GitHub</a>
         </div>
       </article>
-</div></div>
-<div class="story__panel" id="open-source-p9"><div class="pkgs pkgs--mini">
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="ruler_scrubber">
         <div class="pkg__top">
           <h4 class="pkg__name">ruler_scrubber</h4>
         </div>
-        <p class="pkg__desc">
-          A ruler that scrolls under a stationary needle, so a wide range stays scrubbable at a fine
-          grain — the value moves by one tick per tick, however wide the range, and a flick coasts.
-        </p>
+        <p class="pkg__desc">A ruler that scrolls under a stationary needle, so a wide range stays scrubbable at a fine grain — the value moves by one tick per tick, however wide…</p>
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Accessibility</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on pub.dev">pub.dev</a>
@@ -1465,14 +1292,11 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on GitHub">GitHub</a>
         </div>
       </article>
-<article class="pkg pkg--mini">
+      <article class="pkg pkg--mini" data-kind="flutter" data-name="diamond_percent_slider">
         <div class="pkg__top">
           <h4 class="pkg__name">diamond_percent_slider</h4>
         </div>
-        <p class="pkg__desc">
-          An integer slider on a diamond track with a thumb that tilts in the direction of travel —
-          built for percentage and leverage, keeping <code>Slider</code>’s keyboard and semantics behavior.
-        </p>
+        <p class="pkg__desc">An integer slider on a diamond track with a thumb that tilts in the direction of travel — built for percentage and leverage, keeping Slider’s…</p>
         <ul class="tags"><li>Flutter</li><li>material_ui</li><li>RTL</li></ul>
         <div class="pkg__links">
           <a class="pkg__link" href="https://pub.dev/packages/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on pub.dev">pub.dev</a>
@@ -1480,11 +1304,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on GitHub">GitHub</a>
         </div>
       </article>
-</div></div>
-          </div>
-        </div>
-      </div>
     </div>
+    <p class="osx__empty" id="osx-empty" hidden>Nothing matches that search.</p>
   </div>
 </section>
 
@@ -1744,6 +1565,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
 
 <script type="module" src="assets/js/gallery-scene.js?v=20261129b"></script>
 <script type="module" src="assets/js/name-scene.js?v=20261129a"></script>
+<script src="assets/js/os-filter.js?v=1" defer></script>
+<script src="assets/js/os-preview.js?v=1" defer></script>
 <script src="assets/js/main.js?v=2026113c" defer></script>
 <script src="assets/js/chat.js?v=20261130a" defer></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
