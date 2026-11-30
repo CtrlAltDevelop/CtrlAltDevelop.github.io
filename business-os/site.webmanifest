@@ -1,0 +1,15 @@
+{
+  "name": "Business OS",
+  "short_name": "Business OS",
+  "description": "سیستم‌عامل هوشمند کسب‌وکار: CRM هوشمند، تحلیل مالی و مشاور AI",
+  "start_url": "/business-os/",
+  "display": "standalone",
+  "background_color": "#06110d",
+  "theme_color": "#06110d",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/business-os/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/business-os/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

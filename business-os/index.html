@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business OS | هوش مصنوعی به اندازه یک تیم کامل</title>
+<meta name="description" content="یک سیستم‌عامل هوشمند برای کسب‌وکار شما: CRM هوشمند، تحلیل مالی و مشاور AI که کسب‌وکارتان را می‌شناسد و برایتان تصمیم می‌گیرد." id="metaDesc">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+<link rel="canonical" href="https://ctrlaltdevelop.github.io/business-os/" id="canonicalLink">
+
+<!-- hreflang: same document, language chosen by the ?lang= parameter -->
+<link rel="alternate" hreflang="fa-IR" href="https://ctrlaltdevelop.github.io/business-os/">
+<link rel="alternate" hreflang="en" href="https://ctrlaltdevelop.github.io/business-os/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ctrlaltdevelop.github.io/business-os/">
+
+<meta name="theme-color" content="#06110d">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:title" content="Business OS — هوش مصنوعی به اندازه یک تیم کامل" id="ogTitle">
+<meta property="og:description" content="CRM هوشمند + تحلیل مالی + مشاور AI برای کسب‌وکار شما، به قیمت یک نفر." id="ogDesc">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ctrlaltdevelop.github.io/business-os/" id="ogUrl">
+<meta property="og:site_name" content="Business OS">
+<meta property="og:locale" content="fa_IR" id="ogLocale">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://ctrlaltdevelop.github.io/business-os/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Business OS">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Business OS — هوش مصنوعی به اندازه یک تیم کامل" id="twTitle">
+<meta name="twitter:description" content="CRM هوشمند + تحلیل مالی + مشاور AI برای کسب‌وکار شما، به قیمت یک نفر." id="twDesc">
+<meta name="twitter:image" content="https://ctrlaltdevelop.github.io/business-os/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/business-os/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/business-os/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/business-os/favicon-16.png">
+<link rel="alternate icon" href="/business-os/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/business-os/apple-touch-icon.png">
+<link rel="manifest" href="/business-os/site.webmanifest">
+
+<!-- Google Search Console: paste the tag from Settings → Ownership
+     verification → HTML tag, then uncomment. (The DNS-record method is
+     preferred — it verifies the whole domain including subdomains.)
+<meta name="google-site-verification" content="REPLACE_WITH_YOUR_TOKEN">
+-->
+
+<!-- Analytics. Deferred from <head> so it runs before app.js, which strips
+     campaign parameters from the URL. No-op until a Measurement ID is set. -->
+<script src="/business-os/analytics.js" defer></script>
+
+<!-- Fonts are self-hosted (see web/fonts/ + @font-face in styles.css). The
+     preloads below are swapped per language by bin/server.dart so a visitor
+     only ever preloads the family their page actually renders in. -->
+<!--font-preload-->
+<link rel="preload" href="/business-os/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/business-os/fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--/font-preload-->
+<link rel="stylesheet" href="/business-os/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://ctrlaltdevelop.github.io/business-os/#organization",
+  "name": "Business OS",
+  "alternateName": "بیزنس او اس",
+  "url": "https://ctrlaltdevelop.github.io/business-os/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://ctrlaltdevelop.github.io/business-os/android-chrome-512x512.png",
+    "width": 512,
+    "height": 512
+  },
+  "image": "https://ctrlaltdevelop.github.io/business-os/og-image.png",
+  "email": "info@businessos.ir",
+  "description": "سیستم‌عامل هوشمند کسب‌وکار: CRM هوشمند، تحلیل مالی و مشاور AI.",
+  "areaServed": "IR",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "تهران",
+    "addressCountry": "IR"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "info@businessos.ir",
+    "availableLanguage": ["fa", "en"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://ctrlaltdevelop.github.io/business-os/#website",
+  "name": "Business OS",
+  "url": "https://ctrlaltdevelop.github.io/business-os/",
+  "publisher": { "@id": "https://ctrlaltdevelop.github.io/business-os/#organization" },
+  "inLanguage": ["fa-IR", "en"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://ctrlaltdevelop.github.io/business-os/#webpage",
+  "url": "https://ctrlaltdevelop.github.io/business-os/",
+  "name": "Business OS | هوش مصنوعی به اندازه یک تیم کامل",
+  "description": "یک سیستم‌عامل هوشمند برای کسب‌وکار شما: CRM هوشمند، تحلیل مالی و مشاور AI که کسب‌وکارتان را می‌شناسد و برایتان تصمیم می‌گیرد.",
+  "isPartOf": { "@id": "https://ctrlaltdevelop.github.io/business-os/#website" },
+  "about": { "@id": "https://ctrlaltdevelop.github.io/business-os/#organization" },
+  "inLanguage": "fa-IR",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://ctrlaltdevelop.github.io/business-os/og-image.png",
+    "width": 1200,
+    "height": 630
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "خانه", "item": "https://ctrlaltdevelop.github.io/business-os/" },
+    { "@type": "ListItem", "position": 2, "name": "قابلیت‌ها", "item": "https://ctrlaltdevelop.github.io/business-os/#features" },
+    { "@type": "ListItem", "position": 3, "name": "پلن‌ها", "item": "https://ctrlaltdevelop.github.io/business-os/#pricing" },
+    { "@type": "ListItem", "position": 4, "name": "سوالات متداول", "item": "https://ctrlaltdevelop.github.io/business-os/#faq" },
+    { "@type": "ListItem", "position": 5, "name": "تماس با ما", "item": "https://ctrlaltdevelop.github.io/business-os/#contact" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://ctrlaltdevelop.github.io/business-os/#software",
+  "name": "Business OS",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "CRM",
+  "operatingSystem": "Web, iOS, Android",
+  "url": "https://ctrlaltdevelop.github.io/business-os/",
+  "publisher": { "@id": "https://ctrlaltdevelop.github.io/business-os/#organization" },
+  "inLanguage": ["fa-IR", "en"],
+  "description": "CRM هوشمند، تحلیل مالی و مشاور AI که کسب‌وکارتان را می‌شناسد و برایتان تصمیم می‌گیرد.",
+  "featureList": [
+    "CRM هوشمند با امتیازدهی مشتری",
+    "تحلیل مالی و نقطه‌ی سر‌به‌سر",
+    "چت هوشمند AI",
+    "اتصال واتساپ و تلگرام",
+    "تولید محتوا با هوش مصنوعی",
+    "تحلیل رقبا"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "رایگان",
+      "price": "0",
+      "priceCurrency": "IRR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://ctrlaltdevelop.github.io/business-os/#pricing",
+      "description": "CRM پایه تا ۵۰ مشتری، ۱ کاربر، گزارش هفتگی"
+    },
+    {
+      "@type": "Offer",
+      "name": "استارتر",
+      "priceCurrency": "IRR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://ctrlaltdevelop.github.io/business-os/#pricing",
+      "description": "CRM کامل و نامحدود، تحلیل مالی، ۱ اتصال، ۳ کاربر"
+    },
+    {
+      "@type": "Offer",
+      "name": "پرو",
+      "priceCurrency": "IRR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://ctrlaltdevelop.github.io/business-os/#pricing",
+      "description": "همه‌چیز به‌علاوه‌ی چت هوشمند AI، ۵ اتصال، ۱۰ کاربر"
+    },
+    {
+      "@type": "Offer",
+      "name": "اینترپرایز",
+      "priceCurrency": "IRR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://ctrlaltdevelop.github.io/business-os/#pricing",
+      "description": "Agentهای تخصصی AI، اجرای خودکار، ۲۰+ کاربر، پشتیبانی اولویت‌دار"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://ctrlaltdevelop.github.io/business-os/#faq-schema",
+  "isPartOf": { "@id": "https://ctrlaltdevelop.github.io/business-os/#webpage" },
+  "inLanguage": "fa-IR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "آیا برای استفاده باید دانش فنی داشته باشم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نه. Business OS برای صاحب کافی‌شاپ و فروشگاه طراحی شده، نه برنامه‌نویس. اگر با موبایل و اینستاگرام کار می‌کنی، می‌توانی از آن استفاده کنی. راه‌اندازی زیر ۱۰ دقیقه است."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "داده‌های من امن است؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بله. داده‌ی هر کسب‌وکار کاملاً از بقیه جدا نگه داشته می‌شود، اطلاعات حساس رمزنگاری می‌شود و هیچ کلیدی به‌صورت متن ساده ذخیره نمی‌شود. داده‌ی تو متعلق به خودت است."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "آیا فارسی و انگلیسی هر دو پشتیبانی می‌شود؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بله. کل پلتفرم به فارسی و انگلیسی در دسترس است؛ شامل اعداد، تاریخ و ارز. همین صفحه را هم می‌توانی با دکمه‌ی بالا بین دو زبان جابه‌جا کنی."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "پرداخت چطور انجام می‌شود؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "با درگاه‌های پرداخت ایرانی و به تومان. پلن رایگان همیشه رایگان می‌ماند و برای پلن‌های پولی هیچ قرارداد اجباری بلندمدتی وجود ندارد — هر ماه می‌توانی لغو کنی."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "اگر به تیم بزرگ‌تر یا نیاز خاص داشته باشم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "پلن اینترپرایز برای زنجیره‌ها و تیم‌های بزرگ طراحی شده؛ با Agentهای تخصصی، اجرای خودکار و پشتیبانی اولویت‌دار. کافی است از طریق فرم تماس بگیری تا برایت شخصی‌سازی کنیم."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="scroll-prog" id="scrollProg"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" rel="bookmark" class="brand"><span class="brand-mark"><span class="ic" data-ic="logo"></span></span><span>Business&nbsp;OS</span></a>
+    <div class="nav-links">
+      <a href="#features" rel="bookmark" data-i18n="nav_features">قابلیت‌ها</a>
+      <a href="#how" rel="bookmark" data-i18n="nav_how">چطور کار می‌کند</a>
+      <a href="#pricing" rel="bookmark" data-i18n="nav_pricing">پلن‌ها</a>
+      <a href="#faq" rel="help" data-i18n="nav_faq">سوالات</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang" id="lang" role="tablist" aria-label="Language">
+        <span class="lang-thumb" id="langThumb"></span>
+        <button class="lang-opt" data-lang="fa" aria-label="فارسی">
+          <span class="flag"><svg viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect width="24" height="5.34" fill="#239f40"/><rect y="10.66" width="24" height="5.34" fill="#da0000"/></svg></span>
+          <span class="lang-code">FA</span>
+        </button>
+        <button class="lang-opt" data-lang="en" aria-label="English">
+          <span class="flag"><svg viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3.2"/><path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.8"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5.4"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3.2"/></svg></span>
+          <span class="lang-code">EN</span>
+        </button>
+      </div>
+      <a href="#contact" rel="bookmark" class="btn btn-primary btn-sm" data-i18n="nav_cta">شروع رایگان</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span class="ic" data-ic="menu"></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" rel="bookmark" data-i18n="nav_features">قابلیت‌ها</a>
+    <a href="#how" rel="bookmark" data-i18n="nav_how">چطور کار می‌کند</a>
+    <a href="#pricing" rel="bookmark" data-i18n="nav_pricing">پلن‌ها</a>
+    <a href="#faq" rel="help" data-i18n="nav_faq">سوالات</a>
+    <a href="#contact" rel="bookmark" class="btn btn-primary" data-i18n="nav_cta">شروع رایگان</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <canvas id="gl"></canvas>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-badge reveal in"><span class="dot"></span><span data-i18n="hero_badge">پلتفرم هوشمند مدیریت کسب‌وکار</span></div>
+      <h1 class="reveal in" data-i18n-html="hero_title">هوش مصنوعی به اندازه<br>یک <em>تیم کامل</em></h1>
+      <p class="hero-sub reveal in d1" data-i18n="hero_sub">CRM هوشمند، تحلیل مالی و مشاور AI که کسب‌وکارت را می‌شناسد، به خاطر می‌سپارد و برایت تصمیم می‌گیرد — همه‌ی کاری که یک تیم ۱۰ تا ۲۰ نفره انجام می‌دهد، به قیمت یک نفر.</p>
+      <div class="hero-actions reveal in d2">
+        <a href="#contact" rel="bookmark" class="btn btn-primary"><span data-i18n="hero_cta1">رایگان شروع کن</span><span class="ic arrow" data-ic="arrow"></span></a>
+        <a href="#how" rel="bookmark" class="btn btn-glass"><span class="ic" data-ic="play"></span><span data-i18n="hero_cta2">ببین چطور کار می‌کند</span></a>
+      </div>
+      <div class="hero-trust reveal in d3">
+        <span><span class="ic" data-ic="check"></span><span data-i18n="hero_trust1">بدون کارت بانکی</span></span>
+        <span><span class="ic" data-ic="check"></span><span data-i18n="hero_trust2">راه‌اندازی زیر ۱۰ دقیقه</span></span>
+        <span><span class="ic" data-ic="check"></span><span data-i18n="hero_trust3">فارسی و انگلیسی</span></span>
+      </div>
+      <div class="hero-stats reveal in d3">
+        <div class="hero-stat"><div class="hero-stat-num" data-i18n="hero_stat1_n">۳۰,۰۰۰+</div><div class="hero-stat-label" data-i18n="hero_stat1_l">کافی‌شاپ در ایران</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" data-i18n="hero_stat2_n">۲۰۰,۰۰۰+</div><div class="hero-stat-label" data-i18n="hero_stat2_l">فروشگاه خوراکی</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" data-i18n="hero_stat3_n">۹۰٪</div><div class="hero-stat-label" data-i18n="hero_stat3_l">بدون نرم‌افزار مدیریت</div></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal in d2">
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">app.businessos.ir</span></div>
+        <div class="mock-body">
+          <div class="mock-row">
+            <div class="mstat"><div class="lbl" data-i18n="mock_s1">سود خالص ماه</div><div class="val" data-i18n="mock_s1v">۱۸.۴ م</div><div class="up"><span class="ic" data-ic="trendingup"></span><span data-i18n="mock_s1u">۱۲٪</span></div></div>
+            <div class="mstat"><div class="lbl" data-i18n="mock_s2">مشتری فعال</div><div class="val" data-i18n="mock_s2v">۳۴۲</div><div class="up"><span class="ic" data-ic="trendingup"></span><span data-i18n="mock_s2u">۸٪</span></div></div>
+            <div class="mstat"><div class="lbl" data-i18n="mock_s3">سفارش امروز</div><div class="val" data-i18n="mock_s3v">۲۷</div><div class="up"><span class="ic" data-ic="trendingup"></span><span data-i18n="mock_s3u">۵٪</span></div></div>
+          </div>
+          <div class="mchart">
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea472" stop-opacity=".3"/><stop offset="1" stop-color="#0ea472" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,52 C40,48 60,30 90,34 C120,38 140,18 180,22 C220,26 240,10 300,8 L300,70 L0,70 Z" fill="url(#g1)"/>
+              <path d="M0,52 C40,48 60,30 90,34 C120,38 140,18 180,22 C220,26 240,10 300,8" fill="none" stroke="#0ea472" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="300" cy="8" r="3.5" fill="#22d3ee"/>
+            </svg>
+          </div>
+          <div class="ap" id="autopilot">
+            <div class="ap-head">
+              <span class="ap-live"></span>
+              <span class="ap-name" data-i18n="ap_name">اتوپایلوت Business OS</span>
+              <span class="ap-status" data-i18n="ap_status">فعال</span>
+            </div>
+            <div class="ap-feed" id="apFeed">
+              <div class="ap-row" data-final="ok"><span class="ap-ic ok"><span class="ic" data-ic="check"></span></span><span class="ap-txt" data-i18n="ap_1">گزارش فروش هفتگی آماده شد</span></div>
+              <div class="ap-row" data-final="ok"><span class="ap-ic ok"><span class="ic" data-ic="check"></span></span><span class="ap-txt" data-i18n="ap_2">۳ فاکتور معوق شناسایی؛ یادآوری ارسال شد</span></div>
+              <div class="ap-row" data-final="ok"><span class="ap-ic ok"><span class="ic" data-ic="check"></span></span><span class="ap-txt" data-i18n="ap_3">کمپین اینستاگرام این هفته پیشنهاد شد</span></div>
+              <div class="ap-row running" data-final="run"><span class="ap-ic run"><span class="ic" data-ic="loader"></span></span><span class="ap-txt"><span data-i18n="ap_run">در حال بررسی قیمت رقبا</span><span class="ap-cursor"></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section" id="problem">
+  <div class="container center">
+    <span class="eyebrow reveal"><span class="ic" data-ic="alert"></span><span data-i18n="prob_eyebrow">مشکل</span></span>
+    <h2 class="section-title reveal d1" data-i18n-html="prob_title">صاحب یک کسب‌وکار کوچک بودن،<br>یعنی همه‌کاره بودنِ یک‌نفره</h2>
+    <p class="section-sub reveal d2" data-i18n="prob_sub">مدیریت یک کافی‌شاپ یا فروشگاه بدون تیم و ابزار، تقریباً غیرممکن شده. این‌ها روزمرّه‌ی هر صاحب‌کاری است:</p>
+    <div class="grid-3">
+      <div class="card reveal d1"><div class="i-badge"><span class="ic" data-ic="clock"></span></div><h3 data-i18n="prob1_t">وقت کم است</h3><p data-i18n="prob1_d">از ۸ صبح تا نیمه‌شب درگیر کاری. فرصت تحلیل و برنامه‌ریزی نداری.</p></div>
+      <div class="card reveal d2"><div class="i-badge"><span class="ic" data-ic="database"></span></div><h3 data-i18n="prob2_t">داده‌ای نیست</h3><p data-i18n="prob2_d">دقیق نمی‌دانی سودت چقدر است. حساب‌ها با نوک‌انگشت و حافظه.</p></div>
+      <div class="card reveal d3"><div class="i-badge"><span class="ic" data-ic="userx"></span></div><h3 data-i18n="prob3_t">مشتری گم می‌شود</h3><p data-i18n="prob3_d">مشتری می‌آید و می‌رود. کسی ثبت نمی‌کند چه کسی چه خریده.</p></div>
+      <div class="card reveal d1"><div class="i-badge"><span class="ic" data-ic="target"></span></div><h3 data-i18n="prob4_t">بازاریابی کورکورانه</h3><p data-i18n="prob4_d">محتوا بدون استراتژی منتشر می‌شود. نمی‌دانی کدام تبلیغ جواب داده.</p></div>
+      <div class="card reveal d2"><div class="i-badge"><span class="ic" data-ic="compass"></span></div><h3 data-i18n="prob5_t">تنهایی تصمیم‌گیری</h3><p data-i18n="prob5_d">کسی نیست بگوید «این کار را نکن» یا «الان وقتش است».</p></div>
+      <div class="card reveal d3"><div class="i-badge"><span class="ic" data-ic="users"></span></div><h3 data-i18n="prob6_t">وابستگی به افراد</h3><p data-i18n="prob6_d">اگر باریستا برود، فروش می‌افتد. سیستمی نداری که بماند.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section section-alt" id="features">
+  <div class="container center">
+    <span class="eyebrow reveal"><span class="ic" data-ic="sparkles"></span><span data-i18n="feat_eyebrow">راه‌حل</span></span>
+    <h2 class="section-title reveal d1" data-i18n-html="feat_title">همه‌ی ابزارهای یک تیم حرفه‌ای،<br>در یک پلتفرم هوشمند</h2>
+    <p class="section-sub reveal d2" data-i18n="feat_sub">Business OS جای یک تیم ۱۰ تا ۲۰ نفره را می‌گیرد: مشاور، مدیر فروش، بازاریاب، تحلیلگر مالی و دستیار اجرایی — همه در یک‌جا.</p>
+    <div class="grid-3">
+      <div class="card feat reveal d1"><div class="i-badge"><span class="ic" data-ic="users"></span></div><h3 data-i18n="f1_t">CRM هوشمند</h3><p data-i18n="f1_d">مدیریت مشتریان با پیگیری خودکار تعاملات، تاریخچه‌ی خرید و تشخیص هوشمند مشتری VIP و در معرض ریزش.</p></div>
+      <div class="card feat reveal d2"><div class="i-badge"><span class="ic" data-ic="trendingup"></span></div><h3 data-i18n="f2_t">تحلیل مالی</h3><p data-i18n="f2_d">سود و زیان، نقطه‌ی سر‌به‌سر، جریان نقدی و پیش‌بینی فروش — بدون نیاز به حسابدار.</p></div>
+      <div class="card feat reveal d3"><div class="i-badge"><span class="ic" data-ic="sparkles"></span></div><h3 data-i18n="f3_t">چت هوشمند AI</h3><p data-i18n="f3_d">دستیاری که کسب‌وکارت را می‌شناسد، همه‌چیز را به خاطر می‌سپارد و جای مشاور و تحلیلگر را می‌گیرد.</p></div>
+      <div class="card feat reveal d1"><div class="i-badge"><span class="ic" data-ic="message"></span></div><h3 data-i18n="f4_t">اتصال واتساپ و تلگرام</h3><p data-i18n="f4_d">مدیریت مشتری از دل پیام‌رسان‌ها، ارسال خودکار پیام، پیگیری و نوتیفیکیشن دوطرفه.</p></div>
+      <div class="card feat reveal d2"><div class="i-badge"><span class="ic" data-ic="pen"></span></div><h3 data-i18n="f5_t">تولید محتوا</h3><p data-i18n="f5_d">تولید خودکار پست، ریلز، استوری و پیامک اینستاگرام با هوش مصنوعی و لحن برند خودت.</p></div>
+      <div class="card feat reveal d3"><div class="i-badge"><span class="ic" data-ic="radar"></span></div><h3 data-i18n="f6_t">تحلیل رقبا</h3><p data-i18n="f6_d">اسکن خودکار سایت و شبکه‌های اجتماعی رقبا و هشدار وقتی حرکتی می‌زنند که روی تو اثر می‌گذارد.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPABILITY CHAPTERS (cinematic) ============ -->
+<div class="chapters">
+
+  <!-- Chapter 01 — Finance (light) -->
+  <section class="chapter flip">
+    <div class="container chapter-in">
+      <div class="chapter-copy reveal">
+        <span class="eyebrow"><span class="ic" data-ic="wallet"></span><span data-i18n="cap_fin_eyebrow">۰۱ — مالی</span></span>
+        <h2 data-i18n-html="cap_fin_title">پول‌ت را <span class="g">خودش</span><br>می‌بیند.</h2>
+        <p class="chapter-lead" data-i18n="cap_fin_lead">جریان نقدی، سود و فاکتورها را لحظه‌ای رصد می‌کند، الگوها را می‌فهمد و قبل از این‌که مشکلی پیش بیاید هشدار می‌دهد — بدون نیاز به حسابدار.</p>
+      </div>
+      <div class="chapter-visual reveal d2">
+        <div class="cv">
+          <div class="cv-head"><span data-i18n="cap_fin_cv_h">وضعیت مالی — این ماه</span><span class="up"><span class="ic" data-ic="trendingup"></span><span data-i18n="cap_fin_cv_up">۲۴٪</span></span></div>
+          <div class="mock-row">
+            <div class="mstat"><div class="lbl" data-i18n="cap_fin_s1">درآمد ماه</div><div class="val" data-i18n="cap_fin_s1v">۱۲۴.۸ م</div></div>
+            <div class="mstat"><div class="lbl" data-i18n="cap_fin_s2">سود خالص</div><div class="val" data-i18n="cap_fin_s2v">۳۸.۲ م</div></div>
+            <div class="mstat"><div class="lbl" data-i18n="cap_fin_s3">فاکتور باز</div><div class="val" data-i18n="cap_fin_s3v">۹</div></div>
+          </div>
+          <div class="mchart mt-12">
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea472" stop-opacity=".3"/><stop offset="1" stop-color="#0ea472" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0,56 C40,50 60,44 90,40 C120,36 140,28 180,24 C220,20 250,14 300,6 L300,70 L0,70 Z" fill="url(#g2)"/>
+              <path d="M0,56 C40,50 60,44 90,40 C120,36 140,28 180,24 C220,20 250,14 300,6" fill="none" stroke="#0ea472" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="300" cy="6" r="3.5" fill="#22d3ee"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 02 — CRM (dark) -->
+  <section class="chapter dark">
+    <div class="container chapter-in">
+      <div class="chapter-copy reveal">
+        <span class="eyebrow"><span class="ic" data-ic="users"></span><span data-i18n="cap_crm_eyebrow">۰۲ — CRM</span></span>
+        <h2 data-i18n-html="cap_crm_title">مشتری‌ها را <span class="g">دسته‌بندی</span><br>می‌کند.</h2>
+        <p class="chapter-lead" data-i18n="cap_crm_lead">هر مشتری را بر اساس رفتار خریدش امتیاز می‌دهد، VIP و در معرض ریزش را جدا می‌کند و می‌گوید نفر بعدی که باید با او تماس بگیری کیست.</p>
+      </div>
+      <div class="chapter-visual reveal d2">
+        <div class="cv">
+          <div class="cv-head"><span data-i18n="cap_crm_cv_h">اولویت تماس امروز</span><span class="up"><span class="ic" data-ic="bell"></span><span data-i18n="cap_crm_cv_c">۲ مورد</span></span></div>
+          <div class="lead-row">
+            <span class="lead-av hot"><span class="ic" data-ic="user"></span></span>
+            <div class="lead-info"><div class="lead-name" data-i18n="cap_crm_l1n">سارا محمدی</div><div class="lead-sub" data-i18n="cap_crm_l1s">آماده‌ی خرید · ۳ بازدید این هفته</div></div>
+            <span class="lead-tag hot" data-i18n="cap_crm_l1t">داغ</span>
+          </div>
+          <div class="lead-row">
+            <span class="lead-av warm"><span class="ic" data-ic="user"></span></span>
+            <div class="lead-info"><div class="lead-name" data-i18n="cap_crm_l2n">رضا کریمی</div><div class="lead-sub" data-i18n="cap_crm_l2s">۱۸ روز بی‌خرید · نیاز به پیگیری</div></div>
+            <span class="lead-tag warm" data-i18n="cap_crm_l2t">ولرم</span>
+          </div>
+          <div class="cv-score"><span data-i18n="cap_crm_score">امتیاز خرید سارا</span><span><b data-i18n="cap_crm_score_v">۹۲</b><span data-i18n="cap_crm_score_max"> / ۱۰۰</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 03 — AI advisor (light) -->
+  <section class="chapter flip">
+    <div class="container chapter-in">
+      <div class="chapter-copy reveal">
+        <span class="eyebrow"><span class="ic" data-ic="cpu"></span><span data-i18n="show_eyebrow">هوش مصنوعی واقعی</span></span>
+        <h2 data-i18n="show_title">یک مشاور که هیچ‌وقت خسته نمی‌شود</h2>
+        <p class="chapter-lead" data-i18n="show_sub">فقط یک چت‌بات نیست. Business OS داده‌های واقعی کسب‌وکارت را می‌بیند، تحلیل می‌کند و اقدام پیشنهاد می‌دهد — درست مثل یک شریک باتجربه.</p>
+        <ul class="check-list">
+          <li><span class="ci"><span class="ic" data-ic="check"></span></span><span data-i18n="show_c1">به سوال‌هایت با تکیه بر داده‌های خودت پاسخ می‌دهد، نه حرف کلی.</span></li>
+          <li><span class="ci"><span class="ic" data-ic="check"></span></span><span data-i18n="show_c2">هر رویداد کسب‌وکار را برای همیشه به خاطر می‌سپارد.</span></li>
+          <li><span class="ci"><span class="ic" data-ic="check"></span></span><span data-i18n="show_c3">قبل از افت فروش یا ریزش مشتری، هشدار می‌دهد.</span></li>
+          <li><span class="ci"><span class="ic" data-ic="check"></span></span><span data-i18n="show_c4">کارها را برایت انجام می‌دهد: پیام، پست، فاکتور و پیگیری.</span></li>
+        </ul>
+      </div>
+      <div class="chapter-visual reveal d2">
+        <div class="panel">
+          <div class="panel-title"><span class="ic" data-ic="sparkles"></span><span data-i18n="chat_title">گفتگوی امروز</span></div>
+          <div class="bubble me" data-i18n="chat_q">چرا فروش این هفته افتاده؟</div>
+          <div class="bubble ai">
+            <div class="tag"><span class="ic" data-ic="sparkles"></span><span data-i18n="chat_a_tag">تحلیل Business OS</span></div>
+            <span data-i18n="chat_a">فروش نسبت به هفته‌ی قبل ۱۵٪ کم شده. رقیب تازه در همسایگی‌ات ۳۰٪ تخفیف گذاشته. دو پیشنهاد دارم: ۱) کمپین «یک قهوه بخر، یکی هدیه بگیر» روی اسپرسو که حاشیه‌ی سود بالایی دارد. ۲) ریلز از پشت‌صحنه‌ی تهیه‌ی قهوه. پیش‌بینی بازگشت فروش: ۲ هفته.</span>
+          </div>
+          <div class="bubble me" data-i18n="chat_q2">کمپین اول را اجرا کن.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ HOW ============ -->
+<section class="section section-alt" id="how">
+  <div class="container center">
+    <span class="eyebrow reveal"><span class="ic" data-ic="rocket"></span><span data-i18n="how_eyebrow">چطور کار می‌کند</span></span>
+    <h2 class="section-title reveal d1" data-i18n="how_title">تنها ۳ قدم تا مدیریت هوشمند</h2>
+    <p class="section-sub reveal d2" data-i18n="how_sub">بدون نیاز به تیم فنی، بدون سرمایه‌ی کلان و بدون آموزش پیچیده.</p>
+    <div class="steps">
+      <div class="step reveal d1"><div class="step-n" data-i18n="how1_n">۱</div><h3 data-i18n="how1_t">ثبت‌نام رایگان</h3><p data-i18n="how1_d">با ایمیل ثبت‌نام کن، بدون نیاز به کارت بانکی. فقط ۳۰ ثانیه وقت می‌برد.</p></div>
+      <div class="step reveal d2"><div class="step-n" data-i18n="how2_n">۲</div><h3 data-i18n="how2_t">کسب‌وکارت را معرفی کن</h3><p data-i18n="how2_d">محصولات و مشتریان را وارد کن. هوش مصنوعی همه‌چیز را خودکار مرتب می‌کند.</p></div>
+      <div class="step reveal d3"><div class="step-n" data-i18n="how3_n">۳</div><h3 data-i18n="how3_t">مدیریت هوشمند</h3><p data-i18n="how3_d">از گزارش‌های لحظه‌ای، تحلیل AI و پیشنهادهای هوشمند لذت ببر — انگار یک تیم داری.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="container center">
+    <span class="eyebrow reveal"><span class="ic" data-ic="layers"></span><span data-i18n="price_eyebrow">پلن‌ها</span></span>
+    <h2 class="section-title reveal d1" data-i18n="price_title">پلنی برای هر اندازه کسب‌وکار</h2>
+    <p class="section-sub reveal d2" data-i18n="price_sub">رایگان شروع کن، هر وقت رشد کردی ارتقا بده. بدون قرارداد اجباری.</p>
+    <div class="price-grid">
+      <div class="plan reveal d1">
+        <div class="plan-name" data-i18n="pl1_n">رایگان</div>
+        <div class="plan-desc" data-i18n="pl1_d">برای شروع و آشنایی</div>
+        <div class="plan-line"></div>
+        <ul>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl1_f1">CRM پایه تا ۵۰ مشتری</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl1_f2">۱ کاربر</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl1_f3">گزارش هفتگی</span></li>
+        </ul>
+        <a href="#contact" rel="bookmark" class="btn btn-outline" data-i18n="pl_start">شروع کن</a>
+      </div>
+      <div class="plan reveal d2">
+        <div class="plan-name" data-i18n="pl2_n">استارتر</div>
+        <div class="plan-desc" data-i18n="pl2_d">برای کسب‌وکار در حال رشد</div>
+        <div class="plan-line"></div>
+        <ul>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl2_f1">CRM کامل و نامحدود</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl2_f2">تحلیل مالی</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl2_f3">۱ اتصال (واتساپ/تلگرام)</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl2_f4">۳ کاربر</span></li>
+        </ul>
+        <a href="#contact" rel="bookmark" class="btn btn-outline" data-i18n="pl_start">شروع کن</a>
+      </div>
+      <div class="plan pop reveal d3" data-badge="پرطرفدار">
+        <div class="plan-name" data-i18n="pl3_n">پرو</div>
+        <div class="plan-desc" data-i18n="pl3_d">همه‌چیز به‌علاوه‌ی مشاور AI</div>
+        <div class="plan-line"></div>
+        <ul>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl3_f1">هر آنچه در استارتر هست</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl3_f2">چت هوشمند AI</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl3_f3">۵ اتصال</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl3_f4">۱۰ کاربر</span></li>
+        </ul>
+        <a href="#contact" rel="bookmark" class="btn btn-primary" data-i18n="pl_choose">انتخاب پرو</a>
+      </div>
+      <div class="plan reveal d4">
+        <div class="plan-name" data-i18n="pl4_n">اینترپرایز</div>
+        <div class="plan-desc" data-i18n="pl4_d">برای زنجیره‌ها و تیم‌های بزرگ</div>
+        <div class="plan-line"></div>
+        <ul>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl4_f1">Agentهای تخصصی AI</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl4_f2">اجرای خودکار و Auto-Pilot</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl4_f3">۲۰+ کاربر</span></li>
+          <li><span class="ic" data-ic="check"></span><span data-i18n="pl4_f4">پشتیبانی اولویت‌دار</span></li>
+        </ul>
+        <a href="#contact" rel="bookmark" class="btn btn-outline" data-i18n="pl_contact">تماس با ما</a>
+      </div>
+    </div>
+    <p class="price-note reveal" data-i18n="price_note">برای دریافت قیمت دقیق و مشاوره‌ی رایگان، از بخش «ارتباط با ما» به ما پیام بده.</p>
+  </div>
+</section>
+
+<!-- ============ FOUNDING ============ -->
+<section class="section section-alt section-flush-top">
+  <div class="container">
+    <div class="band reveal">
+      <div class="band-main">
+        <span class="eyebrow"><span class="ic" data-ic="sparkles"></span><span data-i18n="found_eyebrow">دعوت ویژه</span></span>
+        <h2 data-i18n="found_title">یکی از ۱۰۰ کسب‌وکار بنیان‌گذار باش</h2>
+        <p data-i18n="found_sub">ما تازه شروع کرده‌ایم و دنبال اولین کسب‌وکارهایی هستیم که با ما رشد کنند. به‌عنوان عضو بنیان‌گذار، از مزایای همیشگی بهره‌مند می‌شوی و مستقیم روی ساخت محصول اثر می‌گذاری.</p>
+      </div>
+      <div class="band-side">
+        <div class="band-perk"><span class="ic" data-ic="gift"></span><span data-i18n="found_p1">۳ ماه پلن پرو رایگان</span></div>
+        <div class="band-perk"><span class="ic" data-ic="lock"></span><span data-i18n="found_p2">مزایای بنیان‌گذاری، برای همیشه ثابت</span></div>
+        <div class="band-perk"><span class="ic" data-ic="headset"></span><span data-i18n="found_p3">راه‌اندازی اختصاصی و پشتیبانی مستقیم</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container center">
+    <span class="eyebrow reveal"><span class="ic" data-ic="help"></span><span data-i18n="faq_eyebrow">سوالات متداول</span></span>
+    <h2 class="section-title reveal d1" data-i18n="faq_title">هر چه باید بدانی</h2>
+    <div class="faq">
+      <details class="qa reveal"><summary><span data-i18n="faq1_q">آیا برای استفاده باید دانش فنی داشته باشم؟</span><span class="ic" data-ic="plus"></span></summary><div class="ans" data-i18n="faq1_a">نه. Business OS برای صاحب کافی‌شاپ و فروشگاه طراحی شده، نه برنامه‌نویس. اگر با موبایل و اینستاگرام کار می‌کنی، می‌توانی از آن استفاده کنی. راه‌اندازی زیر ۱۰ دقیقه است.</div></details>
+      <details class="qa reveal"><summary><span data-i18n="faq2_q">داده‌های من امن است؟</span><span class="ic" data-ic="plus"></span></summary><div class="ans" data-i18n="faq2_a">بله. داده‌ی هر کسب‌وکار کاملاً از بقیه جدا نگه داشته می‌شود، اطلاعات حساس رمزنگاری می‌شود و هیچ کلیدی به‌صورت متن ساده ذخیره نمی‌شود. داده‌ی تو متعلق به خودت است.</div></details>
+      <details class="qa reveal"><summary><span data-i18n="faq3_q">آیا فارسی و انگلیسی هر دو پشتیبانی می‌شود؟</span><span class="ic" data-ic="plus"></span></summary><div class="ans" data-i18n="faq3_a">بله. کل پلتفرم به فارسی و انگلیسی در دسترس است؛ شامل اعداد، تاریخ و ارز. همین صفحه را هم می‌توانی با دکمه‌ی بالا بین دو زبان جابه‌جا کنی.</div></details>
+      <details class="qa reveal"><summary><span data-i18n="faq4_q">پرداخت چطور انجام می‌شود؟</span><span class="ic" data-ic="plus"></span></summary><div class="ans" data-i18n="faq4_a">با درگاه‌های پرداخت ایرانی و به تومان. پلن رایگان همیشه رایگان می‌ماند و برای پلن‌های پولی هیچ قرارداد اجباری بلندمدتی وجود ندارد — هر ماه می‌توانی لغو کنی.</div></details>
+      <details class="qa reveal"><summary><span data-i18n="faq5_q">اگر به تیم بزرگ‌تر یا نیاز خاص داشته باشم؟</span><span class="ic" data-ic="plus"></span></summary><div class="ans" data-i18n="faq5_a">پلن اینترپرایز برای زنجیره‌ها و تیم‌های بزرگ طراحی شده؛ با Agentهای تخصصی، اجرای خودکار و پشتیبانی اولویت‌دار. کافی است از طریق فرم تماس بگیری تا برایت شخصی‌سازی کنیم.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="container center">
+    <span class="eyebrow reveal"><span class="ic" data-ic="rocket"></span><span data-i18n="contact_eyebrow">شروع کن</span></span>
+    <h2 class="section-title reveal d1" data-i18n="contact_title">همین امروز اولین قدم را بردار</h2>
+    <p class="section-sub reveal d2" data-i18n="contact_sub">فرم را پر کن تا تیم ما برای راه‌اندازی رایگان با تو تماس بگیرد. سوالی هم داری، همین‌جا بپرس.</p>
+    <div class="contact-grid ta-start">
+      <form class="form reveal d2" id="contactForm" novalidate>
+        <div aria-hidden="true" class="hp-field">
+          <label>Company<input type="text" id="cf_company" name="company" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="two">
+          <div class="field"><input type="text" id="cf_name" data-i18n-ph="ph_name" placeholder="نام و نام خانوادگی" required><span class="ic" data-ic="user"></span></div>
+          <div class="field"><input type="text" id="cf_shop" data-i18n-ph="ph_shop" placeholder="نام فروشگاه" required><span class="ic" data-ic="store"></span></div>
+        </div>
+        <div class="two">
+          <div class="field"><input type="email" id="cf_email" data-i18n-ph="ph_email" placeholder="ایمیل" required><span class="ic" data-ic="mail"></span></div>
+          <div class="field"><input type="tel" id="cf_phone" data-i18n-ph="ph_phone" placeholder="شماره تماس" required><span class="ic" data-ic="phone"></span></div>
+        </div>
+        <textarea id="cf_msg" data-i18n-ph="ph_msg" placeholder="پیام شما (اختیاری)" rows="3"></textarea>
+        <div id="cf_result" class="form-msg"></div>
+        <button type="submit" class="btn btn-primary" id="cf_submit"><span data-i18n="contact_btn">ارسال درخواست</span><span class="ic arrow" data-ic="arrow"></span></button>
+      </form>
+      <div class="info-card reveal d3">
+        <h3 data-i18n="contact_info_t">راه‌های ارتباط</h3>
+        <div class="info-row"><span class="ii"><span class="ic" data-ic="mail"></span></span><a href="mailto:info@businessos.ir" rel="author">info@businessos.ir</a></div>
+        <div class="info-row"><span class="ii"><span class="ic" data-ic="phone"></span></span><a href="tel:+982112345678" rel="author"><span data-i18n="contact_phone">۰۲۱-۱۲۳۴۵۶۷۸</span></a></div>
+        <div class="info-row"><span class="ii"><span class="ic" data-ic="pin"></span></span><span data-i18n="contact_addr">تهران، ایران</span></div>
+        <div class="info-vals">
+          <div class="info-val"><div class="iv"><span class="ic" data-ic="zap"></span></div><h4 data-i18n="val1_t">سادگی</h4><p data-i18n="val1_d">رابط ساده و روان</p></div>
+          <div class="info-val"><div class="iv"><span class="ic" data-ic="cpu"></span></div><h4 data-i18n="val2_t">هوشمندی</h4><p data-i18n="val2_d">AI در خدمت تو</p></div>
+          <div class="info-val"><div class="iv"><span class="ic" data-ic="shield"></span></div><h4 data-i18n="val3_t">اعتماد</h4><p data-i18n="val3_d">امنیت داده‌ها</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#home" rel="bookmark" class="brand"><span class="brand-mark"><span class="ic" data-ic="logo"></span></span><span>Business&nbsp;OS</span></a>
+        <p class="footer-about" data-i18n="footer_about">سیستم‌عامل هوشمند کسب‌وکار برای خرده‌فروشی‌های ایران و خاورمیانه. هوش مصنوعی به اندازه یک تیم کامل، به قیمت یک نفر.</p>
+      </div>
+      <div>
+        <h5 data-i18n="footer_product">محصول</h5>
+        <ul>
+          <li><a href="#features" rel="bookmark" data-i18n="nav_features">قابلیت‌ها</a></li>
+          <li><a href="#pricing" rel="bookmark" data-i18n="nav_pricing">پلن‌ها</a></li>
+          <li><a href="#how" rel="bookmark" data-i18n="nav_how">چطور کار می‌کند</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="footer_company">شرکت</h5>
+        <ul>
+          <li><a href="#problem" rel="bookmark" data-i18n="footer_about_l">درباره ما</a></li>
+          <li><a href="#faq" rel="help" data-i18n="nav_faq">سوالات</a></li>
+          <li><a href="#contact" rel="bookmark" data-i18n="footer_contact">تماس</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="footer_start">شروع</h5>
+        <ul>
+          <li><a href="#contact" rel="bookmark" data-i18n="nav_cta">شروع رایگان</a></li>
+          <li><a href="#contact" rel="bookmark" data-i18n="footer_demo">درخواست دمو</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer_copy">© ۲۰۲۶ Business OS — تمامی حقوق محفوظ است.</p>
+      <p data-i18n="footer_made">ساخته‌شده برای کسب‌وکارهای ایران ♥</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/business-os/app.js" defer></script>
+</body>
+</html>
+
+
