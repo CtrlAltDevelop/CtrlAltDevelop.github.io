@@ -147,3 +147,34 @@
   .road__item.is-active .road__btn::before { transform: scaleX(1); }
   .pkgs--flagship, .pkgs--mini, .collab { grid-template-columns: 1fr; }
 }
+
+/* ---------- professional polish ---------- */
+/* the 3D code backdrop belongs to the hero; content sections sit on a calm, solid ground */
+.section, .story { background: rgba(var(--bg-rgb), .94); position: relative; }
+.footer { background: rgba(var(--bg-rgb), .96); }
+
+/* tags and chips: plain mono text, spacing only (a slash separator orphans when a row wraps) */
+.tags, .chips { gap: .35rem 1.15rem; }
+.tags li + li::before, .chips li + li::before { content: none; }
+
+/* stack: every group is visible, so the tab strip is redundant */
+.story--bento .road { display: none; }
+.story--bento .story__grid { grid-template-columns: 1fr; }
+.story--bento .story__stage > .card.is-active { border-top-color: var(--line); }
+
+/* live stats: flat figures on rules instead of glass tiles */
+.pkg-facts { background: none; border: 0; border-top: var(--ed-hair); border-radius: 0; box-shadow: none; gap: 0 1.5rem; padding: 0; }
+.pkg-facts li { background: none; background-image: none; border: 0; border-radius: 0; box-shadow: none; padding: 1rem 0; }
+.pkgstat { background: none; border: 0; border-top: var(--ed-hair); border-radius: 0; box-shadow: none; padding: 1.4rem 0 0; margin-top: 1.4rem; }
+.pkgstat__totals div { background: none; border: 0; border-radius: 0; padding: 0; }
+.pkgstat__bar, .pkgstat__bar i { border-radius: 2px; }
+.pkgstat__bar { height: 4px; }
+
+/* stack groups: readable gaps between items */
+.story--bento .chips { gap: .45rem 1.3rem; }
+.story--bento .chips li { font-family: var(--font-mono); font-size: .86rem; }
+.card, .pkg, .tl, .panel, .paper, .ap, .about__card { background-image: none; }
+
+/* release badge: quiet mono text; the loading skeleton stays out of sight until data arrives */
+.pkg__ver { background: none; border: 0; border-radius: 0; padding: 0; font-family: var(--font-mono); font-size: .76rem; color: var(--txt-faint); }
+.pkg__ver--loading { display: none; }
