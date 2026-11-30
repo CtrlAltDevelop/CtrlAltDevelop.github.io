@@ -74,7 +74,7 @@ parsers and link previews never see a zero.
 
 ## Open source
 
-The `#open-source` section lists twenty packages — sixteen Dart/Flutter packages on
+The `#open-source` section lists twenty-one packages — seventeen Dart/Flutter packages on
 pub.dev and four Python packages on PyPI (`django-ninja-starter`, `matching-engine`,
 `mdp-outbox`, `django-reliable-outbox`) — plus the projects, each mirrored at
 `github.com/CtrlAltDevelop/<name>`. The flagship entries (`django-ninja-starter`,
@@ -82,7 +82,7 @@ pub.dev and four Python packages on PyPI (`django-ninja-starter`, `matching-engi
 **Projects** group (`taskforge`, `summa`, `secure-letter-signing`, `uptime-monitor`,
 `oauth2-identity-platform`) is always visible as `.pkg--mini` cards. Two backend services
 (`oauth-dpop-server`, `ledger-service`) and the Python packages sit in a closed
-`<details class="more">`, and the remaining fifteen Dart packages in another, so they stay
+`<details class="more">`, and the remaining sixteen Dart packages in another, so they stay
 in the HTML for search engines without lengthening the page. The package tallies are
 counted from registry links, so a card with only a GitHub link is not counted as a package.
 
@@ -93,7 +93,7 @@ Each repository publishes its own GitHub Pages site under this domain, so the ro
 `/secure-letter-signing/`, `/uptime-monitor/`, plus `/uptime-monitor/demo/`). The nine
 widget packages with an example app (`ohlcv_chart`, `capsule_nav_bar`, `toast_overlay`,
 `queued_toast`, `sliding_segmented_control`, `ruler_scrubber`, `indicator_tab_bar`,
-`diamond_percent_slider`, `anchored_popover`) link it as **Live demo** at `/<package>/`. The
+`diamond_percent_slider`, `anchored_popover`) and `offline_mutations` (a Flutter demo app) link it as **Live demo** at `/<package>/`. The
 seven other Dart packages (`verdict`, `verdict_bloc`, `dpop_client`, `socket_hub`,
 `safe_json_cast`, `openapi_enum_patch`, `figma_tokens_gen`) link a **Landing page** at the
 same route, so every Dart and Flutter package has one or the other.
@@ -107,7 +107,8 @@ no edit here. `oauth2-identity-platform` is public and its landing page is live.
 An "Ask AI" button answers visitors' questions about experience, projects and packages using
 Gemini, from the text in `assets/knowledge.txt`. The API key lives in a free Cloudflare Worker
 (`worker/`), never in the page. Setup and costs are in [`worker/README.md`](worker/README.md);
-rebuild the knowledge after editing the page with `python3 scripts/build-knowledge.py`. The
+rebuild the knowledge after editing the page, a note or a product landing page (`btcb`, `business-os`,
+`cheshmak`) with `python3 scripts/build-knowledge.py`. The
 button stays hidden until `<meta name="chat-endpoint">` in `index.html` is filled in.
 
 ## License

@@ -202,10 +202,10 @@ Landing page (https://ctrlaltdevelop.github.io/btcb/)
 04
 Open source
 Libraries, reference services and full projects. The packages are MIT licensed with their source on GitHub; each project states its licence in its repository. Flagships come first, then projects with a landing page, then the smaller packages. Every Dart and Flutter package links to a live demo or a landing page.
-20packages published
-16Dart & Flutter on pub.dev
+21packages published
+17Dart & Flutter on pub.dev
 4Python on PyPI
-32public repositories
+33public repositories
 oauth-dpop-server
 An OAuth 2.1 authorization server where every access token is sender-constrained with DPoP (RFC 9449): a token lifted from a log or a proxy is inert…
 Python
@@ -416,6 +416,14 @@ RTL
 pub.dev (https://pub.dev/packages/diamond_percent_slider)
 Live demo (https://ctrlaltdevelop.github.io/diamond_percent_slider/)
 GitHub (https://github.com/CtrlAltDevelop/diamond_percent_slider)
+offline_mutations
+A persistent offline outbox: writes to one entity are sent in order, different entities in parallel, each with an idempotency key so a retry is safe.
+Pure Dart
+Offline-first
+Retry queue
+pub.dev (https://pub.dev/packages/offline_mutations)
+Live demo (https://ctrlaltdevelop.github.io/offline_mutations/)
+GitHub (https://github.com/CtrlAltDevelop/offline_mutations)
 Nothing matches that search.
 05
 Collaborations
@@ -581,6 +589,7 @@ ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
 - mdp-outbox (Python; AGPL-3.0; topics: asyncio, candles, fastapi, market-data, ohlcv, python, redis-streams, stream-processing, timescaledb, websocket; last push 2026-11-30): Ingest trades from several sources, build OHLCV candles live and historically, and serve them over REST and WebSocket. https://github.com/CtrlAltDevelop/mdp-outbox
 - oauth-dpop-server (Python; AGPL-3.0; topics: authorization-server, django, django-ninja, dpop, jwt, oauth2, oauth2-server, pkce, postgresql, python, redis, rfc9449; last push 2026-11-30): An OAuth 2.1 authorization server that issues DPoP-bound access tokens (RFC 9449), for Django. https://github.com/CtrlAltDevelop/oauth-dpop-server
 - oauth2-identity-platform (Python; AGPL-3.0; topics: authorization-server, dpop, fastapi, identity-provider, oauth2, oidc, openid-connect, passkeys, pkce, python, security, webauthn; last push 2026-11-30): OAuth 2.1 / OpenID Connect identity platform: authorization server, PKCE, DPoP, PAR, token exchange, passkeys & MFA, admin panel, audit log. Python, FastAPI, Postgres, Redis. https://github.com/CtrlAltDevelop/oauth2-identity-platform
+- offline_mutations (Dart; BSD-3-Clause; topics: dart, flutter, offline, queue, retry; last push 2026-11-30): Persistent offline outbox for Dart and Flutter: ordered per entity, parallel across entities, with idempotency keys. https://github.com/CtrlAltDevelop/offline_mutations
 - ohlcv_chart (Dart; AGPL-3.0; topics: candlestick-chart, charts, custompainter, dart, finance, flutter, ohlcv, orderbook, technical-indicators, trading; last push 2026-11-30): Candlestick charts for Flutter: 31 indicators, 29 drawing tools, 55 more chart types. Pure CustomPainter, no WebView. https://github.com/CtrlAltDevelop/ohlcv_chart
 - openapi_enum_patch (Dart; AGPL-3.0; topics: cli, code-generation, dart, enums, flutter, openapi, swagger, swagger-parser; last push 2026-11-30): Prepare an OpenAPI export for codegen and give real names to the integer enums swagger_parser generates, fill in skipped enum files, and audit what still needs naming https://github.com/CtrlAltDevelop/openapi_enum_patch
 - power_cut (Shell; AGPL-3.0; topics: bash, cli, launchd, macos, notifications, power-outage, powershell, reminder, task-scheduler, windows; last push 2026-11-25): Pop-up reminders before scheduled power cuts, built on launchd (macOS) and Task Scheduler (Windows) — nothing to install, no background app. https://github.com/CtrlAltDevelop/power_cut
@@ -605,6 +614,7 @@ LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
 - dpop_client (Dart/Flutter, pub.dev): version 2.4.0, published 2026-11-29; 214 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. DPoP proof JWTs for Dart (RFC 9449) — ES256 key handling, PEM and JWK storage, JWK thumbprints, access-token binding and server-supplied nonces. https://pub.dev/packages/dpop_client
 - figma_tokens_gen (Dart/Flutter, pub.dev): version 1.3.0, published 2026-11-29; 74 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Generate Flutter Color constants, palette maps or a ThemeExtension from Figma design-token JSON exports. Ships a CLI and a customisable library API. https://pub.dev/packages/figma_tokens_gen
 - indicator_tab_bar (Dart/Flutter, pub.dev): version 1.4.0, published 2026-11-29; 64 downloads in 30 days, 2 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A fixed-width tab indicator that underlines the label rather than the tab, and a sliver AnimatedSwitcher for cross-fading the body each tab selects. https://pub.dev/packages/indicator_tab_bar
+- offline_mutations (Dart/Flutter, pub.dev): version 0.1.0, published 2026-11-30; 0 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Persistent offline outbox for Dart and Flutter. Queues writes made offline, keeps them ordered per entity, runs different entities in parallel, and retries with idempotency keys. https://pub.dev/packages/offline_mutations
 - ohlcv_chart (Dart/Flutter, pub.dev): version 3.3.0, published 2026-11-29; 275 downloads in 30 days, 3 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Candlestick charts for Flutter: 31 indicators, 29 drawing tools and 55 more chart types. Pure CustomPainter, no WebView. https://pub.dev/packages/ohlcv_chart
 - openapi_enum_patch (Dart/Flutter, pub.dev): version 1.4.0, published 2026-11-29; 63 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
 - queued_toast (Dart/Flutter, pub.dev): version 1.3.1, published 2026-11-29; 37 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
@@ -638,3 +648,344 @@ What I would tell my past self
 Decide the idempotency contract before the first endpoint exists.
 Pick the lock order once and write it down.
 Let the database be the last line of defence, not the first.
+
+PRODUCT (landing page) 'BTCB Exchange — Spot · Futures · OTC' at https://ctrlaltdevelop.github.io/btcb/:
+Flutter · BLoC · Clean Architecture
+Trade spot, futures and OTC
+from a single codebase.
+BTCB Exchange is a cross-platform trading client with native
+candlestick charts, a live order book, leverage with SL/TP, a
+three-wallet balance system and instant OTC conversion — on iOS,
+Android, Web and Windows.
+See the app
+Run it locally
+4
+platforms
+3
+market types
+32
+listed assets in demo mode
+0
+backend needed
+What is inside
+Spot & Futures
+Market and limit orders, leverage, stop-loss and take-profit,
+position lines drawn straight on the chart.
+Native charts
+A hand-written candlestick renderer with crosshair, watermark,
+indicators and fully customisable settings — no WebView.
+Three wallets
+Funding, spot and futures balances with transfers between them,
+deposits and withdrawals per network, and Auto-Earn rewards.
+OTC quick convert
+Instant asset swaps with live quotes, expiry countdown,
+conversion history and generated invoices.
+Real-time data
+WebSocket tickers, order book and trade tape, with a mark-price
+stream feeding the futures account.
+Security
+JWT with DPoP proof-of-possession, 2FA, pattern and biometric
+screen lock, secrets in secure storage.
+The app itself
+Captured on an iPhone simulator with USE_MOCK_DATA=true —
+every figure comes from the coherent demo dataset.
+Architecture
+Presentation
+Flutter widgets · BLoC · GoRouter
+Domain
+Entities · Use cases · Repository contracts
+Data
+REST & WebSocket sources · DTOs · Repositories
+Unidirectional data flow, immutable state, dependency injection with
+get_it, functional error handling with
+dartz. Mock mode swaps only the data sources, so the
+domain and presentation layers never know the backend is absent.
+Run it in a minute
+git clone <this-repo> && cd btcb
+flutter pub get
+flutter run --dart-define=USE_MOCK_DATA=true
+Mock mode needs no API keys and no server: the demo exchange lives in
+lib/core/mock/.
+
+PRODUCT (landing page) 'Business OS | هوش مصنوعی به اندازه یک تیم کامل' at https://ctrlaltdevelop.github.io/business-os/:
+Business OS
+قابلیت‌ها
+چطور کار می‌کند
+پلن‌ها
+سوالات
+شروع رایگان
+قابلیت‌ها
+چطور کار می‌کند
+پلن‌ها
+سوالات
+شروع رایگان
+پلتفرم هوشمند مدیریت کسب‌وکار
+هوش مصنوعی به اندازه
+یک تیم کامل
+CRM هوشمند، تحلیل مالی و مشاور AI که کسب‌وکارت را می‌شناسد، به خاطر می‌سپارد و برایت تصمیم می‌گیرد — همه‌ی کاری که یک تیم ۱۰ تا ۲۰ نفره انجام می‌دهد، به قیمت یک نفر.
+رایگان شروع کن
+ببین چطور کار می‌کند
+بدون کارت بانکی
+راه‌اندازی زیر ۱۰ دقیقه
+فارسی و انگلیسی
+۳۰,۰۰۰+
+کافی‌شاپ در ایران
+۲۰۰,۰۰۰+
+فروشگاه خوراکی
+۹۰٪
+بدون نرم‌افزار مدیریت
+app.businessos.ir
+سود خالص ماه
+۱۸.۴ م
+۱۲٪
+مشتری فعال
+۳۴۲
+۸٪
+سفارش امروز
+۲۷
+۵٪
+اتوپایلوت Business OS
+فعال
+گزارش فروش هفتگی آماده شد
+۳ فاکتور معوق شناسایی؛ یادآوری ارسال شد
+کمپین اینستاگرام این هفته پیشنهاد شد
+در حال بررسی قیمت رقبا
+مشکل
+صاحب یک کسب‌وکار کوچک بودن،
+یعنی همه‌کاره بودنِ یک‌نفره
+مدیریت یک کافی‌شاپ یا فروشگاه بدون تیم و ابزار، تقریباً غیرممکن شده. این‌ها روزمرّه‌ی هر صاحب‌کاری است:
+وقت کم است
+از ۸ صبح تا نیمه‌شب درگیر کاری. فرصت تحلیل و برنامه‌ریزی نداری.
+داده‌ای نیست
+دقیق نمی‌دانی سودت چقدر است. حساب‌ها با نوک‌انگشت و حافظه.
+مشتری گم می‌شود
+مشتری می‌آید و می‌رود. کسی ثبت نمی‌کند چه کسی چه خریده.
+بازاریابی کورکورانه
+محتوا بدون استراتژی منتشر می‌شود. نمی‌دانی کدام تبلیغ جواب داده.
+تنهایی تصمیم‌گیری
+کسی نیست بگوید «این کار را نکن» یا «الان وقتش است».
+وابستگی به افراد
+اگر باریستا برود، فروش می‌افتد. سیستمی نداری که بماند.
+راه‌حل
+همه‌ی ابزارهای یک تیم حرفه‌ای،
+در یک پلتفرم هوشمند
+Business OS جای یک تیم ۱۰ تا ۲۰ نفره را می‌گیرد: مشاور، مدیر فروش، بازاریاب، تحلیلگر مالی و دستیار اجرایی — همه در یک‌جا.
+CRM هوشمند
+مدیریت مشتریان با پیگیری خودکار تعاملات، تاریخچه‌ی خرید و تشخیص هوشمند مشتری VIP و در معرض ریزش.
+تحلیل مالی
+سود و زیان، نقطه‌ی سر‌به‌سر، جریان نقدی و پیش‌بینی فروش — بدون نیاز به حسابدار.
+چت هوشمند AI
+دستیاری که کسب‌وکارت را می‌شناسد، همه‌چیز را به خاطر می‌سپارد و جای مشاور و تحلیلگر را می‌گیرد.
+اتصال واتساپ و تلگرام
+مدیریت مشتری از دل پیام‌رسان‌ها، ارسال خودکار پیام، پیگیری و نوتیفیکیشن دوطرفه.
+تولید محتوا
+تولید خودکار پست، ریلز، استوری و پیامک اینستاگرام با هوش مصنوعی و لحن برند خودت.
+تحلیل رقبا
+اسکن خودکار سایت و شبکه‌های اجتماعی رقبا و هشدار وقتی حرکتی می‌زنند که روی تو اثر می‌گذارد.
+۰۱ — مالی
+پول‌ت را خودش
+می‌بیند.
+جریان نقدی، سود و فاکتورها را لحظه‌ای رصد می‌کند، الگوها را می‌فهمد و قبل از این‌که مشکلی پیش بیاید هشدار می‌دهد — بدون نیاز به حسابدار.
+وضعیت مالی — این ماه۲۴٪
+درآمد ماه
+۱۲۴.۸ م
+سود خالص
+۳۸.۲ م
+فاکتور باز
+۹
+۰۲ — CRM
+مشتری‌ها را دسته‌بندی
+می‌کند.
+هر مشتری را بر اساس رفتار خریدش امتیاز می‌دهد، VIP و در معرض ریزش را جدا می‌کند و می‌گوید نفر بعدی که باید با او تماس بگیری کیست.
+اولویت تماس امروز۲ مورد
+سارا محمدی
+آماده‌ی خرید · ۳ بازدید این هفته
+داغ
+رضا کریمی
+۱۸ روز بی‌خرید · نیاز به پیگیری
+ولرم
+امتیاز خرید سارا۹۲ / ۱۰۰
+هوش مصنوعی واقعی
+یک مشاور که هیچ‌وقت خسته نمی‌شود
+فقط یک چت‌بات نیست. Business OS داده‌های واقعی کسب‌وکارت را می‌بیند، تحلیل می‌کند و اقدام پیشنهاد می‌دهد — درست مثل یک شریک باتجربه.
+به سوال‌هایت با تکیه بر داده‌های خودت پاسخ می‌دهد، نه حرف کلی.
+هر رویداد کسب‌وکار را برای همیشه به خاطر می‌سپارد.
+قبل از افت فروش یا ریزش مشتری، هشدار می‌دهد.
+کارها را برایت انجام می‌دهد: پیام، پست، فاکتور و پیگیری.
+گفتگوی امروز
+چرا فروش این هفته افتاده؟
+تحلیل Business OS
+فروش نسبت به هفته‌ی قبل ۱۵٪ کم شده. رقیب تازه در همسایگی‌ات ۳۰٪ تخفیف گذاشته. دو پیشنهاد دارم: ۱) کمپین «یک قهوه بخر، یکی هدیه بگیر» روی اسپرسو که حاشیه‌ی سود بالایی دارد. ۲) ریلز از پشت‌صحنه‌ی تهیه‌ی قهوه. پیش‌بینی بازگشت فروش: ۲ هفته.
+کمپین اول را اجرا کن.
+چطور کار می‌کند
+تنها ۳ قدم تا مدیریت هوشمند
+بدون نیاز به تیم فنی، بدون سرمایه‌ی کلان و بدون آموزش پیچیده.
+۱
+ثبت‌نام رایگان
+با ایمیل ثبت‌نام کن، بدون نیاز به کارت بانکی. فقط ۳۰ ثانیه وقت می‌برد.
+۲
+کسب‌وکارت را معرفی کن
+محصولات و مشتریان را وارد کن. هوش مصنوعی همه‌چیز را خودکار مرتب می‌کند.
+۳
+مدیریت هوشمند
+از گزارش‌های لحظه‌ای، تحلیل AI و پیشنهادهای هوشمند لذت ببر — انگار یک تیم داری.
+پلن‌ها
+پلنی برای هر اندازه کسب‌وکار
+رایگان شروع کن، هر وقت رشد کردی ارتقا بده. بدون قرارداد اجباری.
+رایگان
+برای شروع و آشنایی
+CRM پایه تا ۵۰ مشتری
+۱ کاربر
+گزارش هفتگی
+شروع کن
+استارتر
+برای کسب‌وکار در حال رشد
+CRM کامل و نامحدود
+تحلیل مالی
+۱ اتصال (واتساپ/تلگرام)
+۳ کاربر
+شروع کن
+پرو
+همه‌چیز به‌علاوه‌ی مشاور AI
+هر آنچه در استارتر هست
+چت هوشمند AI
+۵ اتصال
+۱۰ کاربر
+انتخاب پرو
+اینترپرایز
+برای زنجیره‌ها و تیم‌های بزرگ
+Agentهای تخصصی AI
+اجرای خودکار و Auto-Pilot
+۲۰+ کاربر
+پشتیبانی اولویت‌دار
+تماس با ما
+برای دریافت قیمت دقیق و مشاوره‌ی رایگان، از بخش «ارتباط با ما» به ما پیام بده.
+دعوت ویژه
+یکی از ۱۰۰ کسب‌وکار بنیان‌گذار باش
+ما تازه شروع کرده‌ایم و دنبال اولین کسب‌وکارهایی هستیم که با ما رشد کنند. به‌عنوان عضو بنیان‌گذار، از مزایای همیشگی بهره‌مند می‌شوی و مستقیم روی ساخت محصول اثر می‌گذاری.
+۳ ماه پلن پرو رایگان
+مزایای بنیان‌گذاری، برای همیشه ثابت
+راه‌اندازی اختصاصی و پشتیبانی مستقیم
+سوالات متداول
+هر چه باید بدانی
+آیا برای استفاده باید دانش فنی داشته باشم؟
+نه. Business OS برای صاحب کافی‌شاپ و فروشگاه طراحی شده، نه برنامه‌نویس. اگر با موبایل و اینستاگرام کار می‌کنی، می‌توانی از آن استفاده کنی. راه‌اندازی زیر ۱۰ دقیقه است.
+داده‌های من امن است؟
+بله. داده‌ی هر کسب‌وکار کاملاً از بقیه جدا نگه داشته می‌شود، اطلاعات حساس رمزنگاری می‌شود و هیچ کلیدی به‌صورت متن ساده ذخیره نمی‌شود. داده‌ی تو متعلق به خودت است.
+آیا فارسی و انگلیسی هر دو پشتیبانی می‌شود؟
+بله. کل پلتفرم به فارسی و انگلیسی در دسترس است؛ شامل اعداد، تاریخ و ارز. همین صفحه را هم می‌توانی با دکمه‌ی بالا بین دو زبان جابه‌جا کنی.
+پرداخت چطور انجام می‌شود؟
+با درگاه‌های پرداخت ایرانی و به تومان. پلن رایگان همیشه رایگان می‌ماند و برای پلن‌های پولی هیچ قرارداد اجباری بلندمدتی وجود ندارد — هر ماه می‌توانی لغو کنی.
+اگر به تیم بزرگ‌تر یا نیاز خاص داشته باشم؟
+پلن اینترپرایز برای زنجیره‌ها و تیم‌های بزرگ طراحی شده؛ با Agentهای تخصصی، اجرای خودکار و پشتیبانی اولویت‌دار. کافی است از طریق فرم تماس بگیری تا برایت شخصی‌سازی کنیم.
+شروع کن
+همین امروز اولین قدم را بردار
+فرم را پر کن تا تیم ما برای راه‌اندازی رایگان با تو تماس بگیرد. سوالی هم داری، همین‌جا بپرس.
+Company
+راه‌های ارتباط
+info@businessos.ir
+۰۲۱-۱۲۳۴۵۶۷۸
+تهران، ایران
+سادگی
+رابط ساده و روان
+هوشمندی
+AI در خدمت تو
+اعتماد
+امنیت داده‌ها
+Business OS
+سیستم‌عامل هوشمند کسب‌وکار برای خرده‌فروشی‌های ایران و خاورمیانه. هوش مصنوعی به اندازه یک تیم کامل، به قیمت یک نفر.
+محصول
+قابلیت‌ها
+پلن‌ها
+چطور کار می‌کند
+شرکت
+درباره ما
+سوالات
+تماس
+شروع
+شروع رایگان
+درخواست دمو
+© ۲۰۲۶ Business OS — تمامی حقوق محفوظ است.
+ساخته‌شده برای کسب‌وکارهای ایران ♥
+
+PRODUCT (landing page) 'چشمک | ذهنت را خالی کن، روی یک چیز تمرکز کن' at https://ctrlaltdevelop.github.io/cheshmak/:
+اسکرول کن
+چشمک، اپلیکیشن ثبت فکر و تمرکز
+ذهنت را خالی کن.
+روی یک چیز تمرکز کن.
+ذهنت آسمانی پر از فکر است. چشمک کمکت می‌کند آن‌ها را جمع کنی، به هر کدام شکل بدهی و فقط یکی را روشن نگه داری.
+شروع کن
+سفر را ببین
+۰۱
+ذهنت را
+خالی کن
+ساعت سه نیمه‌شب یادت می‌افتد قبض برق را نداده‌ای. وسط جلسه ایده‌ای می‌آید و تا برسی به دفتر، رفته است. همان لحظه بنویسش یا بگو؛ چشمک نگهش می‌دارد. بدون پوشه، بدون برچسب، بدون تصمیم.
+قبض برقایده‌ی پروژهزنگ به مامانکتاب جدیدورزش صبحوقت دکتر
+۰۲
+به هر فکر
+شکل بده
+وقتی ذهنت آرام شد، فکرها را مرتب کن. بعضی فقط یک قدم‌اند، بعضی یک پروژهٔ بزرگ و بعضی عادتی که هر روز برمی‌گردد. هر کدام جای خودش را در آسمانت پیدا می‌کند.
+کاریک قدم، یک تیک
+پروژهچند ستاره که به هم وصل‌اند
+عادتهر روز دوباره می‌درخشد
+۰۳
+روی یک چیز
+تمرکز کن
+آسمان شلوغ است، اما امشب فقط یک ستاره باید بدرخشد. یکی را انتخاب کن؛ چشمک بقیه را کنار می‌گذارد و تایمر را فقط برای همان روشن می‌کند.
+۲۵:۰۰
+الان فقط همین یک کار
+۰۴
+با تداوم
+رشد کن
+هر روز که ذهنت را خالی کنی، یک ستاره به مسیرت اضافه می‌شود. بدون جریمه و بدون قضاوت؛ فقط ردّی از نور که هر روز بلندتر می‌شود.
+ساده. آرام. فارسی.
+از ریشه راست‌به‌چپ و فارسی؛ نه ترجمه‌شده، نه شلوغ.
+سبد فکر
+قبض برق
+ایده‌ی پروژه
+زنگ به مامان
+کتاب جدید
+ورزش صبح
+تمرکز
+۲۵:۰۰
+نوشتن پیشنهاد پروژهشروع
+این هفته
+ش
+ی
+د
+س
+چ
+پ
+ج
+جلسه‌ی ساعت ۱۰
+مرور هفتگی
+ورزش
+هرچه یک ذهن سبک لازم دارد
+تداوم روزانه
+هر روز یک قدم؛ زنجیرهٔ نور را نشکن.
+سبد فکر
+صندوق ورودی ذهن. بریز؛ مرتب‌کردنش بماند برای بعد.
+ثبت با صدا
+حرف بزن، چشمک می‌نویسد؛ وقتی دستت بند است یا حوصلهٔ تایپ نداری.
+تقویم
+کارها را روی روزِ درستش بگذار و هفته‌ات را یک‌نگاه ببین.
+حالت تمرکز
+یک کار روی صفحه، بقیهٔ دنیا ساکت.
+اعلان‌های آرام
+یادآوری‌ای که صدایش بلند نیست و عذابت نمی‌دهد.
+تم تیره و روشن
+شب‌ها آسمان، روزها روشن؛ هر طور چشمت راحت است.
+پرسش‌های پرتکرار
+چشمک دقیقاً چه کاری انجام می‌دهد؟
+چشمک جایی است که هر فکر، کار یا ایده‌ای را بی‌معطلی در سبد فکر می‌ریزی. بعداً به هر کدام هویت می‌دهی (کار، پروژه یا عادت) و هر بار فقط روی مهم‌ترین چیز تمرکز می‌کنی.
+سبد فکر چیست؟
+سبد فکر صندوق ورودی ذهن توست. هر فکری که برسد بدون دسته‌بندی و بدون فشار همان‌جا جمع می‌شود و هر وقت آماده بودی مرتبش می‌کنی.
+آیا می‌توانم فکرها را با صدا ثبت کنم؟
+بله. فکرت را بگو تا چشمک به متن تبدیلش کند و در سبد فکر بنشاند؛ مخصوص وقتی که دستت بند است.
+چشمک روی چه دستگاه‌هایی کار می‌کند؟
+چشمک برای اندروید و آی‌اواس ساخته شده و رابط آن کاملاً فارسی و راست‌به‌چپ است.
+امروز ذهنت را
+سبک کن.
+چشمک به‌زودی روی اندروید و آی‌اواس می‌آید. ستاره‌ها منتظرند.
+اندروید، به‌زودی
+آی‌اواس، به‌زودی
