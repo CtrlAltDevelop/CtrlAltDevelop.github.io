@@ -3,8 +3,8 @@
    - answers only from the published assets/knowledge.txt
    - accepts requests from the portfolio origin only */
 
-const ALLOWED_ORIGINS = ['https://ctrlaltdevelop.github.io', 'http://localhost:5280'];
-const KNOWLEDGE_URL = 'https://ctrlaltdevelop.github.io/assets/knowledge.txt';
+const ALLOWED_ORIGINS = ['https://ctrlaltdev.me', 'http://localhost:5280'];
+const KNOWLEDGE_URL = 'https://ctrlaltdev.me/assets/knowledge.txt';
 const MAX_TURNS = 8;
 const MAX_CHARS = 600;
 const WINDOW_MS = 60_000;
