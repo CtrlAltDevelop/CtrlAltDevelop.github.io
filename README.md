@@ -1,7 +1,7 @@
-# ctrlaltdevelop.github.io
+# ctrlaltdev.me
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
-[![Live site](https://img.shields.io/badge/site-live-brightgreen?style=flat)](https://ctrlaltdevelop.github.io)
+[![Live site](https://img.shields.io/badge/site-live-brightgreen?style=flat)](https://ctrlaltdev.me)
 ![HTML](https://img.shields.io/badge/HTML-CSS%20%7C%20ES%20modules-E34F26?style=flat&logo=html5&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-black?style=flat&logo=threedotjs&logoColor=white)
 ![Build](https://img.shields.io/badge/build-none-lightgrey?style=flat)
@@ -9,7 +9,7 @@
 
 Personal résumé site for **Mohammad Zarif** — senior mobile & backend developer.
 
-Live at **[ctrlaltdevelop.github.io](https://ctrlaltdevelop.github.io)**.
+Live at **[ctrlaltdev.me](https://ctrlaltdev.me)**.
 
 ## Stack
 
