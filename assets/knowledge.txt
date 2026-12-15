@@ -1,7 +1,7 @@
 PORTFOLIO KNOWLEDGE for Mohammad Zarif (senior software engineer, Flutter and Python, FinTech).
-Website: https://ctrlaltdevelop.github.io/  GitHub: https://github.com/CtrlAltDevelop  LinkedIn: https://www.linkedin.com/in/mohammad-zarif-dev/
-Email: me.ctrlaltdev@proton.me. Notes: https://ctrlaltdevelop.github.io/notes/
-Each package or project may also have a page at https://ctrlaltdevelop.github.io/<repository-name>/ (live demo or landing page), and source at https://github.com/CtrlAltDevelop/<repository-name>.
+Website: https://ctrlaltdev.me/  GitHub: https://github.com/CtrlAltDevelop  LinkedIn: https://www.linkedin.com/in/mohammad-zarif-dev/
+Email: me.ctrlaltdev@proton.me. Notes: https://ctrlaltdev.me/notes/
+Each package or project may also have a page at https://ctrlaltdev.me/<repository-name>/ (live demo or landing page), and source at https://github.com/CtrlAltDevelop/<repository-name>.
 The content below is copied from the portfolio page.
 
 Mashhad, Iran
@@ -189,7 +189,7 @@ Capture thoughts in Persian, organize them and choose one idea to focus on.
 Flutter
 Django Ninja
 PostgreSQL
-Explore Cheshmak ↗ (https://ctrlaltdevelop.github.io/cheshmak/)
+Explore Cheshmak ↗ (https://ctrlaltdev.me/cheshmak/)
 Case study
 Challenge
 A quick thought can disappear while someone decides how to organize it.
@@ -203,7 +203,7 @@ Flutter
 Django
 Celery
 n8n
-Explore Business OS ↗ (https://ctrlaltdevelop.github.io/business-os/)
+Explore Business OS ↗ (https://ctrlaltdev.me/business-os/)
 Case study
 Challenge
 A retailer answering a question about an order may need information from sales, customer records and finance.
@@ -216,7 +216,7 @@ Trade spot, futures and OTC markets from one app with live prices, interactive c
 Flutter
 BLoC
 WebSocket
-Explore BTCB Exchange ↗ (https://ctrlaltdevelop.github.io/btcb/)
+Explore BTCB Exchange ↗ (https://ctrlaltdev.me/btcb/)
 Case study
 Challenge
 A trader switching between spot, futures and OTC needs both current prices and a familiar account experience.
@@ -236,7 +236,7 @@ Issue OAuth 2.1 access tokens bound to a client key using DPoP (RFC 9449).
 Python
 Django
 Docker
-Project overview ↗ (https://ctrlaltdevelop.github.io/oauth-dpop-server/)
+Project overview ↗ (https://ctrlaltdev.me/oauth-dpop-server/)
 GitHub (https://github.com/CtrlAltDevelop/oauth-dpop-server)
 Case study
 Challenge
@@ -250,7 +250,7 @@ Record double-entry transfers over HTTP. Retrying a request leaves the original 
 Python
 Django
 Docker
-Project overview ↗ (https://ctrlaltdevelop.github.io/ledger-service/)
+Project overview ↗ (https://ctrlaltdev.me/ledger-service/)
 GitHub (https://github.com/CtrlAltDevelop/ledger-service)
 Case study
 Challenge
@@ -265,7 +265,7 @@ Python
 Django 5 / 6
 Django Ninja
 PyPI (https://pypi.org/project/django-ninja-starter/)
-Project overview ↗ (https://ctrlaltdevelop.github.io/django-ninja-starter/)
+Project overview ↗ (https://ctrlaltdev.me/django-ninja-starter/)
 GitHub (https://github.com/CtrlAltDevelop/django-ninja-starter)
 Case study
 Challenge
@@ -280,7 +280,7 @@ Flutter
 CustomPainter
 Market data
 pub.dev (https://pub.dev/packages/ohlcv_chart)
-Live demo (https://ctrlaltdevelop.github.io/ohlcv_chart/)
+Live demo (https://ctrlaltdev.me/ohlcv_chart/)
 GitHub (https://github.com/CtrlAltDevelop/ohlcv_chart)
 Case study
 Challenge
@@ -294,7 +294,7 @@ Plan sprints, manage tasks and keep project documentation in a self-hosted works
 Flutter
 Django
 gRPC
-Project overview ↗ (https://ctrlaltdevelop.github.io/taskforge/)
+Project overview ↗ (https://ctrlaltdev.me/taskforge/)
 GitHub (https://github.com/CtrlAltDevelop/taskforge)
 Case study
 Challenge
@@ -308,7 +308,7 @@ Track expenses, installments and assets in a personal accounting app designed fo
 Flutter
 Django
 gRPC
-Project overview ↗ (https://ctrlaltdevelop.github.io/summa/)
+Project overview ↗ (https://ctrlaltdev.me/summa/)
 GitHub (https://github.com/CtrlAltDevelop/summa)
 Case study
 Challenge
@@ -322,7 +322,7 @@ Send confidential letters with digital signatures and a record of changes.
 Django
 Flutter
 Node
-Project overview ↗ (https://ctrlaltdevelop.github.io/secure-letter-signing/)
+Project overview ↗ (https://ctrlaltdev.me/secure-letter-signing/)
 GitHub (https://github.com/CtrlAltDevelop/secure-letter-signing)
 Case study
 Challenge
@@ -336,8 +336,8 @@ Monitor services with 11 check types and share their status on a public dashboar
 Django
 Django Ninja
 Unfold admin
-Project overview ↗ (https://ctrlaltdevelop.github.io/uptime-monitor/)
-Live demo (https://ctrlaltdevelop.github.io/uptime-monitor/demo/)
+Project overview ↗ (https://ctrlaltdev.me/uptime-monitor/)
+Live demo (https://ctrlaltdev.me/uptime-monitor/demo/)
 GitHub (https://github.com/CtrlAltDevelop/uptime-monitor)
 Case study
 Challenge
@@ -351,7 +351,7 @@ Explore OAuth 2.1 and OpenID Connect flows in a reference identity provider.
 Python
 FastAPI
 Docker
-Project overview ↗ (https://ctrlaltdevelop.github.io/oauth2-identity-platform/)
+Project overview ↗ (https://ctrlaltdev.me/oauth2-identity-platform/)
 GitHub (https://github.com/CtrlAltDevelop/oauth2-identity-platform)
 Case study
 Challenge
@@ -366,7 +366,7 @@ Python
 Order book
 Write-ahead log
 PyPI (https://pypi.org/project/matching-engine/)
-Project overview ↗ (https://ctrlaltdevelop.github.io/matching-engine/)
+Project overview ↗ (https://ctrlaltdev.me/matching-engine/)
 GitHub (https://github.com/CtrlAltDevelop/matching-engine)
 Case study
 Challenge
@@ -381,7 +381,7 @@ Python
 Market data
 Redis Streams
 PyPI (https://pypi.org/project/mdp-outbox/)
-Project overview ↗ (https://ctrlaltdevelop.github.io/mdp-outbox/)
+Project overview ↗ (https://ctrlaltdev.me/mdp-outbox/)
 GitHub (https://github.com/CtrlAltDevelop/mdp-outbox)
 Case study
 Challenge
@@ -396,7 +396,7 @@ Django
 Outbox pattern
 Background jobs
 PyPI (https://pypi.org/project/django-reliable-outbox/)
-Project overview ↗ (https://ctrlaltdevelop.github.io/django-reliable-outbox/)
+Project overview ↗ (https://ctrlaltdev.me/django-reliable-outbox/)
 GitHub (https://github.com/CtrlAltDevelop/django-reliable-outbox)
 Case study
 Challenge
@@ -411,7 +411,7 @@ Pure Dart
 Sealed types
 Error handling
 pub.dev (https://pub.dev/packages/verdict)
-Project overview ↗ (https://ctrlaltdevelop.github.io/verdict/)
+Project overview ↗ (https://ctrlaltdev.me/verdict/)
 GitHub (https://github.com/CtrlAltDevelop/verdict)
 Case study
 Challenge
@@ -426,7 +426,7 @@ Flutter
 BLoC
 Pagination
 pub.dev (https://pub.dev/packages/verdict_bloc)
-Project overview ↗ (https://ctrlaltdevelop.github.io/verdict_bloc/)
+Project overview ↗ (https://ctrlaltdev.me/verdict_bloc/)
 GitHub (https://github.com/CtrlAltDevelop/verdict_bloc)
 Case study
 Challenge
@@ -441,7 +441,7 @@ Pure Dart
 RFC 9449
 Security
 pub.dev (https://pub.dev/packages/dpop_client)
-Project overview ↗ (https://ctrlaltdevelop.github.io/dpop_client/)
+Project overview ↗ (https://ctrlaltdev.me/dpop_client/)
 GitHub (https://github.com/CtrlAltDevelop/dpop_client)
 Case study
 Challenge
@@ -456,7 +456,7 @@ Pure Dart
 WebSocket
 Realtime
 pub.dev (https://pub.dev/packages/socket_hub)
-Project overview ↗ (https://ctrlaltdevelop.github.io/socket_hub/)
+Project overview ↗ (https://ctrlaltdev.me/socket_hub/)
 GitHub (https://github.com/CtrlAltDevelop/socket_hub)
 Case study
 Challenge
@@ -471,7 +471,7 @@ Pure Dart
 JSON
 Zero deps
 pub.dev (https://pub.dev/packages/safe_json_cast)
-Project overview ↗ (https://ctrlaltdevelop.github.io/safe_json_cast/)
+Project overview ↗ (https://ctrlaltdev.me/safe_json_cast/)
 GitHub (https://github.com/CtrlAltDevelop/safe_json_cast)
 Case study
 Challenge
@@ -486,7 +486,7 @@ Dart CLI
 OpenAPI
 Codegen
 pub.dev (https://pub.dev/packages/openapi_enum_patch)
-Project overview ↗ (https://ctrlaltdevelop.github.io/openapi_enum_patch/)
+Project overview ↗ (https://ctrlaltdev.me/openapi_enum_patch/)
 GitHub (https://github.com/CtrlAltDevelop/openapi_enum_patch)
 Case study
 Challenge
@@ -501,7 +501,7 @@ Dart CLI
 Design tokens
 Theming
 pub.dev (https://pub.dev/packages/figma_tokens_gen)
-Project overview ↗ (https://ctrlaltdevelop.github.io/figma_tokens_gen/)
+Project overview ↗ (https://ctrlaltdev.me/figma_tokens_gen/)
 GitHub (https://github.com/CtrlAltDevelop/figma_tokens_gen)
 Case study
 Challenge
@@ -516,7 +516,7 @@ Flutter
 Overlay
 Theming
 pub.dev (https://pub.dev/packages/toast_overlay)
-Live demo (https://ctrlaltdevelop.github.io/toast_overlay/)
+Live demo (https://ctrlaltdev.me/toast_overlay/)
 GitHub (https://github.com/CtrlAltDevelop/toast_overlay)
 Case study
 Challenge
@@ -531,7 +531,7 @@ Flutter
 Overlay
 Queueing
 pub.dev (https://pub.dev/packages/queued_toast)
-Live demo (https://ctrlaltdevelop.github.io/queued_toast/)
+Live demo (https://ctrlaltdev.me/queued_toast/)
 GitHub (https://github.com/CtrlAltDevelop/queued_toast)
 Case study
 Challenge
@@ -546,7 +546,7 @@ Flutter
 Overlay
 Positioning
 pub.dev (https://pub.dev/packages/anchored_popover)
-Live demo (https://ctrlaltdevelop.github.io/anchored_popover/)
+Live demo (https://ctrlaltdev.me/anchored_popover/)
 GitHub (https://github.com/CtrlAltDevelop/anchored_popover)
 Case study
 Challenge
@@ -561,7 +561,7 @@ Flutter
 material_ui
 Animation
 pub.dev (https://pub.dev/packages/sliding_segmented_control)
-Live demo (https://ctrlaltdevelop.github.io/sliding_segmented_control/)
+Live demo (https://ctrlaltdev.me/sliding_segmented_control/)
 GitHub (https://github.com/CtrlAltDevelop/sliding_segmented_control)
 Case study
 Challenge
@@ -576,7 +576,7 @@ Flutter
 Tab bar
 Slivers
 pub.dev (https://pub.dev/packages/indicator_tab_bar)
-Live demo (https://ctrlaltdevelop.github.io/indicator_tab_bar/)
+Live demo (https://ctrlaltdev.me/indicator_tab_bar/)
 GitHub (https://github.com/CtrlAltDevelop/indicator_tab_bar)
 Case study
 Challenge
@@ -591,7 +591,7 @@ Flutter
 material_ui
 Navigation
 pub.dev (https://pub.dev/packages/capsule_nav_bar)
-Live demo (https://ctrlaltdevelop.github.io/capsule_nav_bar/)
+Live demo (https://ctrlaltdev.me/capsule_nav_bar/)
 GitHub (https://github.com/CtrlAltDevelop/capsule_nav_bar)
 Case study
 Challenge
@@ -606,7 +606,7 @@ Flutter
 material_ui
 Accessibility
 pub.dev (https://pub.dev/packages/ruler_scrubber)
-Live demo (https://ctrlaltdevelop.github.io/ruler_scrubber/)
+Live demo (https://ctrlaltdev.me/ruler_scrubber/)
 GitHub (https://github.com/CtrlAltDevelop/ruler_scrubber)
 Case study
 Challenge
@@ -621,7 +621,7 @@ Flutter
 material_ui
 RTL
 pub.dev (https://pub.dev/packages/diamond_percent_slider)
-Live demo (https://ctrlaltdevelop.github.io/diamond_percent_slider/)
+Live demo (https://ctrlaltdev.me/diamond_percent_slider/)
 GitHub (https://github.com/CtrlAltDevelop/diamond_percent_slider)
 Case study
 Challenge
@@ -636,7 +636,7 @@ Pure Dart
 Offline-first
 Retry queue
 pub.dev (https://pub.dev/packages/offline_mutations)
-Live demo (https://ctrlaltdevelop.github.io/offline_mutations/)
+Live demo (https://ctrlaltdev.me/offline_mutations/)
 GitHub (https://github.com/CtrlAltDevelop/offline_mutations)
 Case study
 Challenge
@@ -653,7 +653,7 @@ XERJ Corpus Hub
 XERJ selected my tested ProgressCard change in ohlcv_chart as a reference implementation for AI coding tools.
 Flutter
 Selected
-Project overview ↗ (https://ctrlaltdevelop.github.io/xerj-corpus-hub/)
+Project overview ↗ (https://ctrlaltdev.me/xerj-corpus-hub/)
 Contributor page (https://hub.xerj.org/contributors/CtrlAltDevelop)
 Case study
 Challenge
@@ -667,7 +667,7 @@ I added configurable padding and a custom loading widget to this Flutter compone
 Flutter
 Contributor
 pub.dev (https://pub.dev/packages/refresh_loadmore)
-Project overview ↗ (https://ctrlaltdevelop.github.io/refresh_loadmore/)
+Project overview ↗ (https://ctrlaltdev.me/refresh_loadmore/)
 GitHub (https://github.com/shareven/refresh_loadmore)
 Case study
 Challenge
@@ -855,8 +855,8 @@ LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
 - matching-engine (Python, PyPI): version 0.3.0, published 2026-12-15; requires Python >=3.12. A deterministic price-time priority matching engine with a checksummed write-ahead log, snapshots and a FastAPI gateway. https://pypi.org/project/matching-engine/
 - mdp-outbox (Python, PyPI): version 0.3.0, published 2026-12-15; requires Python >=3.12. Ingest trades from several sources, build OHLCV candles live and historically, and serve them over REST and WebSocket. https://pypi.org/project/mdp-outbox/
 
-NOTE (blog post) 'Idempotency keys and row locks in a ledger — Mohammad Zarif' at https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/:
-Home (https://ctrlaltdevelop.github.io/) / Notes (https://ctrlaltdevelop.github.io/notes/) / Idempotency in a ledger
+NOTE (blog post) 'Idempotency keys and row locks in a ledger — Mohammad Zarif' at https://ctrlaltdev.me/notes/idempotency-in-a-ledger/:
+Home (https://ctrlaltdev.me/) / Notes (https://ctrlaltdev.me/notes/) / Idempotency in a ledger
 29 Nov 2026
 · Python · Django · PostgreSQL
 Idempotency keys and row locks in a double-entry ledger
@@ -874,7 +874,7 @@ Decide the idempotency contract before the first endpoint exists.
 Pick the lock order once and write it down.
 Let the database be the last line of defence, not the first.
 
-PRODUCT (landing page) 'BTCB Exchange — Spot · Futures · OTC' at https://ctrlaltdevelop.github.io/btcb/:
+PRODUCT (landing page) 'BTCB Exchange — Spot · Futures · OTC' at https://ctrlaltdev.me/btcb/:
 Flutter · BLoC · Clean Architecture
 Trade spot, futures and OTC
 from a single codebase.
@@ -932,7 +932,7 @@ flutter run --dart-define=USE_MOCK_DATA=true
 Mock mode needs no API keys and no server: the demo exchange lives in
 lib/core/mock/.
 
-PRODUCT (landing page) 'Business OS | هوش مصنوعی به اندازه یک تیم کامل' at https://ctrlaltdevelop.github.io/business-os/:
+PRODUCT (landing page) 'Business OS | هوش مصنوعی به اندازه یک تیم کامل' at https://ctrlaltdev.me/business-os/:
 Business OS
 قابلیت‌ها
 چطور کار می‌کند
@@ -1133,7 +1133,7 @@ Business OS
 © ۲۰۲۶ Business OS — تمامی حقوق محفوظ است.
 ساخته‌شده برای کسب‌وکارهای ایران ♥
 
-PRODUCT (landing page) 'چشمک | ذهنت را خالی کن، روی یک چیز تمرکز کن' at https://ctrlaltdevelop.github.io/cheshmak/:
+PRODUCT (landing page) 'چشمک | ذهنت را خالی کن، روی یک چیز تمرکز کن' at https://ctrlaltdev.me/cheshmak/:
 اسکرول کن
 چشمک، اپلیکیشن ثبت فکر و تمرکز
 ذهنت را خالی کن.
