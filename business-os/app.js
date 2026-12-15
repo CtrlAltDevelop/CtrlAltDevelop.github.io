@@ -283,7 +283,7 @@ function placeThumb(){
    string (utm_*, gclid, fbclid, …) is tracking noise that would otherwise
    fork this page into unlimited duplicate URLs, so it is stripped from the
    address bar and never reflected in the canonical.                        */
-const SITE_ORIGIN = 'https://ctrlaltdevelop.github.io/business-os';
+const SITE_ORIGIN = 'https://ctrlaltdev.me/business-os';
 const SEO_PARAM = 'lang';
 const OG_LOCALE = { fa:'fa_IR', en:'en_US' };
 

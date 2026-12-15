@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ctrlaltdevelop.github.io/</loc>
+    <loc>https://ctrlaltdev.me/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ctrlaltdevelop.github.io/notes/</loc>
+    <loc>https://ctrlaltdev.me/notes/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ctrlaltdevelop.github.io/notes/idempotency-in-a-ledger/</loc>
+    <loc>https://ctrlaltdev.me/notes/idempotency-in-a-ledger/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ctrlaltdevelop.github.io/cheshmak/</loc>
+    <loc>https://ctrlaltdev.me/cheshmak/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ctrlaltdevelop.github.io/business-os/</loc>
+    <loc>https://ctrlaltdev.me/business-os/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ctrlaltdevelop.github.io/btcb/</loc>
+    <loc>https://ctrlaltdev.me/btcb/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
