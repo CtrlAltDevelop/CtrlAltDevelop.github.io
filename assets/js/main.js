@@ -363,7 +363,7 @@
     work: 'Selected work: DeltaFX CRM, BTCB Exchange, analytics pipeline rebuild...',
     source: '20 packages on pub.dev and PyPI + full projects. github.com/CtrlAltDevelop',
     stack: 'Flutter, Dart, BLoC, Python, Django, PostgreSQL, Redis, Docker',
-    contact: 'me.ctrlaltdev@proton.me'
+    contact: 'contact@ctrlaltdev.me'
   };
   var GO = { work: '#work', source: '#open-source', stack: '#stack', contact: '#contact', about: '#about', hire: '#contact' };
   var term;
@@ -428,11 +428,26 @@
     var roadItems = [].slice.call(story.querySelectorAll('.road__item'));
     var panels = [].slice.call(story.querySelectorAll('.story__stage > *'));
     var current = -1;
+    var picker;
+    if (!story.classList.contains('story--bento')) {
+      var road = story.querySelector('.road');
+      picker = document.createElement('select');
+      picker.className = 'story-picker';
+      picker.setAttribute('aria-label', road.getAttribute('aria-label'));
+      roadItems.forEach(function (item, index) {
+        var org = item.querySelector('.road__org');
+        var label = story.closest('#work') ? org.firstChild.textContent.trim() : item.querySelector('.road__role').textContent;
+        picker.add(new Option((index + 1) + ' / ' + roadItems.length + '  ·  ' + label, index));
+      });
+      picker.addEventListener('change', function () { selectStep(picker.selectedIndex); });
+      road.before(picker);
+    }
     if (roadItems.length > 5) story.classList.add('story--dense');
 
     function selectStep(i) {
       if (i === current) return;
       current = i;
+      if (picker) picker.selectedIndex = i;
       roadItems.forEach(function (el, k) {
         el.classList.toggle('is-active', k === i);
         el.classList.toggle('is-done', k < i);

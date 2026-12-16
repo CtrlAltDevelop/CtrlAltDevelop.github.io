@@ -73,7 +73,9 @@ function boot(target) {
   addFloor(world, ice, accent);
   addCeiling(world, ice, accent);
   addPortalTunnel(world, spacing, sectionIds.length, ice, accent);
-  addSyntaxCloud(world, spacing, sectionIds.length, accent, ice);
+  const advanceCode = reduced ? null : createCodeFlight(camera);
+  scene.add(camera);
+  addSignatures(world, spacing);
   addExhibitLabels(world, spacing, accent, sectionIds);
   addCircuitWalls(world, spacing, sectionIds.length, ice, accent);
   addKeycaps(world, accent, ice);
@@ -196,6 +198,7 @@ function boot(target) {
     }
     camera.rotation.z += ((-scrollSpeed * 0.000045) - camera.rotation.z) * ease;
 
+    if (advanceCode) advanceCode(dt, Math.abs(scrollSpeed) * dt / window.innerHeight, pointer);
     const time = now * 0.001;
     dust.forEach((layer, i) => {
       const near = Math.max(0, 1 - Math.abs((camera.position.z - 12) - layer.z) / 22);
@@ -528,10 +531,7 @@ function codeTexture(spec) {
     const y = 135 + row * 72;
     context.fillStyle = 'rgba(100, 109, 128, 0.86)';
     context.fillText(String(row + 1).padStart(2, '0'), 34, y);
-    context.fillStyle = row === 0 || line.trim().startsWith('$')
-      ? '#7C9AFF'
-      : row % 3 === 0 ? '#A78BFA' : '#E9EDF5';
-    context.fillText(line, 105, y);
+    drawSyntax(context, line, 105, y);
   });
 
   const texture = new THREE.CanvasTexture(surface);
@@ -959,37 +959,88 @@ function addPortalBrackets(portal, material, type) {
   portal.add(new THREE.LineSegments(geometry, material));
 }
 
-function addSyntaxCloud(world, spacing, count, accent, ice) {
-  const tokens = [
-    'Flutter', 'async def', 'BLoC', 'FastAPI', 'Widget', 'await',
-    'pub.dev', 'Result<T>', '@CtrlAltDevelop', 'Dart', 'Python', 'Dio',
-    'pytest', 'Clean Arch', 'REST', 'git push', '{ }', '=>'
+// Keep the snippets in camera space so they continue flying between sections.
+// The existing gallery still moves through world space as the page scrolls.
+function createCodeFlight(camera) {
+  const snippets = [
+    ['final ticks = await feed.next();', 'emit(Ready(ticks));'],
+    ['async def stream():', '    yield await queue.get()'],
+    ['$ flutter test', '✓ All tests passed'],
+    ['class Quote {', '  final double price;', '  Quote(this.price); }'],
+    ['@router.get("/v1/markets")', 'async def markets(request):'],
+    ['$ git switch develop', '$ dart analyze'],
+    ['return BlocBuilder(', '  builder: buildChart,', ');'],
+    ['from decimal import Decimal', 'price = Decimal("1.25")'],
+    ['$ git log --oneline', '  ↳ feat: stream prices'],
+    ['Stream<Tick> watch() async* {', '  yield* socket.ticks;', '}']
   ];
-  for (let index = 0; index < count * 2; index++) {
-    const token = tokens[index % tokens.length];
-    const section = Math.floor(index / 2);
-    const layer = index % 2;
-    const texture = syntaxTexture(token, index % 4 === 0 ? '#7C9AFF' : '#9BA5B8');
-    const material = new THREE.MeshBasicMaterial({
-      map: texture,
-      transparent: true,
-      opacity: index % 4 === 0 ? 0.34 : 0.17,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      toneMapped: false
+  const planes = snippets.map((lines, i) => {
+    const surface = document.createElement('canvas');
+    surface.width = 960;
+    surface.height = 180;
+    const ctx = surface.getContext('2d');
+    ctx.font = '600 43px monospace';
+    lines.forEach((line, row) => {
+      ctx.fillStyle = '#7188b7';
+      ctx.fillText(String(row + 1).padStart(2, '0'), 4, 52 + row * 56);
+      drawSyntax(ctx, line, 86, 52 + row * 56);
     });
-    const ratio = Math.min(3.4, Math.max(1.75, token.length * 0.23));
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(ratio, 0.72), material);
-    const side = layer ? -1 : 1;
-    label.position.set(
-      side * (6.1 + (section % 3) * 0.38),
-      layer ? -2.35 + (section % 2) * 0.55 : 2.7 - (section % 3) * 0.48,
-      1 - section * spacing + (layer ? -0.7 : 0.8)
-    );
-    label.rotation.y = side * -0.46;
-    world.add(label);
-  }
+    const map = new THREE.CanvasTexture(surface);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const material = new THREE.MeshBasicMaterial({
+      map, transparent: true, depthWrite: false, depthTest: false, toneMapped: false
+    });
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(5.33, 1), material);
+    plane.renderOrder = 5;
+    camera.add(plane);
+    return plane;
+  });
 
+  let distance = 0;
+  let driftX = 0, driftY = 0;
+  return function advance(dt, travel, pointer) {
+    distance = (distance + dt * .072 + travel * .062) % 1;
+    const ease = 1 - Math.exp(-5 * dt);
+    driftX += (pointer.x - driftX) * ease;
+    driftY += (pointer.y - driftY) * ease;
+    const halfHeight = Math.tan(camera.fov * Math.PI / 360);
+    const narrow = camera.aspect < .9;
+    planes.forEach((plane, i) => {
+      plane.visible = !narrow || i < 6;
+      if (!plane.visible) return;
+      const side = i % 2 ? -1 : 1;
+      const phase = (distance + i * .381966) % 1;
+      const z = 24 - 19 * phase;
+      const spread = .39 + .68 * phase * phase;
+      const lane = ((i * 3) % 5 - 2) * .32;
+      plane.position.set(
+        (side * spread - driftX * .09 * phase) * z * halfHeight * camera.aspect,
+        (lane + .09 * Math.sin(phase * 4 + i) + driftY * .10 * phase) * z * halfHeight,
+        -z
+      );
+      plane.rotation.y = -side * (.22 + phase * .19);
+      plane.rotation.z = side * (.07 - phase * .13);
+      plane.scale.setScalar(narrow ? .51 : .88);
+      plane.material.opacity = Math.min(1, phase * 5, (1 - phase) * 6) * (.44 + phase * .56);
+    });
+  };
+}
+
+function drawSyntax(ctx, line, x, y) {
+  const parts = line.match(/\/\/.*|"[^"]*"|[\w$]+|\s+|./gu) || [];
+  for (const part of parts) {
+    if (part.startsWith('//')) ctx.fillStyle = '#8398bc';
+    else if (/^(class|final|def|return|extends|async|await|void|yield|const|from|import)$/.test(part)) ctx.fillStyle = '#cd9bff';
+    else if (/^("|✓|\$)/.test(part)) ctx.fillStyle = '#61edc4';
+    else if (/^[A-Z]/.test(part)) ctx.fillStyle = '#65d9ff';
+    else if (/^\w/.test(part)) ctx.fillStyle = '#dae6ff';
+    else ctx.fillStyle = '#8faaff';
+    ctx.fillText(part, x, y);
+    x += ctx.measureText(part).width;
+  }
+}
+
+function addSignatures(world, spacing) {
   [
     ['CTRL ALT DEVELOP', 2.4],
     ['@CtrlAltDevelop', -spacing * 3 + 1],
@@ -1039,7 +1090,7 @@ const EXHIBITS = {
   'about':       { title: 'FLUTTER PROFILE',  meta: 'developer.json · mobile + backend',      screen: 1 },
   'approach':    { title: 'DART ARCH',        meta: 'BLoC · Result<T> · clean architecture',  screen: 2 },
   'work':        { title: 'PYTHON API',       meta: '@CtrlAltDevelop · api_client.py',        screen: 3 },
-  'open-source': { title: 'DART PACKAGES',    meta: 'pub.dev · PyPI · MIT licensed',          screen: 4 },
+  'open-source': { title: 'DART PACKAGES',    meta: 'pub.dev · PyPI · BSD-3 / MIT licensed',          screen: 4 },
   'experience':  { title: 'GITHUB',           meta: 'CtrlAltDevelop · git log --graph',       screen: 5 },
   'stack':       { title: 'DEV STACK',        meta: 'Flutter + Python + .NET',                screen: 6 },
   'research':    { title: 'PYTHON RESEARCH',  meta: 'signal_pipeline.py · pytest',            screen: 7 },

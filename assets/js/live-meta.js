@@ -196,7 +196,7 @@
 
   function paintDesc(card, text) {
     var desc = card.querySelector('.pkg__desc');
-    if (desc && text && text.length > 20) desc.textContent = text;
+    if (desc && !desc.textContent.trim() && text && text.length > 20) desc.textContent = text;
   }
 
   function paintTopics(card, topics) {

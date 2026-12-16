@@ -115,7 +115,7 @@
       })
       .catch(function () {
         typing.classList.remove('is-typing');
-        typing.textContent = 'I could not reach the assistant. You can email me.ctrlaltdev@proton.me.';
+        typing.textContent = 'I could not reach the assistant. You can email contact@ctrlaltdev.me.';
         history.pop();
       })
       .then(function () { busy = false; send.disabled = false; log.scrollTop = log.scrollHeight; input.focus(); });

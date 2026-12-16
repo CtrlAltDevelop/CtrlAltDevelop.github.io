@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://ctrlaltdevelop.github.io"
+SITE = "https://ctrlaltdev.me"
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "div", "section", "article", "header", "dt", "dd", "ol", "ul", "br", "time"}
 SKIP = {"script", "style", "canvas", "svg", "noscript", "button"}
 SKIP_CLASS = {"road", "pkgstat", "intro", "sr-only", "dots", "scroll-progress", "skip-link", "term", "to-top"}
@@ -172,7 +172,7 @@ def main():
         last = line or last
     head = f"""PORTFOLIO KNOWLEDGE for Mohammad Zarif (senior software engineer, Flutter and Python, FinTech).
 Website: {SITE}/  GitHub: https://github.com/CtrlAltDevelop  LinkedIn: https://www.linkedin.com/in/mohammad-zarif-dev/
-Email: me.ctrlaltdev@proton.me. Notes: {SITE}/notes/
+Email: contact@ctrlaltdev.me. Notes: {SITE}/notes/
 Each package or project may also have a page at {SITE}/<repository-name>/ (live demo or landing page), and source at https://github.com/CtrlAltDevelop/<repository-name>.
 The content below is copied from the portfolio page.
 """

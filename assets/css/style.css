@@ -1564,8 +1564,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 
 /* readability pass: a quieter 3D backdrop and more solid surfaces */
-.gallery-stage__canvas.is-live { opacity: .3; }
-@media (max-width: 900px) { .gallery-stage__canvas.is-live { opacity: .22; } }
+.gallery-stage__canvas.is-live { opacity: .39; }
+@media (max-width: 900px) { .gallery-stage__canvas.is-live { opacity: .32; } }
 :root[data-theme="light"] .gallery-stage__canvas.is-live { opacity: .22; }
 .gallery-stage::after {
   background:
