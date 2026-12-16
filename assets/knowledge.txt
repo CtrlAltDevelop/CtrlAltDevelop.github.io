@@ -1,6 +1,6 @@
 PORTFOLIO KNOWLEDGE for Mohammad Zarif (senior software engineer, Flutter and Python, FinTech).
 Website: https://ctrlaltdev.me/  GitHub: https://github.com/CtrlAltDevelop  LinkedIn: https://www.linkedin.com/in/mohammad-zarif-dev/
-Email: me.ctrlaltdev@proton.me. Notes: https://ctrlaltdev.me/notes/
+Email: contact@ctrlaltdev.me. Notes: https://ctrlaltdev.me/notes/
 Each package or project may also have a page at https://ctrlaltdev.me/<repository-name>/ (live demo or landing page), and source at https://github.com/CtrlAltDevelop/<repository-name>.
 The content below is copied from the portfolio page.
 
@@ -795,7 +795,7 @@ Flutter appPython backendIntegration / APISomething else
 EngagementFreelance or contract, fully remote
 TimezoneMashhad, Iran · UTC+3:30
 PaymentInvoiced and paid in USDT
-me.ctrlaltdev@proton.me
+contact@ctrlaltdev.me
 
 ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
 - anchored_popover (Dart; BSD-3-Clause; topics: context-menu, dart, flutter, overlay, popover, tooltip, ui, widget; last push 2026-12-15): A Flutter popover that anchors to a widget instead of a screen edge — follows its anchor while scrolling, flips and clamps on screen, fades itself out https://github.com/CtrlAltDevelop/anchored_popover

@@ -363,7 +363,7 @@
     work: 'Selected work: DeltaFX CRM, BTCB Exchange, analytics pipeline rebuild...',
     source: '20 packages on pub.dev and PyPI + full projects. github.com/CtrlAltDevelop',
     stack: 'Flutter, Dart, BLoC, Python, Django, PostgreSQL, Redis, Docker',
-    contact: 'me.ctrlaltdev@proton.me'
+    contact: 'contact@ctrlaltdev.me'
   };
   var GO = { work: '#work', source: '#open-source', stack: '#stack', contact: '#contact', about: '#about', hire: '#contact' };
   var term;
