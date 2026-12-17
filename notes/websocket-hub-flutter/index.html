@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One WebSocket, many screens: ref-counted subscriptions in Dart — Mohammad Zarif</title>
+<meta name="description" content="How socket_hub shares one WebSocket across a Flutter screenful of widgets: subscriptions counted from stream listeners, batched frames and resubscribe on reconnect.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#06070A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/notes/websocket-hub-flutter/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:author" content="https://ctrlaltdev.me/">
+<meta property="article:tag" content="Dart">
+<meta property="article:tag" content="Flutter">
+<meta property="article:tag" content="WebSocket">
+<meta property="article:tag" content="FinTech">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="One WebSocket, many screens: ref-counted subscriptions in Dart — Mohammad Zarif">
+<meta property="og:description" content="How socket_hub shares one WebSocket across a Flutter screenful of widgets: subscriptions counted from stream listeners, batched frames and resubscribe on reconnect.">
+<meta property="og:url" content="https://ctrlaltdev.me/notes/websocket-hub-flutter/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammad Zarif — senior software engineer, FinTech systems, Flutter and Python.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Mohammad Zarif — senior software engineer, FinTech systems, Flutter and Python.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Notes — Mohammad Zarif" href="/notes/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026113q">
+<style>html{scroll-snap-type:none}.notes{max-width:44rem;margin:0 auto;padding:7rem var(--pad) 5rem}.notes h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;margin:.3rem 0 1rem}.notes h2{font-size:1.35rem;margin:2.2rem 0 .6rem}.notes p,.notes li{color:var(--txt-dim);line-height:1.75;font-size:1.05rem}.notes ul{padding-left:1.2rem}.notes a{color:var(--accent)}.notes .meta{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-faint)}.crumbs{font-family:var(--font-mono);font-size:.75rem;color:var(--txt-faint)}.postlist{list-style:none;padding:0;display:grid;gap:1rem}.postlist a{display:block;padding:1.2rem 1.3rem;border-radius:var(--radius);border:1px solid var(--glass-line);background:rgba(14,18,30,.5);box-shadow:inset 1px 1px 0 rgba(255,255,255,.12);color:var(--txt)}.postlist a:hover{border-color:var(--accent)}.postlist small{display:block;margin-top:.3rem;color:var(--txt-dim);font-size:.9rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://ctrlaltdev.me/notes/"}, {"@type": "ListItem", "position": 3, "name": "One WebSocket, many screens: ref-counted subscriptions in Dart", "item": "https://ctrlaltdev.me/notes/websocket-hub-flutter/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ctrlaltdev.me/notes/websocket-hub-flutter/#post", "isPartOf": {"@id": "https://ctrlaltdev.me/notes/#blog"}, "inLanguage": "en", "keywords": "Dart, Flutter, WebSocket, FinTech", "headline": "One WebSocket, many screens: ref-counted subscriptions in Dart", "description": "How socket_hub shares one WebSocket across a Flutter screenful of widgets: subscriptions counted from stream listeners, batched frames and resubscribe on reconnect.", "url": "https://ctrlaltdev.me/notes/websocket-hub-flutter/", "mainEntityOfPage": "https://ctrlaltdev.me/notes/websocket-hub-flutter/", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@id": "https://ctrlaltdev.me/#person"}, "image": "https://ctrlaltdev.me/assets/img/og-cover.png"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / One WebSocket, many screens: ref-counted subscriptions in Dart</p>
+<p class="meta"><time datetime="2026-12-17">17 Dec 2026</time> · Dart · Flutter · WebSocket</p>
+<h1>One WebSocket, many screens: ref-counted subscriptions in Dart</h1>
+<p>A trading screen shows a watchlist, a chart and an order book, and all of them want data from the same socket. The usual solution is a pair of <code>subscribe</code> and <code>unsubscribe</code> calls that every widget has to keep balanced by hand. <a href="/socket_hub/">socket_hub</a> removes the pair.</p>
+<h2>1. The listener is the subscription</h2>
+<p>The hub hands out one stream per subscription key. Listening subscribes and cancelling unsubscribes. Two widgets watching <code>BTCUSDT</code> are one subscription, and the last one to look away closes it. The usual bug, a screen that forgets to unsubscribe and leaves the socket pushing data nobody reads, cannot be written.</p>
+<h2>2. Batch per turn of the event loop</h2>
+<p>Frames are reconciled once per microtask. A screen that opens four streams sends one frame, and a symbol switch that closes four and opens four sends two.</p>
+<h2>3. Reconcile desired against sent</h2>
+<p>The hub keeps what the app wants and what the server was told, and sends the difference. After a reconnect, the sent set is empty, so resubscribing is the same code path as subscribing. Listeners see a gap in events, not a done event.</p>
+<h2>4. Keep the protocol out of the plumbing</h2>
+<p>How a subscribe frame is spelled and how an inbound frame names its channel live in a small codec. The socket itself is an interface, so tests drive the real hub with a fake transport and no network.</p>
+<p>Try it in the <a href="/socket_hub/">live demo</a>, or read the source on <a href="https://github.com/CtrlAltDevelop/socket_hub">GitHub</a>. If you need this in an app, see <a href="/flutter-developer/">Flutter and Dart development</a>.</p>
+<p style="margin-top:3rem"><a href="/">← Back to the portfolio</a> · <a href="/notes/">Notes</a> · <a href="/packages/">Packages</a></p>
+</main>
+</body></html>

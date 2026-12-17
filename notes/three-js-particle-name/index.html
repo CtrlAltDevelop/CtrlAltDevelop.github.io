@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Three.js hero that still works as a plain h1 — Mohammad Zarif</title>
+<meta name="description" content="How this site turns its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#06070A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/notes/three-js-particle-name/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:author" content="https://ctrlaltdev.me/">
+<meta property="article:tag" content="Three.js">
+<meta property="article:tag" content="WebGL">
+<meta property="article:tag" content="Accessibility">
+<meta property="article:tag" content="SEO">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="A Three.js hero that still works as a plain h1 — Mohammad Zarif">
+<meta property="og:description" content="How this site turns its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.">
+<meta property="og:url" content="https://ctrlaltdev.me/notes/three-js-particle-name/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammad Zarif — senior software engineer, FinTech systems, Flutter and Python.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Mohammad Zarif — senior software engineer, FinTech systems, Flutter and Python.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Notes — Mohammad Zarif" href="/notes/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026113q">
+<style>html{scroll-snap-type:none}.notes{max-width:44rem;margin:0 auto;padding:7rem var(--pad) 5rem}.notes h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;margin:.3rem 0 1rem}.notes h2{font-size:1.35rem;margin:2.2rem 0 .6rem}.notes p,.notes li{color:var(--txt-dim);line-height:1.75;font-size:1.05rem}.notes ul{padding-left:1.2rem}.notes a{color:var(--accent)}.notes .meta{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-faint)}.crumbs{font-family:var(--font-mono);font-size:.75rem;color:var(--txt-faint)}.postlist{list-style:none;padding:0;display:grid;gap:1rem}.postlist a{display:block;padding:1.2rem 1.3rem;border-radius:var(--radius);border:1px solid var(--glass-line);background:rgba(14,18,30,.5);box-shadow:inset 1px 1px 0 rgba(255,255,255,.12);color:var(--txt)}.postlist a:hover{border-color:var(--accent)}.postlist small{display:block;margin-top:.3rem;color:var(--txt-dim);font-size:.9rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://ctrlaltdev.me/notes/"}, {"@type": "ListItem", "position": 3, "name": "A Three.js hero that still works as a plain h1", "item": "https://ctrlaltdev.me/notes/three-js-particle-name/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ctrlaltdev.me/notes/three-js-particle-name/#post", "isPartOf": {"@id": "https://ctrlaltdev.me/notes/#blog"}, "inLanguage": "en", "keywords": "Three.js, WebGL, Accessibility, SEO", "headline": "A Three.js hero that still works as a plain h1", "description": "How this site turns its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.", "url": "https://ctrlaltdev.me/notes/three-js-particle-name/", "mainEntityOfPage": "https://ctrlaltdev.me/notes/three-js-particle-name/", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@id": "https://ctrlaltdev.me/#person"}, "image": "https://ctrlaltdev.me/assets/img/og-cover.png"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / A Three.js hero that still works as a plain h1</p>
+<p class="meta"><time datetime="2026-12-17">17 Dec 2026</time> · Three.js · WebGL · SEO</p>
+<h1>A Three.js hero that still works as a plain h1</h1>
+<p>The name at the top of <a href="/">this site</a> is a field of particles that scatter when the pointer moves through them and spring back. It is also a real <code>&lt;h1&gt;</code>. Both are true on purpose.</p>
+<h2>1. The h1 stays real text</h2>
+<p>Search engines, screen readers and copy-paste read the heading, not the canvas. The script draws the same words, in the same font, at the same place into a 2D canvas, samples the glyph pixels, and gives each sample to Three.js as a particle with a home position.</p>
+<h2>2. Hide the text only after the first frame</h2>
+<p>The text is made transparent only once the first WebGL frame is on screen. If anything fails, such as no WebGL, a blocked CDN or reduced motion, the plain text was never taken away.</p>
+<h2>3. Wait for the webfont</h2>
+<p>Sampling before the font loads samples the fallback face. The scene boots after <code>document.fonts.ready</code>, and it samples the glyphs where the browser actually laid them out, so wrapping on mobile matches.</p>
+<h2>4. Render only when something moves</h2>
+<p>The loop runs only while particles are moving and never offscreen. All three scenes on the page pause when scrolled away or when the tab is hidden, and render one static frame under <code>prefers-reduced-motion</code>. There is also a "Reduce effects" toggle in the footer.</p>
+<p>The code is in <a href="https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io">the site repository</a>. I build interactive pages like this as part of <a href="/flutter-developer/">my freelance work</a>.</p>
+<p style="margin-top:3rem"><a href="/">← Back to the portfolio</a> · <a href="/notes/">Notes</a> · <a href="/packages/">Packages</a></p>
+</main>
+</body></html>
