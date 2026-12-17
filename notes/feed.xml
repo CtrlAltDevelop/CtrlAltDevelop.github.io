@@ -6,7 +6,28 @@
 <atom:link href="https://ctrlaltdev.me/notes/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short engineering notes on Flutter, Python backends and money-moving systems.</description>
 <language>en</language>
-<lastBuildDate>Sun, 29 Nov 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>One WebSocket, many screens: ref-counted subscriptions in Dart</title>
+<link>https://ctrlaltdev.me/notes/websocket-hub-flutter/</link>
+<guid isPermaLink="true">https://ctrlaltdev.me/notes/websocket-hub-flutter/</guid>
+<pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+<description>How socket_hub shares one WebSocket across a Flutter screenful of widgets: subscriptions counted from stream listeners, batched frames and resubscribe on reconnect.</description>
+</item>
+<item>
+<title>Ordering in an offline write queue for Flutter</title>
+<link>https://ctrlaltdev.me/notes/offline-queue-dart/</link>
+<guid isPermaLink="true">https://ctrlaltdev.me/notes/offline-queue-dart/</guid>
+<pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+<description>Why an offline queue needs per-entity ordering, idempotency keys and a dead-letter queue, and how offline_mutations does it in Dart.</description>
+</item>
+<item>
+<title>A Three.js hero that still works as a plain h1</title>
+<link>https://ctrlaltdev.me/notes/three-js-particle-name/</link>
+<guid isPermaLink="true">https://ctrlaltdev.me/notes/three-js-particle-name/</guid>
+<pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+<description>How this site turns its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.</description>
+</item>
 <item>
 <title>Idempotency keys and row locks in a double-entry ledger</title>
 <link>https://ctrlaltdev.me/notes/idempotency-in-a-ledger/</link>
