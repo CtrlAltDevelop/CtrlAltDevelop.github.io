@@ -12,7 +12,6 @@
    so any failure (no WebGL, blocked CDN, reduced motion) leaves the h1 as it was.
    The render loop runs only while something is moving, and never offscreen.
    ───────────────────────────────────────────────────────────────────────────── */
-import * as THREE from 'three';
 
 const title = document.querySelector('.hero__name');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
@@ -21,9 +20,15 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
 // draw particles must give it back.
 const showText = () => title && title.classList.add('no-gl');
 
-if (title && !reduced && supportsWebGL()) {
+// Phones skip the particle name: plain text paints at once and three.js stays unloaded here.
+const lite = window.matchMedia('(pointer: coarse), (max-width: 760px)').matches;
+let THREE;
+
+if (title && !reduced && !lite && supportsWebGL()) {
   // Glyph sampling has to wait for the webfont, or it samples the fallback face.
-  document.fonts.ready.then(() => boot(title)).catch(showText);
+  Promise.all([import('three'), document.fonts.ready])
+    .then(([mod]) => { THREE = mod; boot(title); })
+    .catch(showText);
 } else {
   showText();
 }
@@ -40,7 +45,7 @@ function supportsWebGL() {
 // The h1's CSS gradient: linear-gradient(150deg, #FFF 12%, #B9C6D4 62%, #6D7C8C 100%).
 const STOPS = [[0.12, '#FFFFFF'], [0.62, '#B9C6D4'], [1, '#6D7C8C']];
 const ANGLE = 150 * Math.PI / 180;
-const HEAT = new THREE.Color('#7C9AFF');   // --accent: a scattered particle glows toward it
+let HEAT;   // --accent: a scattered particle glows toward it
 
 // Physics, per frame at 60 fps. Stiffness varies per particle so the name
 // re-forms as a ripple rather than all at once.
@@ -50,6 +55,7 @@ const SPRING = 0.05;
 const DAMPING = 0.86;
 
 function boot(h1) {
+  HEAT = new THREE.Color('#7C9AFF');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });

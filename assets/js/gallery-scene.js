@@ -1,4 +1,11 @@
-import * as THREE from 'three';
+// Phones/touch: wait for the page to finish loading and the main thread to idle before
+// fetching and running three.js, and drop antialiasing, so first paint is not blocked.
+const lite = window.matchMedia('(pointer: coarse), (max-width: 760px)').matches;
+if (lite) {
+  if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
+  await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 2500 }) : setTimeout(r, 300)));
+}
+const THREE = await import('three');
 
 const canvas = document.getElementById('gallery-canvas');
 
@@ -50,8 +57,8 @@ function boot(target) {
     renderer = new THREE.WebGLRenderer({
       canvas: target,
       alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance'
+      antialias: !lite,
+      powerPreference: lite ? 'default' : 'high-performance'
     });
   } catch (_) {
     document.body.classList.add('no-webgl');
@@ -59,7 +66,7 @@ function boot(target) {
   }
 
   renderer.setClearColor(0x06070a, 0);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.25 : 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const world = new THREE.Group();
