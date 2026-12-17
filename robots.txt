@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /worker/
+Disallow: /scripts/
 
 Sitemap: https://ctrlaltdev.me/sitemap.xml
