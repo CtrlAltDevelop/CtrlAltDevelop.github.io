@@ -224,6 +224,11 @@ Approach
 I used a shared Flutter interface for charting and authentication, with separate trading flows for each market.
 Outcome
 The app brings all three markets to one account and supports nine interface languages.
+Just for fun
+DuoPlay
+A hobby project: small two-player browser games with voice chat and no backend, in English and Persian.
+Play DuoPlay ↗ (https://ctrlaltdev.me/duoplay/)
+GitHub (https://github.com/CtrlAltDevelop/duoplay)
 04
 Open source
 Browse complete projects or filter by package ecosystem. Search for a topic such as charts, authentication or offline storage.
