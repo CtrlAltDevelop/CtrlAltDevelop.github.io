@@ -1,15 +1,19 @@
 # ctrlaltdev.me
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
+<p align="center">
+  <a href="https://ctrlaltdev.me">
+    <img src="https://img.shields.io/badge/%F0%9F%8C%90_WEBSITE-Visit_ctrlaltdev.me-0175C2?style=for-the-badge&logo=html5&logoColor=white&labelColor=0F172A" alt="Website: visit ctrlaltdev.me" height="44">
+  </a>
+</p>
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io/blob/main/LICENSE)
 [![Live site](https://img.shields.io/badge/site-live-brightgreen?style=flat)](https://ctrlaltdev.me)
 ![HTML](https://img.shields.io/badge/HTML-CSS%20%7C%20ES%20modules-E34F26?style=flat&logo=html5&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-black?style=flat&logo=threedotjs&logoColor=white)
 ![Build](https://img.shields.io/badge/build-none-lightgrey?style=flat)
-[![Last commit](https://img.shields.io/github/last-commit/CtrlAltDevelop/CtrlAltDevelop.github.io?style=flat)](https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io/commits)
+[![Last commit](https://img.shields.io/github/last-commit/CtrlAltDevelop/CtrlAltDevelop.github.io/main?style=flat)](https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io/commits/main)
 
 Personal résumé site for **Mohammad Zarif** — senior mobile & backend developer.
-
-Live at **[ctrlaltdev.me](https://ctrlaltdev.me)**.
 
 ## Stack
 

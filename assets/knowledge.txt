@@ -653,7 +653,6 @@ XERJ Corpus Hub
 XERJ selected my tested ProgressCard change in ohlcv_chart as a reference implementation for AI coding tools.
 Flutter
 Selected
-Project overview ↗ (https://ctrlaltdev.me/xerj-corpus-hub/)
 Contributor page (https://hub.xerj.org/contributors/CtrlAltDevelop)
 Case study
 Challenge
@@ -667,7 +666,6 @@ I added configurable padding and a custom loading widget to this Flutter compone
 Flutter
 Contributor
 pub.dev (https://pub.dev/packages/refresh_loadmore)
-Project overview ↗ (https://ctrlaltdev.me/refresh_loadmore/)
 GitHub (https://github.com/shareven/refresh_loadmore)
 Case study
 Challenge
