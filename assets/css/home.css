@@ -379,8 +379,29 @@ dialog::backdrop { background: rgb(8 6 20 / .72); }
   .bar__nav .key { padding-inline: .75rem; }
 }
 
+/* narrow but wide-shaped: a phone on its side, a small window. The bar keeps to one line */
+@media (max-width: 1000px) and (min-aspect-ratio: 9/10) {
+  .bar { flex-wrap: nowrap; gap: .55rem; }
+  .bar__cv, .stage .bar__back span { display: none; }
+  .stage .bar__back { padding: 0; width: 2.75rem; }
+}
+@media (max-width: 900px) and (min-aspect-ratio: 9/10) {
+  .stage:not([data-view="home"]) .bar__name { font-size: 0; }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 9/10) {
+  .stage .bar__name { font-size: 0; }
+  .bar__nav, .bar__tools { gap: .4rem; }
+  .bar__nav .key { padding-inline: .6rem; font-size: .8rem; }
+  .stage .home .key { padding-inline: .7rem; font-size: .8rem; }
+  .hud--top .seg__b { padding-inline: .6rem; font-size: .75rem; }
+}
+/* away from home the scene passes behind the name, so it gets a plate */
+@media (min-width: 901px) and (min-aspect-ratio: 9/10) {
+  .stage:not([data-view="home"]) .bar__name { background: var(--panel); border-radius: 9px; padding-inline: .8rem; margin-left: -.8rem; }
+}
+
 /* ---------- portrait: scene on top, words below, keys along the bottom ---------- */
-@media (max-width: 820px), (max-aspect-ratio: 9/10) {
+@media (max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10) {
   :root { --bar: 4rem; --foot: 4.6rem; }
   .bar__cv { display: none; }
   .bar { flex-wrap: nowrap; padding-block: .6rem; }
@@ -416,7 +437,7 @@ dialog::backdrop { background: rgb(8 6 20 / .72); }
   .detail { left: 0; right: 0; width: auto; top: auto; height: 56%; bottom: calc(var(--foot) + env(safe-area-inset-bottom)); border-radius: 14px 14px 0 0; }
   .runner .seg { display: none; }
 }
-@media (max-width: 820px) and (max-height: 720px) {
+@media (max-width: 820px) and (max-height: 720px) and (max-aspect-ratio: 3/2) {
   .home__name { font-size: clamp(1.5rem, 8vw, 2.6rem); }
   .home__name span { display: inline; }
   .stage .home__line { display: none; }
@@ -428,8 +449,18 @@ dialog::backdrop { background: rgb(8 6 20 / .72); }
 @media (max-height: 640px) and (min-aspect-ratio: 9/10) {
   .home__name { font-size: clamp(2rem, 5vw, 3.4rem); }
   .home__hint { display: none; }
-  .now__desc { min-height: 0; margin-bottom: .8rem; }
-  .hud--now { bottom: 1.2rem; }
   .stage .view--contact { overflow-y: auto; align-content: start; }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 3/2) {
+  .stage .now__desc { display: none; }
+  .hud--now { bottom: 1.2rem; padding: 1rem 1.1rem 1.2rem; }
+  .now__name { margin: .5rem 0 .8rem; font-size: 1.15rem; }
+  .detail > .key--go { position: static; margin-top: 1rem; }
+}
+/* the card beside the album is narrow: the two arrows go under the main key */
+@media (min-width: 821px) and (max-width: 1000px) and (min-aspect-ratio: 9/10), (max-width: 820px) and (min-aspect-ratio: 3/2) {
+  .hud--now .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .hud--now .actions .key { width: 100%; padding-inline: .4rem; }
+  .hud--now .actions .key--go { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

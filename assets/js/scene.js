@@ -1,6 +1,6 @@
 /* The scene: one flat wall, a desk seen from behind, and the owner, who walks to whatever is opened.
    It is a single SVG. Work is done only while something moves; at rest it stops completely. */
-import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226o';
+import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226p';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (html) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g.childElementCount === 1 ? g.firstElementChild : g; };
@@ -44,7 +44,7 @@ export function createScene(svg, hooks, opts) {
   const A = { x: new Spring(1400, 8), y: new Spring(340, 8), s: new Spring(0, 8) };
   const who = { x: SEAT, back: true, walk: 0, step: 0, dir: 0, there: true, since: 0, at: '' };
   let pan = 0;
-  const tall = () => vw / vh < 0.9 || vw <= 820;
+  const tall = () => vw / vh <= 0.9 || (vw <= 820 && vw / vh <= 1.5);   // same rule as the portrait block in home.css
 
   /* ---------- the album ---------- */
   const grid = () => { const [pc, most] = tall() ? [1, 3] : [2, 2]; return { pc, rows: Math.max(1, Math.min(most, Math.ceil(list.length / 2 / pc))) }; };
