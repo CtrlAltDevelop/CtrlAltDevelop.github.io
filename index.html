@@ -7,7 +7,7 @@
 
 <meta name="description" content="Hire a senior Flutter, Dart and Python developer: FinTech trading apps, backends, Three.js sites and 21 open-source packages. Freelance and contract, remote.">
 <meta name="author" content="Mohammad Zarif">
-<meta name="theme-color" content="#12383B">
+<meta name="theme-color" content="#14122A">
 <!-- Fill in the deployed Cloudflare Worker URL (see worker/README.md) to switch the AI chat on. -->
 <meta name="chat-endpoint" content="https://portfolio-chat.zarif-dev.workers.dev">
 <meta name="color-scheme" content="dark">
@@ -19,11 +19,11 @@
 <meta property="og:title" content="Mohammad Zarif — Flutter, Dart &amp; Python Developer for Hire | FinTech">
 <meta property="og:description" content="Nine years writing software, eight of them professionally: Flutter apps for brokerages, exchanges and trading desks, and the Python and .NET services behind them. Available for freelance and contract engagements.">
 <meta property="og:url" content="https://ctrlaltdev.me/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=6">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Mohammad Zarif, senior Flutter, Dart and Python developer, beside a 3D macropad with Ctrl, Alt and Develop keys.">
+<meta property="og:image:alt" content="Mohammad Zarif, senior Flutter, Dart and Python developer, under a drawing of him at his desk at night, with guitars and a bookshelf.">
 <meta property="profile:first_name" content="Mohammad">
 <meta property="profile:last_name" content="Zarif">
 <meta property="profile:username" content="CtrlAltDevelop">
@@ -44,18 +44,8 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/home.css?v=20261226a">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
-
-<!-- Core module only, no addons. app.js imports it lazily, so the page works if the CDN does not. -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"
-  }
-}
-</script>
 
 <script type="application/ld+json">
 {
@@ -583,10 +573,11 @@
 
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<canvas id="world" aria-hidden="true"></canvas>
+<svg id="world" aria-hidden="true"></svg>
 
 <header class="bar">
   <a class="bar__name" href="#home">Mohammad Zarif</a>
+  <a class="key bar__back" id="back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Room</span></a>
   <nav class="bar__nav" aria-label="Primary">
     <a class="key" href="#work">Work</a>
     <a class="key" href="#experience">Experience</a>
@@ -613,33 +604,43 @@
     <h1 class="home__name" tabindex="-1">Mohammad <span>Zarif</span></h1>
     <p class="home__role">Senior Flutter, Dart and Python developer for hire</p>
     <p class="home__line">I build trading apps in Flutter and Dart and the services behind them in Python and .NET. My work spans live market data, trading accounts and payments.</p>
+    <p class="home__hint">Tap a dot, or swipe to look around.</p>
     <div class="actions">
       <a class="key key--go" href="#work">Browse the work</a>
       <a class="key" href="assets/Mohammad-Zarif-Resume.pdf" download>Download résumé</a>
     </div>
-    <p class="home__hint">Click a key, or hold <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>. Mashhad, Iran. Open to freelance &amp; contract.</p>
   </div>
 </section>
 
+<nav class="spots" id="spots" aria-label="Places in the room">
+  <a class="spot" data-spot="work" href="#work"><span>Project folders</span></a>
+  <a class="spot" data-spot="experience" href="#experience"><span>Career log</span></a>
+  <a class="spot" data-spot="about" href="#about"><span>About me</span></a>
+  <a class="spot" data-spot="contact" href="#contact"><span>Phone</span></a>
+  <a class="spot" data-spot="music" href="#music"><span>Gramophone</span></a>
+  <a class="spot" data-spot="guitars" href="#guitars"><span>Guitars</span></a>
+  <a class="spot" data-spot="games" href="#games"><span>PlayStation</span></a>
+  <a class="spot" data-spot="films" href="#films"><span>Posters</span></a>
+  <a class="spot" data-spot="books" href="#books"><span>Books</span></a>
+</nav>
 <!-- ─────────────  WORK  ───────────── -->
 <section class="view view--work" id="work" data-view="work">
   <h2 class="sr-only" tabindex="-1">Work</h2>
 
   <div class="hud hud--top" id="filters">
-    <div class="seg" role="group" aria-label="Filter the work">
-      <button type="button" class="seg__b" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="seg__b" data-filter="product" aria-pressed="false">Products</button>
-      <button type="button" class="seg__b" data-filter="project" aria-pressed="false">Projects</button>
-      <button type="button" class="seg__b" data-filter="flutter" aria-pressed="false">Dart &amp; Flutter</button>
-      <button type="button" class="seg__b" data-filter="python" aria-pressed="false">Python</button>
+    <div class="seg" role="group" aria-label="Folders">
+      <button type="button" class="seg__b" data-folder="" aria-pressed="true">All</button>
+      <button type="button" class="seg__b" data-folder="flutter" aria-pressed="false">Dart &amp; Flutter</button>
+      <button type="button" class="seg__b" data-folder="python" aria-pressed="false">Python</button>
+      <button type="button" class="seg__b" data-folder="project" aria-pressed="false">Projects</button>
+      <button type="button" class="seg__b" data-folder="product" aria-pressed="false">Products</button>
+      <button type="button" class="seg__b" data-folder="personal" aria-pressed="false">Personal</button>
     </div>
     <div class="seg" role="group" aria-label="Layout">
-      <button type="button" class="seg__b" data-layout="crate" aria-pressed="true">Crate</button>
-      <button type="button" class="seg__b" data-layout="wall" aria-pressed="false">Wall</button>
+      <button type="button" class="seg__b" data-layout="room" aria-pressed="true">Album</button>
       <button type="button" class="seg__b" data-layout="list" aria-pressed="false">List</button>
     </div>
   </div>
-
   <div class="hud hud--now" id="now">
     <div aria-live="polite">
       <p class="now__n" id="now-n"></p>
@@ -647,12 +648,11 @@
       <p class="now__desc" id="now-desc"></p>
     </div>
     <div class="actions">
-      <button type="button" class="key key--go" id="now-open">Open project</button>
-      <button type="button" class="key key--icon" id="now-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-      <button type="button" class="key key--icon" id="now-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="key key--go" id="now-open">Open folder</button>
+      <button type="button" class="key key--icon" id="now-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="key key--icon" id="now-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
-
   <aside class="hud panel detail" id="detail" aria-label="Project details" hidden>
     <div class="detail__bar">
       <button type="button" class="key key--icon" id="d-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -734,7 +734,7 @@
           </dl>
         </details>
       </article>
-      <article class="pkg pkg--mini" id="p-duoplay" data-kind="product" data-slug="duoplay">
+      <article class="pkg pkg--mini" id="p-duoplay" data-kind="product" data-slug="duoplay" data-folder="personal">
         <img class="pkg__cover" src="assets/img/covers/duoplay.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
         <div class="pkg__top">
           <h4 class="pkg__name">DuoPlay</h4>
@@ -953,7 +953,7 @@
           </dl>
         </details>
       </article>
-      <article class="pkg pkg--mini" id="p-phonedock" data-kind="project" data-slug="phonedock">
+      <article class="pkg pkg--mini" id="p-phonedock" data-kind="project" data-slug="phonedock" data-folder="personal">
         <img class="pkg__cover" src="assets/img/covers/phonedock.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
         <div class="pkg__top">
           <h4 class="pkg__name">phonedock</h4>
@@ -1856,8 +1856,48 @@
   </div>
 </section>
 
+<!-- ─────────────  THE PERSONAL CORNERS  ─────────────
+     app.js fills the lists from assets/js/favourites.js -->
+<section class="view view--side view--spot" id="music" data-view="music">
+  <div class="panel">
+    <h2 tabindex="-1">Gramophone</h2>
+    <p class="lede">The record that is usually on while I work.</p>
+    <div id="music-body"></div>
+  </div>
+</section>
+<section class="view view--side view--spot" id="guitars" data-view="guitars">
+  <div class="panel">
+    <h2 tabindex="-1">Guitars</h2>
+    <p class="lede">Four of them: a Stratocaster, a semi-hollow electric, an acoustic and a classical. Pick one to hear it.</p>
+    <div id="guitars-body"></div>
+  </div>
+</section>
+<section class="view view--side view--spot" id="games" data-view="games">
+  <div class="panel">
+    <h2 tabindex="-1">Games</h2>
+    <p class="lede">For a quick match in the browser there is DuoPlay, my own set of two-player games.</p>
+    <div class="actions"><a class="key key--go" id="duoplay-run" href="/duoplay/">Play DuoPlay</a></div>
+    <div id="games-body"></div>
+  </div>
+</section>
+<section class="view view--side view--spot" id="films" data-view="films">
+  <div class="panel">
+    <h2 tabindex="-1">On the wall</h2>
+    <div id="films-body"></div>
+  </div>
+</section>
+<section class="view view--side view--spot" id="books" data-view="books">
+  <div class="panel">
+    <h2 tabindex="-1">On the shelf</h2>
+    <div id="books-body"></div>
+  </div>
+</section>
 </main>
 
+<div class="deck" id="deck" hidden>
+  <div class="deck__screen" id="deck-screen"></div>
+  <div class="deck__bar"><a href="#music" id="deck-title"></a><button type="button" class="key" id="deck-stop">Stop</button></div>
+</div>
 <dialog class="runner" id="runner" aria-label="Live project">
   <div class="runner__bar">
     <p class="runner__url" id="runner-url"></p>
@@ -1877,7 +1917,7 @@
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261225a"></script>
+<script type="module" src="assets/js/app.js?v=20261226a"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>
