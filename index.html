@@ -7,7 +7,7 @@
 
 <meta name="description" content="Hire a senior Flutter, Dart and Python developer: FinTech trading apps, backends, Three.js sites and 21 open-source packages. Freelance and contract, remote.">
 <meta name="author" content="Mohammad Zarif">
-<meta name="theme-color" content="#06070A">
+<meta name="theme-color" content="#12383B">
 <!-- Fill in the deployed Cloudflare Worker URL (see worker/README.md) to switch the AI chat on. -->
 <meta name="chat-endpoint" content="https://portfolio-chat.zarif-dev.workers.dev">
 <meta name="color-scheme" content="dark">
@@ -19,11 +19,11 @@
 <meta property="og:title" content="Mohammad Zarif — Flutter, Dart &amp; Python Developer for Hire | FinTech">
 <meta property="og:description" content="Nine years writing software, eight of them professionally: Flutter apps for brokerages, exchanges and trading desks, and the Python and .NET services behind them. Available for freelance and contract engagements.">
 <meta property="og:url" content="https://ctrlaltdev.me/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Mohammad Zarif — Senior software engineer, FinTech systems, Flutter and Python. Writing software since 2017.">
+<meta property="og:image:alt" content="Mohammad Zarif, senior Flutter, Dart and Python developer, beside a 3D macropad with Ctrl, Alt and Develop keys.">
 <meta property="profile:first_name" content="Mohammad">
 <meta property="profile:last_name" content="Zarif">
 <meta property="profile:username" content="CtrlAltDevelop">
@@ -43,14 +43,12 @@
      total. Removes a render-blocking third-party stylesheet and two extra
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261215a">
-  <link rel="stylesheet" href="assets/css/editorial.css?v=20261215d">
-<script>document.documentElement.classList.add('js');if(!matchMedia('(pointer: coarse), (max-width: 760px)').matches){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href='https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js';document.head.appendChild(l)}try{if(localStorage.getItem('calm')==='1')document.documentElement.classList.add('calm')}catch(e){}try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/home.css?v=20261225a">
+<script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
-<!-- Minified build: only the core module is imported (no addons), and the
-     min build is ~35% smaller over the wire than the unminified default. -->
+<!-- Core module only, no addons. app.js imports it lazily, so the page works if the CDN does not. -->
 <script type="importmap">
 {
   "imports": {
@@ -92,7 +90,7 @@
         "@id": "https://ctrlaltdev.me/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-25",
       "primaryImageOfPage": {
         "@id": "https://ctrlaltdev.me/#cover"
       }
@@ -584,211 +582,875 @@
 </head>
 
 <body>
-<div class="intro" id="intro" aria-hidden="true"><span class="intro__mark">MZ</span><i class="intro__bar"></i></div>
-<script>(function(){var i=document.getElementById('intro'),h=document.documentElement,s=0;try{s=sessionStorage.getItem('intro')}catch(e){}
-if(!i||s||h.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 760px)').matches){if(i)i.remove();return}
-h.classList.add('intro-on');var t0=Date.now();function done(){var w=Math.max(0,700-(Date.now()-t0));setTimeout(function(){i.classList.add('is-out');h.classList.remove('intro-on');try{sessionStorage.setItem('intro','1')}catch(e){}setTimeout(function(){i.remove()},700)},w)}
-var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');if((c&&c.classList.contains('is-live')&&document.readyState==='complete')||Date.now()-t0>3000)return done();setTimeout(poll,80)})()})();</script>
-<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
 
-<div class="gallery-stage" aria-hidden="true">
-  <canvas class="gallery-stage__canvas" id="gallery-canvas"></canvas>
-</div>
-
-<!-- ─────────────────────────────  PRELOADER  ───────────────────────────── -->
-
-<div class="scroll-progress" aria-hidden="true"><i id="scroll-fill"></i></div>
-
-<a class="skip-link" href="#top">Skip to content</a>
-
-<!-- ─────────────────────────────  NAV  ───────────────────────────── -->
-<header class="nav" id="nav">
-  <div class="nav__inner">
-    <a class="brand" href="#top" aria-label="Mohammad Zarif — home">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="26" height="26">
-          <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="var(--line-hi)"/>
-          <text x="16" y="21.5" font-family="Space Grotesk, sans-serif" font-size="13"
-                font-weight="700" fill="var(--accent)" text-anchor="middle">MZ</text>
-        </svg>
-      </span>
-      <span class="brand__text">Mohammad&nbsp;Zarif</span>
-    </a>
-
-    <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#products">Products</a>
-      <a href="#open-source">Projects</a>
-      <a href="#collaborations">Collaborations</a>
-      <a href="#approach">Approach</a>
-      <a href="#stack">Stack</a>
-      <a href="#research">Education</a>
-      <a href="#contact">Contact</a>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light / dark">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
-      </button>
-      <a class="btn btn--ghost nav__cta" href="assets/Mohammad-Zarif-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-
-    <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
-      <span></span><span></span>
+<header class="bar">
+  <a class="bar__name" href="#home">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="#work">Work</a>
+    <a class="key" href="#experience">Experience</a>
+    <a class="key" href="#about">About</a>
+    <a class="key" href="#contact">Contact</a>
+  </nav>
+  <div class="bar__tools">
+    <button type="button" class="key key--icon" id="find" aria-label="Search projects and pages" aria-keyshortcuts="Control+K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     </button>
+    <button type="button" class="key key--icon" id="theme-toggle" aria-label="Switch to light theme">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+    </button>
+    <a class="key bar__cv" href="assets/Mohammad-Zarif-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-<!-- ─────────────────────────────  HERO  ───────────────────────────── -->
-<section class="hero" id="hero">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="hero__fade" aria-hidden="true"></div>
-
-  <div class="hero__content">
-    <p class="eyebrow reveal">
-      <span class="pulse" aria-hidden="true"></span>
-      <span>Mashhad, Iran</span>
-      <span class="eyebrow__sep" aria-hidden="true">·</span>
-      <span class="eyebrow__long">Open to freelance &amp; contract</span>
-      <span class="eyebrow__short">Available</span>
-    </p>
-
-    <h1 class="hero__name reveal" style="--d:.05s">Mohammad Zarif</h1>
-
-    <p class="hero__role reveal" style="--d:.1s">
-      <span class="sr-only">Senior Flutter, Dart and Python developer for hire</span>
-      <span class="rotator" id="rotator" aria-hidden="true">Senior Software Engineer</span><span class="caret" aria-hidden="true"></span>
-    </p>
-
-    <p class="hero__tagline reveal" style="--d:.15s">I build trading apps in Flutter and Dart and the services behind them in Python and .NET. My work spans live market data, trading accounts and payments.</p>
-
-    <div class="hero__actions reveal" style="--d:.2s">
-      <a class="btn btn--primary" href="#work">Selected work</a>
-      <a class="btn btn--ghost" href="assets/Mohammad-Zarif-Resume.pdf" download>
-        Download résumé
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn btn--ghost" href="https://github.com/CtrlAltDevelop" target="_blank" rel="noopener me">GitHub</a>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/mohammad-zarif-dev/" target="_blank" rel="noopener me">LinkedIn</a>
+<!-- ─────────────  HOME  ───────────── -->
+<section class="view view--home" id="home" data-view="home">
+  <div class="home">
+    <h1 class="home__name" tabindex="-1">Mohammad <span>Zarif</span></h1>
+    <p class="home__role">Senior Flutter, Dart and Python developer for hire</p>
+    <p class="home__line">I build trading apps in Flutter and Dart and the services behind them in Python and .NET. My work spans live market data, trading accounts and payments.</p>
+    <div class="actions">
+      <a class="key key--go" href="#work">Browse the work</a>
+      <a class="key" href="assets/Mohammad-Zarif-Resume.pdf" download>Download résumé</a>
     </div>
-  </div>
-
-  <div class="facts">
-    <ul class="facts__inner">
-      <li data-label="EXPERIENCE"><b><span class="count" data-to="9">9</span> years</b><span>Writing software since 2017</span></li>
-      <li data-label="TEAM LOCATIONS"><b><span class="count" data-to="4">4</span> countries</b><span>Cross-border product teams</span></li>
-      <li data-label="DOMAIN"><b>FinTech</b><span>Brokerage, exchange &amp; trading</span></li>
-      <li data-label="OPEN SOURCE"><b>21 packages</b><span>Published on pub.dev and PyPI</span></li>
-    </ul>
-  </div>
-
-  <a class="scroll-cue" href="#about" aria-label="Scroll to content">
-    <span class="scroll-cue__line" aria-hidden="true"></span>
-    <span class="scroll-cue__txt">Scroll</span>
-  </a>
-</section>
-
-<!-- ─────────────────────────────  ABOUT  ───────────────────────────── -->
-<section class="section" id="about">
-  <div class="wrap">
-    <header class="section__head reveal">
-      <span class="section__num">01</span>
-      <h2 class="section__title">About</h2>
-    </header>
-
-    <div class="about">
-      <div class="about__intro reveal">
-        <p class="about__statement">Since 2018, I’ve built software for <em>brokerages</em>, <em>exchanges</em> and the teams that manage their finances.</p>
-        <ul class="about__facts" aria-label="Quick facts">
-          <li><b>2017</b><span>started writing software</span></li>
-          <li><b>2018</b><span>first software role</span></li>
-          <li><b>FinTech</b><span>primary industry</span></li>
-        </ul>
-      </div>
-
-      <div class="about__cards">
-        <article class="about__card reveal">
-          <span class="about__k">Financial software</span>
-          <p>When a connection drops, a trader still needs to know whether an order went through. That question shapes how I design API responses, handle errors and keep the app in sync.</p>
-        </article>
-        <article class="about__card reveal" style="--d:.08s">
-          <span class="about__k">From research to trading</span>
-          <p>I started programming in 2017 to analyze biomedical signals with neural networks. A year later, I joined Katana to automate trading strategies and track their financial results.</p>
-        </article>
-        <article class="about__card reveal" style="--d:.16s">
-          <span class="about__k">Public work</span>
-          <p>My <a href="#open-source">projects and open-source packages</a> cover several parts of a trading platform, including candlestick charts, authentication and double-entry accounting.</p>
-        </article>
-      </div>
-    </div>
+    <p class="home__hint">Click a key, or hold <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>. Mashhad, Iran. Open to freelance &amp; contract.</p>
   </div>
 </section>
 
-<!-- ─────────────────────────────  WORK & EXPERIENCE  ───────────────────────────── -->
-<section class="section section--story" id="work">
-  <span id="experience" class="anchor-alias"></span>
-  <div class="story" id="story" style="--n:6">
-    <div class="story__pin">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="section__num">02</span>
-          <h2 class="section__title">Experience</h2>
-          <p class="section__sub">I’ve worked with teams in Iran, the UAE, Germany and Turkey. Choose a role to explore the project and its technical details.</p>
-        </header>
-        <div class="story__grid">
-          <ol class="road" id="road" aria-label="Career timeline">
-          <li class="road__item" data-i="0">
-            <button type="button" class="road__btn" aria-controls="story-card-0" aria-label="Show: Senior Full-Stack Developer Flutter &amp; Django, DeltaFX Broker · Mashhad, Iran">
-              <span class="road__date">Apr 2026 — Present</span>
-              <span class="road__role">Senior Full-Stack Developer <span class="tl__tag">Flutter &amp; Django</span></span>
-              <span class="road__org">DeltaFX Broker <span>· Mashhad, Iran</span></span>
-              <span class="road__sum">Brokerage portal and social feed</span>
-            </button>
-          </li>
-<li class="road__item" data-i="1">
-            <button type="button" class="road__btn" aria-controls="story-card-1" aria-label="Show: Senior Flutter Developer Remote contract, BTCB — Amatis Dadeh Exchange · Dubai, UAE">
-              <span class="road__date">Aug 2025 — Mar 2026</span>
-              <span class="road__role">Senior Flutter Developer <span class="tl__tag">Remote contract</span></span>
-              <span class="road__org">BTCB — Amatis Dadeh Exchange <span>· Dubai, UAE</span></span>
-              <span class="road__sum">Spot, futures and OTC trading</span>
-            </button>
-          </li>
-<li class="road__item" data-i="2">
-            <button type="button" class="road__btn" aria-controls="story-card-2" aria-label="Show: Senior Backend Developer Remote, Alpha Niro · Berlin, Germany">
-              <span class="road__date">Nov 2024 — Aug 2025</span>
-              <span class="road__role">Senior Backend Developer <span class="tl__tag">Remote</span></span>
-              <span class="road__org">Alpha Niro <span>· Berlin, Germany</span></span>
-              <span class="road__sum">Analytics runtime cut from 7 days to 2 hours</span>
-            </button>
-          </li>
-<li class="road__item" data-i="3">
-            <button type="button" class="road__btn" aria-controls="story-card-3" aria-label="Show: Software Developer Mobile &amp; Backend, Freelance · Mashhad, Iran">
-              <span class="road__date">Jul 2023 — Nov 2024</span>
-              <span class="road__role">Software Developer <span class="tl__tag">Mobile &amp; Backend</span></span>
-              <span class="road__org">Freelance <span>· Mashhad, Iran</span></span>
-              <span class="road__sum">Traia copy trading and Vu1 events</span>
-            </button>
-          </li>
-<li class="road__item" data-i="4">
-            <button type="button" class="road__btn" aria-controls="story-card-4" aria-label="Show: Application &amp; Backend Developer, Bull-x-Bear Holding · Istanbul, Turkey">
-              <span class="road__date">Mar 2020 — Jul 2023</span>
-              <span class="road__role">Application &amp; Backend Developer</span>
-              <span class="road__org">Bull-x-Bear Holding <span>· Istanbul, Turkey</span></span>
-              <span class="road__sum">Accounting and portfolio management</span>
-            </button>
-          </li>
-<li class="road__item" data-i="5">
-            <button type="button" class="road__btn" aria-controls="story-card-5" aria-label="Show: Backend Developer, Katana Co. · Mashhad, Iran">
-              <span class="road__date">Sep 2018 — Mar 2020</span>
-              <span class="road__role">Backend Developer</span>
-              <span class="road__org">Katana Co. <span>· Mashhad, Iran</span></span>
-              <span class="road__sum">Automated trading and reporting</span>
-            </button>
-          </li>
-          </ol>
-          <div class="story__stage" id="story-stage">
-          <article class="card story__card" id="story-card-0" role="region" aria-label="DeltaFX CRM">
+<!-- ─────────────  WORK  ───────────── -->
+<section class="view view--work" id="work" data-view="work">
+  <h2 class="sr-only" tabindex="-1">Work</h2>
+
+  <div class="hud hud--top" id="filters">
+    <div class="seg" role="group" aria-label="Filter the work">
+      <button type="button" class="seg__b" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="seg__b" data-filter="product" aria-pressed="false">Products</button>
+      <button type="button" class="seg__b" data-filter="project" aria-pressed="false">Projects</button>
+      <button type="button" class="seg__b" data-filter="flutter" aria-pressed="false">Dart &amp; Flutter</button>
+      <button type="button" class="seg__b" data-filter="python" aria-pressed="false">Python</button>
+    </div>
+    <div class="seg" role="group" aria-label="Layout">
+      <button type="button" class="seg__b" data-layout="crate" aria-pressed="true">Crate</button>
+      <button type="button" class="seg__b" data-layout="wall" aria-pressed="false">Wall</button>
+      <button type="button" class="seg__b" data-layout="list" aria-pressed="false">List</button>
+    </div>
+  </div>
+
+  <div class="hud hud--now" id="now">
+    <div aria-live="polite">
+      <p class="now__n" id="now-n"></p>
+      <p class="now__name" id="now-name"></p>
+      <p class="now__desc" id="now-desc"></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="key key--go" id="now-open">Open project</button>
+      <button type="button" class="key key--icon" id="now-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button type="button" class="key key--icon" id="now-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+
+  <aside class="hud panel detail" id="detail" aria-label="Project details" hidden>
+    <div class="detail__bar">
+      <button type="button" class="key key--icon" id="d-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="key key--icon" id="d-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="key" id="d-close">Close</button>
+    </div>
+    <div class="detail__slot" id="d-slot"></div>
+    <div class="detail__cmd" id="d-cmd" hidden><code></code><button type="button" class="key">Copy</button></div>
+    <button type="button" class="key key--go" id="d-run">Run the site here</button>
+  </aside>
+
+  <div class="catalog" id="catalog">
+    <div id="products">
+      <h3 class="catalog__h">Products</h3>
+      <div class="pkgs">
+      <article class="pkg pkg--mini" id="p-business-os" data-kind="product" data-slug="business-os">
+        <img class="pkg__cover" src="assets/img/covers/business-os.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">Business OS</h4>
+        </div>
+        <p class="pkg__desc">Retail teams can manage orders, customers, payments and reports through a conversational interface.</p>
+        <ul class="tags"><li>Flutter</li><li>Django</li><li>Celery</li><li>n8n</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/business-os/" target="_blank" rel="noopener" aria-label="Explore Business OS">Explore Business OS ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for Business OS</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A retailer answering a question about an order may need information from sales, customer records and finance.</dd>
+            <dt>Approach</dt>
+            <dd>I connected those workflows through a conversational interface backed by Django services and background tasks.</dd>
+            <dt>Outcome</dt>
+            <dd>The team can ask about orders, review customer activity and check sales reports in the same workspace.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-btcb" data-kind="product" data-slug="btcb">
+        <img class="pkg__cover" src="assets/img/covers/btcb.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">BTCB Exchange</h4>
+        </div>
+        <p class="pkg__desc">Trade spot, futures and OTC markets from one app with live prices, interactive charts and passkey support.</p>
+        <ul class="tags"><li>Flutter</li><li>BLoC</li><li>WebSocket</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/btcb/" target="_blank" rel="noopener" aria-label="Explore BTCB Exchange">Explore BTCB Exchange ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for BTCB Exchange</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A trader switching between spot, futures and OTC needs both current prices and a familiar account experience.</dd>
+            <dt>Approach</dt>
+            <dd>I used a shared Flutter interface for charting and authentication, with separate trading flows for each market.</dd>
+            <dt>Outcome</dt>
+            <dd>The app brings all three markets to one account and supports nine interface languages.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-cheshmak" data-kind="product" data-slug="cheshmak">
+        <img class="pkg__cover" src="assets/img/covers/cheshmak.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">Cheshmak</h4>
+        </div>
+        <p class="pkg__desc">Capture thoughts in Persian, organize them and choose one idea to focus on.</p>
+        <ul class="tags"><li>Flutter</li><li>Django Ninja</li><li>PostgreSQL</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/cheshmak/" target="_blank" rel="noopener" aria-label="Explore Cheshmak">Explore Cheshmak ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for Cheshmak</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A quick thought can disappear while someone decides how to organize it.</dd>
+            <dt>Approach</dt>
+            <dd>I separated capturing a thought from choosing what to focus on. The Persian interface lets people collect ideas first and organize them later.</dd>
+            <dt>Outcome</dt>
+            <dd>A user can record several ideas in one sitting, then pick a single thought to work on.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-duoplay" data-kind="product" data-slug="duoplay">
+        <img class="pkg__cover" src="assets/img/covers/duoplay.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">DuoPlay</h4>
+        </div>
+        <p class="pkg__desc">A hobby project: small two-player browser games with voice chat and no backend, in English and Persian.</p>
+        <ul class="tags"><li>JavaScript</li><li>WebRTC</li><li>PeerJS</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/duoplay/" target="_blank" rel="noopener" aria-label="Play DuoPlay">Play DuoPlay ↗</a>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div id="open-source">
+      <h3 class="catalog__h">Projects &amp; packages</h3>
+      <div class="pkgs pkgs--mini">
+      <article class="pkg pkg--mini" id="p-oauth-dpop-server" data-kind="project" data-slug="oauth-dpop-server">
+        <img class="pkg__cover" src="assets/img/covers/oauth-dpop-server.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">oauth-dpop-server</h4>
+        </div>
+        <p class="pkg__desc">Issue OAuth 2.1 access tokens bound to a client key using DPoP (RFC 9449).</p>
+        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/oauth-dpop-server/" target="_blank" rel="noopener" aria-label="Project overview for oauth-dpop-server">Project overview ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for oauth-dpop-server</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A bearer token copied from a log can be presented by another client.</dd>
+            <dt>Approach</dt>
+            <dd>The server binds the access token to a public key and checks a signed proof with each request.</dd>
+            <dt>Outcome</dt>
+            <dd>A client holding only a copied token cannot demonstrate possession of the corresponding private key.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-ledger-service" data-kind="project" data-slug="ledger-service">
+        <img class="pkg__cover" src="assets/img/covers/ledger-service.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">ledger-service</h4>
+        </div>
+        <p class="pkg__desc">Record double-entry transfers over HTTP. Retrying a request leaves the original transfer intact.</p>
+        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/ledger-service/" target="_blank" rel="noopener" aria-label="Project overview for ledger-service">Project overview ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for ledger-service</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A payment request times out after the transfer commits. A retry could debit the account twice.</dd>
+            <dt>Approach</dt>
+            <dd>I paired balanced, append-only ledger entries with an idempotency key for each write.</dd>
+            <dt>Outcome</dt>
+            <dd>Retrying the same request with its original key returns the stored result. The ledger records a single transfer.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-django-ninja-starter" data-kind="python" data-slug="django-ninja-starter">
+        <img class="pkg__cover" src="assets/img/covers/django-ninja-starter.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">django-ninja-starter</h4>
+        </div>
+        <p class="pkg__desc">Start a Django Ninja API with authentication, token storage, versioning and tests already configured.</p>
+        <ul class="tags"><li>Python</li><li>Django 5 / 6</li><li>Django Ninja</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pypi.org/project/django-ninja-starter/" target="_blank" rel="noopener" aria-label="django-ninja-starter on PyPI">PyPI</a>
+          <a class="pkg__link" href="/django-ninja-starter/" target="_blank" rel="noopener" aria-label="Project overview for django-ninja-starter">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/django-ninja-starter" target="_blank" rel="noopener" aria-label="django-ninja-starter on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for django-ninja-starter</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Each new API needed the same environment settings, health checks and test configuration before feature work could start.</dd>
+            <dt>Approach</dt>
+            <dd>I packaged the Django Ninja setup as both a repository template and an installable project generator.</dd>
+            <dt>Outcome</dt>
+            <dd>Teams can start with authentication, API documentation and CI already connected, then add their own endpoints.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-ohlcv_chart" data-kind="flutter" data-slug="ohlcv_chart">
+        <img class="pkg__cover" src="assets/img/covers/ohlcv_chart.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">ohlcv_chart</h4>
+        </div>
+        <p class="pkg__desc">Build interactive candlestick charts in Flutter with technical indicators and drawing tools.</p>
+        <ul class="tags"><li>Flutter</li><li>CustomPainter</li><li>Market data</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/ohlcv_chart/" target="_blank" rel="noopener" aria-label="ohlcv_chart live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for ohlcv_chart</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A trader needs candlesticks, indicators and drawing tools to stay aligned while zooming and panning.</dd>
+            <dt>Approach</dt>
+            <dd>I drew the chart and its overlays with Flutter’s CustomPainter, keeping rendering inside Flutter.</dd>
+            <dt>Outcome</dt>
+            <dd>The chart supports technical analysis and 29 drawing tools without embedding a browser or maintaining a JavaScript bridge.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-taskforge" data-kind="project" data-slug="taskforge">
+        <img class="pkg__cover" src="assets/img/covers/taskforge.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">taskforge</h4>
+        </div>
+        <p class="pkg__desc">Plan sprints, manage tasks and keep project documentation in a self-hosted workspace.</p>
+        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/taskforge/" target="_blank" rel="noopener" aria-label="Project overview for TaskForge">Project overview ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for taskforge</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A team needs to manage sprints and documents across desktop and mobile while keeping control of its project data.</dd>
+            <dt>Approach</dt>
+            <dd>I built a shared Flutter client with Django Ninja APIs, typed gRPC services and WebSocket updates.</dd>
+            <dt>Outcome</dt>
+            <dd>Teams can host the workspace themselves and work with the same projects across web, mobile and desktop.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-summa" data-kind="project" data-slug="summa">
+        <img class="pkg__cover" src="assets/img/covers/summa.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">summa</h4>
+        </div>
+        <p class="pkg__desc">Track expenses, installments and assets in a personal accounting app designed for Iran.</p>
+        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/summa/" target="_blank" rel="noopener" aria-label="Project overview for Summa">Project overview ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for summa</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Everyday purchases, installment payments and assets are hard to reconcile when they live in different records.</dd>
+            <dt>Approach</dt>
+            <dd>I built a Persian-first accounting flow that combines bank SMS input with expense, installment and asset tracking.</dd>
+            <dt>Outcome</dt>
+            <dd>A user can review spending and upcoming payments alongside assets in multiple currencies.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-secure-letter-signing" data-kind="project" data-slug="secure-letter-signing">
+        <img class="pkg__cover" src="assets/img/covers/secure-letter-signing.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">secure-letter-signing</h4>
+        </div>
+        <p class="pkg__desc">Send confidential letters with digital signatures and a record of changes.</p>
+        <ul class="tags"><li>Django</li><li>Flutter</li><li>Node</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/secure-letter-signing/" target="_blank" rel="noopener" aria-label="Project overview for Secure Letter Signing">Project overview ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for secure-letter-signing</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A manager needs to approve a specific version of a confidential letter and verify the reply later.</dd>
+            <dt>Approach</dt>
+            <dd>I connected the review workflow to digital signatures. Managers can approve, reject or request a revision before sending a signed reply.</dd>
+            <dt>Outcome</dt>
+            <dd>The recipient can check the signed reply for changes, and the organization can host the correspondence internally.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-uptime-monitor" data-kind="project" data-slug="uptime-monitor">
+        <img class="pkg__cover" src="assets/img/covers/uptime-monitor.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">uptime-monitor</h4>
+        </div>
+        <p class="pkg__desc">Monitor services with 11 check types and share their status on a public dashboard.</p>
+        <ul class="tags"><li>Django</li><li>Django Ninja</li><li>Unfold admin</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/uptime-monitor/" target="_blank" rel="noopener" aria-label="Project overview for Uptime Monitor">Project overview ↗</a>
+          <a class="pkg__link" href="/uptime-monitor/demo/" target="_blank" rel="noopener" aria-label="Uptime Monitor live demo">Live demo</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for uptime-monitor</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>An operations team needs detailed checks, while people watching a shared screen only need service status.</dd>
+            <dt>Approach</dt>
+            <dd>I separated check configuration in Django admin from the worker that runs checks and the public page that displays results.</dd>
+            <dt>Outcome</dt>
+            <dd>Operators can choose among 11 check types and publish a concise status view suitable for a wall display.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-oauth2-identity-platform" data-kind="project" data-slug="oauth2-identity-platform">
+        <img class="pkg__cover" src="assets/img/covers/oauth2-identity-platform.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">oauth2-identity-platform</h4>
+        </div>
+        <p class="pkg__desc">Explore OAuth 2.1 and OpenID Connect flows in a reference identity provider.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/oauth2-identity-platform/" target="_blank" rel="noopener" aria-label="Project overview for oauth2-identity-platform">Project overview ↗</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for oauth2-identity-platform</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>It is hard to understand an identity system by studying sign-in, token renewal and logout in isolation.</dd>
+            <dt>Approach</dt>
+            <dd>I implemented OAuth and OpenID Connect flows together, including PKCE, passkeys, refresh-token rotation and back-channel logout.</dd>
+            <dt>Outcome</dt>
+            <dd>Developers can trace an entire session and inspect how the server handles refresh-token reuse.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-phonedock" data-kind="project" data-slug="phonedock">
+        <img class="pkg__cover" src="assets/img/covers/phonedock.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">phonedock</h4>
+        </div>
+        <p class="pkg__desc">Turn an old phone or tablet into a desk panel for your computer, with a layout per device and live system stats.</p>
+        <ul class="tags"><li>Python</li><li>Flutter</li><li>WebSocket</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/phonedock/" target="_blank" rel="noopener" aria-label="Project overview for PhoneDock">Project overview ↗</a>
+        </div>
+      </article>
+      <article class="pkg pkg--mini" id="p-storefront-demo" data-kind="project" data-slug="storefront-demo">
+        <img class="pkg__cover" src="assets/img/covers/storefront-demo.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">storefront-demo</h4>
+        </div>
+        <p class="pkg__desc">A Flutter Web storefront that shows what a backend generated by django-ninja-starter can do.</p>
+        <ul class="tags"><li>Flutter Web</li><li>Django Ninja</li><li>GraphQL</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="/storefront-demo/" target="_blank" rel="noopener" aria-label="Live demo for Storefront Demo">Live demo ↗</a>
+        </div>
+      </article>
+      <article class="pkg pkg--mini" id="p-matching-engine" data-kind="python" data-slug="matching-engine">
+        <img class="pkg__cover" src="assets/img/covers/matching-engine.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">matching-engine</h4>
+        </div>
+        <p class="pkg__desc">Match orders by price and time, then recover the order book from snapshots and a write-ahead log.</p>
+        <ul class="tags"><li>Python</li><li>Order book</li><li>Write-ahead log</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pypi.org/project/matching-engine/" target="_blank" rel="noopener" aria-label="matching-engine on PyPI">PyPI</a>
+          <a class="pkg__link" href="/matching-engine/" target="_blank" rel="noopener" aria-label="Project overview for matching-engine">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/matching-engine" target="_blank" rel="noopener" aria-label="matching-engine on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for matching-engine</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>After a restart, the order book needs to reproduce the same execution order, including ties at the same price.</dd>
+            <dt>Approach</dt>
+            <dd>I used integer ticks and lots, price-time priority and a deterministic matching core. Snapshots and a checksummed log preserve the input sequence.</dd>
+            <dt>Outcome</dt>
+            <dd>Replaying the same orders reconstructs the book without relying on the system clock or randomness.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-mdp-outbox" data-kind="python" data-slug="mdp-outbox">
+        <img class="pkg__cover" src="assets/img/covers/mdp-outbox.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">mdp-outbox</h4>
+        </div>
+        <p class="pkg__desc">Turn exchange trades into live and historical OHLCV candles using Redis Streams.</p>
+        <ul class="tags"><li>Python</li><li>Market data</li><li>Redis Streams</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pypi.org/project/mdp-outbox/" target="_blank" rel="noopener" aria-label="mdp-outbox on PyPI">PyPI</a>
+          <a class="pkg__link" href="/mdp-outbox/" target="_blank" rel="noopener" aria-label="Project overview for mdp-outbox">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/mdp-outbox" target="_blank" rel="noopener" aria-label="mdp-outbox on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for mdp-outbox</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A chart needs historical candles when it opens and live updates as new trades arrive.</dd>
+            <dt>Approach</dt>
+            <dd>I aggregated exchange and matching-engine trades into six time intervals using Redis Streams and TimescaleDB.</dd>
+            <dt>Outcome</dt>
+            <dd>Clients can load candle history over REST and follow live updates over WebSocket, from one-minute to daily intervals.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-django-reliable-outbox" data-kind="python" data-slug="django-reliable-outbox">
+        <img class="pkg__cover" src="assets/img/covers/django-reliable-outbox.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">django-reliable-outbox</h4>
+        </div>
+        <p class="pkg__desc">Save background jobs in the same PostgreSQL transaction as the Django records that trigger them.</p>
+        <ul class="tags"><li>Django</li><li>Outbox pattern</li><li>Background jobs</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pypi.org/project/django-reliable-outbox/" target="_blank" rel="noopener" aria-label="django-reliable-outbox on PyPI">PyPI</a>
+          <a class="pkg__link" href="/django-reliable-outbox/" target="_blank" rel="noopener" aria-label="Project overview for django-reliable-outbox">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/django-reliable-outbox" target="_blank" rel="noopener" aria-label="django-reliable-outbox on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for django-reliable-outbox</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A process can fail after saving a record but before it queues the background job associated with it.</dd>
+            <dt>Approach</dt>
+            <dd>I stored the job and the application change in the same PostgreSQL transaction.</dd>
+            <dt>Outcome</dt>
+            <dd>A rollback removes both writes. A successful commit leaves the pending job available to a worker even after a restart.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-verdict" data-kind="flutter" data-slug="verdict">
+        <img class="pkg__cover" src="assets/img/covers/verdict.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">verdict</h4>
+        </div>
+        <p class="pkg__desc">Represent success and five types of failure with sealed Dart types and exhaustive pattern matching.</p>
+        <ul class="tags"><li>Pure Dart</li><li>Sealed types</li><li>Error handling</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/verdict" target="_blank" rel="noopener" aria-label="verdict on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/verdict/" target="_blank" rel="noopener" aria-label="Project overview for verdict">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/verdict" target="_blank" rel="noopener" aria-label="verdict on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for verdict</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A Dart caller needs to know which failures a repository operation can return.</dd>
+            <dt>Approach</dt>
+            <dd>I modeled success and failure with sealed types and grouped failures into five variants.</dd>
+            <dt>Outcome</dt>
+            <dd>An exhaustive switch makes an unhandled variant visible during analysis, before that branch runs in production.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-verdict_bloc" data-kind="flutter" data-slug="verdict_bloc">
+        <img class="pkg__cover" src="assets/img/covers/verdict_bloc.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">verdict_bloc</h4>
+        </div>
+        <p class="pkg__desc">Keep the last successful BLoC data on screen during refreshes and recoverable errors.</p>
+        <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Pagination</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/verdict_bloc" target="_blank" rel="noopener" aria-label="verdict_bloc on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/verdict_bloc/" target="_blank" rel="noopener" aria-label="Project overview for verdict_bloc">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/verdict_bloc" target="_blank" rel="noopener" aria-label="verdict_bloc on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for verdict_bloc</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Refreshing a list can replace useful data with a loading screen and leave it blank when the request fails.</dd>
+            <dt>Approach</dt>
+            <dd>I kept the last successful data in transient BLoC states alongside loading and failure information.</dd>
+            <dt>Outcome</dt>
+            <dd>The screen can show a refresh error while the previous list stays available to read.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-dpop_client" data-kind="flutter" data-slug="dpop_client">
+        <img class="pkg__cover" src="assets/img/covers/dpop_client.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">dpop_client</h4>
+        </div>
+        <p class="pkg__desc">Create DPoP proofs in Dart with ES256 keys, token binding and JWK thumbprints.</p>
+        <ul class="tags"><li>Pure Dart</li><li>RFC 9449</li><li>Security</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/dpop_client" target="_blank" rel="noopener" aria-label="dpop_client on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/dpop_client/" target="_blank" rel="noopener" aria-label="Project overview for dpop_client">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/dpop_client" target="_blank" rel="noopener" aria-label="dpop_client on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for dpop_client</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A Dart client using DPoP must sign a fresh proof for a request and handle server-supplied nonces.</dd>
+            <dt>Approach</dt>
+            <dd>I brought key handling, ES256 signing, token binding and nonce handling into one Dart package.</dd>
+            <dt>Outcome</dt>
+            <dd>Apps can share the proof-generation logic and validate proofs in tests using the included validator.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-socket_hub" data-kind="flutter" data-slug="socket_hub">
+        <img class="pkg__cover" src="assets/img/covers/socket_hub.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">socket_hub</h4>
+        </div>
+        <p class="pkg__desc">Share one WebSocket across channels and manage subscriptions as listeners come and go.</p>
+        <ul class="tags"><li>Pure Dart</li><li>WebSocket</li><li>Realtime</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/socket_hub" target="_blank" rel="noopener" aria-label="socket_hub on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/socket_hub/" target="_blank" rel="noopener" aria-label="Project overview for socket_hub">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/socket_hub" target="_blank" rel="noopener" aria-label="socket_hub on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for socket_hub</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Multiple screens can follow different market symbols through one connection. A disconnect complicates the subscription state.</dd>
+            <dt>Approach</dt>
+            <dd>I gave each subscription a stream and made the hub track active listeners across connection changes.</dd>
+            <dt>Outcome</dt>
+            <dd>After reconnecting, the hub can restore the channels still in use and leave canceled subscriptions closed.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-safe_json_cast" data-kind="flutter" data-slug="safe_json_cast">
+        <img class="pkg__cover" src="assets/img/covers/safe_json_cast.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">safe_json_cast</h4>
+        </div>
+        <p class="pkg__desc">Cast JSON values in Dart and identify the exact field and value behind a format error.</p>
+        <ul class="tags"><li>Pure Dart</li><li>JSON</li><li>Zero deps</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/safe_json_cast" target="_blank" rel="noopener" aria-label="safe_json_cast on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/safe_json_cast/" target="_blank" rel="noopener" aria-label="Project overview for safe_json_cast">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/safe_json_cast" target="_blank" rel="noopener" aria-label="safe_json_cast on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for safe_json_cast</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A generic type error tells a developer very little about which field in an API response changed.</dd>
+            <dt>Approach</dt>
+            <dd>I paired each typed cast with the field name and the value being decoded.</dd>
+            <dt>Outcome</dt>
+            <dd>When a payload contains the wrong type, the format error identifies the field and offending value.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-openapi_enum_patch" data-kind="flutter" data-slug="openapi_enum_patch">
+        <img class="pkg__cover" src="assets/img/covers/openapi_enum_patch.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">openapi_enum_patch</h4>
+        </div>
+        <p class="pkg__desc">Prepare OpenAPI exports for Dart code generation and give numeric enum values readable names.</p>
+        <ul class="tags"><li>Dart CLI</li><li>OpenAPI</li><li>Codegen</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/openapi_enum_patch" target="_blank" rel="noopener" aria-label="openapi_enum_patch on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/openapi_enum_patch/" target="_blank" rel="noopener" aria-label="Project overview for openapi_enum_patch">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/openapi_enum_patch" target="_blank" rel="noopener" aria-label="openapi_enum_patch on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for openapi_enum_patch</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Numeric enum values in an OpenAPI export can produce Dart identifiers that obscure their meaning.</dd>
+            <dt>Approach</dt>
+            <dd>I added a schema preparation step that applies explicit enum names before generating the Dart client.</dd>
+            <dt>Outcome</dt>
+            <dd>Developers can review the mappings in a configuration file and reapply them whenever the API schema changes.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-figma_tokens_gen" data-kind="flutter" data-slug="figma_tokens_gen">
+        <img class="pkg__cover" src="assets/img/covers/figma_tokens_gen.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">figma_tokens_gen</h4>
+        </div>
+        <p class="pkg__desc">Generate Dart color constants and palette maps from Figma design tokens.</p>
+        <ul class="tags"><li>Dart CLI</li><li>Design tokens</li><li>Theming</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/figma_tokens_gen" target="_blank" rel="noopener" aria-label="figma_tokens_gen on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/figma_tokens_gen/" target="_blank" rel="noopener" aria-label="Project overview for figma_tokens_gen">Project overview ↗</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/figma_tokens_gen" target="_blank" rel="noopener" aria-label="figma_tokens_gen on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for figma_tokens_gen</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Copying palette values from Figma into Flutter by hand makes design updates difficult to review.</dd>
+            <dt>Approach</dt>
+            <dd>I converted exported design tokens into Dart color constants and palette maps.</dd>
+            <dt>Outcome</dt>
+            <dd>A team can regenerate the palette and review changed colors in a source-control diff.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-toast_overlay" data-kind="flutter" data-slug="toast_overlay">
+        <img class="pkg__cover" src="assets/img/covers/toast_overlay.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">toast_overlay</h4>
+        </div>
+        <p class="pkg__desc">Show a toast with a countdown and a support reference users can copy.</p>
+        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Theming</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/toast_overlay/" target="_blank" rel="noopener" aria-label="toast_overlay live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for toast_overlay</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A short-lived error message can disappear before a user has copied the reference needed by support.</dd>
+            <dt>Approach</dt>
+            <dd>I added a visible countdown ring and a copy action for the reference ID inside the Flutter overlay.</dd>
+            <dt>Outcome</dt>
+            <dd>Users can see how long the message will remain and copy the exact ID for a support request.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-queued_toast" data-kind="flutter" data-slug="queued_toast">
+        <img class="pkg__cover" src="assets/img/covers/queued_toast.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">queued_toast</h4>
+        </div>
+        <p class="pkg__desc">Queue toasts by screen position and remove duplicate messages.</p>
+        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Queueing</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/queued_toast/" target="_blank" rel="noopener" aria-label="queued_toast live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for queued_toast</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Several events firing together can cover the screen with repeated notifications.</dd>
+            <dt>Approach</dt>
+            <dd>I queued messages by screen position, filtered duplicates and limited the visible stack to five.</dd>
+            <dt>Outcome</dt>
+            <dd>A burst of messages is displayed in order at the intended position, with repeated messages consolidated.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-anchored_popover" data-kind="flutter" data-slug="anchored_popover">
+        <img class="pkg__cover" src="assets/img/covers/anchored_popover.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">anchored_popover</h4>
+        </div>
+        <p class="pkg__desc">Attach a popover to the widget that opened it.</p>
+        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Positioning</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/anchored_popover/" target="_blank" rel="noopener" aria-label="anchored_popover live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for anchored_popover</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A menu tied to a list item can lose its visual connection to that item when the list scrolls.</dd>
+            <dt>Approach</dt>
+            <dd>I positioned the popover relative to its trigger and supported pointer, keyboard and programmatic dismissal.</dd>
+            <dt>Outcome</dt>
+            <dd>The menu follows its anchor as the list moves, and keyboard users can dismiss it with Escape.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-sliding_segmented_control" data-kind="flutter" data-slug="sliding_segmented_control">
+        <img class="pkg__cover" src="assets/img/covers/sliding_segmented_control.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">sliding_segmented_control</h4>
+        </div>
+        <p class="pkg__desc">Animate the selection indicator and switch content in a segmented Flutter control.</p>
+        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Animation</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/sliding_segmented_control/" target="_blank" rel="noopener" aria-label="sliding_segmented_control live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for sliding_segmented_control</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>The selected segment and the visible content can get out of sync when each has separate transition logic.</dd>
+            <dt>Approach</dt>
+            <dd>I paired a sliding selection pill with a companion widget that displays the selected segment’s body.</dd>
+            <dt>Outcome</dt>
+            <dd>A screen can move the selection marker and present the corresponding content from the same selection.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-indicator_tab_bar" data-kind="flutter" data-slug="indicator_tab_bar">
+        <img class="pkg__cover" src="assets/img/covers/indicator_tab_bar.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">indicator_tab_bar</h4>
+        </div>
+        <p class="pkg__desc">Give tabs a fixed-width underline that stays consistent across labels of different lengths.</p>
+        <ul class="tags"><li>Flutter</li><li>Tab bar</li><li>Slivers</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/indicator_tab_bar/" target="_blank" rel="noopener" aria-label="indicator_tab_bar live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for indicator_tab_bar</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Short and long labels make a full-width tab underline change size at every selection.</dd>
+            <dt>Approach</dt>
+            <dd>I gave the indicator a fixed width and added a sliver switcher for transitioning between tab bodies.</dd>
+            <dt>Outcome</dt>
+            <dd>The underline keeps a consistent size as labels change, and content can cross-fade within the scroll view.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-capsule_nav_bar" data-kind="flutter" data-slug="capsule_nav_bar">
+        <img class="pkg__cover" src="assets/img/covers/capsule_nav_bar.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">capsule_nav_bar</h4>
+        </div>
+        <p class="pkg__desc">Add floating bottom navigation with an animated selection indicator.</p>
+        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Navigation</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/capsule_nav_bar/" target="_blank" rel="noopener" aria-label="capsule_nav_bar live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for capsule_nav_bar</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A compact floating navigation bar still needs legible labels and a clear selection state for keyboard and screen-reader users.</dd>
+            <dt>Approach</dt>
+            <dd>I combined a sliding selection pill with focusable destinations, selected-state semantics and text-scale-aware sizing.</dd>
+            <dt>Outcome</dt>
+            <dd>Users can reach destinations by keyboard, and the bar grows to accommodate larger text.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-ruler_scrubber" data-kind="flutter" data-slug="ruler_scrubber">
+        <img class="pkg__cover" src="assets/img/covers/ruler_scrubber.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">ruler_scrubber</h4>
+        </div>
+        <p class="pkg__desc">Select precise values by scrolling a ruler beneath a fixed marker.</p>
+        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Accessibility</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/ruler_scrubber/" target="_blank" rel="noopener" aria-label="ruler_scrubber live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for ruler_scrubber</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A range from 0 to 100 in hundredths has 10,001 possible values, far more than a phone has horizontal pixels.</dd>
+            <dt>Approach</dt>
+            <dd>I moved the ruler beneath a fixed needle and separated the distance between ticks from the selectable step.</dd>
+            <dt>Outcome</dt>
+            <dd>A user can scroll across the range and still select a value to the nearest hundredth.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-diamond_percent_slider" data-kind="flutter" data-slug="diamond_percent_slider">
+        <img class="pkg__cover" src="assets/img/covers/diamond_percent_slider.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">diamond_percent_slider</h4>
+        </div>
+        <p class="pkg__desc">Choose an integer percentage with a diamond-shaped slider that supports right-to-left layouts.</p>
+        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>RTL</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/diamond_percent_slider/" target="_blank" rel="noopener" aria-label="diamond_percent_slider live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for diamond_percent_slider</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A percentage selector needs precise integer steps, but drawing a marker for every selectable value can crowd the track.</dd>
+            <dt>Approach</dt>
+            <dd>I separated the visible scale marks from step snapping and made the thumb tilt in the direction of movement.</dd>
+            <dt>Outcome</dt>
+            <dd>Designers can keep the scale sparse while users select exact values in either reading direction.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-offline_mutations" data-kind="flutter" data-slug="offline_mutations">
+        <img class="pkg__cover" src="assets/img/covers/offline_mutations.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">offline_mutations</h4>
+        </div>
+        <p class="pkg__desc">Queue offline changes, preserve their order for each record and sync independent records in parallel.</p>
+        <ul class="tags"><li>Pure Dart</li><li>Offline-first</li><li>Retry queue</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link" href="https://pub.dev/packages/offline_mutations" target="_blank" rel="noopener" aria-label="offline_mutations on pub.dev">pub.dev</a>
+          <a class="pkg__link" href="/offline_mutations/" target="_blank" rel="noopener" aria-label="offline_mutations live demo">Live demo</a>
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/offline_mutations" target="_blank" rel="noopener" aria-label="offline_mutations on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for offline_mutations</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>An offline edit must reach the server after the record it changes has been created. Unrelated edits should not have to wait.</dd>
+            <dt>Approach</dt>
+            <dd>I persisted writes in an outbox, preserved order for each record and processed independent records in parallel.</dd>
+            <dt>Outcome</dt>
+            <dd>When connectivity returns, a queued create precedes its edits while other records can sync concurrently.</dd>
+          </dl>
+        </details>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────  EXPERIENCE  ───────────── -->
+<section class="view view--side" id="experience" data-view="experience">
+  <div class="panel">
+    <h2 tabindex="-1">Experience</h2>
+    <p class="lede">I’ve worked with teams in Iran, the UAE, Germany and Turkey.</p>
+    <div class="tabs" role="tablist" aria-label="Roles" data-tabs="job">
+      <button type="button" class="key key--tab" role="tab" id="job-t0" aria-controls="job-0" data-org="DeltaFX" data-date="Apr 2026 — Present">DeltaFX</button>
+      <button type="button" class="key key--tab" role="tab" id="job-t1" aria-controls="job-1" data-org="BTCB" data-date="Aug 2025 — Mar 2026">BTCB</button>
+      <button type="button" class="key key--tab" role="tab" id="job-t2" aria-controls="job-2" data-org="Alpha Niro" data-date="Nov 2024 — Aug 2025">Alpha Niro</button>
+      <button type="button" class="key key--tab" role="tab" id="job-t3" aria-controls="job-3" data-org="Freelance" data-date="Jul 2023 — Nov 2024">Freelance</button>
+      <button type="button" class="key key--tab" role="tab" id="job-t4" aria-controls="job-4" data-org="Bull-x-Bear" data-date="Mar 2020 — Jul 2023">Bull-x-Bear</button>
+      <button type="button" class="key key--tab" role="tab" id="job-t5" aria-controls="job-5" data-org="Katana" data-date="Sep 2018 — Mar 2020">Katana</button>
+    </div>
+<article class="job" role="tabpanel" id="job-0" aria-labelledby="job-t0">
+        <p class="job__org">DeltaFX Broker</p>
         <div class="card__top">
           <div>
             <h3 class="card__title">DeltaFX CRM</h3>
@@ -823,7 +1485,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <li>Flutter</li><li>Dart</li><li>BLoC</li><li>Clean Architecture</li><li>Django Ninja</li><li>PostgreSQL</li><li>Redis</li><li>Codegen</li><li>GitHub Actions</li>
         </ul>
       </article>
-<article class="card story__card" id="story-card-1" role="region" aria-label="BTCB Exchange">
+<article class="job" role="tabpanel" id="job-1" aria-labelledby="job-t1">
+        <p class="job__org">BTCB — Amatis Dadeh Exchange</p>
         <div class="card__top">
           <div>
             <h3 class="card__title">BTCB Exchange</h3>
@@ -857,7 +1520,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </article>
-<article class="card story__card" id="story-card-2" role="region" aria-label="Analytics pipeline rebuild">
+<article class="job" role="tabpanel" id="job-2" aria-labelledby="job-t2">
+        <p class="job__org">Alpha Niro</p>
         <div class="card__top">
           <div>
             <h3 class="card__title">Analytics pipeline rebuild</h3>
@@ -887,7 +1551,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>Python</li><li>REST</li><li>MQL</li><li>Automation</li><li>DevOps</li></ul>
       </article>
-<article class="card story__card" id="story-card-3" role="region" aria-label="Traia">
+<article class="job" role="tabpanel" id="job-3" aria-labelledby="job-t3">
+        <p class="job__org">Freelance</p>
         <div class="card__top">
           <div>
             <h3 class="card__title">Traia</h3>
@@ -916,7 +1581,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>Flutter</li><li>Python</li><li>Neural networks</li><li>Analytics</li></ul>
       </article>
-<article class="card story__card" id="story-card-4" role="region" aria-label="Business systems">
+<article class="job" role="tabpanel" id="job-4" aria-labelledby="job-t4">
+        <p class="job__org">Bull-x-Bear Holding</p>
         <div class="card__top">
           <div>
             <h3 class="card__title">Business systems</h3>
@@ -945,7 +1611,8 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>Python</li><li>C# / .NET</li><li>Flutter</li><li>Accounting</li></ul>
       </article>
-<article class="card story__card" id="story-card-5" role="region" aria-label="Trading robots">
+<article class="job" role="tabpanel" id="job-5" aria-labelledby="job-t5">
+        <p class="job__org">Katana Co.</p>
         <div class="card__top">
           <div>
             <h3 class="card__title">Trading robots</h3>
@@ -974,111 +1641,132 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         </details>
         <ul class="tags"><li>MQL 4/5</li><li>Python</li><li>Backtesting</li><li>Risk</li></ul>
       </article>
-          </div>
-        </div>
+  </div>
+</section>
+
+<!-- ─────────────  ABOUT  ───────────── -->
+<section class="view view--side" id="about" data-view="about">
+  <div class="panel">
+    <h2 class="sr-only" tabindex="-1">About Mohammad Zarif</h2>
+    <div class="tabs" role="tablist" aria-label="About" data-tabs="about">
+      <button type="button" class="key key--tab" role="tab" id="t-about-me" aria-controls="about-me">About</button>
+      <button type="button" class="key key--tab" role="tab" id="t-approach" aria-controls="approach">How I work</button>
+      <button type="button" class="key key--tab" role="tab" id="t-stack" aria-controls="stack">Stack</button>
+      <button type="button" class="key key--tab" role="tab" id="t-research" aria-controls="research">Education</button>
+      <button type="button" class="key key--tab" role="tab" id="t-collaborations" aria-controls="collaborations">Open source</button>
+    </div>
+
+    <div class="tab" role="tabpanel" id="about-me" aria-labelledby="t-about-me">
+      <div class="about">
+      <div class="about__intro">
+        <p class="about__statement">Since 2018, I’ve built software for <em>brokerages</em>, <em>exchanges</em> and the teams that manage their finances.</p>
+        <ul class="about__facts" aria-label="Quick facts">
+          <li><b>2017</b><span>started writing software</span></li>
+          <li><b>2018</b><span>first software role</span></li>
+          <li><b>FinTech</b><span>primary industry</span></li>
+        </ul>
+      </div>
+
+      <div class="about__cards">
+        <article class="about__card">
+          <span class="about__k">Financial software</span>
+          <p>When a connection drops, a trader still needs to know whether an order went through. That question shapes how I design API responses, handle errors and keep the app in sync.</p>
+        </article>
+        <article class="about__card">
+          <span class="about__k">From research to trading</span>
+          <p>I started programming in 2017 to analyze biomedical signals with neural networks. A year later, I joined Katana to automate trading strategies and track their financial results.</p>
+        </article>
+        <article class="about__card">
+          <span class="about__k">Public work</span>
+          <p>My <a href="#open-source">projects and open-source packages</a> cover several parts of a trading platform, including candlestick charts, authentication and double-entry accounting.</p>
+        </article>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ─────────────────────────────  PRODUCTS  ───────────────────────────── -->
-<section class="section section--collab" id="products">
-  <div class="wrap">
-    <header class="section__head reveal">
-      <span class="section__num">03</span>
-      <h2 class="section__title">Products</h2>
-      <p class="section__sub">See how each product works and explore its main screens.</p>
-    </header>
-    <div class="collab collab--3">
-<article class="pkg pkg--collab reveal" style="--d:0s">
-        <div class="pkg__top">
-          <h4 class="pkg__name">Cheshmak</h4>
-        </div>
-        <p class="pkg__desc">Capture thoughts in Persian, organize them and choose one idea to focus on.</p>
-        <ul class="tags"><li>Flutter</li><li>Django Ninja</li><li>PostgreSQL</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/cheshmak/" target="_blank" rel="noopener" aria-label="Explore Cheshmak">Explore Cheshmak ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for Cheshmak</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A quick thought can disappear while someone decides how to organize it.</dd>
-            <dt>Approach</dt>
-            <dd>I separated capturing a thought from choosing what to focus on. The Persian interface lets people collect ideas first and organize them later.</dd>
-            <dt>Outcome</dt>
-            <dd>A user can record several ideas in one sitting, then pick a single thought to work on.</dd>
-          </dl>
-        </details>
-      </article>
-<article class="pkg pkg--collab reveal" style="--d:.10s">
-        <div class="pkg__top">
-          <h4 class="pkg__name">Business OS</h4>
-        </div>
-        <p class="pkg__desc">Retail teams can manage orders, customers, payments and reports through a conversational interface.</p>
-        <ul class="tags"><li>Flutter</li><li>Django</li><li>Celery</li><li>n8n</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/business-os/" target="_blank" rel="noopener" aria-label="Explore Business OS">Explore Business OS ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for Business OS</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A retailer answering a question about an order may need information from sales, customer records and finance.</dd>
-            <dt>Approach</dt>
-            <dd>I connected those workflows through a conversational interface backed by Django services and background tasks.</dd>
-            <dt>Outcome</dt>
-            <dd>The team can ask about orders, review customer activity and check sales reports in the same workspace.</dd>
-          </dl>
-        </details>
-      </article>
-<article class="pkg pkg--collab reveal" style="--d:.20s">
-        <div class="pkg__top">
-          <h4 class="pkg__name">BTCB Exchange</h4>
-        </div>
-        <p class="pkg__desc">Trade spot, futures and OTC markets from one app with live prices, interactive charts and passkey support.</p>
-        <ul class="tags"><li>Flutter</li><li>BLoC</li><li>WebSocket</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/btcb/" target="_blank" rel="noopener" aria-label="Explore BTCB Exchange">Explore BTCB Exchange ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for BTCB Exchange</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A trader switching between spot, futures and OTC needs both current prices and a familiar account experience.</dd>
-            <dt>Approach</dt>
-            <dd>I used a shared Flutter interface for charting and authentication, with separate trading flows for each market.</dd>
-            <dt>Outcome</dt>
-            <dd>The app brings all three markets to one account and supports nine interface languages.</dd>
-          </dl>
-        </details>
-      </article>
     </div>
-    <h3 class="section__sub reveal">Just for fun</h3>
-    <div class="collab collab--3">
-<article class="pkg pkg--collab reveal">
-        <div class="pkg__top">
-          <h4 class="pkg__name">DuoPlay</h4>
-        </div>
-        <p class="pkg__desc">A hobby project: small two-player browser games with voice chat and no backend, in English and Persian.</p>
-        <ul class="tags"><li>JavaScript</li><li>WebRTC</li><li>PeerJS</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/duoplay/" target="_blank" rel="noopener" aria-label="Play DuoPlay">Play DuoPlay ↗</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<!-- ─────────────────────────────  OPEN SOURCE  ───────────────────────────── -->
-<section class="section" id="open-source">
-  <div class="wrap">
-    <header class="section__head">
-          <span class="section__num">04</span>
-          <h2 class="section__title">Projects &amp; packages</h2>
-          <p class="section__sub">Browse complete projects or filter by package ecosystem. Search for a topic such as charts, authentication or offline storage.</p>
-        </header>
-    <div class="os__overview">
+    <div class="tab" role="tabpanel" id="approach" aria-labelledby="t-approach">
+      <h3>How I work</h3>
+      <p class="lede">How I organize features, handle failures and keep a growing Flutter app consistent across releases.</p>
+      <h4>Isolate each feature</h4>
+      <p>At DeltaFX, I split the app into 11 feature modules. Each module owns its business rules, and dependency injection stays outside them. A developer can change the wallet flow without tracing dependencies through the other ten modules.</p>
+      <h4>Make failures explicit</h4>
+      <p>I use <code>Result&lt;Ok, Err&gt;</code> to make callers handle both outcomes. On a failed refresh, for example, the screen can keep the last successful data visible and offer a retry. I published this pattern in <code>verdict</code> and <code>verdict_bloc</code>.</p>
+      <h4>Generate clients and themes</h4>
+      <p>I generate Dart clients from OpenAPI, theme values from Figma and localized strings from translation files. When a contract changes, I regenerate the affected code and review the diff.</p>
+      <h4>Check every pull request</h4>
+      <p>GitHub Actions runs static analysis and tests on every pull request. Custom lint rules catch project-specific mistakes, and branch builds give reviewers an app they can try.</p>
+    </div>
+
+    <div class="tab" role="tabpanel" id="stack" aria-labelledby="t-stack">
+      <h3>Tools &amp; technologies</h3>
+      <p class="lede">The tools I use to build, test and run financial software.</p>
+      <section class="rack" data-cat="0"><h4>Mobile</h4><p class="stack-use">Trading screens, wallets and real-time charts.</p>
+        <ul class="chips"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>get_it</li><li>Retrofit</li><li>dart_mappable</li><li>Melos</li></ul></section>
+      <section class="rack" data-cat="1"><h4>Backend</h4><p class="stack-use">Account services, authentication and payment APIs.</p>
+        <ul class="chips"><li>Python</li><li>Django</li><li>Django Ninja</li><li>FastAPI</li><li>C# / .NET</li><li>REST APIs</li><li>OAuth 2.0 &amp; DPoP</li></ul></section>
+      <section class="rack" data-cat="2"><h4>Trading</h4><p class="stack-use">Strategy testing, execution and trade analysis.</p>
+        <ul class="chips"><li>MQL 4</li><li>MQL 5</li><li>Backtesting</li><li>Market data</li><li>Copy trading</li></ul></section>
+      <section class="rack" data-cat="3"><h4>Infrastructure</h4><p class="stack-use">Automated tests and separate builds for each environment.</p>
+        <ul class="chips"><li>Git</li><li>Docker</li><li>DevOps</li><li>GitHub Actions</li><li>Multi-env builds</li></ul></section>
+      <section class="rack" data-cat="4"><h4>Data</h4><p class="stack-use">Market feeds, time-series storage and batch analytics.</p>
+        <ul class="chips"><li>PostgreSQL</li><li>Redis Streams</li><li>TimescaleDB</li><li>Data pipelines</li><li>WebSocket</li></ul></section>
+      <section class="rack" data-cat="5"><h4>Spoken languages</h4><ul class="langs">
+          <li><span>Persian</span><b>Mother tongue</b></li>
+          <li><span>English</span><b>Professional (B2)</b></li>
+          <li><span>German</span><b>A1</b></li>
+        </ul></section>
+    </div>
+
+    <div class="tab" role="tabpanel" id="research" aria-labelledby="t-research">
+      <h3>Education &amp; research</h3>
+      <p class="lede">My biomedical engineering research focused on signal processing and neural networks.</p>
+      <p class="edu__degree">B.Sc. Biomedical Engineering — Bioelectric</p>
+          <p class="edu__school">Khavaran Institute of Higher Education</p>
+          <p class="edu__meta">2014 — 2019 &nbsp;·&nbsp; GPA 17.6 / 20</p>
+          <p class="edu__proj">
+            <b>Final project:</b> Early Diagnosis of Alzheimer’s Disease Using Neural Networks
+            and a Genetic Algorithm (2019).
+          </p>
+      <h4>Awards &amp; roles</h4>
+      <ul class="awards">
+            <li><b>3rd place</b> — 6th CanSat small-satellite building competition <span>2019</span></li>
+            <li><b>Head</b> — Robotics &amp; Biomedical Engineering Laboratory <span>2017, 2018</span></li>
+            <li><b>Top student</b> — Biomedical Engineering <span>2017, 2018</span></li>
+            <li><b>Secretary</b> — Scientific Association <span>2016, 2017</span></li>
+            <li><b>Most active student</b> — university award <span>2016</span></li>
+          </ul>
+      <h4>Publications</h4>
+      <ol class="paper-list">
+          <li class="paper">
+            <span class="paper__date">12 / 2018</span>
+            <h5 class="paper__title">Early Diagnosis of Alzheimer’s Diseases Using a Combination of Images Processing and Brain Signals</h5>
+            <p class="paper__venue">International Journal of Biomedical and Biological Engineering <span class="badge">ISI</span></p>
+          </li>
+          <li class="paper">
+            <span class="paper__date">04 / 2017</span>
+            <h5 class="paper__title">Epilepsy Diseases Detection using Cross-Correlation with Support Vector Machine for Brain Signal Classification</h5>
+            <p class="paper__venue">13th Symposium of Advances in Science and Technology</p>
+          </li>
+          <li class="paper">
+            <span class="paper__date">11 / 2016</span>
+            <h5 class="paper__title">Speech Accuracy Detection Using Psychophysiological Signals Based on Nonlinear Methods</h5>
+            <p class="paper__venue">National Conference on Electrical, Electronic and Biomedical Engineering</p>
+          </li>
+          <li class="paper">
+            <span class="paper__date">04 / 2016</span>
+            <h5 class="paper__title">Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing</h5>
+            <p class="paper__venue">12th Symposium of Advances in Science and Technology</p>
+          </li>
+          <li class="paper">
+            <span class="paper__date">01 / 2016</span>
+            <h5 class="paper__title">Research and Analysis on Android-Based Applications in the Health Sector</h5>
+            <p class="paper__venue">National Conference on Novel Research in Electrical and Biomedical Engineering</p>
+          </li>
+        </ol>
+    </div>
+
+    <div class="tab" role="tabpanel" id="collaborations" aria-labelledby="t-collaborations">
+      <h3>Open source</h3>
       <ul class="pkg-facts">
       <li><b><span class="count" data-to="21">21</span></b><span>packages published</span></li>
       <li><b><span class="count" data-to="17">17</span></b><span>Dart &amp; Flutter on pub.dev</span></li>
@@ -1095,667 +1783,9 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
         <ol class="pkgstat__list"></ol>
         <p class="pkgstat__note">Live from pub.dev for my Dart &amp; Flutter packages.</p>
       </section>
-    </div>
-    <div class="osx" id="osx" role="group" aria-label="Filter projects and packages">
-      <div class="osx__chips">
-        <button type="button" class="osx__chip is-on" data-filter="all" aria-pressed="true">All <span>28</span></button>
-        <button type="button" class="osx__chip" data-filter="project" aria-pressed="false">Projects <span>7</span></button>
-        <button type="button" class="osx__chip" data-filter="python" aria-pressed="false">Python <span>4</span></button>
-        <button type="button" class="osx__chip" data-filter="flutter" aria-pressed="false">Dart &amp; Flutter <span>17</span></button>
-      </div>
-      <label class="osx__search"><span class="sr-only">Search packages and projects</span>
-        <input type="search" id="osx-q" placeholder="Search by name or topic" autocomplete="off" spellcheck="false"></label>
-      <button class="osx__clear" type="button" hidden>Clear filters</button>
-      <p class="osx__count" id="osx-count" aria-live="polite"></p>
-    </div>
-    <div class="pkgs pkgs--mini pkgs--grid" id="osx-grid">
-      <article class="pkg pkg--mini pkg--flagship" data-kind="project" data-name="oauth-dpop-server">
-        <div class="pkg__top">
-          <h4 class="pkg__name">oauth-dpop-server</h4>
-        </div>
-        <p class="pkg__desc">Issue OAuth 2.1 access tokens bound to a client key using DPoP (RFC 9449).</p>
-        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/oauth-dpop-server/" target="_blank" rel="noopener" aria-label="Project overview for oauth-dpop-server">Project overview ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for oauth-dpop-server</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A bearer token copied from a log can be presented by another client.</dd>
-            <dt>Approach</dt>
-            <dd>The server binds the access token to a public key and checks a signed proof with each request.</dd>
-            <dt>Outcome</dt>
-            <dd>A client holding only a copied token cannot demonstrate possession of the corresponding private key.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini pkg--flagship" data-kind="project" data-name="ledger-service">
-        <div class="pkg__top">
-          <h4 class="pkg__name">ledger-service</h4>
-        </div>
-        <p class="pkg__desc">Record double-entry transfers over HTTP. Retrying a request leaves the original transfer intact.</p>
-        <ul class="tags"><li>Python</li><li>Django</li><li>Docker</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/ledger-service/" target="_blank" rel="noopener" aria-label="Project overview for ledger-service">Project overview ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for ledger-service</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A payment request times out after the transfer commits. A retry could debit the account twice.</dd>
-            <dt>Approach</dt>
-            <dd>I paired balanced, append-only ledger entries with an idempotency key for each write.</dd>
-            <dt>Outcome</dt>
-            <dd>Retrying the same request with its original key returns the stored result. The ledger records a single transfer.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini pkg--flagship" data-kind="python" data-name="django-ninja-starter">
-        <div class="pkg__top">
-          <h4 class="pkg__name">django-ninja-starter</h4>
-        </div>
-        <p class="pkg__desc">Start a Django Ninja API with authentication, token storage, versioning and tests already configured.</p>
-        <ul class="tags"><li>Python</li><li>Django 5 / 6</li><li>Django Ninja</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pypi.org/project/django-ninja-starter/" target="_blank" rel="noopener" aria-label="django-ninja-starter on PyPI">PyPI</a>
-          <a class="pkg__link" href="/django-ninja-starter/" target="_blank" rel="noopener" aria-label="Project overview for django-ninja-starter">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/django-ninja-starter" target="_blank" rel="noopener" aria-label="django-ninja-starter on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for django-ninja-starter</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Each new API needed the same environment settings, health checks and test configuration before feature work could start.</dd>
-            <dt>Approach</dt>
-            <dd>I packaged the Django Ninja setup as both a repository template and an installable project generator.</dd>
-            <dt>Outcome</dt>
-            <dd>Teams can start with authentication, API documentation and CI already connected, then add their own endpoints.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini pkg--flagship" data-kind="flutter" data-name="ohlcv_chart">
-        <div class="pkg__top">
-          <h4 class="pkg__name">ohlcv_chart</h4>
-        </div>
-        <p class="pkg__desc">Build interactive candlestick charts in Flutter with technical indicators and drawing tools.</p>
-        <ul class="tags"><li>Flutter</li><li>CustomPainter</li><li>Market data</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/ohlcv_chart/" target="_blank" rel="noopener" aria-label="ohlcv_chart live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ohlcv_chart" target="_blank" rel="noopener" aria-label="ohlcv_chart on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for ohlcv_chart</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A trader needs candlesticks, indicators and drawing tools to stay aligned while zooming and panning.</dd>
-            <dt>Approach</dt>
-            <dd>I drew the chart and its overlays with Flutter’s CustomPainter, keeping rendering inside Flutter.</dd>
-            <dt>Outcome</dt>
-            <dd>The chart supports technical analysis and 29 drawing tools without embedding a browser or maintaining a JavaScript bridge.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="project" data-name="taskforge">
-        <div class="pkg__top">
-          <h4 class="pkg__name">taskforge</h4>
-        </div>
-        <p class="pkg__desc">Plan sprints, manage tasks and keep project documentation in a self-hosted workspace.</p>
-        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/taskforge/" target="_blank" rel="noopener" aria-label="Project overview for TaskForge">Project overview ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for taskforge</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A team needs to manage sprints and documents across desktop and mobile while keeping control of its project data.</dd>
-            <dt>Approach</dt>
-            <dd>I built a shared Flutter client with Django Ninja APIs, typed gRPC services and WebSocket updates.</dd>
-            <dt>Outcome</dt>
-            <dd>Teams can host the workspace themselves and work with the same projects across web, mobile and desktop.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="project" data-name="summa">
-        <div class="pkg__top">
-          <h4 class="pkg__name">summa</h4>
-        </div>
-        <p class="pkg__desc">Track expenses, installments and assets in a personal accounting app designed for Iran.</p>
-        <ul class="tags"><li>Flutter</li><li>Django</li><li>gRPC</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/summa/" target="_blank" rel="noopener" aria-label="Project overview for Summa">Project overview ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for summa</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Everyday purchases, installment payments and assets are hard to reconcile when they live in different records.</dd>
-            <dt>Approach</dt>
-            <dd>I built a Persian-first accounting flow that combines bank SMS input with expense, installment and asset tracking.</dd>
-            <dt>Outcome</dt>
-            <dd>A user can review spending and upcoming payments alongside assets in multiple currencies.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="project" data-name="secure-letter-signing">
-        <div class="pkg__top">
-          <h4 class="pkg__name">secure-letter-signing</h4>
-        </div>
-        <p class="pkg__desc">Send confidential letters with digital signatures and a record of changes.</p>
-        <ul class="tags"><li>Django</li><li>Flutter</li><li>Node</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/secure-letter-signing/" target="_blank" rel="noopener" aria-label="Project overview for Secure Letter Signing">Project overview ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for secure-letter-signing</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A manager needs to approve a specific version of a confidential letter and verify the reply later.</dd>
-            <dt>Approach</dt>
-            <dd>I connected the review workflow to digital signatures. Managers can approve, reject or request a revision before sending a signed reply.</dd>
-            <dt>Outcome</dt>
-            <dd>The recipient can check the signed reply for changes, and the organization can host the correspondence internally.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="project" data-name="uptime-monitor">
-        <div class="pkg__top">
-          <h4 class="pkg__name">uptime-monitor</h4>
-        </div>
-        <p class="pkg__desc">Monitor services with 11 check types and share their status on a public dashboard.</p>
-        <ul class="tags"><li>Django</li><li>Django Ninja</li><li>Unfold admin</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/uptime-monitor/" target="_blank" rel="noopener" aria-label="Project overview for Uptime Monitor">Project overview ↗</a>
-          <a class="pkg__link" href="/uptime-monitor/demo/" target="_blank" rel="noopener" aria-label="Uptime Monitor live demo">Live demo</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for uptime-monitor</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>An operations team needs detailed checks, while people watching a shared screen only need service status.</dd>
-            <dt>Approach</dt>
-            <dd>I separated check configuration in Django admin from the worker that runs checks and the public page that displays results.</dd>
-            <dt>Outcome</dt>
-            <dd>Operators can choose among 11 check types and publish a concise status view suitable for a wall display.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="project" data-name="oauth2-identity-platform">
-        <div class="pkg__top">
-          <h4 class="pkg__name">oauth2-identity-platform</h4>
-        </div>
-        <p class="pkg__desc">Explore OAuth 2.1 and OpenID Connect flows in a reference identity provider.</p>
-        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/oauth2-identity-platform/" target="_blank" rel="noopener" aria-label="Project overview for oauth2-identity-platform">Project overview ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for oauth2-identity-platform</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>It is hard to understand an identity system by studying sign-in, token renewal and logout in isolation.</dd>
-            <dt>Approach</dt>
-            <dd>I implemented OAuth and OpenID Connect flows together, including PKCE, passkeys, refresh-token rotation and back-channel logout.</dd>
-            <dt>Outcome</dt>
-            <dd>Developers can trace an entire session and inspect how the server handles refresh-token reuse.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="python" data-name="matching-engine">
-        <div class="pkg__top">
-          <h4 class="pkg__name">matching-engine</h4>
-        </div>
-        <p class="pkg__desc">Match orders by price and time, then recover the order book from snapshots and a write-ahead log.</p>
-        <ul class="tags"><li>Python</li><li>Order book</li><li>Write-ahead log</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pypi.org/project/matching-engine/" target="_blank" rel="noopener" aria-label="matching-engine on PyPI">PyPI</a>
-          <a class="pkg__link" href="/matching-engine/" target="_blank" rel="noopener" aria-label="Project overview for matching-engine">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/matching-engine" target="_blank" rel="noopener" aria-label="matching-engine on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for matching-engine</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>After a restart, the order book needs to reproduce the same execution order, including ties at the same price.</dd>
-            <dt>Approach</dt>
-            <dd>I used integer ticks and lots, price-time priority and a deterministic matching core. Snapshots and a checksummed log preserve the input sequence.</dd>
-            <dt>Outcome</dt>
-            <dd>Replaying the same orders reconstructs the book without relying on the system clock or randomness.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="python" data-name="mdp-outbox">
-        <div class="pkg__top">
-          <h4 class="pkg__name">mdp-outbox</h4>
-        </div>
-        <p class="pkg__desc">Turn exchange trades into live and historical OHLCV candles using Redis Streams.</p>
-        <ul class="tags"><li>Python</li><li>Market data</li><li>Redis Streams</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pypi.org/project/mdp-outbox/" target="_blank" rel="noopener" aria-label="mdp-outbox on PyPI">PyPI</a>
-          <a class="pkg__link" href="/mdp-outbox/" target="_blank" rel="noopener" aria-label="Project overview for mdp-outbox">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/mdp-outbox" target="_blank" rel="noopener" aria-label="mdp-outbox on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for mdp-outbox</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A chart needs historical candles when it opens and live updates as new trades arrive.</dd>
-            <dt>Approach</dt>
-            <dd>I aggregated exchange and matching-engine trades into six time intervals using Redis Streams and TimescaleDB.</dd>
-            <dt>Outcome</dt>
-            <dd>Clients can load candle history over REST and follow live updates over WebSocket, from one-minute to daily intervals.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="python" data-name="django-reliable-outbox">
-        <div class="pkg__top">
-          <h4 class="pkg__name">django-reliable-outbox</h4>
-        </div>
-        <p class="pkg__desc">Save background jobs in the same PostgreSQL transaction as the Django records that trigger them.</p>
-        <ul class="tags"><li>Django</li><li>Outbox pattern</li><li>Background jobs</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pypi.org/project/django-reliable-outbox/" target="_blank" rel="noopener" aria-label="django-reliable-outbox on PyPI">PyPI</a>
-          <a class="pkg__link" href="/django-reliable-outbox/" target="_blank" rel="noopener" aria-label="Project overview for django-reliable-outbox">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/django-reliable-outbox" target="_blank" rel="noopener" aria-label="django-reliable-outbox on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for django-reliable-outbox</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A process can fail after saving a record but before it queues the background job associated with it.</dd>
-            <dt>Approach</dt>
-            <dd>I stored the job and the application change in the same PostgreSQL transaction.</dd>
-            <dt>Outcome</dt>
-            <dd>A rollback removes both writes. A successful commit leaves the pending job available to a worker even after a restart.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="verdict">
-        <div class="pkg__top">
-          <h4 class="pkg__name">verdict</h4>
-        </div>
-        <p class="pkg__desc">Represent success and five types of failure with sealed Dart types and exhaustive pattern matching.</p>
-        <ul class="tags"><li>Pure Dart</li><li>Sealed types</li><li>Error handling</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/verdict" target="_blank" rel="noopener" aria-label="verdict on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/verdict/" target="_blank" rel="noopener" aria-label="Project overview for verdict">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/verdict" target="_blank" rel="noopener" aria-label="verdict on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for verdict</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A Dart caller needs to know which failures a repository operation can return.</dd>
-            <dt>Approach</dt>
-            <dd>I modeled success and failure with sealed types and grouped failures into five variants.</dd>
-            <dt>Outcome</dt>
-            <dd>An exhaustive switch makes an unhandled variant visible during analysis, before that branch runs in production.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="verdict_bloc">
-        <div class="pkg__top">
-          <h4 class="pkg__name">verdict_bloc</h4>
-        </div>
-        <p class="pkg__desc">Keep the last successful BLoC data on screen during refreshes and recoverable errors.</p>
-        <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Pagination</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/verdict_bloc" target="_blank" rel="noopener" aria-label="verdict_bloc on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/verdict_bloc/" target="_blank" rel="noopener" aria-label="Project overview for verdict_bloc">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/verdict_bloc" target="_blank" rel="noopener" aria-label="verdict_bloc on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for verdict_bloc</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Refreshing a list can replace useful data with a loading screen and leave it blank when the request fails.</dd>
-            <dt>Approach</dt>
-            <dd>I kept the last successful data in transient BLoC states alongside loading and failure information.</dd>
-            <dt>Outcome</dt>
-            <dd>The screen can show a refresh error while the previous list stays available to read.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="dpop_client">
-        <div class="pkg__top">
-          <h4 class="pkg__name">dpop_client</h4>
-        </div>
-        <p class="pkg__desc">Create DPoP proofs in Dart with ES256 keys, token binding and JWK thumbprints.</p>
-        <ul class="tags"><li>Pure Dart</li><li>RFC 9449</li><li>Security</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/dpop_client" target="_blank" rel="noopener" aria-label="dpop_client on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/dpop_client/" target="_blank" rel="noopener" aria-label="Project overview for dpop_client">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/dpop_client" target="_blank" rel="noopener" aria-label="dpop_client on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for dpop_client</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A Dart client using DPoP must sign a fresh proof for a request and handle server-supplied nonces.</dd>
-            <dt>Approach</dt>
-            <dd>I brought key handling, ES256 signing, token binding and nonce handling into one Dart package.</dd>
-            <dt>Outcome</dt>
-            <dd>Apps can share the proof-generation logic and validate proofs in tests using the included validator.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="socket_hub">
-        <div class="pkg__top">
-          <h4 class="pkg__name">socket_hub</h4>
-        </div>
-        <p class="pkg__desc">Share one WebSocket across channels and manage subscriptions as listeners come and go.</p>
-        <ul class="tags"><li>Pure Dart</li><li>WebSocket</li><li>Realtime</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/socket_hub" target="_blank" rel="noopener" aria-label="socket_hub on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/socket_hub/" target="_blank" rel="noopener" aria-label="Project overview for socket_hub">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/socket_hub" target="_blank" rel="noopener" aria-label="socket_hub on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for socket_hub</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Multiple screens can follow different market symbols through one connection. A disconnect complicates the subscription state.</dd>
-            <dt>Approach</dt>
-            <dd>I gave each subscription a stream and made the hub track active listeners across connection changes.</dd>
-            <dt>Outcome</dt>
-            <dd>After reconnecting, the hub can restore the channels still in use and leave canceled subscriptions closed.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="safe_json_cast">
-        <div class="pkg__top">
-          <h4 class="pkg__name">safe_json_cast</h4>
-        </div>
-        <p class="pkg__desc">Cast JSON values in Dart and identify the exact field and value behind a format error.</p>
-        <ul class="tags"><li>Pure Dart</li><li>JSON</li><li>Zero deps</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/safe_json_cast" target="_blank" rel="noopener" aria-label="safe_json_cast on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/safe_json_cast/" target="_blank" rel="noopener" aria-label="Project overview for safe_json_cast">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/safe_json_cast" target="_blank" rel="noopener" aria-label="safe_json_cast on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for safe_json_cast</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A generic type error tells a developer very little about which field in an API response changed.</dd>
-            <dt>Approach</dt>
-            <dd>I paired each typed cast with the field name and the value being decoded.</dd>
-            <dt>Outcome</dt>
-            <dd>When a payload contains the wrong type, the format error identifies the field and offending value.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="openapi_enum_patch">
-        <div class="pkg__top">
-          <h4 class="pkg__name">openapi_enum_patch</h4>
-        </div>
-        <p class="pkg__desc">Prepare OpenAPI exports for Dart code generation and give numeric enum values readable names.</p>
-        <ul class="tags"><li>Dart CLI</li><li>OpenAPI</li><li>Codegen</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/openapi_enum_patch" target="_blank" rel="noopener" aria-label="openapi_enum_patch on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/openapi_enum_patch/" target="_blank" rel="noopener" aria-label="Project overview for openapi_enum_patch">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/openapi_enum_patch" target="_blank" rel="noopener" aria-label="openapi_enum_patch on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for openapi_enum_patch</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Numeric enum values in an OpenAPI export can produce Dart identifiers that obscure their meaning.</dd>
-            <dt>Approach</dt>
-            <dd>I added a schema preparation step that applies explicit enum names before generating the Dart client.</dd>
-            <dt>Outcome</dt>
-            <dd>Developers can review the mappings in a configuration file and reapply them whenever the API schema changes.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="figma_tokens_gen">
-        <div class="pkg__top">
-          <h4 class="pkg__name">figma_tokens_gen</h4>
-        </div>
-        <p class="pkg__desc">Generate Dart color constants and palette maps from Figma design tokens.</p>
-        <ul class="tags"><li>Dart CLI</li><li>Design tokens</li><li>Theming</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/figma_tokens_gen" target="_blank" rel="noopener" aria-label="figma_tokens_gen on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/figma_tokens_gen/" target="_blank" rel="noopener" aria-label="Project overview for figma_tokens_gen">Project overview ↗</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/figma_tokens_gen" target="_blank" rel="noopener" aria-label="figma_tokens_gen on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for figma_tokens_gen</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Copying palette values from Figma into Flutter by hand makes design updates difficult to review.</dd>
-            <dt>Approach</dt>
-            <dd>I converted exported design tokens into Dart color constants and palette maps.</dd>
-            <dt>Outcome</dt>
-            <dd>A team can regenerate the palette and review changed colors in a source-control diff.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="toast_overlay">
-        <div class="pkg__top">
-          <h4 class="pkg__name">toast_overlay</h4>
-        </div>
-        <p class="pkg__desc">Show a toast with a countdown and a support reference users can copy.</p>
-        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Theming</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/toast_overlay/" target="_blank" rel="noopener" aria-label="toast_overlay live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/toast_overlay" target="_blank" rel="noopener" aria-label="toast_overlay on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for toast_overlay</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A short-lived error message can disappear before a user has copied the reference needed by support.</dd>
-            <dt>Approach</dt>
-            <dd>I added a visible countdown ring and a copy action for the reference ID inside the Flutter overlay.</dd>
-            <dt>Outcome</dt>
-            <dd>Users can see how long the message will remain and copy the exact ID for a support request.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="queued_toast">
-        <div class="pkg__top">
-          <h4 class="pkg__name">queued_toast</h4>
-        </div>
-        <p class="pkg__desc">Queue toasts by screen position and remove duplicate messages.</p>
-        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Queueing</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/queued_toast/" target="_blank" rel="noopener" aria-label="queued_toast live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/queued_toast" target="_blank" rel="noopener" aria-label="queued_toast on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for queued_toast</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Several events firing together can cover the screen with repeated notifications.</dd>
-            <dt>Approach</dt>
-            <dd>I queued messages by screen position, filtered duplicates and limited the visible stack to five.</dd>
-            <dt>Outcome</dt>
-            <dd>A burst of messages is displayed in order at the intended position, with repeated messages consolidated.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="anchored_popover">
-        <div class="pkg__top">
-          <h4 class="pkg__name">anchored_popover</h4>
-        </div>
-        <p class="pkg__desc">Attach a popover to the widget that opened it.</p>
-        <ul class="tags"><li>Flutter</li><li>Overlay</li><li>Positioning</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/anchored_popover/" target="_blank" rel="noopener" aria-label="anchored_popover live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/anchored_popover" target="_blank" rel="noopener" aria-label="anchored_popover on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for anchored_popover</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A menu tied to a list item can lose its visual connection to that item when the list scrolls.</dd>
-            <dt>Approach</dt>
-            <dd>I positioned the popover relative to its trigger and supported pointer, keyboard and programmatic dismissal.</dd>
-            <dt>Outcome</dt>
-            <dd>The menu follows its anchor as the list moves, and keyboard users can dismiss it with Escape.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="sliding_segmented_control">
-        <div class="pkg__top">
-          <h4 class="pkg__name">sliding_segmented_control</h4>
-        </div>
-        <p class="pkg__desc">Animate the selection indicator and switch content in a segmented Flutter control.</p>
-        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Animation</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/sliding_segmented_control/" target="_blank" rel="noopener" aria-label="sliding_segmented_control live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/sliding_segmented_control" target="_blank" rel="noopener" aria-label="sliding_segmented_control on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for sliding_segmented_control</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>The selected segment and the visible content can get out of sync when each has separate transition logic.</dd>
-            <dt>Approach</dt>
-            <dd>I paired a sliding selection pill with a companion widget that displays the selected segment’s body.</dd>
-            <dt>Outcome</dt>
-            <dd>A screen can move the selection marker and present the corresponding content from the same selection.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="indicator_tab_bar">
-        <div class="pkg__top">
-          <h4 class="pkg__name">indicator_tab_bar</h4>
-        </div>
-        <p class="pkg__desc">Give tabs a fixed-width underline that stays consistent across labels of different lengths.</p>
-        <ul class="tags"><li>Flutter</li><li>Tab bar</li><li>Slivers</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/indicator_tab_bar/" target="_blank" rel="noopener" aria-label="indicator_tab_bar live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/indicator_tab_bar" target="_blank" rel="noopener" aria-label="indicator_tab_bar on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for indicator_tab_bar</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Short and long labels make a full-width tab underline change size at every selection.</dd>
-            <dt>Approach</dt>
-            <dd>I gave the indicator a fixed width and added a sliver switcher for transitioning between tab bodies.</dd>
-            <dt>Outcome</dt>
-            <dd>The underline keeps a consistent size as labels change, and content can cross-fade within the scroll view.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="capsule_nav_bar">
-        <div class="pkg__top">
-          <h4 class="pkg__name">capsule_nav_bar</h4>
-        </div>
-        <p class="pkg__desc">Add floating bottom navigation with an animated selection indicator.</p>
-        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Navigation</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/capsule_nav_bar/" target="_blank" rel="noopener" aria-label="capsule_nav_bar live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/capsule_nav_bar" target="_blank" rel="noopener" aria-label="capsule_nav_bar on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for capsule_nav_bar</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A compact floating navigation bar still needs legible labels and a clear selection state for keyboard and screen-reader users.</dd>
-            <dt>Approach</dt>
-            <dd>I combined a sliding selection pill with focusable destinations, selected-state semantics and text-scale-aware sizing.</dd>
-            <dt>Outcome</dt>
-            <dd>Users can reach destinations by keyboard, and the bar grows to accommodate larger text.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="ruler_scrubber">
-        <div class="pkg__top">
-          <h4 class="pkg__name">ruler_scrubber</h4>
-        </div>
-        <p class="pkg__desc">Select precise values by scrolling a ruler beneath a fixed marker.</p>
-        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>Accessibility</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/ruler_scrubber/" target="_blank" rel="noopener" aria-label="ruler_scrubber live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ruler_scrubber" target="_blank" rel="noopener" aria-label="ruler_scrubber on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for ruler_scrubber</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A range from 0 to 100 in hundredths has 10,001 possible values, far more than a phone has horizontal pixels.</dd>
-            <dt>Approach</dt>
-            <dd>I moved the ruler beneath a fixed needle and separated the distance between ticks from the selectable step.</dd>
-            <dt>Outcome</dt>
-            <dd>A user can scroll across the range and still select a value to the nearest hundredth.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="diamond_percent_slider">
-        <div class="pkg__top">
-          <h4 class="pkg__name">diamond_percent_slider</h4>
-        </div>
-        <p class="pkg__desc">Choose an integer percentage with a diamond-shaped slider that supports right-to-left layouts.</p>
-        <ul class="tags"><li>Flutter</li><li>material_ui</li><li>RTL</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/diamond_percent_slider/" target="_blank" rel="noopener" aria-label="diamond_percent_slider live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/diamond_percent_slider" target="_blank" rel="noopener" aria-label="diamond_percent_slider on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for diamond_percent_slider</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>A percentage selector needs precise integer steps, but drawing a marker for every selectable value can crowd the track.</dd>
-            <dt>Approach</dt>
-            <dd>I separated the visible scale marks from step snapping and made the thumb tilt in the direction of movement.</dd>
-            <dt>Outcome</dt>
-            <dd>Designers can keep the scale sparse while users select exact values in either reading direction.</dd>
-          </dl>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" data-kind="flutter" data-name="offline_mutations">
-        <div class="pkg__top">
-          <h4 class="pkg__name">offline_mutations</h4>
-        </div>
-        <p class="pkg__desc">Queue offline changes, preserve their order for each record and sync independent records in parallel.</p>
-        <ul class="tags"><li>Pure Dart</li><li>Offline-first</li><li>Retry queue</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="https://pub.dev/packages/offline_mutations" target="_blank" rel="noopener" aria-label="offline_mutations on pub.dev">pub.dev</a>
-          <a class="pkg__link" href="/offline_mutations/" target="_blank" rel="noopener" aria-label="offline_mutations live demo">Live demo</a>
-          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/offline_mutations" target="_blank" rel="noopener" aria-label="offline_mutations on GitHub">GitHub</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for offline_mutations</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>An offline edit must reach the server after the record it changes has been created. Unrelated edits should not have to wait.</dd>
-            <dt>Approach</dt>
-            <dd>I persisted writes in an outbox, preserved order for each record and processed independent records in parallel.</dd>
-            <dt>Outcome</dt>
-            <dd>When connectivity returns, a queued create precedes its edits while other records can sync concurrently.</dd>
-          </dl>
-        </details>
-      </article>
-    </div>
-    <button class="btn btn--ghost osx__more" type="button" aria-controls="osx-grid" hidden>Show more</button>
-    <p class="osx__empty" id="osx-empty" hidden>No matches. Try another keyword or clear the filters.</p>
-  </div>
-</section>
-
-<!-- ─────────────────────────────  COLLABORATIONS  ───────────────────────────── -->
-<section class="section section--collab" id="collaborations">
-  <div class="wrap">
-    <header class="section__head reveal">
-      <span class="section__num">05</span>
-      <h2 class="section__title">Collaborations</h2>
-      <p class="section__sub">My contributions include a charting example selected for a public code collection and improvements to a Flutter library.</p>
-    </header>
-    <div class="collab">
-<article class="pkg pkg--collab reveal">
+      <h4>Collaborations</h4>
+      <p class="lede">My contributions include a charting example selected for a public code collection and improvements to a Flutter library.</p>
+<article class="pkg pkg--collab">
         <div class="pkg__top">
           <h4 class="pkg__name">XERJ Corpus Hub</h4>
         </div>
@@ -1776,7 +1806,7 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
           </dl>
         </details>
       </article>
-<article class="pkg pkg--collab reveal" style="--d:.10s">
+<article class="pkg pkg--collab">
         <div class="pkg__top">
           <h4 class="pkg__name">refresh_loadmore</h4>
         </div>
@@ -1802,207 +1832,53 @@ var g=0;(function poll(){var c=document.querySelector('.gallery-stage__canvas');
   </div>
 </section>
 
-<!-- ─────────────────────────────  APPROACH  ───────────────────────────── -->
-<section class="section section--story" id="approach">
-  <div class="story">
-    <div class="story__pin">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="section__num">06</span>
-          <h2 class="section__title">How I work</h2>
-          <p class="section__sub">How I organize features, handle failures and keep a growing Flutter app consistent across releases.</p>
-        </header>
-        <div class="story__grid">
-          <ol class="road" aria-label="How I work">
-            <li class="road__item" data-i="0"><button type="button" class="road__btn" aria-controls="approach-p0" aria-label="Show: Isolate each feature"><span class="road__date">01</span><span class="road__role">Isolate each feature</span><span class="road__org">Clean Architecture · BLoC · get_it · 11 modules</span></button></li>
-            <li class="road__item" data-i="1"><button type="button" class="road__btn" aria-controls="approach-p1" aria-label="Show: Make failures explicit"><span class="road__date">02</span><span class="road__role">Make failures explicit</span><span class="road__org">Typed boundaries · Total functions · No silent catch · verdict</span></button></li>
-            <li class="road__item" data-i="2"><button type="button" class="road__btn" aria-controls="approach-p2" aria-label="Show: Generate clients and themes"><span class="road__date">03</span><span class="road__role">Generate clients and themes</span><span class="road__org">Swagger codegen · dart_mappable · Figma tokens · 1,715 keys</span></button></li>
-            <li class="road__item" data-i="3"><button type="button" class="road__btn" aria-controls="approach-p3" aria-label="Show: Check every pull request"><span class="road__date">04</span><span class="road__role">Check every pull request</span><span class="road__org">Zero warnings · Custom lints · GitHub Actions · 132 suites</span></button></li>
-          </ol>
-          <div class="story__stage">
-<article class="card story__panel story__panel--ap" id="approach-p0"><span class="ap__idx">01</span><h3>Isolate each feature</h3>
-        <p>At DeltaFX, I split the app into 11 feature modules. Each module owns its business rules, and dependency injection stays outside them. A developer can change the wallet flow without tracing dependencies through the other ten modules.</p>
-        <ul class="ap__tags"><li>Clean Architecture</li><li>BLoC</li><li>get_it</li><li>11 modules</li></ul></article>
-<article class="card story__panel story__panel--ap" id="approach-p1"><span class="ap__idx">02</span><h3>Make failures explicit</h3>
-        <p>I use <code>Result&lt;Ok, Err&gt;</code> to make callers handle both outcomes. On a failed refresh, for example, the screen can keep the last successful data visible and offer a retry. I published this pattern in <code>verdict</code> and <code>verdict_bloc</code>.</p>
-        <ul class="ap__tags"><li>Typed boundaries</li><li>Total functions</li><li>No silent catch</li><li>verdict</li></ul></article>
-<article class="card story__panel story__panel--ap" id="approach-p2"><span class="ap__idx">03</span><h3>Generate clients and themes</h3>
-        <p>I generate Dart clients from OpenAPI, theme values from Figma and localized strings from translation files. When a contract changes, I regenerate the affected code and review the diff.</p>
-        <ul class="ap__tags"><li>Swagger codegen</li><li>dart_mappable</li><li>Figma tokens</li><li>1,715 keys</li></ul></article>
-<article class="card story__panel story__panel--ap" id="approach-p3"><span class="ap__idx">04</span><h3>Check every pull request</h3>
-        <p>GitHub Actions runs static analysis and tests on every pull request. Custom lint rules catch project-specific mistakes, and branch builds give reviewers an app they can try.</p>
-        <ul class="ap__tags"><li>Zero warnings</li><li>Custom lints</li><li>GitHub Actions</li><li>132 suites</li></ul></article>
-          </div>
-        </div>
-      </div>
+<!-- ─────────────  CONTACT  ───────────── -->
+<section class="view view--contact" id="contact" data-view="contact">
+  <div class="contact">
+    <h2 tabindex="-1">What are you building?</h2>
+    <p>I’m available for remote Flutter, Python and .NET projects. Send me a short brief with your goals, timeline and the help you need.</p>
+    <div class="actions">
+      <a class="key key--go" href="mailto:contact@ctrlaltdev.me" rel="me">Email me</a>
+      <a class="key" href="https://github.com/CtrlAltDevelop" target="_blank" rel="noopener me">GitHub</a>
+      <a class="key" href="https://www.linkedin.com/in/mohammad-zarif-dev/" target="_blank" rel="noopener me">LinkedIn</a>
     </div>
-  </div>
-</section>
-
-<!-- ─────────────────────────────  STACK  ───────────────────────────── -->
-<section class="section section--story" id="stack">
-  <div class="story story--tabs story--bento">
-    <div class="story__pin">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="section__num">07</span>
-          <h2 class="section__title">Tools &amp; technologies</h2>
-          <p class="section__sub">The tools I use to build, test and run financial software.</p>
-        </header>
-        <div class="story__grid">
-          <ol class="road" aria-label="Stack">
-            <li class="road__item" data-i="0"><button type="button" class="road__btn" aria-controls="stack-p0" aria-label="Show: Mobile"><span class="road__date">01</span><span class="road__role">Mobile</span><span class="road__sum">Flutter, Dart, BLoC, get_it, Retrofit</span></button></li>
-            <li class="road__item" data-i="1"><button type="button" class="road__btn" aria-controls="stack-p1" aria-label="Show: Backend"><span class="road__date">02</span><span class="road__role">Backend</span><span class="road__sum">Python, Django, Django Ninja, FastAPI, C# / .NET</span></button></li>
-            <li class="road__item" data-i="2"><button type="button" class="road__btn" aria-controls="stack-p2" aria-label="Show: Trading"><span class="road__date">03</span><span class="road__role">Trading</span><span class="road__sum">MQL 4, MQL 5, Backtesting, Market data, Copy trading</span></button></li>
-            <li class="road__item" data-i="3"><button type="button" class="road__btn" aria-controls="stack-p3" aria-label="Show: Infrastructure"><span class="road__date">04</span><span class="road__role">Infrastructure</span><span class="road__sum">Git, Docker, DevOps, GitHub Actions, Multi-env builds</span></button></li>
-            <li class="road__item" data-i="4"><button type="button" class="road__btn" aria-controls="stack-p4" aria-label="Show: Data"><span class="road__date">05</span><span class="road__role">Data</span><span class="road__sum">PostgreSQL, Redis Streams, TimescaleDB, Data pipelines, WebSocket</span></button></li>
-            <li class="road__item" data-i="5"><button type="button" class="road__btn" aria-controls="stack-p5" aria-label="Show: Languages"><span class="road__date">06</span><span class="road__role">Languages</span><span class="road__sum">Persian · English (B2) · German (A1)</span></button></li>
-          </ol>
-          <div class="story__stage">
-<div class="card story__panel" id="stack-p0"><h3 class="panel__title">Mobile</h3>
-        <p class="stack-use">Trading screens, wallets and real-time charts.</p>
-        <ul class="chips"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>get_it</li><li>Retrofit</li><li>dart_mappable</li><li>Melos</li></ul></div>
-<div class="card story__panel" id="stack-p1"><h3 class="panel__title">Backend</h3>
-        <p class="stack-use">Account services, authentication and payment APIs.</p>
-        <ul class="chips"><li>Python</li><li>Django</li><li>Django Ninja</li><li>FastAPI</li><li>C# / .NET</li><li>REST APIs</li><li>OAuth 2.0 &amp; DPoP</li></ul></div>
-<div class="card story__panel" id="stack-p2"><h3 class="panel__title">Trading</h3>
-        <p class="stack-use">Strategy testing, execution and trade analysis.</p>
-        <ul class="chips"><li>MQL 4</li><li>MQL 5</li><li>Backtesting</li><li>Market data</li><li>Copy trading</li></ul></div>
-<div class="card story__panel" id="stack-p3"><h3 class="panel__title">Infrastructure</h3>
-        <p class="stack-use">Automated tests and separate builds for each environment.</p>
-        <ul class="chips"><li>Git</li><li>Docker</li><li>DevOps</li><li>GitHub Actions</li><li>Multi-env builds</li></ul></div>
-<div class="card story__panel" id="stack-p4"><h3 class="panel__title">Data</h3>
-        <p class="stack-use">Market feeds, time-series storage and batch analytics.</p>
-        <ul class="chips"><li>PostgreSQL</li><li>Redis Streams</li><li>TimescaleDB</li><li>Data pipelines</li><li>WebSocket</li></ul></div>
-<div class="card story__panel" id="stack-p5"><h3 class="panel__title">Spoken languages</h3>
-        <ul class="langs">
-          <li><span>Persian</span><b>Mother tongue</b></li>
-          <li><span>English</span><b>Professional (B2)</b></li>
-          <li><span>German</span><b>A1</b></li>
-        </ul></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─────────────────────────────  RESEARCH  ───────────────────────────── -->
-<section class="section section--story" id="research">
-  <div class="story story--ledger">
-    <div class="story__pin">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="section__num">08</span>
-          <h2 class="section__title">Education &amp; research</h2>
-          <p class="section__sub">My biomedical engineering research focused on signal processing and neural networks. My five peer-reviewed papers are listed under Publications.</p>
-        </header>
-        <div class="story__grid">
-          <ol class="road" aria-label="Education">
-            <li class="road__item" data-i="0"><button type="button" class="road__btn" aria-controls="research-p0" aria-label="Show: Education"><span class="road__date">01</span><span class="road__role">Education</span><span class="road__org">Khavaran Institute of Higher Education</span><span class="road__sum">B.Sc. Biomedical Engineering, 2014 — 2019</span></button></li>
-            <li class="road__item" data-i="1"><button type="button" class="road__btn" aria-controls="research-p1" aria-label="Show: Awards &amp; roles"><span class="road__date">02</span><span class="road__role">Awards &amp; roles</span><span class="road__sum">CanSat 3rd place, lab head, top student</span></button></li>
-            <li class="road__item" data-i="2"><button type="button" class="road__btn" aria-controls="research-p2" aria-label="Show: Publications"><span class="road__date">03</span><span class="road__role">Publications</span><span class="road__org">5 peer-reviewed papers</span><span class="road__sum">Signal analysis and neural networks</span></button></li>
-          </ol>
-          <div class="story__stage">
-<div class="card story__panel" id="research-p0"><h3 class="panel__title">Education</h3>
-          <p class="edu__degree">B.Sc. Biomedical Engineering — Bioelectric</p>
-          <p class="edu__school">Khavaran Institute of Higher Education</p>
-          <p class="edu__meta">2014 — 2019 &nbsp;·&nbsp; GPA 17.6 / 20</p>
-          <p class="edu__proj">
-            <b>Final project:</b> Early Diagnosis of Alzheimer’s Disease Using Neural Networks
-            and a Genetic Algorithm (2019).
-          </p></div>
-<div class="card story__panel" id="research-p1"><h3 class="panel__title">Awards &amp; roles</h3>
-          <ul class="awards">
-            <li><b>3rd place</b> — 6th CanSat small-satellite building competition <span>2019</span></li>
-            <li><b>Head</b> — Robotics &amp; Biomedical Engineering Laboratory <span>2017, 2018</span></li>
-            <li><b>Top student</b> — Biomedical Engineering <span>2017, 2018</span></li>
-            <li><b>Secretary</b> — Scientific Association <span>2016, 2017</span></li>
-            <li><b>Most active student</b> — university award <span>2016</span></li>
-          </ul></div>
-<div class="card story__panel" id="research-p2"><h3 class="panel__title">Publications</h3><ol class="paper-list">
-          <li class="paper">
-            <span class="paper__date">12 / 2018</span>
-            <h3 class="paper__title">Early Diagnosis of Alzheimer’s Diseases Using a Combination of Images Processing and Brain Signals</h3>
-            <p class="paper__venue">International Journal of Biomedical and Biological Engineering <span class="badge">ISI</span></p>
-          </li>
-          <li class="paper">
-            <span class="paper__date">04 / 2017</span>
-            <h3 class="paper__title">Epilepsy Diseases Detection using Cross-Correlation with Support Vector Machine for Brain Signal Classification</h3>
-            <p class="paper__venue">13th Symposium of Advances in Science and Technology</p>
-          </li>
-          <li class="paper">
-            <span class="paper__date">11 / 2016</span>
-            <h3 class="paper__title">Speech Accuracy Detection Using Psychophysiological Signals Based on Nonlinear Methods</h3>
-            <p class="paper__venue">National Conference on Electrical, Electronic and Biomedical Engineering</p>
-          </li>
-          <li class="paper">
-            <span class="paper__date">04 / 2016</span>
-            <h3 class="paper__title">Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing</h3>
-            <p class="paper__venue">12th Symposium of Advances in Science and Technology</p>
-          </li>
-          <li class="paper">
-            <span class="paper__date">01 / 2016</span>
-            <h3 class="paper__title">Research and Analysis on Android-Based Applications in the Health Sector</h3>
-            <p class="paper__venue">National Conference on Novel Research in Electrical and Biomedical Engineering</p>
-          </li>
-        </ol></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─────────────────────────────  CONTACT  ───────────────────────────── -->
-<section class="section section--contact" id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <span class="section__num">09</span>
-      <h2 class="contact__title">What are you building?</h2>
-      <p class="contact__sub">I’m available for remote Flutter, Python and .NET projects. Send me a short brief with your goals, timeline and the help you need.</p>
-      <p class="contact__sub">Looking to hire? See <a href="/flutter-developer/">Flutter &amp; Dart development</a>, <a href="/python-developer/">Python &amp; Django backend development</a> and my <a href="/packages/">open-source packages</a>.</p>
-
-      <div class="contact__actions">
-        <a class="btn btn--primary btn--lg" href="mailto:contact@ctrlaltdev.me" rel="me" aria-label="Email contact@ctrlaltdev.me" title="contact@ctrlaltdev.me">Email me</a>
-        <a class="btn btn--ghost btn--lg" href="https://github.com/CtrlAltDevelop" target="_blank" rel="noopener me" aria-label="GitHub, CtrlAltDevelop" title="github.com/CtrlAltDevelop">GitHub</a>
-        <a class="btn btn--ghost btn--lg" href="https://www.linkedin.com/in/mohammad-zarif-dev/" target="_blank" rel="noopener me">LinkedIn</a>
-      </div>
-
-
-      <div class="contact__start">
-        <p class="contact__start-label">Choose a project type to open an email draft.</p>
-        <div class="contact__start-links"><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry%3A%20Flutter%20app&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Flutter app</a><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry%3A%20Python%20backend&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Python backend</a><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry%3A%20integration%20or%20API%20work&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Integration / API</a><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Something else</a></div>
-      </div>
-
-      <ul class="contact__terms">
+    <p class="contact__label">Or start from a draft:</p>
+    <div class="contact__start-links"><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry%3A%20Flutter%20app&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Flutter app</a><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry%3A%20Python%20backend&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Python backend</a><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry%3A%20integration%20or%20API%20work&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Integration / API</a><a class="chip-link" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry&body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Something else</a></div>
+    <ul class="contact__terms">
         <li><b>Engagement</b><span>Freelance or contract, fully remote</span></li>
         <li><b>Timezone</b><span>Mashhad, Iran · UTC+3:30</span></li>
         <li><b>Payment</b><span>Invoiced and paid in USDT</span></li>
       </ul>
-
-      <p class="contact__meta"><a href="mailto:contact@ctrlaltdev.me">contact@ctrlaltdev.me</a></p>
-    </div>
+    <footer class="footer">
+      <p><a href="/flutter-developer/">Flutter developer</a> <a href="/python-developer/">Python developer</a> <a href="/packages/">Packages</a> <a href="/notes/">Notes</a></p>
+      <p><span>© <span id="year">2026</span> Mohammad Zarif</span> <button type="button" class="link" id="calm-toggle" aria-pressed="false">Reduce effects</button></p>
+    </footer>
   </div>
 </section>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <p>© <span id="year">2026</span> Mohammad Zarif</p>
-    <p class="footer__note"><a href="/notes/">Notes</a> · <a href="/packages/">Packages</a> · <a href="/flutter-developer/">Flutter developer</a> · <a href="/python-developer/">Python developer</a> · Built with Three.js and no framework at all.
-      <button type="button" class="calm-toggle" id="calm-toggle" aria-pressed="false">Reduce effects</button></p>
+<dialog class="runner" id="runner" aria-label="Live project">
+  <div class="runner__bar">
+    <p class="runner__url" id="runner-url"></p>
+    <div class="seg" role="group" aria-label="Preview width">
+      <button type="button" class="seg__b" data-w="full" aria-pressed="true">Desktop</button>
+      <button type="button" class="seg__b" data-w="phone" aria-pressed="false">Phone</button>
+    </div>
+    <a class="key" id="runner-out" target="_blank" rel="noopener">New tab</a>
+    <button type="button" class="key" id="runner-close">Close</button>
   </div>
-</footer>
+  <div class="runner__stage" id="runner-stage"></div>
+</dialog>
 
-<script type="module" src="assets/js/gallery-scene.js?v=20261217a"></script>
-<script type="module" src="assets/js/name-scene.js?v=20261217a"></script>
-<script src="assets/js/os-filter.js?v=20261215b" defer></script>
-<script src="assets/js/os-preview.js?v=3" defer></script>
-<script src="assets/js/main.js?v=20261215b" defer></script>
+<dialog class="palette" id="palette" aria-label="Search">
+  <input id="palette-q" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search projects and pages" placeholder="Search projects, topics, pages" autocomplete="off" spellcheck="false">
+  <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+</dialog>
+
 <script src="assets/js/chat.js?v=20261130a" defer></script>
+<script type="module" src="assets/js/app.js?v=20261225a"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
-<script src="assets/js/live-meta.js?v=20261215b" defer></script>
+<script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>
 </html>
