@@ -1,6 +1,6 @@
 /* The scene: one flat wall, a desk seen from behind, and the owner, who walks to whatever is opened.
    It is a single SVG. Work is done only while something moves; at rest it stops completely. */
-import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226a';
+import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226b';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (html) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g.childElementCount === 1 ? g.firstElementChild : g; };
@@ -34,7 +34,7 @@ export function createScene(svg, hooks, opts) {
   const person = add(`<g id="me" data-p="spot:about">${me}</g>`), seat = add(chair);
   const veil = add('<rect x="-4000" y="-4000" width="9600" height="9600" id="veil"/>');
   const album = add('<g id="album"><g id="album-book"></g><g id="album-cards"></g></g>');
-  const P = Object.fromEntries(['me-shade', 'me-legs', 'me-body', 'me-torso', 'me-head', 'me-face', 'me-eyes', 'me-hold', 'me-arms', 'me-prop', 'leg-l', 'leg-r', 'shoe-l', 'shoe-r', 'arm-l', 'arm-r', 'hand-l', 'hand-r'].map((k) => [k, $('#' + k)]));
+  const P = Object.fromEntries(['me-shade', 'me-legs', 'me-body', 'me-torso', 'me-head', 'me-face', 'me-eyes', 'me-hold', 'me-arms', 'me-prop', 'leg-l', 'leg-r', 'shoe-l', 'shoe-r', 'arm-l', 'arm-r', 'edge-l', 'edge-r', 'hand-l', 'hand-r'].map((k) => [k, $('#' + k)]));
   const props = Object.fromEntries([...P['me-prop'].children].map((n) => [n.dataset.prop, n]));
 
   /* ---------- state ---------- */
@@ -145,7 +145,8 @@ export function createScene(svg, hooks, opts) {
   /* An arm reaching towards the viewer looks shorter, and a raised one hangs from the hand. */
   function arm(s, sx, sy, [hx, hy], out) {
     const d = Math.hypot(hx - sx, hy - sy), a = Math.min(78, d * 0.58 + 14), up = Math.max(-1, Math.min(1, (hy - sy + 14) / 22));
-    return limb(P['arm-' + s], sx, sy, hx, hy, a, a, out * (up < 0 ? -1 : 1) * Math.abs(up));
+    const end = limb(P['arm-' + s], sx, sy, hx, hy, a, a, out * (up < 0 ? -1 : 1) * Math.abs(up));
+    P['edge-' + s].setAttribute('d', P['arm-' + s].getAttribute('d')); return end;
   }
   const move = (n, x, y, r = 0) => n.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})${r ? ` rotate(${r.toFixed(1)})` : ''}`);
   let shownBack = null, shownProp = null, pluck = 0, fret = 0;
