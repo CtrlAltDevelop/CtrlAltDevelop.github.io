@@ -4,199 +4,12 @@ Email: contact@ctrlaltdev.me. Notes: https://ctrlaltdev.me/notes/
 Each package or project may also have a page at https://ctrlaltdev.me/<repository-name>/ (live demo or landing page), and source at https://github.com/CtrlAltDevelop/<repository-name>.
 The content below is copied from the portfolio page.
 
-Mashhad, Iran
-·
-Open to freelance & contract
-Available
 Mohammad Zarif
-Senior Software Engineer
+Senior Flutter, Dart and Python developer for hire
 I build trading apps in Flutter and Dart and the services behind them in Python and .NET. My work spans live market data, trading accounts and payments.
-Selected work
+Browse the work
 Download résumé
-GitHub (https://github.com/CtrlAltDevelop)
-LinkedIn (https://www.linkedin.com/in/mohammad-zarif-dev/)
-9 yearsWriting software since 2017
-4 countriesCross-border product teams
-FinTechBrokerage, exchange & trading
-21 packagesPublished on pub.dev and PyPI
-Scroll
-01
-About
-Since 2018, I’ve built software for brokerages, exchanges and the teams that manage their finances.
-2017started writing software
-2018first software role
-FinTechprimary industry
-Financial software
-When a connection drops, a trader still needs to know whether an order went through. That question shapes how I design API responses, handle errors and keep the app in sync.
-From research to trading
-I started programming in 2017 to analyze biomedical signals with neural networks. A year later, I joined Katana to automate trading strategies and track their financial results.
-Public work
-My projects and open-source packages cover several parts of a trading platform, including candlestick charts, authentication and double-entry accounting.
-02
-Experience
-I’ve worked with teams in Iran, the UAE, Germany and Turkey. Choose a role to explore the project and its technical details.
-DeltaFX CRM
-Senior Full-Stack Developer · Mashhad · Apr 2026–present
-Live
-I built the Flutter client portal and the Django backend for its social feed. Clients can manage wallets, open trading accounts and follow other traders in one place.
-11 feature modules
-90 API endpoints
-1,715 localization keys
-Case study
-Challenge
-A brokerage portal needed to connect trading accounts, wallets and a social feed while its API continued to evolve.
-Approach
-I divided the Flutter client into feature modules and generated typed clients from the OpenAPI contract exported by the Django backend.
-Outcome
-The portal covers 11 feature modules. The social backend exposes 90 endpoints for capabilities including ranking, moderation and promotions.
-Architecture and delivery
-Clean Architecture + BLoC with get_it DI — 11 feature modules, 151 use cases and 63 BLoCs across 118K LOC, with a typed Result<Ok, Err> boundary replacing exception-based error flow.
-Dio + Retrofit networking driven by a Swagger codegen pipeline producing ~190K LOC of type-safe clients and dart_mappable models, behind an interceptor chain for auth, transparent 401 refresh, envelope unwrapping and logging.
-Deposits, withdrawals and transfers with address whitelisting; demo and live accounts; IB rebate, network and installment dashboards; ProTrader copy-trading follow flows; AI-assisted chart analysis.
-Discovery, the app's social-feed backend, on Django Ninja (async), PostgreSQL and Redis — 10 apps and 90 endpoints covering feed ranking, moderation, paid promotions, search and insights.
-CRM integration over OAuth/JWKS bearer auth, role permissions and wallet payments with refunds; the OpenAPI contract is exported straight into the app's codegen.
-1,715 localization keys with zero hardcoded strings, and a Figma-token-driven design system generated into typed Dart theme code.
-Dev/sandbox/production build flavors, GitHub Actions CI running flutter analyze + tests on every PR, per-branch APK/iOS artifacts, a custom Dart analyzer plugin for project lint rules, 132 unit/BLoC test suites, and 488 backend tests running against Docker-based sandbox and production stacks.
-Flutter
-Dart
-BLoC
-Clean Architecture
-Django Ninja
-PostgreSQL
-Redis
-Codegen
-GitHub Actions
-BTCB Exchange
-Senior Flutter Developer · Remote, Dubai · Aug 2025–Mar 2026
-I built trading screens for spot, futures and over-the-counter markets. The app shipped on Google Play in nine languages.
-WebSocket market data
-Passkeys and 2FA
-Localized UI
-Case study
-Challenge
-Live price updates and account security had to work across three trading interfaces.
-Approach
-I connected WebSocket updates to BLoC state and implemented login flows with passkeys, two-factor authentication and DPoP.
-Outcome
-The app shipped on Google Play with spot, futures and OTC markets and localization for nine languages.
-Trading and authentication
-Real-time market data, advanced charting and trading interfaces across three market types.
-Registration, login, Apple & Google Sign-In, JWT, 2FA, DPoP token security and passkey support.
-Clean Architecture with BLoC, dark/light theming, motion design, and 9-language localization.
-Flutter
-Real-time
-WebSocket
-Passkeys
-DPoP
-2FA
-View on Google Play
-(https://play.google.com/store/apps/details?id=com.btcb.app)
-Analytics pipeline rebuild
-Senior Backend Developer · Remote, Berlin · Nov 2024–Aug 2025
-7 days → 2 hours
-I rebuilt the batch processing pipeline for a trading platform. An analytics job that took seven days now finishes in two hours.
-Batch processing
-Python and MQL
-Automated tests
-Case study
-Challenge
-A batch job occupied a full week before the team could review its output.
-Approach
-I rebuilt the background processing pipeline and automated the data-processing and test workflows. MQL scripts connected the trading platforms to the backend.
-Outcome
-The same analytics workload finished in two hours, down from seven days.
-Pipeline and API design
-Complete REST API behind a two-way encrypted token system, plus an administration panel for system management.
-Re-engineered background data processing so heavy analytics dropped from 7 days to 2 hours.
-MQL scripts bridging trading platforms to the backend — extracting market data and triggering server-side actions.
-Automated data processing, test workflows and documentation generation to standardize output across environments.
-Python
-REST
-MQL
-Automation
-DevOps
-Traia
-Freelance Software Developer · Mashhad · Jul 2023–Nov 2024
-I built a copy-trading platform with an assistant that examines each trader’s own history. Its models analyze more than 1,500 factors to identify patterns in past trades.
-Trade history
-Neural networks
-Performance tracking
-Case study
-Challenge
-Copy trading gave users access to strategies, but they also needed to understand their own past decisions.
-Approach
-I connected trade history to neural-network models that examine more than 1,500 factors and tracked model performance.
-Outcome
-The assistant could give traders recommendations based on their individual trading history.
-Freelance projects and technical details
-I also built Vu1, an event app with live interactions for guests, using Flutter and Python.
-Built the copy-trading workflow and added game mechanics to encourage participation.
-AI assistant analyzing trade history across 1,500+ factors with neural-network models to produce insights and recommendations.
-Secure data pipelines and behavioral analytics feeding prediction accuracy and performance tracking.
-Flutter
-Python
-Neural networks
-Analytics
-Business systems
-Application & Backend Developer · Istanbul · Mar 2020–Jul 2023
-I built accounting tools for finance teams, a Flutter portfolio app for investors and a reporting system for managers.
-General ledger
-Live portfolios
-KPI reporting
-Case study
-Challenge
-Finance staff, managers and investors needed different views of financial activity.
-Approach
-I built an accounting suite in Python and C#, separate administration and management panels, and a Flutter portfolio app.
-Outcome
-Finance staff could manage the ledger and financial statements while investors followed portfolios with real-time market data.
-Accounting and reporting tools
-A full accounting suite in Python and C# — general ledger, AP/AR, financial statements, with separate admin and management panels.
-A Flutter investor app for portfolio management, with real-time market data and secure transaction APIs.
-An employee performance automation system tracking KPIs and turning activity data into management insight.
-Vu1 — an event-oriented social platform for weddings, birthdays and parties, Flutter front-end on a Python backend with real-time interactions.
-Python
-C# / .NET
-Flutter
-Accounting
-Trading robots
-Backend Developer · Mashhad · Sep 2018–Mar 2020
-Up to 15% profit increase
-I automated trading strategies in MQL and Python and built a companion application to track profit, loss and capital in real time.
-Backtesting
-Strategy automation
-Live P&L
-Case study
-Challenge
-The team needed to evaluate automated strategies against their actual financial results.
-Approach
-I backtested MQL and Python strategies and built an accounting application that collected live platform data.
-Outcome
-Company profit improved by up to 15%. The accounting application tracked profit, loss and capital.
-Testing and risk controls
-Trading robots in MQL and Python executing strategies automatically, improving company profit by up to 15%.
-Extensive backtesting and parameter optimization to maximize performance and cap risk.
-A dedicated accounting application collecting platform data in real time for P&L, capital management and performance reporting.
-MQL 4/5
-Python
-Backtesting
-Risk
-03
 Products
-See how each product works and explore its main screens.
-Cheshmak
-Capture thoughts in Persian, organize them and choose one idea to focus on.
-Flutter
-Django Ninja
-PostgreSQL
-Explore Cheshmak ↗ (https://ctrlaltdev.me/cheshmak/)
-Case study
-Challenge
-A quick thought can disappear while someone decides how to organize it.
-Approach
-I separated capturing a thought from choosing what to focus on. The Persian interface lets people collect ideas first and organize them later.
-Outcome
-A user can record several ideas in one sitting, then pick a single thought to work on.
 Business OS
 Retail teams can manage orders, customers, payments and reports through a conversational interface.
 Flutter
@@ -224,20 +37,26 @@ Approach
 I used a shared Flutter interface for charting and authentication, with separate trading flows for each market.
 Outcome
 The app brings all three markets to one account and supports nine interface languages.
-Just for fun
+Cheshmak
+Capture thoughts in Persian, organize them and choose one idea to focus on.
+Flutter
+Django Ninja
+PostgreSQL
+Explore Cheshmak ↗ (https://ctrlaltdev.me/cheshmak/)
+Case study
+Challenge
+A quick thought can disappear while someone decides how to organize it.
+Approach
+I separated capturing a thought from choosing what to focus on. The Persian interface lets people collect ideas first and organize them later.
+Outcome
+A user can record several ideas in one sitting, then pick a single thought to work on.
 DuoPlay
 A hobby project: small two-player browser games with voice chat and no backend, in English and Persian.
 JavaScript
 WebRTC
 PeerJS
 Play DuoPlay ↗ (https://ctrlaltdev.me/duoplay/)
-04
 Projects & packages
-Browse complete projects or filter by package ecosystem. Search for a topic such as charts, authentication or offline storage.
-21packages published
-17Dart & Flutter on pub.dev
-4Python on PyPI
-25public repositories
 oauth-dpop-server
 Issue OAuth 2.1 access tokens bound to a client key using DPoP (RFC 9449).
 Python
@@ -360,6 +179,18 @@ Approach
 I implemented OAuth and OpenID Connect flows together, including PKCE, passkeys, refresh-token rotation and back-channel logout.
 Outcome
 Developers can trace an entire session and inspect how the server handles refresh-token reuse.
+phonedock
+Turn an old phone or tablet into a desk panel for your computer, with a layout per device and live system stats.
+Python
+Flutter
+WebSocket
+Project overview ↗ (https://ctrlaltdev.me/phonedock/)
+storefront-demo
+A Flutter Web storefront that shows what a backend generated by django-ninja-starter can do.
+Flutter Web
+Django Ninja
+GraphQL
+Live demo ↗ (https://ctrlaltdev.me/storefront-demo/)
 matching-engine
 Match orders by price and time, then recover the order book from snapshots and a write-ahead log.
 Python
@@ -645,67 +476,180 @@ Approach
 I persisted writes in an outbox, preserved order for each record and processed independent records in parallel.
 Outcome
 When connectivity returns, a queued create precedes its edits while other records can sync concurrently.
-No matches. Try another keyword or clear the filters.
-05
-Collaborations
-My contributions include a charting example selected for a public code collection and improvements to a Flutter library.
-XERJ Corpus Hub
-XERJ selected my tested ProgressCard change in ohlcv_chart as a reference implementation for AI coding tools.
-Flutter
-Selected
-Contributor page (https://hub.xerj.org/contributors/CtrlAltDevelop)
+Experience
+I’ve worked with teams in Iran, the UAE, Germany and Turkey.
+DeltaFX Broker
+DeltaFX CRM
+Senior Full-Stack Developer · Mashhad · Apr 2026–present
+Live
+I built the Flutter client portal and the Django backend for its social feed. Clients can manage wallets, open trading accounts and follow other traders in one place.
+11 feature modules
+90 API endpoints
+1,715 localization keys
 Case study
 Challenge
-A reference collection for coding agents needs examples grounded in real, tested changes.
+A brokerage portal needed to connect trading accounts, wallets and a social feed while its API continued to evolve.
 Approach
-My contribution was a tested change to ProgressCard in the ohlcv_chart package.
+I divided the Flutter client into feature modules and generated typed clients from the OpenAPI contract exported by the Django backend.
 Outcome
-XERJ selected the change for its public reference corpus and credited the contribution.
-refresh_loadmore
-I added configurable padding and a custom loading widget to this Flutter component for refreshing and loading lists.
+The portal covers 11 feature modules. The social backend exposes 90 endpoints for capabilities including ranking, moderation and promotions.
+Architecture and delivery
+Clean Architecture + BLoC with get_it DI — 11 feature modules, 151 use cases and 63 BLoCs across 118K LOC, with a typed Result<Ok, Err> boundary replacing exception-based error flow.
+Dio + Retrofit networking driven by a Swagger codegen pipeline producing ~190K LOC of type-safe clients and dart_mappable models, behind an interceptor chain for auth, transparent 401 refresh, envelope unwrapping and logging.
+Deposits, withdrawals and transfers with address whitelisting; demo and live accounts; IB rebate, network and installment dashboards; ProTrader copy-trading follow flows; AI-assisted chart analysis.
+Discovery, the app's social-feed backend, on Django Ninja (async), PostgreSQL and Redis — 10 apps and 90 endpoints covering feed ranking, moderation, paid promotions, search and insights.
+CRM integration over OAuth/JWKS bearer auth, role permissions and wallet payments with refunds; the OpenAPI contract is exported straight into the app's codegen.
+1,715 localization keys with zero hardcoded strings, and a Figma-token-driven design system generated into typed Dart theme code.
+Dev/sandbox/production build flavors, GitHub Actions CI running flutter analyze + tests on every PR, per-branch APK/iOS artifacts, a custom Dart analyzer plugin for project lint rules, 132 unit/BLoC test suites, and 488 backend tests running against Docker-based sandbox and production stacks.
 Flutter
-Contributor
-pub.dev (https://pub.dev/packages/refresh_loadmore)
-GitHub (https://github.com/shareven/refresh_loadmore)
+Dart
+BLoC
+Clean Architecture
+Django Ninja
+PostgreSQL
+Redis
+Codegen
+GitHub Actions
+BTCB — Amatis Dadeh Exchange
+BTCB Exchange
+Senior Flutter Developer · Remote, Dubai · Aug 2025–Mar 2026
+I built trading screens for spot, futures and over-the-counter markets. The app shipped on Google Play in nine languages.
+WebSocket market data
+Passkeys and 2FA
+Localized UI
 Case study
 Challenge
-Apps using the same refresh component needed different spacing and loading feedback.
+Live price updates and account security had to work across three trading interfaces.
 Approach
-I added padding to the main widget and support for a custom loading widget.
+I connected WebSocket updates to BLoC state and implemented login flows with passkeys, two-factor authentication and DPoP.
 Outcome
-Callers can adapt both the spacing and loading state without replacing the refresh component.
-06
+The app shipped on Google Play with spot, futures and OTC markets and localization for nine languages.
+Trading and authentication
+Real-time market data, advanced charting and trading interfaces across three market types.
+Registration, login, Apple & Google Sign-In, JWT, 2FA, DPoP token security and passkey support.
+Clean Architecture with BLoC, dark/light theming, motion design, and 9-language localization.
+Flutter
+Real-time
+WebSocket
+Passkeys
+DPoP
+2FA
+View on Google Play
+(https://play.google.com/store/apps/details?id=com.btcb.app)
+Alpha Niro
+Analytics pipeline rebuild
+Senior Backend Developer · Remote, Berlin · Nov 2024–Aug 2025
+7 days → 2 hours
+I rebuilt the batch processing pipeline for a trading platform. An analytics job that took seven days now finishes in two hours.
+Batch processing
+Python and MQL
+Automated tests
+Case study
+Challenge
+A batch job occupied a full week before the team could review its output.
+Approach
+I rebuilt the background processing pipeline and automated the data-processing and test workflows. MQL scripts connected the trading platforms to the backend.
+Outcome
+The same analytics workload finished in two hours, down from seven days.
+Pipeline and API design
+Complete REST API behind a two-way encrypted token system, plus an administration panel for system management.
+Re-engineered background data processing so heavy analytics dropped from 7 days to 2 hours.
+MQL scripts bridging trading platforms to the backend — extracting market data and triggering server-side actions.
+Automated data processing, test workflows and documentation generation to standardize output across environments.
+Python
+REST
+MQL
+Automation
+DevOps
+Freelance
+Traia
+Freelance Software Developer · Mashhad · Jul 2023–Nov 2024
+I built a copy-trading platform with an assistant that examines each trader’s own history. Its models analyze more than 1,500 factors to identify patterns in past trades.
+Trade history
+Neural networks
+Performance tracking
+Case study
+Challenge
+Copy trading gave users access to strategies, but they also needed to understand their own past decisions.
+Approach
+I connected trade history to neural-network models that examine more than 1,500 factors and tracked model performance.
+Outcome
+The assistant could give traders recommendations based on their individual trading history.
+Freelance projects and technical details
+I also built Vu1, an event app with live interactions for guests, using Flutter and Python.
+Built the copy-trading workflow and added game mechanics to encourage participation.
+AI assistant analyzing trade history across 1,500+ factors with neural-network models to produce insights and recommendations.
+Secure data pipelines and behavioral analytics feeding prediction accuracy and performance tracking.
+Flutter
+Python
+Neural networks
+Analytics
+Bull-x-Bear Holding
+Business systems
+Application & Backend Developer · Istanbul · Mar 2020–Jul 2023
+I built accounting tools for finance teams, a Flutter portfolio app for investors and a reporting system for managers.
+General ledger
+Live portfolios
+KPI reporting
+Case study
+Challenge
+Finance staff, managers and investors needed different views of financial activity.
+Approach
+I built an accounting suite in Python and C#, separate administration and management panels, and a Flutter portfolio app.
+Outcome
+Finance staff could manage the ledger and financial statements while investors followed portfolios with real-time market data.
+Accounting and reporting tools
+A full accounting suite in Python and C# — general ledger, AP/AR, financial statements, with separate admin and management panels.
+A Flutter investor app for portfolio management, with real-time market data and secure transaction APIs.
+An employee performance automation system tracking KPIs and turning activity data into management insight.
+Vu1 — an event-oriented social platform for weddings, birthdays and parties, Flutter front-end on a Python backend with real-time interactions.
+Python
+C# / .NET
+Flutter
+Accounting
+Katana Co.
+Trading robots
+Backend Developer · Mashhad · Sep 2018–Mar 2020
+Up to 15% profit increase
+I automated trading strategies in MQL and Python and built a companion application to track profit, loss and capital in real time.
+Backtesting
+Strategy automation
+Live P&L
+Case study
+Challenge
+The team needed to evaluate automated strategies against their actual financial results.
+Approach
+I backtested MQL and Python strategies and built an accounting application that collected live platform data.
+Outcome
+Company profit improved by up to 15%. The accounting application tracked profit, loss and capital.
+Testing and risk controls
+Trading robots in MQL and Python executing strategies automatically, improving company profit by up to 15%.
+Extensive backtesting and parameter optimization to maximize performance and cap risk.
+A dedicated accounting application collecting platform data in real time for P&L, capital management and performance reporting.
+MQL 4/5
+Python
+Backtesting
+Risk
+Since 2018, I’ve built software for brokerages, exchanges and the teams that manage their finances.
+2017started writing software
+2018first software role
+FinTechprimary industry
+Financial software
+When a connection drops, a trader still needs to know whether an order went through. That question shapes how I design API responses, handle errors and keep the app in sync.
+From research to trading
+I started programming in 2017 to analyze biomedical signals with neural networks. A year later, I joined Katana to automate trading strategies and track their financial results.
+Public work
+My projects and open-source packages cover several parts of a trading platform, including candlestick charts, authentication and double-entry accounting.
 How I work
 How I organize features, handle failures and keep a growing Flutter app consistent across releases.
-01
 Isolate each feature
 At DeltaFX, I split the app into 11 feature modules. Each module owns its business rules, and dependency injection stays outside them. A developer can change the wallet flow without tracing dependencies through the other ten modules.
-Clean Architecture
-BLoC
-get_it
-11 modules
-02
 Make failures explicit
 I use Result<Ok, Err> to make callers handle both outcomes. On a failed refresh, for example, the screen can keep the last successful data visible and offer a retry. I published this pattern in verdict and verdict_bloc.
-Typed boundaries
-Total functions
-No silent catch
-verdict
-03
 Generate clients and themes
 I generate Dart clients from OpenAPI, theme values from Figma and localized strings from translation files. When a contract changes, I regenerate the affected code and review the diff.
-Swagger codegen
-dart_mappable
-Figma tokens
-1,715 keys
-04
 Check every pull request
 GitHub Actions runs static analysis and tests on every pull request. Custom lint rules catch project-specific mistakes, and branch builds give reviewers an app they can try.
-Zero warnings
-Custom lints
-GitHub Actions
-132 suites
-07
 Tools & technologies
 The tools I use to build, test and run financial software.
 Mobile
@@ -751,10 +695,8 @@ Spoken languages
 PersianMother tongue
 EnglishProfessional (B2)
 GermanA1
-08
 Education & research
-My biomedical engineering research focused on signal processing and neural networks. My five peer-reviewed papers are listed under Publications.
-Education
+My biomedical engineering research focused on signal processing and neural networks.
 B.Sc. Biomedical Engineering — Bioelectric
 Khavaran Institute of Higher Education
 2014 — 2019 · GPA 17.6 / 20
@@ -782,19 +724,74 @@ Identification of Parkinson’s Disease Stages through Brain Signal Analysis and
 01 / 2016
 Research and Analysis on Android-Based Applications in the Health Sector
 National Conference on Novel Research in Electrical and Biomedical Engineering
-09
+Open source
+21packages published
+17Dart & Flutter on pub.dev
+4Python on PyPI
+25public repositories
+Collaborations
+My contributions include a charting example selected for a public code collection and improvements to a Flutter library.
+XERJ Corpus Hub
+XERJ selected my tested ProgressCard change in ohlcv_chart as a reference implementation for AI coding tools.
+Flutter
+Selected
+Contributor page (https://hub.xerj.org/contributors/CtrlAltDevelop)
+Case study
+Challenge
+A reference collection for coding agents needs examples grounded in real, tested changes.
+Approach
+My contribution was a tested change to ProgressCard in the ohlcv_chart package.
+Outcome
+XERJ selected the change for its public reference corpus and credited the contribution.
+refresh_loadmore
+I added configurable padding and a custom loading widget to this Flutter component for refreshing and loading lists.
+Flutter
+Contributor
+pub.dev (https://pub.dev/packages/refresh_loadmore)
+GitHub (https://github.com/shareven/refresh_loadmore)
+Case study
+Challenge
+Apps using the same refresh component needed different spacing and loading feedback.
+Approach
+I added padding to the main widget and support for a custom loading widget.
+Outcome
+Callers can adapt both the spacing and loading state without replacing the refresh component.
 What are you building?
 I’m available for remote Flutter, Python and .NET projects. Send me a short brief with your goals, timeline and the help you need.
-Looking to hire? See Flutter & Dart development (https://ctrlaltdev.me/flutter-developer/), Python & Django backend development (https://ctrlaltdev.me/python-developer/) and my open-source packages (https://ctrlaltdev.me/packages/).
 Email me
 GitHub (https://github.com/CtrlAltDevelop)
 LinkedIn (https://www.linkedin.com/in/mohammad-zarif-dev/)
-Choose a project type to open an email draft.
 Flutter appPython backendIntegration / APISomething else
 EngagementFreelance or contract, fully remote
 TimezoneMashhad, Iran · UTC+3:30
 PaymentInvoiced and paid in USDT
-contact@ctrlaltdev.me
+Flutter developer (https://ctrlaltdev.me/flutter-developer/) Python developer (https://ctrlaltdev.me/python-developer/) Packages (https://ctrlaltdev.me/packages/) Notes (https://ctrlaltdev.me/notes/)
+© 2026 Mohammad Zarif
+
+ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
+- anchored_popover (Dart; BSD-3-Clause; topics: context-menu, dart, flutter, overlay, popover, tooltip, ui, widget; last push 2026-12-24): A Flutter popover that anchors to a widget instead of a screen edge — follows its anchor while scrolling, flips and clamps on screen, fades itself out https://github.com/CtrlAltDevelop/anchored_popover
+- capsule_nav_bar (Dart; BSD-3-Clause; topics: animation, bottom-navigation, dart, flutter, material, navigation-bar, ui, widget; last push 2026-12-24): A floating capsule bottom navigation bar for Flutter, with a pill that slides between destinations and swaps line/filled icons on arrival https://github.com/CtrlAltDevelop/capsule_nav_bar
+- ci-workflows (Shell; MIT; topics: ci, devops, flutter, github-actions, linting, python, reusable-workflows, security-scanning; last push 2026-12-24): Reusable GitHub Actions checks for Python and Flutter projects — lint, type checks, tests, dependency and secret scanning, versioned once https://github.com/CtrlAltDevelop/ci-workflows
+- diamond_percent_slider (Dart; BSD-3-Clause; topics: accessibility, animation, dart, flutter, material, slider, ui, widget; last push 2026-12-24): A Material-style integer slider with a diamond track and ticks, and a thumb that tilts in the direction of travel — for percentages and leverage https://github.com/CtrlAltDevelop/diamond_percent_slider
+- django-ninja-starter (Python; MIT; topics: 2fa, authentication, django, django-ninja, oauth2, openapi, project-generator, python, rest-api, starter-template; last push 2026-12-24): A production-oriented Django + Django Ninja starter and project generator: opt-in auth (4 login methods, 4 second factors, 4 social providers), secure defaults, OpenAPI, tests, CI https://github.com/CtrlAltDevelop/django-ninja-starter
+- django-reliable-outbox (Python; BSD-3-Clause; topics: background-jobs, django, outbox-pattern, postgresql, python, task-queue, transactional-outbox; last push 2026-12-24): A transactional outbox and reliable background jobs for Django on PostgreSQL. https://github.com/CtrlAltDevelop/django-reliable-outbox
+- dpop_client (Dart; BSD-3-Clause; topics: authentication, dart, dpop, jwt, oauth2, rfc9449, security; last push 2026-12-24): DPoP proof JWTs for Dart (RFC 9449) — ES256 key handling, PEM storage, JWK thumbprints, access-token binding and server-supplied nonces. https://github.com/CtrlAltDevelop/dpop_client
+- figma_tokens_gen (Dart; BSD-3-Clause; topics: cli, code-generation, dart, design-system, design-tokens, figma, flutter; last push 2026-12-24): Generate Flutter Color constants and palette maps from Figma design-token JSON exports — checked-in Dart, no runtime parsing https://github.com/CtrlAltDevelop/figma_tokens_gen
+- indicator_tab_bar (Dart; BSD-3-Clause; topics: animation, dart, flutter, slivers, tab-indicator, tabbar, ui, widget; last push 2026-12-24): A fixed-width tab indicator for Flutter plus a sliver AnimatedSwitcher that cross-fades each tab's body — no Material import https://github.com/CtrlAltDevelop/indicator_tab_bar
+- matching-engine (Python; BSD-3-Clause; topics: deterministic, exchange, fastapi, matching-engine, order-book, python, trading, write-ahead-log; last push 2026-12-24): A deterministic price-time priority matching engine with a checksummed write-ahead log, snapshots and a FastAPI gateway. https://github.com/CtrlAltDevelop/matching-engine
+- mdp-outbox (Python; BSD-3-Clause; topics: asyncio, candles, fastapi, market-data, ohlcv, python, redis-streams, stream-processing, timescaledb, websocket; last push 2026-12-24): Ingest trades from several sources, build OHLCV candles live and historically, and serve them over REST and WebSocket. https://github.com/CtrlAltDevelop/mdp-outbox
+- offline_mutations (Dart; BSD-3-Clause; topics: dart, flutter, offline, queue, retry; last push 2026-12-24): Persistent offline outbox for Dart and Flutter: ordered per entity, parallel across entities, with idempotency keys. https://github.com/CtrlAltDevelop/offline_mutations
+- ohlcv_chart (Dart; topics: candlestick-chart, charts, custompainter, dart, finance, flutter, ohlcv, orderbook, technical-indicators, trading; last push 2026-12-24): Candlestick charts for Flutter: 31 indicators, 29 drawing tools, 55 more chart types. Pure CustomPainter, no WebView. https://github.com/CtrlAltDevelop/ohlcv_chart
+- openapi_enum_patch (Dart; BSD-3-Clause; topics: cli, code-generation, dart, enums, flutter, openapi, swagger, swagger-parser; last push 2026-12-24): Prepare an OpenAPI export for codegen and give real names to the integer enums swagger_parser generates, fill in skipped enum files, and audit what still needs naming https://github.com/CtrlAltDevelop/openapi_enum_patch
+- queued_toast (Dart; BSD-3-Clause; topics: dart, flutter, notifications, overlay, snackbar, toast, ui, widget; last push 2026-12-24): Overlay toasts for Flutter that queue per screen position, de-duplicate messages, stack up to five, and need no BuildContext at the call site https://github.com/CtrlAltDevelop/queued_toast
+- ruler_scrubber (Dart; BSD-3-Clause; topics: accessibility, dart, flutter, numeric-input, picker, ruler, scrubber, ui, widget; last push 2026-12-24): An accessible, performant ruler-style numeric input for Flutter — the ruler scrolls under a stationary needle, so wide ranges stay scrubbable at a fine grain https://github.com/CtrlAltDevelop/ruler_scrubber
+- safe_json_cast (Dart; BSD-3-Clause; topics: dart, error-handling, flutter, json, parsing, serialization, type-safety; last push 2026-12-24): Typed casts for decoded JSON that fail loudly and name the field, so malformed payloads surface at the parse site. No codegen, no dependencies https://github.com/CtrlAltDevelop/safe_json_cast
+- sliding_segmented_control (Dart; BSD-3-Clause; topics: animation, dart, flutter, material, segmented-control, tabs, ui, widget; last push 2026-12-24): A Flutter segmented control with a pill you can tap, drag or arrow-key between segments, plus SegmentedBody for a cross-fading body https://github.com/CtrlAltDevelop/sliding_segmented_control
+- socket_hub (Dart; BSD-3-Clause; topics: dart, flutter, networking, pubsub, realtime, streams, websocket; last push 2026-12-24): One WebSocket, many channels — a hub that hands out a stream per subscription and coalesces everything asked for in the same event-loop turn into one frame https://github.com/CtrlAltDevelop/socket_hub
+- toast_overlay (Dart; BSD-3-Clause; topics: dart, flutter, notifications, overlay, snackbar, toast, ui, widget; last push 2026-12-24): An animated, themeable Flutter overlay toast with an auto-dismiss countdown ring and a copyable support reference id — renders above dialogs and survives route changes https://github.com/CtrlAltDevelop/toast_overlay
+- verdict (Dart; BSD-3-Clause; topics: dart, either, error-handling, flutter, functional, result-type, sealed-classes; last push 2026-12-24): A sealed Result type and structured Failure hierarchy for Dart, so fallible calls return a typed verdict instead of throwing across layer boundaries https://github.com/CtrlAltDevelop/verdict
+- verdict_bloc (Dart; BSD-3-Clause; topics: bloc, dart, error-handling, flutter, pagination, state-management; last push 2026-12-24): BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://github.com/CtrlAltDevelop/verdict_bloc
+Repositories marked archived are older, retired projects kept for reference.
 
 LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
 - anchored_popover (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 970 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A popover that anchors to a widget instead of the screen. It follows its anchor as the list scrolls, flips and clamps to stay on screen, and fades itself back out. https://pub.dev/packages/anchored_popover
@@ -808,12 +805,6 @@ LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
 - openapi_enum_patch (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 990 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
 - queued_toast (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 960 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
 - ruler_scrubber (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 891 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A performant, accessible ruler-style numeric scrubber for Flutter. https://pub.dev/packages/ruler_scrubber
-- safe_json_cast (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1021 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
-- sliding_segmented_control (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1573 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A themeable segmented control whose selection is marked by a pill sliding between segments, with an optional body that cross-fades underneath it. https://pub.dev/packages/sliding_segmented_control
-- socket_hub (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 926 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. One WebSocket, many channels â€” ref-counted subscriptions derived from stream listeners, batched frames, typed payload routing and resubscribe on reconnect. https://pub.dev/packages/socket_hub
-- toast_overlay (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 965 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An animated, themeable overlay toast for Flutter with an auto-dismiss countdown ring and an optional copyable support reference id. https://pub.dev/packages/toast_overlay
-- verdict (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1024 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. A sealed Result type and a structured Failure hierarchy for Dart, so calls return a typed verdict instead of throwing across layer boundaries. https://pub.dev/packages/verdict
-- verdict_bloc (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 990 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://pub.dev/packages/verdict_bloc
 - django-ninja-starter (Python, PyPI): version 2.4.0, published 2026-12-22; requires Python >=3.12. A production-oriented Django Ninja API template and project generator https://pypi.org/project/django-ninja-starter/
 - django-reliable-outbox (Python, PyPI): version 0.4.0, published 2026-12-22; requires Python >=3.12. Transactional outbox and reliable background jobs for Django on PostgreSQL. https://pypi.org/project/django-reliable-outbox/
 - matching-engine (Python, PyPI): version 0.4.0, published 2026-12-22; requires Python >=3.12. A deterministic price-time priority matching engine with a checksummed write-ahead log, snapshots and a FastAPI gateway. https://pypi.org/project/matching-engine/
@@ -1228,28 +1219,3 @@ PRODUCT (landing page) 'چشمک | ذهنت را خالی کن، روی یک چ�
 چشمک به‌زودی روی اندروید و آی‌اواس می‌آید. ستاره‌ها منتظرند.
 اندروید، به‌زودی
 آی‌اواس، به‌زودی
-
-ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
-- anchored_popover (Dart; BSD-3-Clause; topics: context-menu, dart, flutter, overlay, popover, tooltip, ui, widget; last push 2026-12-15): A Flutter popover that anchors to a widget instead of a screen edge — follows its anchor while scrolling, flips and clamps on screen, fades itself out https://github.com/CtrlAltDevelop/anchored_popover
-- capsule_nav_bar (Dart; BSD-3-Clause; topics: animation, bottom-navigation, dart, flutter, material, navigation-bar, ui, widget; last push 2026-12-15): A floating capsule bottom navigation bar for Flutter, with a pill that slides between destinations and swaps line/filled icons on arrival https://github.com/CtrlAltDevelop/capsule_nav_bar
-- ci-workflows (Shell; MIT; topics: ci, devops, flutter, github-actions, linting, python, reusable-workflows, security-scanning; last push 2026-12-15): Reusable GitHub Actions checks for Python and Flutter projects — lint, type checks, tests, dependency and secret scanning, versioned once https://github.com/CtrlAltDevelop/ci-workflows
-- diamond_percent_slider (Dart; BSD-3-Clause; topics: accessibility, animation, dart, flutter, material, slider, ui, widget; last push 2026-12-15): A Material-style integer slider with a diamond track and ticks, and a thumb that tilts in the direction of travel — for percentages and leverage https://github.com/CtrlAltDevelop/diamond_percent_slider
-- django-ninja-starter (Python; MIT; topics: 2fa, authentication, django, django-ninja, oauth2, openapi, project-generator, python, rest-api, starter-template; last push 2026-12-15): A production-oriented Django + Django Ninja starter and project generator: opt-in auth (4 login methods, 4 second factors, 4 social providers), secure defaults, OpenAPI, tests, CI https://github.com/CtrlAltDevelop/django-ninja-starter
-- django-reliable-outbox (Python; BSD-3-Clause; topics: background-jobs, django, outbox-pattern, postgresql, python, task-queue, transactional-outbox; last push 2026-12-15): A transactional outbox and reliable background jobs for Django on PostgreSQL. https://github.com/CtrlAltDevelop/django-reliable-outbox
-- dpop_client (Dart; BSD-3-Clause; topics: authentication, dart, dpop, jwt, oauth2, rfc9449, security; last push 2026-12-15): DPoP proof JWTs for Dart (RFC 9449) — ES256 key handling, PEM storage, JWK thumbprints, access-token binding and server-supplied nonces. https://github.com/CtrlAltDevelop/dpop_client
-- figma_tokens_gen (Dart; BSD-3-Clause; topics: cli, code-generation, dart, design-system, design-tokens, figma, flutter; last push 2026-12-15): Generate Flutter Color constants and palette maps from Figma design-token JSON exports — checked-in Dart, no runtime parsing https://github.com/CtrlAltDevelop/figma_tokens_gen
-- indicator_tab_bar (Dart; BSD-3-Clause; topics: animation, dart, flutter, slivers, tab-indicator, tabbar, ui, widget; last push 2026-12-15): A fixed-width tab indicator for Flutter plus a sliver AnimatedSwitcher that cross-fades each tab's body — no Material import https://github.com/CtrlAltDevelop/indicator_tab_bar
-- matching-engine (Python; BSD-3-Clause; topics: deterministic, exchange, fastapi, matching-engine, order-book, python, trading, write-ahead-log; last push 2026-12-15): A deterministic price-time priority matching engine with a checksummed write-ahead log, snapshots and a FastAPI gateway. https://github.com/CtrlAltDevelop/matching-engine
-- mdp-outbox (Python; BSD-3-Clause; topics: asyncio, candles, fastapi, market-data, ohlcv, python, redis-streams, stream-processing, timescaledb, websocket; last push 2026-12-15): Ingest trades from several sources, build OHLCV candles live and historically, and serve them over REST and WebSocket. https://github.com/CtrlAltDevelop/mdp-outbox
-- offline_mutations (Dart; BSD-3-Clause; topics: dart, flutter, offline, queue, retry; last push 2026-12-15): Persistent offline outbox for Dart and Flutter: ordered per entity, parallel across entities, with idempotency keys. https://github.com/CtrlAltDevelop/offline_mutations
-- ohlcv_chart (Dart; topics: candlestick-chart, charts, custompainter, dart, finance, flutter, ohlcv, orderbook, technical-indicators, trading; last push 2026-12-15): Candlestick charts for Flutter: 31 indicators, 29 drawing tools, 55 more chart types. Pure CustomPainter, no WebView. https://github.com/CtrlAltDevelop/ohlcv_chart
-- openapi_enum_patch (Dart; BSD-3-Clause; topics: cli, code-generation, dart, enums, flutter, openapi, swagger, swagger-parser; last push 2026-12-15): Prepare an OpenAPI export for codegen and give real names to the integer enums swagger_parser generates, fill in skipped enum files, and audit what still needs naming https://github.com/CtrlAltDevelop/openapi_enum_patch
-- queued_toast (Dart; BSD-3-Clause; topics: dart, flutter, notifications, overlay, snackbar, toast, ui, widget; last push 2026-12-15): Overlay toasts for Flutter that queue per screen position, de-duplicate messages, stack up to five, and need no BuildContext at the call site https://github.com/CtrlAltDevelop/queued_toast
-- ruler_scrubber (Dart; BSD-3-Clause; topics: accessibility, dart, flutter, numeric-input, picker, ruler, scrubber, ui, widget; last push 2026-12-15): An accessible, performant ruler-style numeric input for Flutter — the ruler scrolls under a stationary needle, so wide ranges stay scrubbable at a fine grain https://github.com/CtrlAltDevelop/ruler_scrubber
-- safe_json_cast (Dart; BSD-3-Clause; topics: dart, error-handling, flutter, json, parsing, serialization, type-safety; last push 2026-12-15): Typed casts for decoded JSON that fail loudly and name the field, so malformed payloads surface at the parse site. No codegen, no dependencies https://github.com/CtrlAltDevelop/safe_json_cast
-- sliding_segmented_control (Dart; BSD-3-Clause; topics: animation, dart, flutter, material, segmented-control, tabs, ui, widget; last push 2026-12-15): A Flutter segmented control with a pill you can tap, drag or arrow-key between segments, plus SegmentedBody for a cross-fading body https://github.com/CtrlAltDevelop/sliding_segmented_control
-- socket_hub (Dart; BSD-3-Clause; topics: dart, flutter, networking, pubsub, realtime, streams, websocket; last push 2026-12-15): One WebSocket, many channels — a hub that hands out a stream per subscription and coalesces everything asked for in the same event-loop turn into one frame https://github.com/CtrlAltDevelop/socket_hub
-- toast_overlay (Dart; BSD-3-Clause; topics: dart, flutter, notifications, overlay, snackbar, toast, ui, widget; last push 2026-12-15): An animated, themeable Flutter overlay toast with an auto-dismiss countdown ring and a copyable support reference id — renders above dialogs and survives route changes https://github.com/CtrlAltDevelop/toast_overlay
-- verdict (Dart; BSD-3-Clause; topics: dart, either, error-handling, flutter, functional, result-type, sealed-classes; last push 2026-12-15): A sealed Result type and structured Failure hierarchy for Dart, so fallible calls return a typed verdict instead of throwing across layer boundaries https://github.com/CtrlAltDevelop/verdict
-- verdict_bloc (Dart; BSD-3-Clause; topics: bloc, dart, error-handling, flutter, pagination, state-management; last push 2026-12-15): BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://github.com/CtrlAltDevelop/verdict_bloc
-Repositories marked archived are older, retired projects kept for reference.

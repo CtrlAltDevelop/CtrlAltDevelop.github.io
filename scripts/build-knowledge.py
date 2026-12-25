@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ctrlaltdev.me"
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "div", "section", "article", "header", "dt", "dd", "ol", "ul", "br", "time"}
 SKIP = {"script", "style", "canvas", "svg", "noscript", "button"}
-SKIP_CLASS = {"road", "pkgstat", "intro", "sr-only", "dots", "scroll-progress", "skip-link", "term", "to-top"}
+SKIP_CLASS = {"hud", "tabs", "contact__label", "home__hint", "road", "pkgstat", "intro", "sr-only", "dots", "scroll-progress", "skip-link", "term", "to-top"}
 
 
 class Text(HTMLParser):
