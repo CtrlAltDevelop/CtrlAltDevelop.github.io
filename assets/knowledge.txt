@@ -767,6 +767,15 @@ TimezoneMashhad, Iran · UTC+3:30
 PaymentInvoiced and paid in USDT
 Flutter developer (https://ctrlaltdev.me/flutter-developer/) Python developer (https://ctrlaltdev.me/python-developer/) Packages (https://ctrlaltdev.me/packages/) Notes (https://ctrlaltdev.me/notes/)
 © 2026 Mohammad Zarif
+Gramophone
+The record that is usually on while I work.
+Guitars
+Four of them: a Stratocaster, a semi-hollow electric, an acoustic and a classical. Pick one to hear it.
+Games
+For a quick match in the browser there is DuoPlay, my own set of two-player games.
+Play DuoPlay (https://ctrlaltdev.me/duoplay/)
+On the wall
+On the shelf
 
 ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
 - anchored_popover (Dart; BSD-3-Clause; topics: context-menu, dart, flutter, overlay, popover, tooltip, ui, widget; last push 2026-12-24): A Flutter popover that anchors to a widget instead of a screen edge — follows its anchor while scrolling, flips and clamps on screen, fades itself out https://github.com/CtrlAltDevelop/anchored_popover
@@ -805,6 +814,12 @@ LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
 - openapi_enum_patch (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 990 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
 - queued_toast (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 960 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
 - ruler_scrubber (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 891 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A performant, accessible ruler-style numeric scrubber for Flutter. https://pub.dev/packages/ruler_scrubber
+- safe_json_cast (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1021 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
+- sliding_segmented_control (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1573 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A themeable segmented control whose selection is marked by a pill sliding between segments, with an optional body that cross-fades underneath it. https://pub.dev/packages/sliding_segmented_control
+- socket_hub (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 926 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. One WebSocket, many channels — ref-counted subscriptions derived from stream listeners, batched frames, typed payload routing and resubscribe on reconnect. https://pub.dev/packages/socket_hub
+- toast_overlay (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 965 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An animated, themeable overlay toast for Flutter with an auto-dismiss countdown ring and an optional copyable support reference id. https://pub.dev/packages/toast_overlay
+- verdict (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1024 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. A sealed Result type and a structured Failure hierarchy for Dart, so calls return a typed verdict instead of throwing across layer boundaries. https://pub.dev/packages/verdict
+- verdict_bloc (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 990 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://pub.dev/packages/verdict_bloc
 - django-ninja-starter (Python, PyPI): version 2.4.0, published 2026-12-22; requires Python >=3.12. A production-oriented Django Ninja API template and project generator https://pypi.org/project/django-ninja-starter/
 - django-reliable-outbox (Python, PyPI): version 0.4.0, published 2026-12-22; requires Python >=3.12. Transactional outbox and reliable background jobs for Django on PostgreSQL. https://pypi.org/project/django-reliable-outbox/
 - matching-engine (Python, PyPI): version 0.4.0, published 2026-12-22; requires Python >=3.12. A deterministic price-time priority matching engine with a checksummed write-ahead log, snapshots and a FastAPI gateway. https://pypi.org/project/matching-engine/
@@ -852,7 +867,8 @@ Home (https://ctrlaltdev.me/) / Notes (https://ctrlaltdev.me/notes/) / A Three.j
 17 Dec 2026
 · Three.js · WebGL · SEO
 A Three.js hero that still works as a plain h1
-The name at the top of this site (https://ctrlaltdev.me/) is a field of particles that scatter when the pointer moves through them and spring back. It is also a real <h1>. Both are true on purpose.
+Update, 25 December 2026: the home page has since been redesigned, so this note describes the previous version.
+The name at the top of this site (https://ctrlaltdev.me/) was a field of particles that scatter when the pointer moves through them and spring back. It is also a real <h1>. Both are true on purpose.
 1. The h1 stays real text
 Search engines, screen readers and copy-paste read the heading, not the canvas. The script draws the same words, in the same font, at the same place into a 2D canvas, samples the glyph pixels, and gives each sample to Three.js as a particle with a home position.
 2. Hide the text only after the first frame
