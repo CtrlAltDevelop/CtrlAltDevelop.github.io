@@ -76,6 +76,15 @@ Count-up numbers carry their real value in the HTML (`<span class="count"
 data-to="8">8</span>`) and are only animated by `main.js`, so reader mode, print, ATS
 parsers and link previews never see a zero.
 
+## Project pages
+
+Each project with a private repository has its public page in a folder here: `storefront-demo/`, `duoplay/`, `summa/`, `taskforge/`, `ledger-service/`, `secure-letter-signing/`, `oauth-dpop-server/`, `oauth2-identity-platform/`, `phonedock/`, `uptime-monitor/`, `yalda-invitation/`, `btcb/`, `business-os/`. Merging into `main` publishes them.
+
+- Static pages are edited here.
+- `storefront-demo/` and `summa/` are build output of the Flutter app and the Vite site in their own repositories; rebuild there and copy the result here.
+- `uptime-monitor/demo/` is rewritten by `make demo-site` in that repository.
+- This repository is public: put only what a visitor may see in it.
+
 ## Open source
 
 The `#open-source` section lists twenty-one packages — seventeen Dart/Flutter packages on
