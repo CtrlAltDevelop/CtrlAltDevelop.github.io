@@ -1,6 +1,6 @@
 /* The scene: one flat wall, a desk seen from behind, and the owner, who walks to whatever is opened.
    It is a single SVG. Work is done only while something moves; at rest it stops completely. */
-import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226e';
+import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226h';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (html) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g.childElementCount === 1 ? g.firstElementChild : g; };
@@ -34,7 +34,7 @@ export function createScene(svg, hooks, opts) {
   const person = add(`<g id="me" data-p="spot:about">${me}</g>`), seat = add(chair);
   const veil = add('<rect x="-4000" y="-4000" width="9600" height="9600" id="veil"/>');
   const album = add('<g id="album"><g id="album-book"></g><g id="album-cards"></g></g>');
-  const P = Object.fromEntries(['me-shade', 'me-legs', 'me-body', 'me-torso', 'me-head', 'me-face', 'me-eyes', 'me-hold', 'me-arms', 'me-prop', 'leg-l', 'leg-r', 'shoe-l', 'shoe-r', 'arm-l', 'arm-r', 'edge-l', 'edge-r', 'hand-l', 'hand-r'].map((k) => [k, $('#' + k)]));
+  const P = Object.fromEntries(['me-shade', 'me-legs', 'me-body', 'me-torso', 'me-head', 'me-face', 'me-eyes', 'me-hold', 'me-arms', 'me-prop', 'leg-l', 'leg-r', 'shoe-l', 'shoe-r', 'arm-l', 'arm-r', 'edge-l', 'edge-r', 'shine-l', 'shine-r', 'hand-l', 'hand-r'].map((k) => [k, $('#' + k)]));
   const props = Object.fromEntries([...P['me-prop'].children].map((n) => [n.dataset.prop, n]));
 
   /* ---------- state ---------- */
@@ -146,7 +146,7 @@ export function createScene(svg, hooks, opts) {
   function arm(s, sx, sy, [hx, hy], out) {
     const d = Math.hypot(hx - sx, hy - sy), a = Math.min(78, d * 0.58 + 14), up = Math.max(-1, Math.min(1, (hy - sy + 14) / 22));
     const end = limb(P['arm-' + s], sx, sy, hx, hy, a, a, out * (up < 0 ? -1 : 1) * Math.abs(up));
-    P['edge-' + s].setAttribute('d', P['arm-' + s].getAttribute('d')); return end;
+    const line = P['arm-' + s].getAttribute('d'); P['edge-' + s].setAttribute('d', line); P['shine-' + s].setAttribute('d', line); P['shine-' + s].setAttribute('stroke-dasharray', `${(a * 0.3).toFixed(1)} ${(a * 0.55).toFixed(1)}`); P['shine-' + s].setAttribute('stroke-dashoffset', (-a * 0.3).toFixed(1)); return end;
   }
   const move = (n, x, y, r = 0) => n.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})${r ? ` rotate(${r.toFixed(1)})` : ''}`);
   let shownBack = null, shownProp = null, pluck = 0, fret = 0;
@@ -154,9 +154,8 @@ export function createScene(svg, hooks, opts) {
     const w = who.walk, hip = B.hip.v - Math.abs(Math.cos(who.step)) * 5 * w, x = who.x, back = who.there ? !!g.back : false;
     if (back !== shownBack) { shownBack = back; person.classList.toggle('is-back', back); if (back) person.insertBefore(P['me-arms'], P['me-body']); else person.insertBefore(P['me-arms'], P['me-prop']); }
     const live = calm || !who.there ? 0 : 1, nod = live * (g.nod || 0) * Math.sin(t * 5.2) * 2.4;
-    move(P['me-body'], x, hip); move(P['me-head'], B.hx.v + nod * 0.6, -172 + (g.down || 0) + Math.abs(nod) * 0.5, B.hr.v + nod);
-    P['me-head'].setAttribute('transform', P['me-head'].getAttribute('transform') + ' scale(1.07 1.02)');
-    move(P['me-face'], B.look.v * 9, 0);
+    move(P['me-body'], x, hip); move(P['me-head'], B.hx.v + nod * 0.6, -185 + (g.down || 0) + Math.abs(nod) * 0.5, B.hr.v + nod);
+    move(P['me-face'], B.look.v * 4, 0);
     P['me-eyes'].setAttribute('transform', `scale(1 ${live && t % 4.3 < 0.12 ? 0.15 : 1})`);
     const sitting = who.there && !!g.sit || hip > 545; P['me-legs'].style.display = sitting ? 'none' : ''; P['me-shade'].style.display = sitting ? 'none' : ''; P['me-shade'].setAttribute('cx', x);
     if (!sitting) [['l', -1], ['r', 1]].forEach(([s, k]) => { const a = who.step + (k > 0 ? Math.PI : 0), fx = x + k * 26 * (1 - w * 0.6) + Math.sin(a) * 36 * w, fy = FLOOR - 6 - Math.max(0, Math.cos(a)) * 16 * w; limb(P['leg-' + s], x + k * 25, hip + 8, fx, fy - 8, 104, 104, who.dir < 0 && w > 0.1 ? 1 : who.dir > 0 && w > 0.1 ? -1 : -k * 0.2); move(P['shoe-' + s], fx + who.dir * 5 * w, fy + 6); });

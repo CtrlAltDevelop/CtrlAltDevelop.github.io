@@ -236,8 +236,8 @@ kbd { background: var(--cap); color: var(--cap-ink); border-radius: 5px; padding
   --s-black: #100E20; --s-screen: #14112B; --s-glass: #211D42; --s-dim: #5C558F;     --s-sky: #2C2A5E;
   --s-pale: #DDD8F3;  --s-lav: #A79FDB;    --s-violet: #6A5CB8; --s-coral: #F0697B;  --s-coral-d: #BF4A60;
   --s-yellow: #F2EDB4; --s-cyan: #6FCDEB;  --s-peach: #FFC2A1; --s-honey: #C08A58;   --s-maple: #D3AE80;   --s-cactus: #5E8F86;
-  --s-skin: #E9B898;  --s-skin-d: #CF9B7D; --s-hair: #1F1826;  --s-hair-l: #4A3E50; --s-fade: #4B3B43;  --s-jeans: #4A4680;   --s-drape: #4A4478;   --s-drape-d: #3A3562;
-  --s-hood: #15131C;  --s-hood-m: #1F1C29; --s-hood-d: #35303F; --s-edge: #6F66A6;
+  --s-skin: #E9B898;  --s-skin-d: #CF9B7D; --s-nose: #BD8468; --s-hair: #1F1826;  --s-hair-l: #4A3E50; --s-fade: #4B3B43;  --s-jeans: #4A4680;   --s-drape: #4A4478;   --s-drape-d: #3A3562;
+  --s-jacket: #17151E; --s-jacket-m: #1E1B27; --s-jacket-d: #35303F; --s-shine: #5A5470; --s-zip: #A9A5BD; --s-tee: #F0EEF7; --s-edge: #6F66A6;
   --s-page: #ECE8F8;  --s-page-d: #CFC9E8; --s-page-ink: #211E3C;
 }
 :root[data-theme="light"] {
