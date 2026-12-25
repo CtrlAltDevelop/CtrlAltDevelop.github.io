@@ -75,23 +75,34 @@ export const wall = (opts) => `<defs>
   ${box(-4000, -4000, 9600, 4000 + FLOOR, 'wall', 0)}<ellipse cx="1420" cy="300" rx="900" ry="620" fill="url(#wash)"/>${box(-4000, FLOOR, 9600, 4000, 'floor', 0)}${box(-4000, FLOOR - 12, 9600, 12, 'furn-d', 0)}
   ${win()}<g data-p="spot:films">${opts.fav.posters.slice(0, 3).map(poster).join('')}</g>${music()}${shelf(opts.fav)}${desk(opts.jobs, opts.fav.jazz)}`;
 
-/* Curly hair: a ring of round locks with a lighter line in some of them. */
-const FRONT = [[-34, -12, 10], [-37, -26, 11], [-29, -40, 12], [-15, -49, 13], [2, -52, 13], [18, -48, 13], [31, -38, 12], [37, -25, 11], [34, -12, 10], [-22, -27, 11], [-8, -33, 12], [8, -32, 12], [22, -27, 11]];
-const BACK = [[-38, -8, 11], [-39, -24, 12], [-30, -40, 13], [-14, -50, 13], [3, -52, 13], [19, -48, 13], [32, -38, 12], [39, -23, 12], [38, -7, 11], [-34, 9, 11], [34, 9, 11], [-27, 24, 11], [-12, 32, 11], [4, 34, 11], [19, 30, 11], [29, 21, 11], [-16, -22, 11], [10, -26, 12], [-4, 4, 12], [18, 4, 11], [-20, 6, 11]];
-const curls = (list) => list.map(([x, y, r]) => dot(x, y, r, 'hair')).join('') + list.filter((_, i) => i % 2).map(([x, y, r]) => line(`M${x - r * 0.45} ${y + 2}Q${x - r * 0.3} ${y - r * 0.6} ${x + r * 0.45} ${y - 2}`, 'hair-l', 2)).join('');
+const BAND = '<path d="M-37 0C-40 -58 40 -58 37 0" stroke="var(--s-lav)" stroke-width="6" fill="none"/>';
+const CUPS = '<rect x="-45" y="-12" width="15" height="30" rx="7" fill="var(--s-lav)"/><rect x="30" y="-12" width="15" height="30" rx="7" fill="var(--s-lav)"/>';
 
 /* ---------- the owner: parts are placed by scene.js ---------- */
 export const me = `<ellipse id="me-shade" cy="${FLOOR + 6}" rx="70" ry="8" fill="var(--s-black)" opacity=".3"/>
-<g id="me-legs">${['l', 'r'].map((s) => `<path id="leg-${s}" fill="none" stroke="var(--s-jeans)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path id="shoe-${s}" d="M-17 0Q-17 -15 0 -15Q17 -15 17 0Z" fill="var(--s-pale)"/>`).join('')}</g>
-<g id="me-body"><g id="me-torso"><path d="M-42 6L-50 -104Q-50 -130 -26 -136H26Q50 -130 50 -104L42 6Q42 18 30 18H-30Q-42 18 -42 6Z" fill="var(--s-hood)" stroke="var(--s-edge)" stroke-width="2.5"/>
+<g id="me-legs">${['l', 'r'].map((s) => `<path id="leg-${s}" fill="none" stroke="var(--s-jeans)" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/><path id="shoe-${s}" d="M-17 0Q-17 -15 0 -15Q17 -15 17 0Z" fill="var(--s-pale)"/>`).join('')}</g>
+<g id="me-body"><g id="me-torso"><path d="M-52 8C-68 -14 -65 -58 -57 -104Q-54 -130 -28 -136H28Q54 -130 57 -104C65 -58 68 -14 52 8Q49 19 36 19H-36Q-49 19 -52 8Z" fill="var(--s-hood)" stroke="var(--s-edge)" stroke-width="2.5"/>
   <g class="on-back"><path d="M-28 -136Q0 -96 28 -136Z" fill="var(--s-hood-d)"/><g font-size="10" font-weight="700" text-anchor="middle" fill="var(--s-black)">${[['Ctrl', -29, 24], ['Alt', 0, 24], ['D', 26, 18]].map(([t, x, w]) => `<rect x="${x - w / 2}" y="-92" width="${w}" height="17" rx="4" fill="var(--s-${t === 'D' ? 'coral' : 'pale'})"/><text x="${x}" y="-80" font-size="8.5">${t}</text>`).join('')}</g></g>
-  <g class="on-front"><path d="M-24 -136Q0 -108 24 -136L18 -142H-18Z" fill="var(--s-hood-d)"/><path d="M-9 -122V-98M9 -122V-100" stroke="var(--s-pale)" stroke-width="2.6"/><path d="M-26 -22H26L32 8H-32Z" fill="var(--s-hood-d)" opacity=".55"/></g></g>
-  <g id="me-head"><rect x="-13" y="26" width="26" height="28" rx="8" fill="var(--s-skin-d)"/>
-    <g class="on-front"><g id="me-face"><path d="M-33 -8C-33 -42 33 -42 33 -8V6C33 50 -33 50 -33 6Z" fill="var(--s-skin)"/><path d="M-33 4C-32 48 32 48 33 4C27 20 16 18 0 18C-16 18 -27 20 -33 4Z" fill="var(--s-hair)" opacity=".22"/><path id="me-smile" d="M-9 25Q0 32 9 25" stroke="var(--s-hair)" stroke-linecap="round" stroke-width="3" fill="none"/><g id="me-eyes" fill="var(--s-hair)"><circle cx="-12" cy="1" r="3.2"/><circle cx="12" cy="1" r="3.2"/></g><path d="M-18 -8Q-12 -12 -7 -8M7 -8Q12 -12 18 -8" stroke="var(--s-hair)" stroke-width="3" fill="none"/></g>${curls(FRONT)}</g>
-    <g class="on-back"><path d="M-36 0C-42 -54 42 -54 36 0C36 26 24 36 0 36C-24 36 -36 26 -36 0Z" fill="var(--s-hair)"/>${curls(BACK)}</g>
-    <path d="M-37 0C-40 -58 40 -58 37 0" stroke="var(--s-lav)" stroke-width="6" fill="none"/><rect x="-45" y="-12" width="15" height="30" rx="7" fill="var(--s-lav)"/><rect x="30" y="-12" width="15" height="30" rx="7" fill="var(--s-lav)"/></g></g>
+  <g class="on-front"><path d="M-24 -136Q0 -108 24 -136L18 -142H-18Z" fill="var(--s-hood-d)"/><path d="M-9 -122V-98M9 -122V-100" stroke="var(--s-pale)" stroke-width="2.6"/><path d="M-31 -24H31L38 8H-38Z" fill="var(--s-hood-d)" opacity=".55"/></g></g>
+  <g id="me-head"><rect x="-16" y="26" width="32" height="28" rx="9" fill="var(--s-skin-d)"/>
+    <g class="on-front">${BAND}
+      <path d="M-35 6C-41 -44 -26 -52 0 -52C26 -52 41 -44 35 6Z" fill="var(--s-fade)"/>
+      <g id="me-face">
+        <path d="M-31 -14C-30 -38 30 -38 31 -14C33 0 34 6 33 14C31 33 17 45 0 45C-17 45 -31 33 -33 14C-34 6 -33 0 -31 -14Z" fill="var(--s-skin)"/>
+        <path d="M-33 8C-33 34 -17 45 0 45C17 45 33 34 33 8C30 19 23 23 14 18C7 14.5 -7 14.5 -14 18C-23 23 -30 19 -33 8Z" fill="var(--s-hair)" opacity=".46"/>
+        <path d="M-13 23C-13 17 -5 15.5 0 17.5C5 15.5 13 17 13 23C8 20.5 -8 20.5 -13 23Z" fill="var(--s-hair)" opacity=".62"/>
+        <path d="M-14 35C-6 33 6 33 14 35C11 42 6 45 0 45C-6 45 -11 42 -14 35Z" fill="var(--s-hair)" opacity=".3"/>
+        <path d="M-11 23.5Q0 26 11 23.5Q7 32 0 32Q-7 32 -11 23.5Z" fill="#FBF6F2" stroke="#B4665C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M-2 0C-3 6 -6 9 -5 11.5Q0 14.5 5 11.5" stroke="var(--s-skin-d)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <g id="me-eyes">${[-13, 13].map((x) => `<ellipse cx="${x}" cy="0" rx="5.6" ry="3.7" fill="#FBF6F2"/><circle cx="${x}" cy="0" r="3.3" fill="#3B2218"/><path d="M${x - 6} -1.2Q${x} -5.6 ${x + 6} -1.2" stroke="var(--s-hair)" stroke-width="1.8" stroke-linecap="round" fill="none"/>`).join('')}</g>
+        <path d="M-21 -8.5Q-14 -14.5 -6 -11L-6 -8.5Q-14 -11 -21 -7ZM21 -8.5Q14 -14.5 6 -11L6 -8.5Q14 -11 21 -7Z" fill="var(--s-hair)" stroke="var(--s-hair)" stroke-width="1.4" stroke-linejoin="round"/>
+      </g>
+      <path d="M-33 -20C-37 -38 -34 -53 -21 -58C-6 -68 17 -69 28 -61C39 -53 37 -34 33 -19C31 -25 29 -29 25 -31C12 -35 -4 -30 -17 -33C-25 -34 -31 -28 -33 -20Z" fill="var(--s-hair)"/>
+      <path d="M-22 -43C-15 -54 -2 -59 10 -59M-9 -41C0 -51 13 -54 24 -50M9 -40C17 -46 24 -45 29 -40" stroke="var(--s-hair-l)" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+    <g class="on-back"><path d="M-35 0C-40 -48 40 -48 35 0C35 24 24 36 0 36C-24 36 -35 24 -35 0Z" fill="var(--s-fade)"/><path d="M-35 -8C-41 -42 -30 -57 -6 -59C18 -62 38 -50 36 -10C34 10 22 17 0 17C-22 17 -33 10 -35 -8Z" fill="var(--s-hair)"/><path d="M-20 -40C-12 -50 2 -53 14 -50M-6 -30C4 -37 16 -38 25 -32M-22 -16C-14 -22 -4 -23 4 -20" stroke="var(--s-hair-l)" stroke-width="2" stroke-linecap="round" fill="none"/>${BAND}</g>
+    ${CUPS}</g></g>
 <g id="me-hold"></g>
-<g id="me-arms">${['l', 'r'].map((s) => `<path id="edge-${s}" fill="none" stroke="var(--s-edge)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path id="arm-${s}" fill="none" stroke="var(--s-hood-m)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><circle id="hand-${s}" r="11.5" fill="var(--s-skin)"/>`).join('')}</g>
+<g id="me-arms">${['l', 'r'].map((s) => `<path id="edge-${s}" fill="none" stroke="var(--s-edge)" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/><path id="arm-${s}" fill="none" stroke="var(--s-hood-m)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><circle id="hand-${s}" r="11.5" fill="var(--s-skin)"/>`).join('')}</g>
 <g id="me-prop">
   <g data-prop="phone">${box(-10, -34, 20, 38, 'black', 4)}${box(-7.5, -30, 15, 29, 'cyan', 2)}</g>
   <g data-prop="mug">${box(-11, -22, 22, 25, 'pale', 4)}</g>

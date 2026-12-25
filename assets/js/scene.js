@@ -1,6 +1,6 @@
 /* The scene: one flat wall, a desk seen from behind, and the owner, who walks to whatever is opened.
    It is a single SVG. Work is done only while something moves; at rest it stops completely. */
-import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226b';
+import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226e';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (html) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g.childElementCount === 1 ? g.firstElementChild : g; };
@@ -42,7 +42,7 @@ export function createScene(svg, hooks, opts) {
   const C = { x: new Spring(780, 5), y: new Spring(400, 5), s: new Spring(1, 5), ox: new Spring(0.5, 5), oy: new Spring(0.5, 5) };
   const B = { hip: new Spring(SIT, 11), lx: new Spring(-62), ly: new Spring(-78), rx: new Spring(62), ry: new Spring(-78), hx: new Spring(0), hr: new Spring(0), look: new Spring(0) };
   const A = { x: new Spring(1400, 8), y: new Spring(340, 8), s: new Spring(0, 8) };
-  const who = { x: SEAT, back: true, walk: 0, step: 0, dir: 0, there: true };
+  const who = { x: SEAT, back: true, walk: 0, step: 0, dir: 0, there: true, since: 0, at: '' };
   let pan = 0;
   const tall = () => vw / vh < 0.9 || vw <= 820;
 
@@ -80,7 +80,7 @@ export function createScene(svg, hooks, opts) {
     if (view === 'games') return { x: 1160, l: [-18, -62], r: [22, -62], prop: ['pad', 'm'], look: 0.8, jitter: true };
     if (view === 'films') return { x: 1030, back: true, l: [-52, -8], r: [104, -226], look: 0.2 };
     if (view === 'books') return { x: 1162, l: [-38, -66], r: [38, -66], prop: ['book', 'm'], down: 7 };
-    if (view === 'about') return { x: SEAT, l: [-56, -2], r: [96, -186], wave: true, look: 0.15 };
+    if (view === 'about') return calm || who.there && performance.now() - who.since > 3200 ? { x: SEAT, l: [36, -66], r: [-36, -74], look: 0.15 } : { x: SEAT, l: [-56, -2], r: [96, -186], wave: true, look: 0.15 };
     if (view === 'contact') return { x: 1010, l: [-58, 14], r: [30, -72], prop: ['phone', 'r'], look: 0.45, down: 3 };
     return sit;                                       // home, a project on the screen, the career log
   }
@@ -155,10 +155,11 @@ export function createScene(svg, hooks, opts) {
     if (back !== shownBack) { shownBack = back; person.classList.toggle('is-back', back); if (back) person.insertBefore(P['me-arms'], P['me-body']); else person.insertBefore(P['me-arms'], P['me-prop']); }
     const live = calm || !who.there ? 0 : 1, nod = live * (g.nod || 0) * Math.sin(t * 5.2) * 2.4;
     move(P['me-body'], x, hip); move(P['me-head'], B.hx.v + nod * 0.6, -172 + (g.down || 0) + Math.abs(nod) * 0.5, B.hr.v + nod);
+    P['me-head'].setAttribute('transform', P['me-head'].getAttribute('transform') + ' scale(1.07 1.02)');
     move(P['me-face'], B.look.v * 9, 0);
     P['me-eyes'].setAttribute('transform', `scale(1 ${live && t % 4.3 < 0.12 ? 0.15 : 1})`);
     const sitting = who.there && !!g.sit || hip > 545; P['me-legs'].style.display = sitting ? 'none' : ''; P['me-shade'].style.display = sitting ? 'none' : ''; P['me-shade'].setAttribute('cx', x);
-    if (!sitting) [['l', -1], ['r', 1]].forEach(([s, k]) => { const a = who.step + (k > 0 ? Math.PI : 0), fx = x + k * 21 * (1 - w * 0.6) + Math.sin(a) * 36 * w, fy = FLOOR - 6 - Math.max(0, Math.cos(a)) * 16 * w; limb(P['leg-' + s], x + k * 20, hip + 8, fx, fy - 8, 104, 104, who.dir < 0 && w > 0.1 ? 1 : who.dir > 0 && w > 0.1 ? -1 : -k * 0.2); move(P['shoe-' + s], fx + who.dir * 5 * w, fy + 6); });
+    if (!sitting) [['l', -1], ['r', 1]].forEach(([s, k]) => { const a = who.step + (k > 0 ? Math.PI : 0), fx = x + k * 26 * (1 - w * 0.6) + Math.sin(a) * 36 * w, fy = FLOOR - 6 - Math.max(0, Math.cos(a)) * 16 * w; limb(P['leg-' + s], x + k * 25, hip + 8, fx, fy - 8, 104, 104, who.dir < 0 && w > 0.1 ? 1 : who.dir > 0 && w > 0.1 ? -1 : -k * 0.2); move(P['shoe-' + s], fx + who.dir * 5 * w, fy + 6); });
     let l = [x + B.lx.v, hip + B.ly.v], r = [x + B.rx.v, hip + B.ry.v];
     if (live) {
       if (g.type) { l[1] += Math.sin(t * 17) * 2.6 * (Math.sin(t * 1.9) > -0.5); r[1] += Math.sin(t * 21 + 1) * 2.6 * (Math.sin(t * 1.4 + 1) > -0.5); r[0] += Math.sin(t * 0.8) * 5; }
@@ -167,7 +168,7 @@ export function createScene(svg, hooks, opts) {
       if (g.jitter) { l[1] += Math.sin(t * 13) * 1.6; r[1] += Math.sin(t * 16) * 1.6; }
     }
     if (w > 0.02) { l[0] += Math.sin(who.step + Math.PI) * 24 * w; r[0] += Math.sin(who.step) * 24 * w; }
-    l = arm('l', x - 41, hip - 116, l, 1); r = arm('r', x + 41, hip - 116, r, -1);
+    l = arm('l', x - 46, hip - 114, l, 1); r = arm('r', x + 46, hip - 114, r, -1);
     move(P['hand-l'], ...l); move(P['hand-r'], ...r);
     const prop = who.there && g.prop ? g.prop[0] : null; if (prop !== shownProp) { shownProp = prop; for (const k in props) props[k].style.display = k === prop ? '' : 'none'; svg.classList.toggle('has-phone', prop === 'phone'); }
     if (prop) { const q = g.prop[1], at = q === 'l' ? l : q === 'r' ? r : [(l[0] + r[0]) / 2, (l[1] + r[1]) / 2]; move(props[prop], at[0], at[1]); }
@@ -183,7 +184,7 @@ export function createScene(svg, hooks, opts) {
     for (const k in C) st(C[k]); for (const k in A) st(A[k]);
 
     // walk first, then take the pose
-    const gap = g.x - who.x, was = who.there; who.there = Math.abs(gap) < 1.5;
+    const gap = g.x - who.x, was = who.there; who.there = Math.abs(gap) < 1.5; if (!was || view !== who.at) { who.since = now; who.at = view; }
     if (who.there) who.x = g.x;
     else if (calm) { who.x = g.x; who.there = true; }
     else { on = true; if (B.hip.v < 530) { const v = Math.sign(gap) * Math.min(640, Math.max(90, Math.abs(gap) * 7)); who.dir = Math.sign(gap); who.x += Math.abs(v * dt) > Math.abs(gap) ? gap : v * dt; who.step += Math.abs(v) * dt / 36; who.walk = Math.min(1, who.walk + dt * 9); } }
