@@ -1,7 +1,7 @@
 /* Home page behaviour. The HTML holds all the content and is the only source for it:
    this file reads the project cards out of the page, turns the sections into views,
    and drives scene.js. If the scene fails to load, the list layout takes over. */
-import fav, { youtubeId } from './favourites.js?v=20261226k';
+import fav, { youtubeId } from './favourites.js?v=20261226n';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -277,7 +277,7 @@ function pickGuitar(id) {
 async function strum(id) {
   if (!guitar || guitar.id !== id || state.view !== 'guitars') go('#guitars/' + id, { focus: false });
   if (song) stopSong();
-  sound ||= await import('./sound.js?v=20261226k');
+  sound ||= await import('./sound.js?v=20261226n');
   const s = sound.play(id, () => {}); if (s && world && !calm) world.strum(id, s.hits, s.start, s.ctx);
 }
 
@@ -432,7 +432,7 @@ const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
 
 (async () => {
   try {
-    const { createScene } = await import('./scene.js?v=20261226k');
+    const { createScene } = await import('./scene.js?v=20261226n');
     world = createScene(canvas, { pick: onPick, hover: onHover, pins: onPins, screen: onScreen }, {
       calm, fav, folders: FOLDERS,
       jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date }))
