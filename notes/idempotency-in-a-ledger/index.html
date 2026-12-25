@@ -46,7 +46,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / Idempotency in a ledger</p>
 <p class="meta"><time datetime="2026-11-29">29 Nov 2026</time> · Python · Django · PostgreSQL</p>
 <h1>Idempotency keys and row locks in a double-entry ledger</h1>
-<p>A ledger has one job that cannot bend: money posted twice, or posted half, is a bug that someone eventually has to explain to an auditor. <a href="https://github.com/CtrlAltDevelop/ledger-service">ledger-service</a> is my reference implementation of that job over HTTP. These are the four decisions that carry most of the weight.</p>
+<p>A ledger has one job that cannot bend: money posted twice, or posted half, is a bug that someone eventually has to explain to an auditor. <a href="/ledger-service/">ledger-service</a> is my reference implementation of that job over HTTP. These are the four decisions that carry most of the weight.</p>
 <h2>1. Every write takes an idempotency key</h2>
 <p>Networks retry. A client that times out cannot know whether its posting landed, so the only safe contract is one where sending the same request again does nothing new. Every write carries an <code>Idempotency-Key</code>, and the second arrival of a key returns the first result instead of posting again.</p>
 <h2>2. Concurrent postings serialize on row locks, in a fixed order</h2>
