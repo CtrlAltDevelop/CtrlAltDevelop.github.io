@@ -1,6 +1,6 @@
 /* The scene: one flat wall, a desk seen from behind, and the owner, who walks to whatever is opened.
    It is a single SVG. Work is done only while something moves; at rest it stops completely. */
-import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226i';
+import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226k';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (html) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g.childElementCount === 1 ? g.firstElementChild : g; };
