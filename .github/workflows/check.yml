@@ -1,0 +1,23 @@
+name: Check pages
+
+# Runs only for pull requests into main.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local links and private repositories
+        run: python3 scripts/check-pages.py
+      - name: JavaScript syntax
+        run: |
+          for f in assets/js/*.js duoplay/*.js phonedock/scene.js; do
+            node --check "$f"
+          done

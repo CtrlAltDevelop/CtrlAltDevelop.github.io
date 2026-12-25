@@ -443,7 +443,8 @@
   cards.forEach(watch);
   tally();
 
-  var seed = repoOf(cards[0]);
+  // Project cards have no repository link, so take the owner from the first card that does.
+  var seed = cards.map(repoOf).filter(Boolean)[0];
   if (!seed) return;
 
   var known = {};
