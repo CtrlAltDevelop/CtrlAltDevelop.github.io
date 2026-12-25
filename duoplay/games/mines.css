@@ -1,0 +1,2 @@
+.grid[data-game=mines] button.minesSeen{outline:2px dashed var(--y);outline-offset:-3px}
+.grid[data-game=mines] button.minesOwn .badge,.grid[data-game=mines] button.minesSeen .badge{font-size:1rem}

@@ -1,0 +1,4 @@
+/* Flick games (football and billiards share the screen). */
+.flick-tools button{font-size:.9rem}
+.flick-hint:empty{display:none}
+.flick-replay{color:var(--y);font-weight:800}

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* colour lock (lock.js): browsers that recolour the DOM with their own dark mode get the card painted on canvas; ?lock=1 / ?lock=0 forces it on / off */
+(function(){var m=/[?&]lock=(\d)/.exec(location.search),on=m?m[1]==='1':/SamsungBrowser|MiuiBrowser|HeyTapBrowser|HuaweiBrowser|VivoBrowser|UCBrowser/i.test(navigator.userAgent);if(on)document.documentElement.classList.add('lk')})()</script>
+<title>دعوت به شب یلدا</title>
+<meta name="description" content="شما را به جشن بلندترین شب سال دعوت می‌کنیم">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<meta name="theme-color" content="#4d131a">
+<!-- link preview in messengers (og:image must be an absolute URL once the card is hosted) -->
+<meta property="og:title" content="دعوت به شب یلدا">
+<meta property="og:description" content="شما را به جشن بلندترین شب سال دعوت می‌کنیم">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/main-bg.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='22' fill='%236e0f1c'/%3E%3Cpath d='M24 16l3-8 5 6 5-6 3 8z' fill='%234a0710'/%3E%3Ccircle cx='25' cy='30' r='5' fill='%23fff' opacity='.25'/%3E%3C/svg%3E">
+<!-- everything is local: fonts, three.js, images -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/noto-nastaliq-urdu-arabic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/noto-naskh-arabic-arabic.woff2" crossorigin>
+<link rel="preload" as="image" href="img/el/paper.webp">
+<link rel="modulepreload" href="js/three.module.min.js">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:light dark;--fs:1.16;--k:1;--p:calc(1px*var(--k))}   /* ضریب اندازه‌ی همه‌ی فونت‌ها: 1 = پیش‌فرض، 1.1 = ۱۰٪ بزرگ‌تر */
+/* --tsc = text scale the phone applies (Android "font size" setting etc.); measured in JS and divided out so the card looks the same everywhere */
+html{font-size:calc(16px*var(--fs)*var(--k)/var(--tsc,1));-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html,body,#tap,.stage,.page{forced-color-adjust:none}
+/* the card has one look only: declaring dark support (with identical colors) makes Samsung Internet skip its own forced-dark recolouring */
+@media (prefers-color-scheme:dark){:root{color-scheme:light dark}html,body{background-color:#d9d1c5}}
+html{touch-action:manipulation}
+img,canvas{-webkit-touch-callout:none}
+#page:focus{outline:none}
+body{display:flex;align-items:center;justify-content:center;background:#d9d1c5 radial-gradient(120% 90% at 50% 30%,#6b1a25,#2a060b);font-family:"Noto Naskh Arabic",serif;color:#4a0d16;-webkit-tap-highlight-color:transparent}
+.nast{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- music ---------- */
+#music{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left),calc(50% - var(--W,100vw)/2 + 14px));z-index:9;width:44px;height:44px;border-radius:50%;border:1px solid #e4ddd1;background:#fffc;color:#b01632;font-size:18px;cursor:pointer;box-shadow:0 2px 10px #0003;transition:opacity .3s}
+#music:not(.on){opacity:.8}
+#music:not(.on)::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:2px;border-radius:1px;background:#b01632;translate:-50% -50%;rotate:-45deg}
+#music.on{animation:spin 5s linear infinite}
+#music[hidden]{display:none}
+#music:focus-visible{outline:2px solid #d8b46e;outline-offset:3px}
+
+/* ---------- envelope (three.js in envelope.js; .flat is the no-WebGL fallback) ---------- */
+#tap{position:fixed;inset:0;z-index:20;background:#4d131a radial-gradient(90% 75% at 50% 45%,#7a1c2a,#3a0a12 62%,#1d0408);cursor:pointer;transition:opacity 1.1s ease;overflow:hidden}
+#tap.hide{opacity:0;pointer-events:none}
+#tap:focus-visible{outline:2px solid #d8b46e;outline-offset:-6px}
+.boxed .stage{border-radius:calc(22*var(--p))}
+.stage{position:absolute;left:50%;top:50%;width:var(--W,100%);height:var(--H,100%);translate:-50% -50%;overflow:hidden;perspective:1800px;opacity:0;transition:opacity .9s ease}
+.ready .stage{opacity:1}
+.env3d,.lay{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.flat .flap{will-change:transform,opacity;backface-visibility:hidden;transition:transform 1.9s cubic-bezier(.62,0,.22,1) .3s,opacity .55s ease 1.45s}
+.flat .flap.left{transform-origin:0 50%}
+.flat .flap.right{transform-origin:100% 50%}
+.flat.opening .flap.left{transform:rotateY(-90deg);opacity:0}
+.flat.opening .flap.right{transform:rotateY(90deg);opacity:0}
+.flat .seal{transform-origin:50% 50%;transition:transform .7s cubic-bezier(.3,0,.2,1),opacity .55s ease .15s}
+.flat.opening .seal{transform:scale(1.14);opacity:0}
+.tapHint{position:absolute;bottom:calc((100% - var(--H,100%))/2 + var(--H,100%)*.045);left:50%;width:var(--W,100%);translate:-50% 0;text-align:center;color:#d8b46e;font-size:1rem;font-weight:400;letter-spacing:0;opacity:0;transition:opacity 1s .6s;pointer-events:none}
+.tapHint::before,.tapHint::after{content:"";display:inline-block;width:28px;height:1px;background:#d8b46e80;vertical-align:middle;margin:0 10px}
+.ready .tapHint{opacity:.9}
+.opening .tapHint{opacity:0;transition:opacity .3s}
+
+/* ---------- main page ---------- */
+.page{--u:calc(var(--W,min(100vw,440px))/598);position:relative;flex:none;width:var(--W,100%);height:100vh;height:100svh;overflow:hidden;background:#ece2d3;
+  transform:translateY(calc(50*var(--p))) scale(.96);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.boxed body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23e9b6a0' stroke-opacity='.11' stroke-width='1'%3E%3Cpath d='M42 5l37 37-37 37L5 42z'/%3E%3Cpath d='M42 20l22 22-22 22-22-22z'/%3E%3Ccircle cx='42' cy='42' r='3.5'/%3E%3Cpath d='M0 0l5 5M84 0l-5 5M0 84l5-5M84 84l-5-5'/%3E%3C/g%3E%3C/svg%3E") center/84px,radial-gradient(90% 75% at 50% 45%,#7a1c2a,#3a0a12 62%,#1d0408)}
+.boxed .page{height:var(--H);border-radius:calc(22*var(--p));box-shadow:0 0 0 1px #d8b46e66,0 0 0 calc(7*var(--p)) #00000026,0 0 calc(140*var(--p)) #c4122f55,0 calc(30*var(--p)) calc(80*var(--p)) #000a}
+.page.in{transform:none}
+.hero{position:relative;height:100%;min-height:calc(560*var(--p));overflow:hidden}
+.paper{position:absolute;inset:0;background:#ece2d3 url(img/el/paper.webp) center/cover}
+.hero.fallback .paper{background-image:url(img/main-bg.webp)}   /* whole collage as one image if WebGL is unavailable */
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+
+/* content steps, between the top and bottom decorations */
+.slides{position:absolute;left:0;right:0;top:calc(240*var(--u));bottom:calc(300*var(--u));z-index:2;touch-action:none}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 calc(14*var(--p));pointer-events:none}
+.slide.active{pointer-events:auto}
+.fit{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:50% 50%;scale:var(--fit,1)}
+.fit>*{opacity:0;transform:translateY(var(--from,calc(28*var(--p))));filter:blur(3px);transition:opacity .6s ease,transform .95s cubic-bezier(.2,.75,.2,1),filter .7s ease}
+.slide.active .fit>*{opacity:1;transform:none;filter:none}
+.slide.active .fit>*:nth-child(2){transition-delay:.1s}.slide.active .fit>*:nth-child(3){transition-delay:.2s}.slide.active .fit>*:nth-child(4){transition-delay:.3s}
+.slide.active .fit>*:nth-child(5){transition-delay:.4s}.slide.active .fit>*:nth-child(6){transition-delay:.5s}.slide.active .fit>*:nth-child(7){transition-delay:.6s}
+.slide.out-up .fit>*{opacity:0;transform:translateY(-28px);filter:blur(3px);transition-duration:.45s,.6s,.45s;transition-delay:0s}
+.slide.out-down .fit>*{opacity:0;transform:translateY(28px);filter:blur(3px);transition-duration:.45s,.6s,.45s;transition-delay:0s}
+.slide.no-t .fit>*{transition:none!important}
+
+.pre{font-size:.92rem;color:#8a5a5e;margin-bottom:calc(-4*var(--p))}
+.title{font-size:3.1rem;line-height:1.55;margin-bottom:calc(24*var(--p));color:#c4122f;font-weight:400}
+.couple{display:flex;align-items:center;gap:calc(14*var(--p));font-size:1.65rem;line-height:1.7;margin-bottom:calc(18*var(--p));color:#3a0a10}
+.couple i{font-style:normal;font-size:1.35rem;color:#a2343f}
+.date{font-size:1rem;font-weight:700;color:#8a5a5e;letter-spacing:.04em;margin-bottom:calc(18*var(--p));direction:ltr;unicode-bidi:isolate}
+.msg{font-size:1.1rem;line-height:1.95;width:100%;text-align:justify;text-align-last:right;text-justify:inter-word;color:#5a2a2e;margin-top:calc(2*var(--p));font-weight:400}
+.orn{display:flex;align-items:center;gap:calc(8*var(--p));margin:calc(14*var(--p)) 0 calc(8*var(--p))}
+.orn i{width:calc(34*var(--p));height:1px;background:#6e0f1c55}
+.orn b{width:calc(6*var(--p));height:calc(6*var(--p));rotate:45deg;background:#6e0f1c}
+.poem{font-size:1.06rem;line-height:1.85;color:#3a0a10;width:100%}
+.poem .bt span{--w:114%;-webkit-mask-image:linear-gradient(to left,#000 calc(var(--w) - 14%),#0000002e var(--w));mask-image:linear-gradient(to left,#000 calc(var(--w) - 14%),#0000002e var(--w))}   /* نوشته‌شدن از راست به چپ */
+.bt{display:flex;flex-direction:column;align-items:center;margin-bottom:calc(6*var(--p))}
+.photo{position:relative;width:calc(262*var(--p));aspect-ratio:900/757;margin:calc(12*var(--p)) auto calc(16*var(--p));border-radius:calc(6*var(--p));background:#e7dccb center/cover;border:calc(4*var(--p)) solid #f7efe2;
+  box-shadow:0 0 0 1px #b08a45,0 0 0 calc(7*var(--p)) #ece2d3,0 0 0 calc(8*var(--p)) #6e0f1c80,0 0 0 calc(10*var(--p)) #ece2d3,0 0 0 calc(11*var(--p)) #b08a45,0 calc(18*var(--p)) calc(34*var(--p)) #4a0d1640;display:grid;place-items:center;color:#8a5a5e;font-size:.8rem}
+.photo::before{content:"";position:absolute;inset:0;border:1px solid #b08a45;border-radius:calc(2*var(--p));box-shadow:inset 0 0 calc(18*var(--p)) #4a0d1640;pointer-events:none}
+.photo::after{content:"";position:absolute;left:50%;top:calc(-19*var(--p));width:calc(9*var(--p));height:calc(9*var(--p));rotate:45deg;translate:-50% 0;background:#b08a45;border:2px solid #ece2d3;box-sizing:content-box;pointer-events:none}
+.photo.has-img{color:transparent}
+.photo .shot{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity 1.4s ease-in-out}
+.photo .shot i{position:absolute;inset:0;background:center/cover no-repeat}
+.photo .shot .fill{inset:-12%;filter:blur(calc(14*var(--p))) brightness(.9)}   /* blurred copy fills the sides of a photo that doesn't match the frame */
+.photo .shot .pic{background-size:contain}
+.photo .shot.on{opacity:1}
+.photo::before{z-index:1}
+.photo[hidden]{display:none}
+.when{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(10*var(--p));width:100%;max-width:calc(330*var(--p));margin-top:2px}
+.when .side{border-block:1px solid #6e0f1c66;padding:calc(7*var(--p)) 0;font-size:1.2rem;font-weight:700;white-space:nowrap}
+.when .mid{color:#6e0f1c;line-height:1.15}
+.when .mid b{display:block;font-size:2.45rem;font-weight:600}
+.when .mid span{font-size:1.05rem}
+.addr{display:flex;align-items:center;justify-content:center;gap:calc(6*var(--p));margin-top:calc(10*var(--p));font-size:1.14rem;font-weight:700;line-height:1.6;white-space:nowrap}
+.pin{width:calc(18*var(--p));height:calc(18*var(--p));flex:none}
+.maps{display:flex;justify-content:center;gap:calc(12*var(--p));margin-top:calc(12*var(--p))}
+.maps a{display:grid;place-items:center;width:calc(46*var(--p));height:calc(46*var(--p));border-radius:50%;border:1px solid #6e0f1c26;transition:border-color .3s}
+/* کم‌رنگ و هم‌رنگ کارت؛ با لمس یا هاور رنگ اصلی لوگو برمی‌گردد */
+.maps img{width:calc(28*var(--p));height:calc(28*var(--p));display:block;pointer-events:none;filter:saturate(.55) sepia(.15);opacity:.9;transition:filter .3s,opacity .3s}
+.maps a:hover img,.maps a:active img,.maps a:focus-visible img{filter:none;opacity:1}
+.maps a[hidden]{display:none}
+.rsvp{margin-top:calc(10*var(--p));font-size:1.05rem;line-height:1.7;color:#5a2a2e;white-space:pre-line;text-wrap:balance}
+.rsvp::before{content:"";display:block;width:calc(34*var(--p));height:1px;margin:0 auto calc(8*var(--p));background:#6e0f1c55}
+
+.dots{position:absolute;right:max(calc(1*var(--p)),env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:0;opacity:0;transition:opacity 1s 2.2s}
+.in .dots{opacity:1}
+/* calc(24*var(--p))-wide hit area around each visible dot */
+.dots button{all:unset;box-sizing:border-box;width:calc(24*var(--p));height:calc(24*var(--p));display:grid;place-items:center;cursor:pointer}
+.dots button::before{content:"";width:calc(5*var(--p));height:calc(5*var(--p));border-radius:50%;background:#6e0f1c26;transition:all .5s}
+.dots button.on::before{height:calc(16*var(--p));border-radius:calc(4*var(--p));background:#6e0f1c99}
+.dots button:focus-visible{outline:2px solid #6e0f1c;outline-offset:-3px;border-radius:calc(6*var(--p))}
+#music:focus-visible,.maps a:focus-visible{outline:2px solid #6e0f1c;outline-offset:3px}
+
+/* colour lock: lock.js paints these on canvas, so the DOM versions are made invisible (layout, links and clicks stay) */
+.lk .paper,.lk .page{background:none!important}
+.lk .slides,.lk #music{-webkit-text-fill-color:transparent;text-shadow:none}
+.lk .orn i,.lk .orn b,.lk .dots button::before,.lk .rsvp::before{background:none!important}
+.lk .when .side,.lk .maps a{border-color:transparent!important}
+.lk .maps img,.lk .pin,.lk .photo .shot{visibility:hidden}
+.lk .photo{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.lk .photo::before,.lk .photo::after{display:none!important}
+.lk #music{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.lk #music:not(.on)::after{display:none}
+
+#rotate{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#2a060b radial-gradient(90% 75% at 50% 45%,#7a1c2a,#2a060b);color:#f3e3c8;font-size:1.05rem;line-height:2}
+#rotate svg{width:54px;height:54px;animation:tilt 2.4s ease-in-out infinite}
+@keyframes tilt{0%,35%{transform:rotate(-90deg)}65%,100%{transform:rotate(0)}}
+@media (orientation:landscape) and (max-height:480px){#rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){
+  #rotate svg{animation:none}
+  .fit>*{filter:none!important;transform:none!important}
+  .page{transform:none;transition:none}
+  #music.on{animation:none}
+}
+</style>
+</head>
+<body>
+
+<noscript><p style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#2a060b;color:#f3e3c8;padding:24px;text-align:center;font:1rem/2 sans-serif">برای دیدن کارت دعوت، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+<div id="rotate" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="#d8b46e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg><p>برای دیدن کارت، گوشی را عمودی بگیرید</p></div>
+<div id="tap" role="button" tabindex="0" aria-label="باز کردن کارت دعوت">
+  <div class="stage"></div>
+  <p class="tapHint">برای باز کردن لمس کنید</p>
+</div>
+<button id="music" type="button" aria-label="پخش یا توقف موزیک" aria-pressed="false">♪</button>
+<audio id="a" preload="none"></audio>
+
+<main class="page" id="page" tabindex="-1">
+  <section class="hero" id="hero">
+    <div class="paper"></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="slides" id="slides">
+      <div class="slide"><div class="fit">
+        <p class="pre nast">به نام خداوند مهر</p>
+        <h1 class="title nast">شب یلدا</h1>
+        <div class="couple nast"><span data-k="name1"></span><i>و</i><span data-k="name2"></span></div>
+        <p class="date" id="dateLine"></p>
+        <p class="msg" data-k="invite"></p>
+        <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+        <div class="poem nast">
+          <div class="bt"><span>دزدیده چون جان می‌روی اندر میانِ جانِ من</span><span>سروِ خرامانِ منی ای رونقِ بستانِ من</span></div>
+        </div>
+      </div></div>
+      <div class="slide"><div class="fit">
+        <div class="photo" id="photo" role="img" aria-label="عکس محمد و یگانه" hidden>عکس شما</div>
+        <div class="when">
+          <div class="side" data-k="weekday"></div>
+          <div class="mid"><b data-k="day"></b><span data-k="month"></span></div>
+          <div class="side" data-k="time"></div>
+        </div>
+        <p class="addr"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#6e0f1c"/><circle cx="12" cy="9" r="2.6" fill="#efe6d8"/></svg><span data-k="address"></span></p>
+        <nav class="maps" aria-label="مسیریابی"><a data-map="neshan" aria-label="مسیریابی با نشان" target="_blank" rel="noopener noreferrer"><img src="img/map-neshan.webp" alt=""></a><a data-map="google" aria-label="مسیریابی با گوگل‌مپ" target="_blank" rel="noopener noreferrer"><img src="img/map-google.webp" alt=""></a></nav>
+        <p class="rsvp" data-k="rsvp"></p>
+      </div></div>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="صفحه‌ها"></div>
+  </section>
+</main>
+
+<script>
+/* ======================================================================
+   محتوای کارت — فقط همین بخش را ویرایش کنید
+   ====================================================================== */
+const CONFIG = {
+  name1:   'محمد',
+  name2:   'یگانه',
+  weekday: 'یکشنبه',
+  day:     '۲۹',
+  month:   'آذر ۱۴۰۵',
+  time:    'ساعت ۱۸ تا ۲۲',
+  address: 'مشهد، بلوار کلانتری، هتل مجلل پردیسان',
+  maps: {                      // دکمه‌های مسیریابی؛ هر کدام خالی باشد، دکمه‌اش پنهان می‌شود
+    neshan: 'https://nshn.ir/fd_b1JYhpJFhEx',
+    google: 'https://www.google.com/maps?cid=16600492029457354397',
+  },
+  rsvp:    'چشم‌انتظار حضور گرمتان هستیم؛\nدر صورت عدم افتخار میزبانی،\nلطفاً تا پنجشنبه ۲۶ آذر ما را باخبر کنید.',
+  date:    '۱۴۰۵/۰۹/۲۹',       // تاریخ زیر اسم‌ها در صفحه‌ی اول
+  invite:  'در بلندترین شب سال، به شوق باهم‌بودن و مهرورزی، مشتاق دیدار شما عزیزانیم تا در کنار یکدیگر، شبی خاطره‌انگیز رقم بزنیم.',
+  photo:   ['img/us4.webp', 'img/us6.webp'],   // یک عکس یا چند عکس؛ چندتا باشد خودکار بینشان جابه‌جا می‌شود
+  photoEvery: 5,               // هر عکس چند ثانیه بماند
+  photoZoom: 'contain',      // contain = عکس کامل و بدون برش (کناره‌ها با نسخه‌ی محو همان عکس پر می‌شود)؛ cover = قاب را پر کند و برش بخورد
+  photoPos:  'center',         // محل برش: راست/چپ و بالا/پایین
+  music:   'music.mp3',        // اگر فایل نباشد، دکمه‌ی موزیک پنهان می‌شود
+  poemDelay: 3,                     // تأخیر شروع نوشتن بعد از شروع آهنگ (ثانیه)
+  poemDur: [7, 9],                  // مدت نوشته‌شدن هر مصرع (ثانیه)، به ترتیب؛ پشت‌سرهم و از شروع آهنگ
+  musicStart: 0,               // ثانیه‌ی شروع (و برگشت در تکرار). music.mp3 خودش از قبل بریده شده: ثانیه‌ی ۳۹ تا ۹۳ آهنگ اصلی
+};
+</script>
+<script src="lux.js"></script>
+<script>
+// ---------- fill content ----------
+document.querySelectorAll('[data-k]').forEach(el => el.textContent = CONFIG[el.dataset.k] || '');
+document.getElementById('dateLine').textContent = CONFIG.date || '';
+const photo = document.getElementById('photo');
+// with a photo: show it; without one: the invitation text takes its place
+const photos = [].concat(CONFIG.photo || []);
+if (photos.length) {
+  const shots = photos.map((src, i) => {
+    const s = document.createElement('div');
+    s.className = 'shot' + (i === 0 ? ' on' : '');
+    const fill = document.createElement('i'), pic = document.createElement('i');
+    fill.className = 'fill'; pic.className = 'pic';
+    fill.style.backgroundImage = pic.style.backgroundImage = `url("${src}")`;
+    pic.style.backgroundSize = CONFIG.photoZoom || 'contain';
+    pic.style.backgroundPosition = CONFIG.photoPos || 'center';
+    s.append(fill, pic);
+    photo.append(s);
+    return s;
+  });
+  photo.classList.add('has-img'); photo.hidden = false;
+  // more than one photo: crossfade between them, starting only once the photo's page is first shown
+  if (shots.length > 1) {
+    let shown = 0;
+    const startSlideshow = () => setInterval(() => {
+      shots[shown].classList.remove('on');
+      shown = (shown + 1) % shots.length;
+      shots[shown].classList.add('on');
+    }, (CONFIG.photoEvery || 5) * 1000);
+    const photoPage = photo.closest('.slide');
+    if (!photoPage) startSlideshow();
+    else {
+      const pageWatch = new MutationObserver(() => {
+        if (!photoPage.classList.contains('active')) return;
+        pageWatch.disconnect();
+        startSlideshow();
+      });
+      pageWatch.observe(photoPage, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+}
+document.querySelectorAll('.maps a').forEach(a => { const u = (CONFIG.maps || {})[a.dataset.map]; if (u) a.href = u; else a.hidden = true; });
+
+// ---------- music ----------
+const page = document.getElementById('page'), tap = document.getElementById('tap'), hero = document.getElementById('hero');
+const audio = document.getElementById('a'), music = document.getElementById('music');
+let musicOk = !!CONFIG.music;
+const START = CONFIG.musicStart || 0;
+// the song is only fetched once the envelope is ready (or on the first play), so it never competes with the envelope's own files
+const loadMusic = () => { if (musicOk && !audio.getAttribute('src')) { audio.preload = 'auto'; audio.src = CONFIG.music; } };
+if (musicOk) {
+  audio.addEventListener('error', () => { musicOk = false; music.hidden = true; });
+  const seek = () => { try { if (audio.currentTime < START && audio.duration > START) audio.currentTime = START; } catch (e) {} };
+  ['loadedmetadata', 'canplay', 'playing'].forEach(ev => audio.addEventListener(ev, seek));   // retry: a first seek can be ignored before the data is ready
+  audio.addEventListener('ended', () => { audio.currentTime = START; audio.play().catch(() => {}); });   // loop from START
+  // soft edges for the loop: fade out over the last 1.5 s, fade back in over the first 0.6 s (ignored where volume is fixed, e.g. iOS)
+  setInterval(() => { if (audio.paused || !audio.duration) return; const t = audio.currentTime - START, left = audio.duration - audio.currentTime;
+    try { audio.volume = Math.max(0, Math.min(1, left / 1.5, t / 0.6)); } catch (e) {} }, 50);
+  new MutationObserver((m, o) => { if (tap.classList.contains('ready')) { o.disconnect(); loadMusic(); } }).observe(tap, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(loadMusic, 8000);   // fallback if the envelope never reports ready
+}
+else music.hidden = true;
+const play = () => musicOk && (loadMusic(), audio.currentTime < START && audio.readyState >= 1 && (audio.currentTime = START), audio.play()).then(() => { music.classList.add('on'); music.setAttribute('aria-pressed', 'true'); }).catch(() => {});
+music.onclick = () => { if (audio.paused) play(); else { audio.pause(); music.classList.remove('on'); music.setAttribute('aria-pressed', 'false');
+  window.poemForce = true; window.onMusicStop && window.onMusicStop(); } };   // user stopped the song: show the whole poem now, then step 2 shortly
+// ---------- poem: written line by line, driven by the song's clock ----------
+(() => {
+  const lines = [...document.querySelectorAll('.poem .bt span')], DUR = [].concat(CONFIG.poemDur || 6);
+  if (!lines.length) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = performance.now();
+  const FILL_MS = 700, last = lines.map(() => 0);
+  let forceAt = 0, from = null;
+  // seconds since the song's start point; with no music playing, its own clock
+  let heard = false; audio.addEventListener('playing', () => heard = true);   // music clock only once the song has really started (autoplay may be blocked)
+  const clock = () => (musicOk && heard) ? audio.currentTime - START : (performance.now() - t0) / 1000;
+  (function tick() {
+    const t = clock();
+    let at = CONFIG.poemDelay || 0;
+    let done = true;
+    // music stopped by the user: from where each line is now, finish writing it smoothly in FILL_MS
+    if (window.poemForce && !forceAt) { forceAt = performance.now(); from = last.slice(); }
+    const k = forceAt ? Math.min(1, (performance.now() - forceAt) / FILL_MS) : 0, ease = 1 - Math.pow(1 - k, 3);
+    lines.forEach((el, i) => {
+      const d = DUR[i] ?? DUR[DUR.length - 1];
+      let p = still ? 1 : Math.min(1, Math.max(0, (t - at) / d)); at += d;
+      if (forceAt) p = from[i] + (1 - from[i]) * ease;
+      last[i] = p; el.style.setProperty('--w', (p * 114) + '%'); if (p < 1) done = false;
+    });
+    if (done && !window.poemDoneAt) window.poemDoneAt = performance.now();   // when the last line finished writing
+    requestAnimationFrame(tick);
+  })();
+})();
+document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) { audio.pause(); audio.dataset.resume = 1; } else if (!document.hidden && audio.dataset.resume) { delete audio.dataset.resume; play(); } });
+
+// ---------- open the envelope ----------
+function openCard() {
+  if (!tap.classList.contains('ready') || tap.classList.contains('opening')) return;
+  tap.classList.add('opening'); play();
+  setTimeout(() => { page.classList.add('in'); page.focus({ preventScroll: true }); }, 1150);
+  setTimeout(() => tap.classList.add('hide'), 1300);
+  setTimeout(() => tap.remove(), 2600);
+}
+tap.addEventListener('click', openCard);
+tap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); } });
+
+// fallback envelope (plain layers + CSS) when WebGL / three.js is not available
+window.envFallback = function () {
+  if (tap.classList.contains('ready')) return;
+  const u = LUX.build((window.CARD || {W: innerWidth}).W, (window.CARD || {H: innerHeight}).H, Math.min(devicePixelRatio || 1, 2));
+  tap.classList.add('flat');
+  tap.querySelector('.stage').innerHTML =
+    `<img class="lay" src="${u.body}" alt=""><img class="lay flap left" src="${u.left}" alt=""><img class="lay flap right" src="${u.right}" alt=""><img class="lay seal" src="${u.seal}" alt="">`;
+  tap.classList.add('ready');
+};
+window.sceneFallback = () => { if (!hero.classList.contains('scene-ready')) hero.classList.add('fallback'); };
+setTimeout(() => { if (!window.__envStarted && !tap.classList.contains('ready')) envFallback(); sceneFallback(); }, 6000);
+
+// ---------- card size: the card always has the same shape (about 9:19.5) and everything inside scales with it ----------
+// tall phones: full screen; short phones / tablets / desktops: a card of the same shape, centred on a dark backdrop
+function layoutCard() {
+  const vw = innerWidth, vh = innerHeight, MAXW = 640, SHAPE = 2.17;
+  const w0 = Math.min(vw, MAXW);
+  const W = Math.max(280, vh / vw >= 2 ? w0 : Math.min(w0, vh / SHAPE));
+  const r = document.documentElement.style;
+  const boxed = W < vw - 1, H = boxed ? Math.min(vh, W * SHAPE) : vh;
+  window.CARD = { W, H };
+  r.setProperty('--W', W + 'px'); r.setProperty('--H', H + 'px');
+  r.setProperty('--k', (W / 375).toFixed(3));
+  document.documentElement.classList.toggle('boxed', boxed);
+}
+layoutCard();
+addEventListener('resize', layoutCard);
+
+// ---------- cancel the phone's own font-size setting ----------
+// a 100px box sized in em shows how much the system scales text (1 = none); divide it out of the root size
+function neutralizeTextScale() {
+  const p = document.createElement('div');
+  p.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;font-size:100px;width:1em;height:1px;left:-999px';
+  document.documentElement.appendChild(p);
+  const k = p.getBoundingClientRect().width / 100;
+  p.remove();
+  const root = document.documentElement.style;
+  if (k > 0.5 && k < 3 && Math.abs(k - 1) > 0.01) root.setProperty('--tsc', k.toFixed(3)); else root.removeProperty('--tsc');
+}
+neutralizeTextScale();
+
+// ---------- shrink a step if it does not fit between the decorations ----------
+function fitSlides() {
+  neutralizeTextScale();
+  const box = document.getElementById('slides'), avail = box.clientHeight - 8;
+  box.querySelectorAll('.fit').forEach(f => { f.style.setProperty('--fit', 1); f.style.setProperty('--fit', Math.min(1, avail / f.offsetHeight).toFixed(3)); });
+}
+addEventListener('resize', fitSlides); addEventListener('load', fitSlides);
+document.fonts && document.fonts.ready.then(fitSlides);
+
+// ---------- swipe / wheel / keys between the two steps ----------
+(function () {
+  const box = document.getElementById('slides'), slides = [...box.querySelectorAll('.slide')], dots = document.getElementById('dots');
+  slides.forEach((_, i) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('role', 'tab'); d.setAttribute('aria-label', 'صفحه‌ی ' + (i + 1)); dots.appendChild(d); });
+  let cur = -1, lock = false, autoTimer = null, autoDone = false;
+  const AUTO_NEXT_MS = 17000;   // stay on step 1 at least this long without a swipe -> go to step 2 by itself (once)
+  const AFTER_POEM_MS = 1000;   // ...and never before the poem has finished writing; this long after it ends
+  const AFTER_STOP_MS = 3000;   // user stopped the music on step 1 -> poem shown in full, step 2 this long after
+  function show(i) {
+    if (lock || i < 0 || i >= slides.length || i === cur) return;
+    const dir = cur < 0 || i > cur ? 1 : -1, a = slides[cur], b = slides[i];
+    if (a) { a.classList.remove('active'); a.classList.add(dir > 0 ? 'out-up' : 'out-down'); a.setAttribute('aria-hidden', 'true'); setTimeout(() => a.classList.remove('out-up', 'out-down'), 700); }
+    b.classList.add('no-t'); b.classList.remove('out-up', 'out-down'); b.style.setProperty('--from', (dir > 0 ? 28 : -28) + 'px'); void b.offsetWidth; b.classList.remove('no-t');
+    b.classList.add('active'); b.removeAttribute('aria-hidden'); cur = i;
+    [...dots.children].forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); });
+    lock = true; setTimeout(() => lock = false, 850);
+    clearTimeout(autoTimer);
+    if (i === 0 && !autoDone) {
+      const go = () => { autoDone = true; show(1); };
+      const wait = () => { const end = window.poemDoneAt; if (end && performance.now() - end >= AFTER_POEM_MS) go(); else autoTimer = setTimeout(wait, 150); };
+      autoTimer = setTimeout(wait, AUTO_NEXT_MS);
+    }
+    else if (i > 0) autoDone = true;
+  }
+  slides.forEach(s => s.setAttribute('aria-hidden', 'true'));
+  const start = () => setTimeout(() => show(0), 900);
+  if (page.classList.contains('in')) start();
+  else new MutationObserver((m, o) => { if (page.classList.contains('in')) { o.disconnect(); start(); } }).observe(page, { attributes: true, attributeFilter: ['class'] });
+  let acc = 0, wt;
+  addEventListener('wheel', e => { e.preventDefault(); acc += e.deltaY; clearTimeout(wt); wt = setTimeout(() => acc = 0, 200); if (Math.abs(acc) > 40) { show(cur + (acc > 0 ? 1 : -1)); acc = 0; } }, { passive: false });
+  // one finger: swipe between steps. two fingers: pinch to zoom the card (up to ZOOM_MAX), springs back on release
+  const ZOOM_MAX = 2.2;
+  let y0 = null, pinch = null;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+  addEventListener('touchstart', e => {
+    if (e.touches.length >= 2 && tap.isConnected === false) {
+      const r = hero.getBoundingClientRect(), [mx, my] = mid(e.touches);
+      pinch = { d: dist(e.touches), mx, my };
+      y0 = null;
+      hero.style.transition = 'none';
+      hero.style.transformOrigin = `${mx - r.left}px ${my - r.top}px`;
+    } else if (e.touches.length === 1 && !pinch) y0 = e.touches[0].clientY;
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (e.cancelable) e.preventDefault();
+    if (pinch && e.touches.length >= 2) {
+      const k = Math.min(ZOOM_MAX, Math.max(1, dist(e.touches) / pinch.d)), [mx, my] = mid(e.touches);
+      hero.style.transform = `translate(${mx - pinch.mx}px, ${my - pinch.my}px) scale(${k})`;
+    }
+  }, { passive: false });
+  addEventListener('touchend', e => {
+    if (pinch) {
+      if (e.touches.length === 0) {   // all fingers up: glide back to normal
+        hero.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1)';
+        hero.style.transform = '';
+        pinch = null;
+      }
+      return;
+    }
+    if (y0 == null) return; const dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dy) > 40) show(cur + (dy > 0 ? 1 : -1)); y0 = null;
+  }, { passive: true });
+  addEventListener('touchcancel', () => { if (pinch) { hero.style.transition = 'transform .45s ease'; hero.style.transform = ''; pinch = null; } y0 = null; }, { passive: true });
+  addEventListener('keydown', e => { if (tap.isConnected || e.target.closest('button,a')) return; if (['ArrowDown', 'PageDown', ' '].includes(e.key)) show(cur + 1); if (['ArrowUp', 'PageUp'].includes(e.key)) show(cur - 1); });
+  dots.addEventListener('click', e => { const k = [...dots.children].indexOf(e.target.closest('button')); if (k >= 0) show(k); });
+  window.onMusicStop = () => { if (cur !== 0 || autoDone) return; clearTimeout(autoTimer); autoTimer = setTimeout(() => { autoDone = true; show(1); }, AFTER_STOP_MS); };
+})();
+</script>
+<script src="lock.js"></script>
+<script type="module" src="envelope.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

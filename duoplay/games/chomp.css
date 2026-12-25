@@ -1,0 +1,9 @@
+.grid .choc{background:linear-gradient(145deg,#8b5a36,#5a3218)!important;box-shadow:inset 3px 3px 4px #fff4,inset -3px -3px 5px #0008}
+.grid .choc.gold{background:linear-gradient(145deg,#ffe58a,#c8900c)!important}
+.grid[data-game=chomp] button.chomped{animation:none}
+.grid[data-game=chomp] .chomped::after{content:'';position:absolute;inset:0;border-radius:.6rem;background:linear-gradient(145deg,#8b5a36,#5a3218);pointer-events:none;animation:chomped .55s ease-in forwards}
+@keyframes chomped{
+  0%{clip-path:polygon(0 0,100% 0,100% 20%,100% 40%,100% 60%,100% 100%,0 100%)}
+  50%{clip-path:polygon(0 0,70% 0,45% 25%,75% 45%,40% 65%,65% 100%,0 100%)}
+  100%{clip-path:polygon(0 0,20% 0,5% 25%,25% 45%,0 65%,15% 100%,0 100%);opacity:0;scale:.3}
+}

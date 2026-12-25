@@ -1,0 +1,18 @@
+/* Styles of the features shared by all games. */
+.player.me,.meter.me{--side:var(--me-color,var(--x))}
+.player.foe,.meter.foe{--side:var(--foe-color,var(--o))}
+#features button{margin:.2rem;padding:.5rem 1.2rem}
+#features label,#menu-features label{display:block;margin:.4rem 0}
+.series-line{font-weight:700;margin:.6rem 0 .2rem}
+.series-line:empty{display:none}
+.features-more{margin:.8rem 0}
+.features-more summary{cursor:pointer}
+.features-more h3{font-size:1rem;margin:.8rem 0 .3rem}
+.features-more ul{list-style:none;margin:0;padding:0;line-height:1.8}
+#result-notes{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:1rem;max-height:28vh;overflow-y:auto}
+#result-notes:empty{display:none}
+#result-notes button{padding:.6rem 1.4rem;font-weight:700}
+/* With medals, a bet or a series to show, the result window still has to fit a phone. */
+.window:has(#result-notes:not(:empty)){padding:1rem 1.25rem}
+.window:has(#result-notes:not(:empty)) #result-icon{font-size:min(6rem,11vh)}
+#result-notes button{position:sticky;bottom:0;flex:none;background:var(--window)}

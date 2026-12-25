@@ -1,0 +1,28 @@
+.row{display:flex;gap:.6rem}
+.row button{flex:1;padding:1.2rem .3rem;font-size:1.2rem}
+.row button:disabled{opacity:.5}
+.row{flex-wrap:wrap}
+.row button{min-width:5.5rem}
+.hands button{display:flex;flex-direction:column;align-items:center;gap:.3rem;border-radius:1.4rem;background:linear-gradient(145deg,#ff5d8f55,#7b5cff55)}
+[data-hand=rock]::before{content:'✊'}[data-hand=paper]::before{content:'✋'}[data-hand=scissors]::before{content:'✌️'}
+.hands button::before{font-size:3.2rem}
+.versus{display:flex;justify-content:center;align-items:center;gap:1.2rem;margin-top:1rem}
+.versus span{font-size:4rem;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.history{display:flex;justify-content:center;gap:.4rem;margin-top:.6rem}
+.history span{display:flex;flex-direction:column;padding:.2rem .35rem;border-radius:.6rem;border:2px solid rgb(var(--ink)/.2);font-size:1.1rem}
+.history .won{border-color:#30d5a0}.history .lost{border-color:#ff3d74}
+.history i{font-style:normal}
+.history [data-hand=rock]::before{content:'✊'}.history [data-hand=paper]::before{content:'✋'}.history [data-hand=scissors]::before{content:'✌️'}
+[data-hand=lizard]::before{content:'🦎'}[data-hand=spock]::before{content:'🖖'}
+.history [data-hand=lizard]::before{content:'🦎'}.history [data-hand=spock]::before{content:'🖖'}
+.hands button[aria-pressed=true]{outline:3px solid var(--y);opacity:1}
+.hands.gold button{border-color:var(--y);box-shadow:0 0 14px var(--y)}
+.rps-info{min-height:1.5em;margin:.2rem 0;font-weight:700}
+.rps-intel,.rps-verdict{display:flex;flex-direction:column;min-height:1.5em;margin:.2rem 0}
+.rps-spy{margin-top:.8rem;padding:.5rem 1.2rem}
+.rps-claim{margin-top:.8rem}
+.rps-claim div{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-top:.4rem}
+.rps-claim button{padding:.4rem .7rem}
+.rps-spy:disabled,.rps-claim button:disabled{opacity:.5}
+.versus.final .champ{animation:rps-champ .9s ease-in-out 4}
+@keyframes rps-champ{50%{scale:1.6;rotate:12deg}}

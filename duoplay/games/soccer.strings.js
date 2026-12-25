@@ -1,0 +1,22 @@
+// key: [Persian, English]
+export default {
+  soccer: ['فوتبال مهره‌ای', 'Disc football'],
+  soccerHelp: ['هر نفر ۳ مهره دارد. نوبتی یکی از مهره‌هایت را عقب بکش و رها کن تا به توپ بخورد. خط‌چین مسیر و نوار کنار زمین قدرت ضربه را نشان می‌دهد.\nتوپ را به دروازهٔ بالا بفرست. اولین کسی که ۳ گل بزند برنده است.\n🔥 شوت آتشین: هر بازی یک بار، ضربه‌ای تندتر و سنگین‌تر.\nبعد از هر گل، صحنه آهسته تکرار می‌شود؛ برای رد کردنش روی زمین بزن.\nدر تنظیمات بازی: دروازه‌بان متحرک یا مانع متحرک (انتخاب سازندهٔ اتاق) و تیم و رنگ مهرهٔ خودت.', 'Each side has 3 pieces. On your turn, drag one back and let go to hit the ball. The dashed line shows the path and the bar at the side shows the power.\nSend the ball into the top goal. The first to 3 goals wins.\n🔥 Fire shot: once a match, a faster and heavier flick.\nEvery goal is replayed in slow motion; tap the pitch to skip it.\nIn the game options: moving goalkeepers or moving blockers (the room maker chooses), and your own team and piece colour.'],
+  goal: ['⚽ گل!', '⚽ Goal!'],
+  foeGoal: ['گل خوردی', 'They scored'],
+  meterGoals: ['گل‌ها', 'Goals'],
+  soccerFire: ['🔥 شوت آتشین (یک بار)', '🔥 Fire shot (once)'],
+  soccerReplay: ['⏪ تکرار آهسته', '⏪ Slow replay'],
+  soccerExtra: ['مانع', 'Obstacles'],
+  soccerExtraNone: ['بدون مانع', 'None'],
+  soccerExtraKeeper: ['دروازه‌بان متحرک', 'Moving goalkeepers'],
+  soccerExtraBlock: ['مانع متحرک', 'Moving blockers'],
+  soccerTeam: ['تیم و رنگ من', 'My team and colour'],
+  soccerTeamAuto: ['معمولی', 'Standard'],
+  soccerTeam0: ['⭐ ستاره‌ها (سرخ)', '⭐ Stars (red)'],
+  soccerTeam1: ['⚡ آذرخش (زرد)', '⚡ Bolts (yellow)'],
+  soccerTeam2: ['🐬 دلفین‌ها (آبی)', '🐬 Dolphins (blue)'],
+  soccerTeam3: ['🐸 قورباغه‌ها (سبز)', '🐸 Frogs (green)'],
+  soccerTeam4: ['🦄 تک‌شاخ‌ها (بنفش)', '🦄 Unicorns (purple)'],
+  soccerTeam5: ['🐯 ببرها (نارنجی)', '🐯 Tigers (orange)'],
+};

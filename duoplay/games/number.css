@@ -1,0 +1,9 @@
+.grid[data-game=number]{gap:2px}
+.grid[data-game=number] button{font-size:.8rem}
+.grid[data-game=number] .secret{background:var(--y);color:#000}
+.grid[data-game=number] .bomb{background:#ff3d7466;outline:2px dashed var(--x)}
+.range{display:block;position:relative;direction:ltr;width:100%;height:.8rem;overflow:hidden;border-radius:1rem;background:rgb(var(--ink)/.14)}
+.range i{position:absolute;top:0;bottom:0;left:calc(var(--from)*100%);width:max(4px,calc(var(--size)*100%));background:var(--o);transition:left .4s,width .4s}
+.number-form{display:flex;gap:.5rem;justify-content:center}
+.number-form input{width:8rem;text-align:center}
+.number-form button{padding:.4rem 1rem}

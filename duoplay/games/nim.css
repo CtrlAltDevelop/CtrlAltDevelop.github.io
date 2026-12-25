@@ -1,0 +1,2 @@
+/* Styles of nim only; scope them with .grid[data-game=nim]. */
+.panel.coach div{flex-direction:column;gap:.3rem;font-size:.9rem}

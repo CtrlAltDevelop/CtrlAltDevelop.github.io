@@ -1,0 +1,10 @@
+.grid[data-game=sticks] button{aspect-ratio:2;min-height:auto;padding:.2rem;font-size:1rem;line-height:1.25}
+.match-pile{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%;min-height:2.6rem}
+.match{position:relative;width:6px;height:2.6rem;border-radius:3px;background:linear-gradient(#c3261a 0 18%,#d9a86a 18%)}
+.match.fire{background:linear-gradient(#ffd21f 0 18%,#ff5a1f 18% 40%,#d9a86a 40%);box-shadow:0 0 10px 3px #ff7a1fcc}
+.match.lit::after{content:'';position:absolute;bottom:92%;left:-3px;width:12px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff6c4,#ffb01f 55%,#ff3d1f);box-shadow:0 0 14px #ffb01f;animation:flame .5s ease-in-out infinite alternate}
+.match.last-match{margin-top:1rem}
+.match.new{animation:pop .5s ease-out}
+.match.gone{animation:match-gone .6s ease-in forwards}
+@keyframes flame{to{scale:.85 1.15;rotate:5deg}}
+@keyframes match-gone{to{translate:0 -2.5rem;rotate:40deg;opacity:0}}

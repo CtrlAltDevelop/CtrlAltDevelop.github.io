@@ -1,0 +1,23 @@
+// key: [Persian, English]
+export default {
+  breakthrough: ['خط‌شکن', 'Breakthrough'],
+  breakthroughHelp: ['مهره‌ها یک خانه به جلو یا مورب می‌روند؛ گرفتن فقط مورب است.\n🔴 (سازندهٔ اتاق) رو به بالا و 🟡 رو به پایین می‌رود.\nاولین کسی که به ردیف آخرِ حریف برسد برنده است؛ وقتی مهرهٔ حریف یک قدم تا پایان دارد هشدار می‌بینی.\nدر تنظیمات: صفحهٔ ۸×۸، بردن با دو مهره (مهرهٔ رسیده همان‌جا می‌ماند)، مهرهٔ ویژه ↕ که عقب هم می‌رود، و یک بار سپر 🛡: سپر را بزن، مهره‌ات را انتخاب کن و بعد حرکتت را انجام بده؛ آن مهره در نوبتِ بعدیِ حریف گرفته نمی‌شود (اگر سپر حریف را بی‌حرکت کند، برداشته می‌شود و مصرف نمی‌شود).\nاگر ۳۰ حرکتِ پشت‌سرهم فقط مهرهٔ ویژه جابه‌جا شود و چیزی نگیرد، بازی مساوی است.\nهر نوبت ۳۰ ثانیه است؛ اگر تمام شود یک حرکتِ تصادفی زده می‌شود.', 'Discs step one square forward or diagonally forward, and capture only diagonally.\n🔴 (the room maker) goes up, 🟡 goes down.\nThe first to reach the far row wins; you are warned when an opposing disc is one step from your end.\nIn the options: an 8×8 board, winning with two pieces (an arrived one stays there), a special piece ↕ that can also step backward, and one shield 🛡: press it, pick your piece, then make your move; that piece cannot be captured on the opponent\'s next turn (a shield that would leave them no move is removed and not spent).\nThirty moves in a row by special pieces alone, taking nothing, is a draw.\nEach turn lasts 30 seconds; after that a random move is played.'],
+  breakthroughInfo: ['🔴 رو به بالا، 🟡 رو به پایین', '🔴 goes up, 🟡 goes down'],
+  breakthroughSize: ['اندازهٔ صفحه', 'Board size'],
+  breakthroughSize6: ['۶×۶', '6×6'],
+  breakthroughSize8: ['۸×۸', '8×8'],
+  breakthroughGoal: ['برای بردن', 'To win'],
+  breakthroughGoal1: ['یک مهره برسد', 'One piece across'],
+  breakthroughGoal2: ['دو مهره برسد', 'Two pieces across'],
+  breakthroughHeroOption: ['مهرهٔ ویژه (عقب‌رو)', 'Special piece (steps back)'],
+  breakthroughShieldOption: ['سپر (یک بار)', 'Shield (once)'],
+  breakthroughOff: ['خاموش', 'Off'],
+  breakthroughOn: ['روشن', 'On'],
+  breakthroughShield: ['🛡 سپر', '🛡 Shield'],
+  breakthroughShieldInfo: ['مهره‌ای را که سپر می‌گیرد انتخاب کن', 'Pick the piece to shield'],
+  breakthroughDanger: ['⚠️ مهرهٔ حریف یک قدم تا پایان دارد!', '⚠️ An opposing disc is one step from your end!'],
+  breakthroughCell: ['خانه {n} {v} {hero} {shield} {threat}', 'Cell {n} {v} {hero} {shield} {threat}'],
+  breakthroughHero: ['مهرهٔ ویژه', 'special piece'],
+  breakthroughShielded: ['سپردار', 'shielded'],
+  breakthroughThreat: ['یک قدم تا پایان', 'one step from the end'],
+};

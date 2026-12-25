@@ -1,0 +1,8 @@
+.grid .sea{background:repeating-radial-gradient(circle at 50% 130%,#1c6fb5 0 5px,#2b8fd6 5px 9px)!important}
+.grid .peg::before{width:34%;aspect-ratio:1;border-radius:50%;background:rgb(var(--ink)/.7)}
+.grid[data-game=ships] .sunk{background:#7a1f1f!important;box-shadow:inset 0 0 0 2px #ff8a65}
+.grid[data-game=ships] span{position:relative}
+.grid[data-game=ships] .missile::after{content:'🚀';position:absolute;inset:0;display:grid;place-items:center;font-size:1.2rem;pointer-events:none;animation:ship-missile .7s ease-in forwards}
+.grid[data-game=ships] .sinking{animation:ship-sink 1.2s ease-in-out .5s}
+@keyframes ship-missile{from{translate:0 -160px;rotate:135deg}70%{translate:0 0;rotate:135deg;opacity:1;scale:1}to{rotate:135deg;opacity:0;scale:2}}
+@keyframes ship-sink{40%{translate:0 6px;rotate:18deg;opacity:.3}70%{rotate:-10deg}}

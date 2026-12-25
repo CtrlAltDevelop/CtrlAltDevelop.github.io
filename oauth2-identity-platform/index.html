@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ctrlaltdev.me/oauth2-identity-platform/">
+<title>Identity Platform: an OAuth 2.0 / OIDC authorization server in Python</title>
+<meta name="description" content="An OAuth 2.0 and OpenID Connect authorization server built to show how PKCE, DPoP, PAR, refresh rotation, passkeys and an audited admin plane fit together. Educational project.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" type="module"></script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Identity Platform, top of page">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27 6.6v8.2c0 6.6-4.4 11.8-11 14.7C9.4 26.6 5 21.4 5 14.8V6.6L16 2.5Z" fill="currentColor"/><rect x="11" y="13" width="10" height="8" rx="2" fill="#05070d"/><path d="M13 13v-2a3 3 0 0 1 6 0v2" stroke="#05070d" stroke-width="2" fill="none"/></svg>
+    <span>Identity Platform</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#flow">How it works</a>
+    <a href="#attacks">Attack demos</a>
+    <a href="#screens">Screens</a>
+  </nav>
+
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">OAuth 2.0 · OpenID Connect · Python</p>
+      <h1>An identity provider you can <span class="grad">read, run and attack.</span></h1>
+      <p class="lead">A from-scratch authorization server that shows how PKCE, DPoP, PAR, refresh-token rotation, passkeys and an audited admin plane fit together, with sample APIs, demo clients and attack scripts.</p>
+      <div class="cta">
+
+      </div>
+      <ul class="chips" aria-label="Highlights">
+        <li>PKCE (S256 only)</li><li>DPoP &amp; mTLS-bound tokens</li><li>WebAuthn passkeys</li><li>Hash-chained audit log</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Standards implemented">
+    <ul>
+      <li>OAuth 2.0 · RFC 6749</li><li>PKCE · 7636</li><li>Resource Indicators · 8707</li><li>Issuer in responses · 9207</li><li>Server Metadata · 8414</li>
+      <li>JWT access tokens · 9068</li><li>Revocation · 7009</li><li>Introspection · 7662</li><li>DPoP · 9449</li><li>PAR · 9126</li>
+      <li>Token Exchange · 8693</li><li>Device grant · 8628</li><li>mTLS · 8705</li><li>Dynamic registration · 7591 / 7592</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>OAuth 2.0 · RFC 6749</li><li>PKCE · 7636</li><li>Resource Indicators · 8707</li><li>Issuer in responses · 9207</li><li>Server Metadata · 8414</li>
+      <li>JWT access tokens · 9068</li><li>Revocation · 7009</li><li>Introspection · 7662</li><li>DPoP · 9449</li><li>PAR · 9126</li>
+      <li>Token Exchange · 8693</li><li>Device grant · 8628</li><li>mTLS · 8705</li><li>Dynamic registration · 7591 / 7592</li>
+    </ul>
+  </div>
+
+  <section class="section" id="features">
+    <div class="head reveal">
+      <p class="eyebrow">What's inside</p>
+      <h2>Modern token security, end to end</h2>
+      <p class="sub">Every feature is something a real deployment has to get right. The code and the docs explain the why.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><h3>Proof of possession</h3><p>DPoP with server nonces, bound refresh tokens and certificate-bound tokens over mTLS, so a stolen token is useless on another device.</p></article>
+      <article class="card reveal"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>Hardened requests</h3><p>Pushed Authorization Requests, signed request objects (JAR), rich authorization requests, and an <code>fapi2</code> client profile (subset).</p></article>
+      <article class="card reveal"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><h3>Refresh rotation</h3><p>Opaque rotating refresh tokens with reuse detection: replaying a spent token revokes the whole family.</p></article>
+      <article class="card reveal"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><h3>Users and second factors</h3><p>argon2id passwords, TOTP with recovery codes, passkeys, e-mail verification and reset, progressive lockout, new-device alerts, step-up sign-in.</p></article>
+      <article class="card reveal"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><h3>Delegation</h3><p>Token Exchange with policies and an <code>act</code> chain, plus the device authorization grant for input-constrained clients.</p></article>
+      <article class="card reveal"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg><h3>Audited operations</h3><p>Hash-chained audit log, two-person approvals, key rotation and revocation, Prometheus metrics and OpenTelemetry traces.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Authorization code, with the sharp edges filed off</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><b>1</b><h3>Challenge</h3><p>The client creates a PKCE <code>S256</code> challenge and can push the request with PAR.</p></li>
+      <li class="reveal"><b>2</b><h3>Authenticate</h3><p><code>/authorize</code> sends the user to sign in with a password or passkey, a second factor when policy asks, and a consent screen.</p></li>
+      <li class="reveal"><b>3</b><h3>Code and issuer</h3><p>The redirect carries a one-time code, <code>state</code> and <code>iss</code>, so mix-up attacks fail.</p></li>
+      <li class="reveal"><b>4</b><h3>Exchange</h3><p><code>/token</code> checks the verifier and the DPoP proof, then issues a JWT access token and a rotating refresh token.</p></li>
+      <li class="reveal"><b>5</b><h3>Verify</h3><p>APIs use <code>resource_guard</code> to check the token, its DPoP binding and revocation.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="attacks">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Attack and defend</p>
+        <h2>Break it on purpose</h2>
+        <p class="sub">Scripted demos run the attack first without the defence, then with it: a stolen access token used from another device, a replayed DPoP proof, and refresh-token theft.</p>
+
+      </div>
+      <div class="terminal reveal" role="img" aria-label="Terminal: make demo-attack N=1">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <pre aria-hidden="true"><span class="dim"># D1: token theft, with and without DPoP</span>
+<span class="prompt">$</span> DEMO_SERVICE_SECRET=&lt;printed secret&gt; \
+    make demo-attack N=1
+
+<span class="dim"># D2: replay a captured DPoP proof</span>
+<span class="prompt">$</span> make demo-attack N=2
+
+<span class="dim"># D5: refresh-token theft and reuse detection</span>
+<span class="prompt">$</span> make demo-attack N=5</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens">
+    <div class="head reveal">
+      <p class="eyebrow">Sign-in, designed</p>
+      <h2>Accessible by default, in light and dark</h2>
+      <p class="sub">Strict CSP with no inline script, a show/hide password toggle, passkey sign-in, and axe checks in CI.</p>
+      <div class="switch" role="group" aria-label="Screenshot theme">
+        <button type="button" data-shots="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-shots="light" aria-pressed="false">Light</button>
+      </div>
+    </div>
+    <div class="gallery reveal" data-theme="dark">
+      <div class="stack">
+        <figure class="shot s1">
+          <img class="dark" src="img/screens/register-dark.png" alt="Create your account form with name, email and password fields" width="760" height="720" loading="lazy">
+          <img class="light" src="img/screens/register-light.png" alt="Create your account form with name, email and password fields, light theme" width="760" height="720" loading="lazy">
+        </figure>
+        <figure class="shot s2">
+          <img class="dark" src="img/screens/login-password-dark.png" alt="Welcome back: password field, sign-in button and passkey option" width="760" height="720" loading="lazy">
+          <img class="light" src="img/screens/login-password-light.png" alt="Welcome back: password field, sign-in button and passkey option, light theme" width="760" height="720" loading="lazy">
+        </figure>
+        <figure class="shot s3">
+          <img class="dark" src="img/screens/consent-dark.png" alt="Consent screen listing the access an app is requesting, with Allow and Deny" width="760" height="720" loading="lazy">
+          <img class="light" src="img/screens/consent-light.png" alt="Consent screen listing the access an app is requesting, with Allow and Deny, light theme" width="760" height="720" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="note reveal">
+      <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+      <div>
+        <h2>Educational project</h2>
+        <p>Not audited, not certified, not production-hardened. For production, use a maintained IdP such as Keycloak or Authentik. Not done: a hosted demo and the official OpenID conformance run.andare documented.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Identity Platform</p>
+  <nav aria-label="Documentation">
+
+
+
+
+
+  </nav>
+</footer>
+</body>
+</html>

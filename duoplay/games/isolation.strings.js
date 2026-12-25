@@ -1,0 +1,21 @@
+// key: [Persian, English]
+export default {
+  isolation: ['جزیره', 'Isolation'],
+  isolationHelp: ['در هر نوبت اول مهره‌ات را یک خانه جابه‌جا کن (هر هشت جهت)، بعد یک خانهٔ خالی را حذف کن.\nکسی که نتواند حرکت کند می‌بازد.\nچند خانه از اول بسته است.\nتنظیمات:\n• صفحهٔ ۷×۷ با سوراخ‌های تصادفی.\n• حرکتِ اسبی به‌جای یک خانه.\n• یک بار پرشِ دو خانه در خطِ مستقیم از روی خانهٔ حذف‌شده (نشانِ ⤴).\n• یک بار به‌جای حذف، یک خانهٔ حذف‌شده را ترمیم کن (نشانِ 🔧؛ روی گوشی دو بار بزن).', 'Each turn, first move your disc one square (any of eight ways), then remove a free square.\nWhoever cannot move loses.\nA few squares are blocked from the start.\nOptions:\n• A 7×7 board with random holes.\n• Knight moves instead of single steps.\n• Once, leap two squares in a straight line over a removed square (marked ⤴).\n• Once, instead of removing a square, repair a removed one (marked 🔧; tap twice on a phone).'],
+  isoStep: ['مهره را جابه‌جا کن', 'Move your disc'],
+  isoRemove: ['حالا یک خانه را حذف کن', 'Now remove a square'],
+  meterWays: ['راه‌های باز', 'Open ways'],
+  isolationRemoveOrRepair: ['یک خانه را حذف کن، یا یک خانهٔ 🔧 را ترمیم کن', 'Remove a square, or repair a 🔧 one'],
+  isolationSize: ['صفحه', 'Board'],
+  isolationSize6: ['۶×۶', '6×6'],
+  isolationSize7: ['۷×۷', '7×7'],
+  isolationMove: ['حرکت', 'Movement'],
+  isolationKing: ['یک خانه', 'One step'],
+  isolationKnight: ['اسبی', 'Knight'],
+  isolationJump: ['پرش (یک بار)', 'Leap (once)'],
+  isolationRepair: ['ترمیم (یک بار)', 'Repair (once)'],
+  isolationOff: ['خاموش', 'Off'],
+  isolationOn: ['روشن', 'On'],
+  isolationJumpCell: ['خانه {n}، پرش', 'Cell {n}, leap'],
+  isolationRepairCell: ['خانه {n}، ترمیم', 'Cell {n}, repair'],
+};

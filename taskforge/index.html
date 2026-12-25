@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TaskForge — self-hosted project management</title>
+<meta name="description" content="A self-hostable alternative to Jira and ClickUp. Fast, offline-capable and keyboard-first on web, iOS, Android, macOS, Windows and Linux. Explore every feature in 3D.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ctrlaltdev.me/taskforge/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ctrlaltdev.me/taskforge/">
+<meta property="og:image" content="https://ctrlaltdev.me/taskforge/img/board-dark.png">
+<meta property="og:image:alt" content="The TaskForge board view">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="TaskForge — self-hosted project management">
+<meta property="og:description" content="The structure of Jira and the flexibility of ClickUp, without the paywalls, the clutter or the lag.">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Set the theme before first paint: saved choice, else the system's.
+  try {
+    var t = localStorage.getItem('tf-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div id="preloader" aria-hidden="true">
+  <span>TaskForge</span><span id="pct">0%</span><span>Free project management</span>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div id="tip" role="presentation" hidden></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="TaskForge, back to top"><img src="img/mark.svg" alt="" width="30" height="30"><span>TaskForge</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#why">Why</a><a href="#views">Views</a><a href="#index">Features</a><a href="#screens">Screens</a><a href="#stack">Stack</a>
+  </nav>
+  <div class="nav-end">
+    <button id="theme" class="icon-btn" type="button" aria-label="Switch between light and dark theme"><span aria-hidden="true"></span></button>
+    <a class="pill solid" href="#start">Get started</a>
+  </div>
+</header>
+<nav id="rail" class="rail" aria-label="Page progress"></nav>
+
+<main id="top" tabindex="-1">
+  <section id="hero" class="hero" data-layout="hero" data-place="center" data-dim="1">
+    <div class="hero-bottom">
+      <h1>Project management that is <em>free</em>, fast and&nbsp;yours.</h1>
+      <div class="hero-side">
+        <p class="sub">The structure of Jira and the flexibility of ClickUp, without the paywalls, the clutter or the lag. Drag the cards. Click to throw sparks.</p>
+        <div class="cta">
+          <a class="btn primary" href="#start">Run it in minutes</a>
+          <a class="btn" href="#index">See every feature</a>
+        </div>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt data-count="features">51</dt><dd>features</dd></div>
+      <div><dt>6</dt><dd>platforms</dd></div>
+      <div><dt>3</dt><dd>transports</dd></div>
+      <div><dt>0</dt><dd>paywalls</dd></div>
+    </dl>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee" class="marquee-track"></div></div>
+
+  <section id="statement" class="screen statement" data-layout="hero" data-place="side" data-dim="0.5">
+    <p class="eyebrow"><span>01</span> What it is</p>
+    <p class="reveal" data-reveal>Your tasks, docs, chat and goals in one place. Every core feature is free for everyone. No seat limits, no run counts, no locked tiers. Host it yourself, own your data, and use it on every screen you have.</p>
+  </section>
+
+  <section id="why" class="screen why" data-layout="sphere" data-place="side" data-dim="0.3">
+    <p class="eyebrow"><span>02</span> Why TaskForge</p>
+    <h2>Fixes what annoys you in the others</h2>
+    <div class="compare">
+      <div class="compare-head" aria-hidden="true"><span>Elsewhere</span><span>TaskForge</span></div>
+      <ul id="gaps" class="gaps" aria-label="Problems elsewhere and how TaskForge answers them"></ul>
+    </div>
+  </section>
+
+  <div id="views" class="story" aria-label="Views of your work"></div>
+
+  <section id="index" class="screen index" data-layout="sphere" data-place="side" data-dim="0.08">
+    <div class="index-head">
+      <p class="eyebrow"><span>04</span> Feature index</p>
+      <h2>Every feature <span class="count" id="index-count"></span></h2>
+      <p class="lead">Every shipped feature in one place. Filter by area, search, or press <kbd>/</kbd>. Click a card for the full detail.</p>
+    </div>
+    <div class="tools">
+      <div id="chips" class="chips" role="group" aria-label="Filter by area"></div>
+      <label class="search"><span class="sr">Search features</span><input id="q" type="search" placeholder="Search features  ( / )" autocomplete="off"></label>
+    </div>
+    <p id="found" class="sr" role="status"></p>
+    <ol id="rows" class="rows"></ol>
+    <p id="none" class="label" hidden>Nothing matches. Try another word.</p>
+  </section>
+
+  <section id="screens" class="screen screens" data-layout="board" data-place="side" data-dim="0.06">
+    <div class="screens-head">
+      <p class="eyebrow"><span>05</span> One codebase</p>
+      <h2>Every screen you own</h2>
+      <p class="lead">A single Flutter app for web, iOS, Android, macOS, Windows and Linux. These are real captures of the seeded demo workspace.</p>
+      <div id="tabs" class="chips" role="tablist" aria-label="Device"></div>
+    </div>
+    <div id="strip" class="strip" role="tabpanel" tabindex="0" aria-live="polite"></div>
+  </section>
+
+  <section id="stack" class="screen stack" data-layout="calendar" data-place="side" data-dim="0.08">
+    <p class="eyebrow"><span>06</span> Under the hood</p>
+    <h2>Three transports, one contract</h2>
+    <svg class="flow" viewBox="0 0 900 260" role="img" aria-label="The Flutter app talks to Django over REST, gRPC and WebSocket, backed by PostgreSQL and Redis">
+      <g class="box"><rect x="10" y="80" width="170" height="100" rx="14"/><text x="95" y="124" class="t1">Flutter app</text><text x="95" y="148" class="t2">web · mobile · desktop</text></g>
+      <g class="box"><rect x="430" y="40" width="170" height="180" rx="14"/><text x="515" y="124" class="t1">Django</text><text x="515" y="148" class="t2">one contract</text></g>
+      <g class="box"><rect x="720" y="40" width="170" height="80" rx="14"/><text x="805" y="86" class="t1">PostgreSQL</text></g>
+      <g class="box"><rect x="720" y="140" width="170" height="80" rx="14"/><text x="805" y="186" class="t1">Redis</text></g>
+      <path class="wire" d="M180 110 C 300 60, 320 60, 430 80"/>
+      <path class="wire w2" d="M180 130 L 430 130"/>
+      <path class="wire w3" d="M180 150 C 300 200, 320 200, 430 180"/>
+      <path class="wire w4" d="M600 100 L 720 80"/>
+      <path class="wire w5" d="M600 160 L 720 180"/>
+      <text x="305" y="58" class="lab">REST</text><text x="305" y="122" class="lab">gRPC</text><text x="305" y="214" class="lab">WebSocket</text>
+    </svg>
+    <div class="transports">
+      <article><span class="num">REST</span><h3>Django Ninja</h3><p>Sign-in, uploads, webhooks and the public API.</p></article>
+      <article><span class="num">gRPC</span><h3>django-socio-grpc</h3><p>Typed app data, streaming and bulk operations. gRPC-Web for the browser.</p></article>
+      <article><span class="num">WS</span><h3>Django Channels</h3><p>Live events and presence, so boards are never stale.</p></article>
+    </div>
+    <p class="fine">Every request is bound to the device with a DPoP proof. PostgreSQL and Redis behind it; SQLite and an in-memory broker for a first look without Docker. Every query is scoped to a workspace.</p>
+  </section>
+
+  <section id="start" class="screen start" data-layout="chart" data-place="side" data-dim="0.14">
+    <p class="eyebrow"><span>07</span> Get in touch</p>
+    <h2>Want a walkthrough?</h2>
+    <p class="lead">The source code is private. Get in touch to hear how it was built.</p>
+    <div class="cta">
+      <a class="btn primary" href="/#contact">Contact me</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="wordmark" aria-hidden="true">TaskForge</p>
+  <div class="foot-row">
+    <span>Built by <a href="https://github.com/CtrlAltDevelop">CtrlAltDevelop</a></span>
+    <span></span>
+  </div>
+</footer>
+
+<noscript><style>#preloader{display:none}.reveal span{opacity:1}</style></noscript>
+</body>
+</html>

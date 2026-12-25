@@ -1,0 +1,23 @@
+// key: [Persian, English]
+export default {
+  dots: ['نقطه و خط', 'Dots and boxes'],
+  dotsHelp: ['نوبتی یک خط بین دو نقطه بکشید.\nاگر ضلع چهارم یک مربع را بکشی، مربع مال تو می‌شود و دوباره بازی می‌کنی.\nدر پایان، مربع بیشتر (یا امتیازِ بیشتر) برنده است.\nهر نوبت ۳۰ ثانیه است؛ اگر تمام شود یک حرکتِ تصادفی زده می‌شود.\n\nتنظیماتِ سازندهٔ اتاق:\nاندازهٔ صفحه: ۳×۳ تا ۶×۶.\nخانه‌های طلایی (★) دو امتیاز دارند.\nخانه‌های بمب پنهان‌اند و یک امتیاز کم می‌کنند.\nجایزهٔ زنجیره: هر سه خانه که در یک نوبت ببندی یک امتیازِ اضافه دارد.\nپاک‌کن: هر نفر یک بار، دکمه را بزن و یک خط را بردار (خطی که ضلعِ خانهٔ گرفته‌شده نباشد)؛ نوبتت تمام می‌شود.', 'Take turns drawing a line between two dots.\nDraw the fourth side of a box to claim it and move again.\nMost boxes (or points) at the end wins.\nEach turn lasts 30 seconds; after that a random move is played.\n\nOptions of the room maker:\nBoard size: 3×3 to 6×6.\nGolden boxes (★) are worth two points.\nBomb boxes are hidden and cost one point.\nChain bonus: every three boxes closed in one turn earn an extra point.\nEraser: once each, press the button and remove a line (one that is no side of a claimed box); it uses your turn.'],
+  meterBoxes: ['خانه‌ها', 'Boxes'],
+  dotsInfo: ['با کامل کردن مربع، دوباره نوبت توست', 'Close a box to move again'],
+  dotsSize: ['اندازهٔ صفحه', 'Board size'],
+  dotsSize3: ['۳×۳', '3×3'],
+  dotsSize4: ['۴×۴', '4×4'],
+  dotsSize5: ['۵×۵', '5×5'],
+  dotsSize6: ['۶×۶', '6×6'],
+  dotsGold: ['خانه‌های طلایی', 'Golden boxes'],
+  dotsBombs: ['خانه‌های بمب', 'Bomb boxes'],
+  dotsChain: ['جایزهٔ زنجیره', 'Chain bonus'],
+  dotsEraser: ['خطِ پاک‌کن', 'Line eraser'],
+  dotsOff: ['خاموش', 'Off'],
+  dotsOn: ['روشن', 'On'],
+  dotsErase: ['🧽 پاک‌کردنِ یک خط', '🧽 Erase a line'],
+  dotsEraseEdge: ['پاک‌کردنِ خطِ خانهٔ {n}', 'Erase the line in cell {n}'],
+  dotsBonus: ['🔗 جایزهٔ زنجیره — تو: {mine}، حریف: {theirs}', '🔗 Chain bonus — you: {mine}, opponent: {theirs}'],
+  dotsGoldBox: ['خانهٔ طلایی {n} {v}', 'Golden box {n} {v}'],
+  dotsBombBox: ['خانهٔ بمب {n} {v}', 'Bomb box {n} {v}'],
+};

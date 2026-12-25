@@ -1,0 +1,4 @@
+.grid[data-game=five]{gap:2px}
+.grid[data-game=five] button{min-width:0;border-radius:.3rem}
+.grid[data-game=five] .rock::before{width:88%;aspect-ratio:1;border-radius:35% 45% 30% 40%;background:radial-gradient(circle at 35% 30%,#c9ced6,#7b8290 50%,#3f444d)}
+.grid[data-game=five] button.warn{outline:3px dashed var(--x);outline-offset:-3px}

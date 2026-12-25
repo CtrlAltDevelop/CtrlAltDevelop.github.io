@@ -1,0 +1,23 @@
+// key: [Persian, English]
+export default {
+  domineering: ['دومینو جنگی', 'Domineering'],
+  domineeringHelp: ['یک نفر دومینو را ایستاده می‌گذارد و دیگری خوابیده.\nروی خانهٔ بالا (ایستاده) یا چپ (خوابیده) بزن؛ در گوشی بار اول جای دومینو را نشان می‌دهد و بار دوم می‌گذارد.\nکسی که جایی برای گذاشتن نداشته باشد می‌بازد.\nدر صفحهٔ مربع چند خانه از اول بسته است.\nدر تنظیمات: شکلِ صفحه، یک بار چرخاندنِ دومینو، یک بار قطعهٔ سه‌خانه‌ای و امتیازشماری.\nدر امتیازشماری، کسی که جا ندارد نوبتش رد می‌شود و بازی تا پر شدنِ همهٔ جاها ادامه دارد؛ هر خانه‌ای که بپوشانی یک امتیاز است (نقطه‌دارها فقط مالِ تو هستند).', 'One player lays upright dominoes, the other flat ones.\nTap the top square (upright) or the left one (flat); on a phone the first tap shows the domino and the second places it.\nWhoever has no room left loses.\nA few squares of the square board are blocked from the start.\nIn the options: the board shape, one rotated domino, one three-square piece, and scoring.\nWith scoring, a player without room is passed over and play goes on until nobody fits; every square you cover is a point (dotted squares are yours alone).'],
+  dominoInfo: ['این نوبت: دومینوی {way}', 'This turn: a {way} domino'],
+  upright: ['ایستاده', 'upright'],
+  flat: ['خوابیده', 'flat'],
+  domineeringShape: ['شکلِ صفحه', 'Board shape'],
+  domineeringSquare: ['مربع', 'Square'],
+  domineeringCross: ['صلیبی', 'Cross'],
+  domineeringDiamond: ['لوزی', 'Diamond'],
+  domineeringRing: ['حلقه', 'Ring'],
+  domineeringOff: ['خاموش', 'Off'],
+  domineeringOn: ['روشن', 'On'],
+  domineeringTurnOption: ['چرخاندن (یک بار)', 'Rotate (once)'],
+  domineeringTriOption: ['قطعهٔ سه‌خانه‌ای (یک بار)', 'Three-square piece (once)'],
+  domineeringScore: ['امتیازشماری', 'Scoring'],
+  domineeringTurn: ['🔄 چرخاندنِ دومینو', '🔄 Rotate domino'],
+  domineeringTri: ['📏 قطعهٔ سه‌خانه‌ای', '📏 Three-square piece'],
+  domineeringTriInfo: ['این نوبت: قطعهٔ سه‌خانه‌ایِ {way}', 'This turn: a three-square {way} piece'],
+  domineeringOwn: ['خانه‌های انحصاری', 'Exclusive squares'],
+  domineeringOwnCell: ['خانه {n}، فقط مالِ تو', 'Cell {n}, yours alone'],
+};
