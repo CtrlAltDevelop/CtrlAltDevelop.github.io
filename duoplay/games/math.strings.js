@@ -1,0 +1,23 @@
+// key: [Persian, English]
+export default {
+  math: ['مسابقهٔ حساب', 'Math race'],
+  mathHelp: ['نوبتی جواب درستِ سؤال را انتخاب کنید.\nهر جواب درست یک امتیاز دارد و سؤال‌ها کم‌کم سخت‌تر می‌شوند.\nاولین کسی که به ۱۰ امتیاز برسد برنده است.\nتنظیمات:\n• همزمان: هر دو با هم جواب می‌دهید و اولین جوابِ درست امتیاز می‌گیرد؛ جوابِ غلط تو را تا سؤال بعد کنار می‌گذارد.\n• سختی: کودک، عادی، سخت.\n• تقسیم و جای خالی.\n• کمبو: از سومین جوابِ درستِ پشت‌سرهم، دو امتیاز.\n• جریمه: جوابِ غلط یک امتیاز کم می‌کند؛ بعد از ۶۰ سؤال امتیاز بیشتر می‌برد.', 'Take turns picking the right answer.\nEach correct answer is a point, and the questions get harder.\nThe first to 10 wins.\nOptions:\n• Race: you both answer at once and the first right answer scores; a wrong one sits you out until the next question.\n• Difficulty: kid, normal, hard.\n• Division and fill-in-the-blank.\n• Combo: from the third right answer in a row, two points each.\n• Penalty: a wrong answer costs a point; after 60 questions the higher score wins.'],
+  mathInfo: ['\u2066{q} = ؟\u2069   {last}   تو {mine}، حریف {theirs} (هدف {goal})', '\u2066{q} = ?\u2069   {last}   You {mine}, opponent {theirs} (target {goal})'],
+  mathEquation: ['\u2066{q}\u2069   ▢ = ؟   {last}   تو {mine}، حریف {theirs} (هدف {goal})', '\u2066{q}\u2069   ▢ = ?   {last}   You {mine}, opponent {theirs} (target {goal})'],
+  mathMode: ['نوبت', 'Turns'],
+  mathTurns: ['نوبتی', 'Take turns'],
+  mathRaceMode: ['همزمان', 'Race'],
+  mathLevel: ['سختی', 'Difficulty'],
+  mathKid: ['کودک', 'Kid'],
+  mathNormal: ['عادی', 'Normal'],
+  mathHard: ['سخت', 'Hard'],
+  mathExtra: ['تقسیم و جای خالی', 'Division and blanks'],
+  mathCombo: ['امتیاز کمبو', 'Combo points'],
+  mathPenalty: ['جریمهٔ جوابِ غلط', 'Penalty for wrong answers'],
+  mathOff: ['خاموش', 'Off'],
+  mathOn: ['روشن', 'On'],
+  mathNow: ['زود جواب بده!', 'Answer fast!'],
+  mathLocked: ['منتظر جوابِ حریف...', 'Waiting for your opponent...'],
+  mathPass: ['⏭️ نمی‌دانم', '⏭️ Pass'],
+  mathStreak: ['پشت‌سرهم 🔥 تو: {mine}، حریف: {theirs}', 'In a row 🔥 you: {mine}, opponent: {theirs}'],
+};

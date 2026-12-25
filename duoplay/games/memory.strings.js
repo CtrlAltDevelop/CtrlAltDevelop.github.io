@@ -1,0 +1,26 @@
+// key: [Persian, English]
+export default {
+  memory: ['بازی حافظه', 'Memory'],
+  memoryHelp: [
+    'در هر نوبت دو کارت را برگردان.\nاگر یکی بودند مال تو می‌شوند و دوباره بازی می‌کنی.\nاگر نه، نوبت حریف است؛ جایشان را به خاطر بسپار.\nکسی که بیشتر جمع کند برنده است.\n\nتنظیمات:\n• دسته‌ی تصویر: میوه، پرچم، حیوان یا غذا.\n• سه‌تایی: باید سه کارت یکسان را پیدا کنی.\n• کارت ویژه: 🃏 جوکر کنار هر تصویر، همه‌ی کارت‌های آن تصویر را به تو می‌دهد؛ 🌀 کارت‌های بسته را به هم می‌زند و نوبت می‌رود.\n• کمبو: دسته‌ی دوم پشت‌سرهم ۲ امتیاز، سومی ۳ و همین‌طور بالا می‌رود.\n• نگاه سریع: هر بازیکن یک بار همه‌ی کارت‌ها را چند ثانیه می‌بیند (فقط خودش).',
+    'Flip two cards each turn.\nA match is yours, and you go again.\nOtherwise it is the other player\'s turn, so remember where they were.\nWhoever collects more wins.\n\nOptions:\n• Pictures: fruit, flags, animals or food.\n• Triples: find three equal cards.\n• Special cards: 🃏 a joker next to any picture gives you all cards of that picture; 🌀 shuffles the face-down cards and ends your turn.\n• Combo: the second set in a row is worth 2, the third 3, and so on.\n• Quick look: once each, see every card for a few seconds (only you).',
+  ],
+  meterPairs: ['جفت‌ها', 'Pairs'],
+  memorySets: ['سه‌تایی‌ها', 'Triples'],
+  memoryInfo: ['جفت‌ها را پیدا کن', 'Find the pairs'],
+  memoryInfoThree: ['سه‌تایی‌ها را پیدا کن', 'Find the triples'],
+  memoryTheme: ['تصویرها', 'Pictures'],
+  memoryFruit: ['میوه', 'Fruit'],
+  memoryFlags: ['پرچم', 'Flags'],
+  memoryAnimals: ['حیوان', 'Animals'],
+  memoryFood: ['غذا', 'Food'],
+  memoryMode: ['حالت', 'Mode'],
+  memoryTwos: ['جفت', 'Pairs'],
+  memoryThrees: ['سه‌تایی', 'Triples'],
+  memorySpecials: ['کارت جوکر و به‌هم‌زدن', 'Joker and shuffle cards'],
+  memoryCombo: ['امتیاز کمبو', 'Combo points'],
+  memoryPeekOption: ['نگاه سریع', 'Quick look'],
+  memoryPeek: ['👀 نگاه سریع', '👀 Quick look'],
+  memoryOff: ['خاموش', 'Off'],
+  memoryOn: ['روشن', 'On'],
+};

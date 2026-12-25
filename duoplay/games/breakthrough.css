@@ -1,0 +1,6 @@
+/* Styles of breakthrough only; scope them with .grid[data-game=breakthrough]. */
+.grid[data-game=breakthrough] .threat{outline:3px solid var(--x);outline-offset:-3px;animation:breakthrough-warn .8s ease-in-out infinite}
+.grid[data-game=breakthrough] .hero::before{border:3px solid var(--fg)}
+.grid[data-game=breakthrough] .guard{outline:2px dashed var(--y);outline-offset:-3px}
+.grid[data-game=breakthrough] .badge{font-size:.85rem}
+@keyframes breakthrough-warn{50%{outline-color:var(--y)}}

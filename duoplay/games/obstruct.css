@@ -1,0 +1,6 @@
+/* Styles of obstruct only; scope them with .grid[data-game=obstruct]. */
+.grid[data-game=obstruct] button.preview{background:var(--y)}
+.grid[data-game=obstruct] .small::before{width:48%}
+.grid[data-game=obstruct] .erase{outline:2px dashed var(--y);outline-offset:-3px}
+.grid[data-game=obstruct] .spread::before{animation:obstruct-spread .55s ease-out}
+@keyframes obstruct-spread{0%{scale:0;background:var(--y)}60%{scale:4.5;background:var(--y);opacity:.7}}

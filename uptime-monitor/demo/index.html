@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://ctrlaltdev.me/uptime-monitor/demo/">
+<title>Live demo · Uptime Monitor</title>
+<link rel="icon" id="favicon" href="data:,">
+<style>
+  /* Everything is sized in rem; the root font-size scales with the screen so the layout looks the same
+     on a laptop and on a 4K TV. min(vw, vh) keeps all tiles on one screen at any aspect ratio. */
+  html { font-size: clamp(11px, min(1.02vw, 1.62vh), 64px); background: #0b0d1a; }
+  :root {
+    --text: #eef0ff; --muted: rgba(238, 240, 255, .66);
+    --glass: rgba(255, 255, 255, .06); --glass-hi: rgba(255, 255, 255, .11); --edge: rgba(255, 255, 255, .16);
+    --up: #34d399; --warn: #fbbf24; --down: #f87171; --none: rgba(255, 255, 255, .14); --bg: #0b0d1a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100vh; overflow: hidden; color: var(--text);
+    font: 1rem/1.35 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(60rem 40rem at 8% -5%, rgba(99, 102, 241, .42), transparent 60%),
+      radial-gradient(55rem 40rem at 98% 10%, rgba(168, 85, 247, .30), transparent 60%),
+      radial-gradient(60rem 45rem at 50% 115%, rgba(14, 165, 233, .28), transparent 60%),
+      #0b0d1a;
+  }
+  main { height: 100%; display: flex; flex-direction: column; gap: .7rem; padding: .8rem 1rem .6rem; }
+  .glass {
+    background: var(--glass); border: 1px solid var(--edge); border-radius: 1.1rem;
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 .5rem 1.8rem rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; gap: 1.2rem; padding: .6rem 1.1rem; flex: none; }
+  h1 { margin: 0; font-size: inherit; }
+  .brand { display: flex; align-items: center; gap: .7rem; font-weight: 700; font-size: 1.25rem; }
+  .logo { width: 2.3rem; height: 2.3rem; border-radius: .7rem; display: grid; place-items: center;
+    background: linear-gradient(135deg, #6366f1, #a855f7); box-shadow: 0 .3rem 1rem rgba(99, 102, 241, .5); }
+  .logo svg { width: 1.2rem; height: 1.2rem; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .overall { display: flex; align-items: center; gap: .65rem; padding: .35rem 1rem; border-radius: 999px;
+    border: 1px solid var(--edge); background: var(--glass-hi); font-weight: 600; font-size: 1.1rem; }
+  .overall.up { background: rgba(52, 211, 153, .13); border-color: rgba(52, 211, 153, .45); --c: 52, 211, 153; }
+  .overall.degraded { background: rgba(248, 113, 113, .14); border-color: rgba(248, 113, 113, .5); --c: 248, 113, 113; }
+  .pulse { width: .75rem; height: .75rem; border-radius: 50%; background: var(--none); }
+  .up .pulse { background: var(--up); animation: pulse 2s infinite; }
+  .degraded .pulse { background: var(--down); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(var(--c), .6); } 100% { box-shadow: 0 0 0 .8rem rgba(var(--c), 0); } }
+  .counts { display: flex; gap: .55rem; margin-inline-start: auto; align-items: center; color: var(--muted); font-size: .95rem; }
+  .chip { padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--edge); background: var(--glass); white-space: nowrap; }
+  .chip b { color: var(--text); font-size: 1.05em; }
+  .chip.ok b { color: var(--up); } .chip.bad b { color: var(--down); }
+
+  /* Grid fills the remaining screen: columns ~20rem, rows share the leftover height equally */
+  #grid { flex: 1; min-height: 0; display: grid; gap: .6rem;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); grid-auto-rows: 1fr; }
+  .tile { padding: .35rem .85rem .4rem; border-radius: .95rem; min-width: 0; min-height: 0;
+    display: flex; flex-direction: column; justify-content: center; }
+  .tile.down { border-color: rgba(248, 113, 113, .6); background: rgba(248, 113, 113, .12); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .name { display: flex; align-items: center; gap: .55rem; font-weight: 600; font-size: 1.15rem; min-width: 0; }
+  .name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { width: .7rem; height: .7rem; border-radius: 50%; flex: none; background: var(--none); }
+  .dot.up { background: var(--up); box-shadow: 0 0 .6rem var(--up); }
+  .dot.down { background: var(--down); box-shadow: 0 0 .6rem var(--down); }
+  .pct { font-variant-numeric: tabular-nums; font-size: .95rem; color: var(--muted); flex: none; }
+  .tile.down .pct { color: var(--down); font-weight: 700; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-top: .1rem; color: var(--muted); font-size: .85rem; }
+  .meta .l { display: flex; align-items: center; gap: .45rem; min-width: 0; }
+  .meta .l span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kind { font-size: .7rem; font-weight: 700; letter-spacing: .06em; padding: .05rem .45rem; border-radius: .4rem;
+    background: var(--glass-hi); border: 1px solid var(--edge); color: var(--text); flex: none; }
+  .meta .r { font-variant-numeric: tabular-nums; flex: none; }
+  .bars { display: flex; gap: .15rem; margin-top: .4rem; }
+  .bars i { flex: 1; height: .55rem; border-radius: .2rem; background: var(--none); }
+  .bars i.g { background: var(--up); } .bars i.y { background: var(--warn); } .bars i.r { background: var(--down); }
+  .note { flex: none; text-align: center; color: var(--muted); font-size: .75rem; }
+
+  .dot.slow { background: var(--warn); box-shadow: 0 0 .6rem var(--warn); }
+  .dot.maintenance { background: #60a5fa; box-shadow: 0 0 .6rem #60a5fa; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [hidden] { display: none !important; }
+  .banner { flex: none; padding: .4rem 1.1rem; }
+  .banner.warning { border-color: var(--warn); }
+  input, button, summary { font: inherit; color: inherit; }
+  input, button { background: var(--glass-hi); border: 1px solid var(--edge); border-radius: .6rem; padding: .2rem .7rem; }
+  :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+  .foot { flex: none; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .8rem; }
+  .foot .note { flex: 0 1 auto; }
+  .foot details { position: relative; font-size: .75rem; color: var(--muted); }
+  .foot summary { cursor: pointer; }
+  .foot ul { position: absolute; inset-block-end: 1.6rem; inset-inline-end: 0; width: 26rem; max-width: 90vw;
+    max-height: 50vh; overflow: auto; margin: 0; padding: .6rem 1rem; list-style: none; background: var(--bg); z-index: 1; }
+
+  @media (prefers-color-scheme: light) {
+    html { background: #eef0fb; }
+    :root { --text: #161a33; --muted: rgba(22, 26, 51, .72); --glass: rgba(255, 255, 255, .7);
+      --glass-hi: rgba(255, 255, 255, .85); --edge: rgba(22, 26, 51, .14); --none: rgba(22, 26, 51, .16);
+      --up: #047857; --warn: #b45309; --down: #b91c1c; --bg: #eef0fb; }
+    body { background: #eef0fb; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  /* Phones and narrow windows: normal scrolling page, one column, natural tile height (TV mode is unchanged). */
+  @media (max-width: 700px) {
+    html { font-size: 15px; }
+    body { height: auto; min-height: 100vh; overflow: auto; }
+    main { height: auto; min-height: 100vh; }
+    .top { flex-wrap: wrap; gap: .6rem .9rem; }
+    .counts { flex-wrap: wrap; margin-inline-start: 0; width: 100%; }
+    #grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .tile { padding: .6rem .85rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="glass top">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+      <h1 id="title">Service status</h1>
+    </div>
+    <div id="overall" class="overall" role="status" aria-live="polite"><span class="pulse" aria-hidden="true"></span><span id="overall-text">Loading…</span></div>
+    <div class="counts" id="counts"></div>
+  </div>
+  <noscript><div class="glass banner">This page needs JavaScript. The same data is available at /api/status.</div></noscript>
+  <div id="stale" class="glass banner warning" role="alert" hidden></div>
+  <div id="announcements"></div>
+  <div id="grid" role="list" aria-label="Services"></div>
+  <div class="foot">
+    <input id="search" type="search" placeholder="Filter services" aria-label="Filter services by name or category">
+    <span class="note">Bars: last 30 days, one per day · green ≥ 99.9% · amber ≥ 95% · red below · double-click for full screen · <a href="../" style="color:inherit">demo snapshot, back to project</a></span>
+    <button id="fullscreen" type="button">Full screen</button>
+    <details id="incidents"><summary>Recent incidents</summary><ul class="glass" id="incident-list"></ul></details>
+  </div>
+</main>
+<script>
+const num = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const OVERALL = { up: "All systems operational", degraded: "Some services are down", unknown: "No data yet" };
+const RANK = { down: 0, slow: 1, unknown: 2, maintenance: 3, up: 4 };
+const LABEL = { up: "Up", down: "Down", unknown: "No data", slow: "Slow", maintenance: "Maintenance" };
+const TITLE = document.title;
+const REFRESH_MS = 30000;
+let latest = null;
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function barClass(p) { return p === null ? "" : p >= 99.9 ? "g" : p >= 95 ? "y" : "r"; }
+function ago(iso) {
+  if (!iso) return "never";
+  const s = Math.max(0, Math.round((Date.now() - new Date(iso)) / 1000));
+  return duration(s) + " ago";
+}
+function duration(s) {
+  return s < 60 ? s + "s" : s < 3600 ? Math.round(s / 60) + "m" : s < 172800 ? Math.round(s / 3600) + "h" : Math.round(s / 86400) + "d";
+}
+function view(s) {
+  if (s.maintenance) return "maintenance";
+  return s.status === "up" && s.slow ? "slow" : s.status;
+}
+function favicon(color) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${color}"/></svg>`;
+  document.getElementById("favicon").href = "data:image/svg+xml," + encodeURIComponent(svg);
+}
+function chip(label, value, cls) {
+  const c = el("span", "chip " + (cls || ""));
+  c.append(el("b", "", value), " " + label);
+  return c;
+}
+
+function render(data) {
+  const services = data.categories.flatMap(c => c.services.map(s => ({ ...s, category: c.name })));
+  services.sort((a, b) => RANK[view(a)] - RANK[view(b)]);   // problems first, then catalog order
+  const down = services.filter(s => view(s) === "down").length;
+  document.title = (down ? `(${down} down) ` : "") + TITLE;
+  favicon(down ? "#f87171" : data.overall === "up" ? "#34d399" : "#9ca3af");
+  const stale = document.getElementById("stale");
+  stale.hidden = !data.stale;
+  stale.textContent = "Checks have stopped reporting, so the states below may be out of date.";
+  document.getElementById("announcements").replaceChildren(...data.announcements.map(a => {
+    const box = el("div", "glass banner " + a.level);
+    box.append(el("b", "", a.title), a.message ? " · " + a.message : "");
+    return box;
+  }));
+  const up = services.filter(s => s.status === "up").length;
+  const ms = services.map(s => s.latency_ms).filter(v => v !== null);
+  const avgMs = ms.length ? Math.round(ms.reduce((a, b) => a + b, 0) / ms.length) : null;
+  const ups = services.map(s => s.uptime_30d).filter(v => v !== null);
+  const avgUp = ups.length ? ups.reduce((a, b) => a + b, 0) / ups.length : null;
+
+  document.getElementById("overall").className = "overall " + data.overall;
+  document.getElementById("overall-text").textContent = OVERALL[data.overall];
+  document.getElementById("counts").replaceChildren(
+    chip("up", up, "ok"), chip("down", down, down ? "bad" : ""), chip("total", services.length),
+    chip("avg uptime 30d", avgUp === null ? "—" : num.format(avgUp) + "%"),
+    chip("avg response", avgMs === null ? "—" : avgMs + " ms"),
+    el("span", "", "Updated " + new Date(data.updated_at).toLocaleTimeString("en-US")),
+  );
+
+  const grid = document.getElementById("grid");
+  grid.replaceChildren();
+  const query = document.getElementById("search").value.trim().toLowerCase();
+  for (const s of services) {
+    if (query && !(s.name + " " + s.category).toLowerCase().includes(query)) continue;
+    const state = view(s);
+    const tile = el("div", "glass tile " + state);
+    tile.setAttribute("role", "listitem");
+    const top = el("div", "row");
+    const name = el("div", "name");
+    const dot = el("span", "dot " + state);
+    dot.setAttribute("aria-hidden", "true");
+    name.append(dot, el("span", "sr", LABEL[state] + ":"), el("span", "", s.name));
+    const since = s.status_since ? " " + duration(Math.max(0, Math.round((Date.now() - new Date(s.status_since)) / 1000))) : "";
+    const pct = state === "down" ? "DOWN" + since : state === "slow" || state === "maintenance" ? LABEL[state]
+      : s.uptime_30d === null ? "—" : num.format(s.uptime_30d) + "%";
+    top.append(name, el("span", "pct", pct));
+    const meta = el("div", "meta");
+    const left = el("div", "l");
+    left.append(el("span", "kind", s.kind), el("span", "", s.category));
+    const rt = s.latency_ms === null ? "" : (s.latency_ms >= 1000 ? num.format(s.latency_ms / 1000) + " s" : Math.round(s.latency_ms) + " ms") + " · ";
+    meta.append(left, el("span", "r", rt + ago(s.last_checked)));
+    const pc = v => v === null ? "n/a" : num.format(v) + "%";
+    const summary = `uptime 24h ${pc(s.uptime_24h)}, 7 days ${pc(s.uptime_7d)}, 30 days ${pc(s.uptime_30d)}`;
+    tile.title = s.name + " — " + summary;
+    const bars = el("div", "bars");
+    bars.setAttribute("role", "img");
+    bars.setAttribute("aria-label", summary);
+    for (const d of s.days) {
+      const b = el("i", barClass(d.uptime));
+      b.title = d.date + (d.uptime === null ? " — no data" : " — " + d.uptime + "%");
+      bars.append(b);
+    }
+    tile.append(top, meta, bars);
+    grid.append(tile);
+  }
+}
+
+function rebase(d) {
+  const off = Date.now() - new Date(d.updated_at);
+  const shift = iso => iso && new Date(new Date(iso).getTime() + off).toISOString();
+  d.updated_at = shift(d.updated_at);
+  d.stale = false;
+  d.categories.forEach(c => c.services.forEach(s => {
+    s.last_checked = shift(s.last_checked);
+    s.status_since = shift(s.status_since);
+  }));
+  return d;
+}
+async function load() {
+  try {
+    const r = await fetch("status.json", { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error(r.status);
+    latest = rebase(await r.json());
+    render(latest);
+  } catch (e) {
+    document.getElementById("overall").className = "overall";
+    document.getElementById("overall-text").textContent = "Could not load status";
+  }
+}
+// One request at a time, and none while the tab is hidden.
+let timer;
+async function poll() {
+  clearTimeout(timer);
+  if (document.hidden) return;
+  await load();
+  clearTimeout(timer);
+  timer = setTimeout(poll, REFRESH_MS);
+}
+poll();
+document.addEventListener("visibilitychange", poll);
+document.getElementById("search").addEventListener("input", () => latest && render(latest));
+
+async function loadIncidents() {
+  const list = document.getElementById("incident-list");
+  try {
+    const r = await fetch("incidents.json");
+    if (!r.ok) throw new Error(r.status);
+    const rows = (await r.json()).map(i => el("li", "",
+      `${i.service}: ${new Date(i.started_at).toLocaleString("en-US")} · ${i.ended_at ? "lasted" : "ongoing for"} ${duration(i.duration_seconds)}`));
+    list.replaceChildren(...(rows.length ? rows : [el("li", "", "No incidents in the last 30 days")]));
+  } catch (e) {
+    list.replaceChildren(el("li", "", "Could not load incidents"));
+  }
+}
+document.getElementById("incidents").addEventListener("toggle", e => e.target.open && loadIncidents());
+
+// TV mode: double-click toggles full screen
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+document.addEventListener("dblclick", e => e.target.closest("input, button, details") || toggleFullscreen());
+document.getElementById("fullscreen").addEventListener("click", toggleFullscreen);
+</script>
+</body>
+</html>

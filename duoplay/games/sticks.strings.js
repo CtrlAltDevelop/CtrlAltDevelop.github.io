@@ -1,0 +1,27 @@
+// key: [Persian, English]
+export default {
+  sticks: ['چوب‌کبریت', 'Sticks'],
+  sticksHelp: [
+    'بین ۲۱ تا ۳۰ چوب‌کبریت روی میز است.\nنوبتی ۱، ۲ یا ۳ تا بردارید.\nکسی که آخرین چوب را بردارد می‌بازد.\n\nتنظیمات:\n• سه کپه: کپه‌ی ۱ برداشتن ۱، ۲ یا ۳؛ کپه‌ی ۲ فقط ۱ یا ۲؛ کپه‌ی ۳ برداشتن ۱، ۳ یا ۵.\n• بدون تکرار: نمی‌توانی همان تعدادی را برداری که حریف برداشت، مگر چاره‌ای نباشد.\n• کبریت آتشین: هر که آن را بردارد نوبت بعدش می‌سوزد.\n• افزودن: هر بازیکن یک بار می‌تواند به‌جای برداشتن، ۲ چوب به یک کپه اضافه کند.',
+    'There are 21 to 30 sticks.\nTake turns removing 1, 2 or 3.\nWhoever takes the last stick loses.\n\nOptions:\n• Three piles: pile 1 allows 1, 2 or 3; pile 2 only 1 or 2; pile 3 allows 1, 3 or 5.\n• No repeat: you may not take the number your opponent just took, unless there is nothing else.\n• Fire match: whoever takes it loses their next turn.\n• Add: once each, add 2 sticks to a pile instead of taking.',
+  ],
+  take: ['بردار {n}', 'Take {n}'],
+  sticksTakeFrom: ['بردار {n} از کپه‌ی {pile}', 'Take {n} from pile {pile}'],
+  sticksInfo: ['{left} تا مانده — کسی که آخری را بردارد می‌بازد', '{left} left — whoever takes the last one loses'],
+  sticksPilesInfo: ['کپه‌ها: {a}، {b}، {c} — کسی که آخری را بردارد می‌بازد', 'Piles: {a}, {b}, {c} — whoever takes the last one loses'],
+  sticksPiles: ['کپه‌ها', 'Piles'],
+  sticksPiles1: ['یک کپه', 'One pile'],
+  sticksPiles3: ['سه کپه', 'Three piles'],
+  sticksNoRepeat: ['بدون تکرار عدد حریف', 'No repeating the opponent'],
+  sticksFire: ['کبریت آتشین', 'Fire match'],
+  sticksAddOption: ['یک بار افزودن ۲ چوب', 'Add 2 sticks, once'],
+  sticksAdd: ['➕ ۲ چوب اضافه کن', '➕ Add 2 sticks'],
+  sticksAddTo: ['➕ ۲ چوب به کپه‌ی {pile}', '➕ 2 to pile {pile}'],
+  sticksBanMe: ['این نوبت نمی‌توانی {n} تا برداری', 'You cannot take {n} this turn'],
+  sticksBanFoe: ['حریف این نوبت نمی‌تواند {n} تا بردارد', 'Your opponent cannot take {n} this turn'],
+  sticksBurnMe: ['🔥 نوبت بعدی تو می‌سوزد', '🔥 Your next turn is burnt'],
+  sticksBurnFoe: ['🔥 نوبت بعدی حریف می‌سوزد', '🔥 Your opponent\'s next turn is burnt'],
+  sticksTakesFire: ['{take}، کبریت آتشین را هم برمی‌داری', '{take}, takes the fire match'],
+  sticksOff: ['خاموش', 'Off'],
+  sticksOn: ['روشن', 'On'],
+};

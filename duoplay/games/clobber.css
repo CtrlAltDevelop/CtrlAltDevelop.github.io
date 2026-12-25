@@ -1,0 +1,7 @@
+/* Styles of clobber only; scope them with .grid[data-game=clobber]. */
+.grid[data-game=clobber] .king::before{border:3px solid var(--y)}
+.grid[data-game=clobber] .king .badge{font-size:1rem;color:var(--y)}
+.grid[data-game=clobber] .hop{z-index:1;animation:clobber-hop .45s ease-in}
+.grid[data-game=clobber] .hop::after{content:'💥';position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;pointer-events:none;animation:clobber-crush .45s ease-out .4s both}
+@keyframes clobber-hop{from{translate:calc(var(--dx) * (100% + 4px)) calc(var(--dy) * (100% + 4px))}50%{scale:1.3}}
+@keyframes clobber-crush{0%{opacity:0;scale:.3}30%{opacity:1;scale:1.2}100%{opacity:0;scale:1.8;rotate:40deg}}

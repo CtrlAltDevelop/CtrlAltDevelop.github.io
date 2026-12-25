@@ -1,0 +1,6 @@
+.grid[data-game=mancala] button{border-radius:50%;background:radial-gradient(circle at 50% 35%,#5a3a1e,#a8743f);color:#fff;font-weight:800;box-shadow:inset 0 4px 8px #000a}
+.grid[data-game=mancala] .gold{box-shadow:0 0 0 3px #ffd700,0 0 12px #ffd700,inset 0 4px 8px #000a;color:#ffe766}
+.grid[data-game=mancala] button.preview{box-shadow:inset 0 0 0 4px var(--o),0 0 10px var(--o)}
+.grid[data-game=mancala] .drop{animation:seed-drop .2s ease-out}
+.grid[data-game=mancala] .badge{color:#ffe766;font-size:.8rem}
+@keyframes seed-drop{from{scale:1.25;filter:brightness(1.6)}}

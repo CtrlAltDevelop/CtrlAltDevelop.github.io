@@ -1,0 +1,7 @@
+.grid[data-game=flip] .lock::after,.grid[data-game=flip] .bonus::after{grid-area:1/1;align-self:end;justify-self:start;font-size:.6rem;line-height:1}
+.grid[data-game=flip] .lock::after{content:'🔒'}
+.grid[data-game=flip] .bonus::after{content:'➕'}
+.grid[data-game=flip] .turning.from0::before{animation:flip-from-red .45s var(--delay) both}
+.grid[data-game=flip] .turning.from1::before{animation:flip-from-yellow .45s var(--delay) both}
+@keyframes flip-from-red{0%{background:radial-gradient(circle at 35% 30%,#ffd0de,#ff3d74 45%,#a5103f)}49%{scale:0 1;background:radial-gradient(circle at 35% 30%,#ffd0de,#ff3d74 45%,#a5103f)}50%{scale:0 1;background:radial-gradient(circle at 35% 30%,#fff6cc,#ffc22e 45%,#a86400)}100%{background:radial-gradient(circle at 35% 30%,#fff6cc,#ffc22e 45%,#a86400)}}
+@keyframes flip-from-yellow{0%{background:radial-gradient(circle at 35% 30%,#fff6cc,#ffc22e 45%,#a86400)}49%{scale:0 1;background:radial-gradient(circle at 35% 30%,#fff6cc,#ffc22e 45%,#a86400)}50%{scale:0 1;background:radial-gradient(circle at 35% 30%,#ffd0de,#ff3d74 45%,#a5103f)}100%{background:radial-gradient(circle at 35% 30%,#ffd0de,#ff3d74 45%,#a5103f)}}

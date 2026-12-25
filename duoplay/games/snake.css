@@ -1,0 +1,6 @@
+.field{background:#0007}
+.pad{display:grid;grid-template-columns:repeat(3,4rem);grid-template-areas:". up boost" "left down right";gap:.4rem;justify-content:center;margin-top:.6rem}
+.pad button{height:3.2rem;touch-action:manipulation}
+.pad .boost{grid-area:boost}.pad .boost:disabled{opacity:.4}
+.snake-info{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.up{grid-area:up}.down{grid-area:down}.left{grid-area:left}.right{grid-area:right}

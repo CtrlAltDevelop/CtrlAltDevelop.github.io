@@ -1,0 +1,10 @@
+.grid[data-game=dots]{gap:0;aspect-ratio:1;grid-template-columns:repeat(var(--n,4),minmax(0,1fr) minmax(0,3fr)) minmax(0,1fr);grid-template-rows:repeat(var(--n,4),minmax(0,1fr) minmax(0,3fr)) minmax(0,1fr)}
+.grid[data-game=dots] button{aspect-ratio:auto;border:0;border-radius:.3rem}
+.grid[data-game=dots] .dot,.grid[data-game=dots] .box{background:none}
+.grid[data-game=dots] .edge{font-size:0;background:rgb(var(--ink)/.16)!important}
+.grid[data-game=dots] .dot{font-size:0;border-radius:50%;background:var(--y)!important}
+.grid[data-game=dots] .edge.p0{background:var(--x)!important}.grid[data-game=dots] .edge.p1{background:var(--o)!important}
+.grid[data-game=dots] button{min-height:0;min-width:0;padding:0}
+.grid[data-game=dots] .box.gold{color:var(--y);background:rgb(255 199 95/.22)}
+.grid[data-game=dots] .box.trap{background:rgb(255 61 116/.22)}
+.grid[data-game=dots] .edge.erasable{outline:2px dashed var(--fg)}

@@ -1,0 +1,4 @@
+/* Styles of domineering only; scope them with .grid[data-game=domineering]. */
+.grid[data-game=domineering] .off{visibility:hidden}
+.grid[data-game=domineering] button.preview{background:var(--y)}
+.grid[data-game=domineering] .mine{background-image:radial-gradient(circle,var(--y) 12%,transparent 15%)}

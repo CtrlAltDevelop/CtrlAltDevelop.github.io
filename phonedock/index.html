@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhoneDock — turn an old phone into a desk panel</title>
+  <meta name="description" content="PhoneDock turns an old Android or iOS phone or tablet into a live desk panel for your computer: system stats, weather, media controls and per-device layouts.">
+  <meta name="theme-color" content="#080b12">
+  <meta property="og:title" content="PhoneDock — turn an old phone into a desk panel">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ctrlaltdev.me/phonedock/">
+  <link rel="canonical" href="https://ctrlaltdev.me/phonedock/">
+  <meta property="og:description" content="A Python desktop agent plus a thin Flutter app. Pair over Wi-Fi, design a layout per device, watch live data.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#main">PhoneDock</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#widgets">Widgets</a>
+
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="stage hero" data-stage="0">
+      <div class="copy">
+        <p class="eyebrow">Android 7+ · iOS 15+</p>
+        <h1>Give your old phone a second life as a desk panel.</h1>
+        <p class="lead">A small desktop agent streams live data to a thin Flutter app. Pair over Wi-Fi, design a layout for each screen, and glance at CPU, weather and media controls without touching your main display.</p>
+        <p class="cta">
+          <a class="btn ghost" href="#how">See how it works</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="how" class="stage" data-stage="1">
+      <div class="copy">
+        <p class="eyebrow">1 · Discover &amp; pair</p>
+        <h2>The phone finds your computer on its own.</h2>
+        <p>The agent advertises itself over mDNS. The app scans the LAN, you tap your computer, and the phone reports its pixel size, pixel ratio and orientation. Each device gets a private token and waits as <em>unapproved</em> until you approve it.</p>
+      </div>
+    </section>
+
+    <section class="stage" data-stage="2">
+      <div class="copy right">
+        <p class="eyebrow">2 · Design per device</p>
+        <h2>One layout per screen, edited on the big one.</h2>
+        <p>The settings page knows each phone's exact size. Drag widgets on the grid, resize them, add pages, and watch a live preview of the real panel. Two tablets of different sizes? Configure each on its own.</p>
+      </div>
+    </section>
+
+    <section class="stage" data-stage="3">
+      <div class="copy">
+        <p class="eyebrow">3 · Live on the desk</p>
+        <h2>Data streams in. Touches go back.</h2>
+        <p>CPU, RAM, disk and network update every two seconds over a websocket. Tap a media or volume widget and the action runs on your computer. The agent only runs actions that are on that device's layout.</p>
+      </div>
+    </section>
+
+    <section id="widgets" class="plain">
+      <h2>Widgets</h2>
+      <ul class="cards">
+        <li><b>Clock</b><span>Local time and date.</span></li>
+        <li><b>System</b><span>CPU, RAM, disk and network throughput.</span></li>
+        <li><b>Weather</b><span>Temperature and wind from open-meteo.</span></li>
+        <li><b>Controls</b><span>Play, pause, skip, volume and mute.</span></li>
+        <li><b>Desk tools</b><span>Timer, pomodoro, stopwatch, checklist and calendar.</span></li>
+        <li><b>Control deck</b><span>Buttons for URLs, apps and webhooks.</span></li>
+        <li><b>Now Playing</b><span>Placeholder. Metadata is on the roadmap.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>PhoneDock · Python agent + Flutter client</span>
+
+  </footer>
+
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="A small, self-hosted uptime monitor built with Django, Django Ninja and the Unfold admin. 11 check types, a TV-friendly public status page and a JSON API.">
+<meta property="og:title" content="Uptime Monitor">
+<meta property="og:description" content="Self-hosted uptime monitoring with a glass status page. Is it up, and for how long.">
+<meta property="og:image" content="https://ctrlaltdev.me/uptime-monitor/screenshots/public-dashboard.png">
+<link rel="canonical" href="https://ctrlaltdev.me/uptime-monitor/">
+<title>Uptime Monitor</title>
+<style>
+  :root { --text:#eef0ff; --muted:rgba(238,240,255,.68); --glass:rgba(255,255,255,.06); --edge:rgba(255,255,255,.16);
+    --up:#34d399; --accent:#818cf8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; background:#0b0d1a; }
+  body { margin:0; color:var(--text); font:1rem/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(60rem 40rem at 8% -5%,rgba(99,102,241,.42),transparent 60%),
+      radial-gradient(55rem 40rem at 98% 8%,rgba(168,85,247,.30),transparent 60%),
+      radial-gradient(60rem 45rem at 50% 100%,rgba(14,165,233,.22),transparent 60%),#0b0d1a;
+    background-attachment:fixed; }
+  a { color:var(--accent); }
+  .wrap { max-width:68rem; margin:0 auto; padding:0 1.25rem; }
+  .glass { background:var(--glass); border:1px solid var(--edge); border-radius:1.1rem;
+    backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:0 .5rem 1.8rem rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08); }
+  nav { display:flex; align-items:center; gap:1.25rem; padding:1.1rem 0; }
+  .brand { display:flex; align-items:center; gap:.7rem; font-weight:700; font-size:1.15rem; margin-right:auto; }
+  .logo { width:2.2rem; height:2.2rem; border-radius:.7rem; display:grid; place-items:center;
+    background:linear-gradient(135deg,#6366f1,#a855f7); box-shadow:0 .3rem 1rem rgba(99,102,241,.5); }
+  .logo svg { width:1.15rem; height:1.15rem; stroke:#fff; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  nav a { color:var(--muted); text-decoration:none; font-size:.95rem; }
+  nav a:hover { color:var(--text); }
+  .hero { position:relative; isolation:isolate; text-align:center; padding:4rem 0 2rem; }
+  #globe { position:absolute; top:0; left:50%; width:100vw; transform:translateX(-50%); height:44rem; z-index:-1;
+    pointer-events:none; opacity:0; transition:opacity 1.2s ease;
+    -webkit-mask-image:linear-gradient(#000 70%,transparent); mask-image:linear-gradient(#000 70%,transparent); }
+  #globe.on { opacity:1; }
+  @media (max-width:700px) { #globe.on { opacity:.45; } }   /* keep body text readable on phones */
+  #globe canvas { display:block; width:100%; height:100%; }
+  .hero .lead { text-shadow:0 .1rem 1.4rem rgba(11,13,26,.85); }
+  .pill { display:inline-flex; align-items:center; gap:.55rem; padding:.3rem .9rem; border-radius:999px; font-size:.9rem; font-weight:600;
+    background:rgba(52,211,153,.13); border:1px solid rgba(52,211,153,.45); }
+  .pill i { width:.6rem; height:.6rem; border-radius:50%; background:var(--up); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)} 100%{box-shadow:0 0 0 .7rem rgba(52,211,153,0)} }
+  h1 { font-size:clamp(2.2rem,6vw,3.9rem); line-height:1.1; margin:1.2rem 0 1rem; letter-spacing:-.02em; }
+  h1 span { background:linear-gradient(135deg,#a5b4fc,#e879f9); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { max-width:40rem; margin:0 auto 2rem; color:var(--muted); font-size:1.15rem; }
+  .cta { display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; }
+  .btn { padding:.7rem 1.4rem; border-radius:.8rem; font-weight:600; text-decoration:none; border:1px solid var(--edge); color:var(--text); background:var(--glass); }
+  .btn.primary { background:linear-gradient(135deg,#6366f1,#a855f7); border-color:transparent; box-shadow:0 .4rem 1.4rem rgba(99,102,241,.45); }
+  .btn:hover { filter:brightness(1.15); }
+  .frame { margin:3rem 0 1rem; padding:.5rem; overflow:hidden; }
+  .frame .bar { display:flex; gap:.4rem; padding:.35rem .6rem .6rem; align-items:center; color:var(--muted); font-size:.8rem; }
+  .frame .bar b { width:.65rem; height:.65rem; border-radius:50%; background:var(--edge); }
+  /* The status page is laid out for a 1080p screen: render it at 1920x1080 and scale to fit. */
+  .viewport { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:.7rem; background:#0b0d1a; }
+  .viewport iframe { position:absolute; top:0; left:0; width:1920px; height:1080px; border:0; transform-origin:0 0; }
+  .caption { text-align:center; color:var(--muted); font-size:.9rem; margin:0 0 3rem; }
+  section { padding:2.5rem 0; }
+  h2 { font-size:1.8rem; margin:0 0 1.5rem; letter-spacing:-.01em; }
+  .grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); }
+  .card { padding:1.3rem; }
+  .card h3 { margin:0 0 .4rem; font-size:1.05rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .tags code { padding:.25rem .7rem; border-radius:999px; border:1px solid var(--edge); background:var(--glass); font-size:.88rem; }
+  .shots { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(20rem,1fr)); }
+  .shots figure { margin:0; padding:.5rem; }
+  .shots img { width:100%; height:auto; display:block; border-radius:.6rem; }
+  .shots figcaption { padding:.5rem .3rem .2rem; color:var(--muted); font-size:.9rem; }
+  pre { margin:0; padding:1.2rem 1.4rem; overflow-x:auto; font:.9rem/1.7 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  @media (max-width:700px) {
+    nav a:not(:last-child) { display:none; }   /* keep just the GitHub link */
+    /* the status page has its own phone layout: show it unscaled and let it scroll */
+    .viewport { aspect-ratio:auto; height:34rem; }
+    .viewport iframe { width:100%; height:100%; transform:none !important; }
+  }
+  footer { padding:2.5rem 0 3rem; text-align:center; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>Uptime Monitor</div>
+    <a href="#features">Features</a><a href="#checks">Checks</a><a href="#screens">Screenshots</a>
+
+  </nav>
+
+  <header class="hero">
+    <div id="globe" aria-hidden="true"></div>
+    <span class="pill"><i></i>Is it up, and for how long</span>
+    <h1>Self-hosted uptime monitoring with a <span>glass status page</span></h1>
+    <p class="lead">Define services in the admin, pick how each is health-checked, and a background worker records the results.
+      A TV-friendly public page shows only what matters. No hosts, ports or error messages are ever exposed.</p>
+    <div class="cta">
+      <a class="btn primary" href="demo/">Open live demo</a>
+
+    </div>
+    <div class="glass frame">
+      <div class="bar"><b></b><b></b><b></b>&nbsp;status page, demo snapshot</div>
+      <div class="viewport"><iframe src="demo/" title="Uptime Monitor live demo" loading="lazy"></iframe></div>
+    </div>
+    <p class="caption">A static snapshot of the real status page, seeded with 30 days of realistic history. Four services are down on purpose.</p>
+  </header>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="glass card"><h3>11 check types</h3><p>Ping, TCP, HTTP status and keyword, DNS, SSL expiry, SSH, SMTP, Redis, PostgreSQL and MySQL.</p></div>
+      <div class="glass card"><h3>Public status page</h3><p>A grid that scales so every service fits on a TV. Problems sort first, 30-day history bars, self-refreshing.</p></div>
+      <div class="glass card"><h3>Public JSON API</h3><p><code>/api/status</code> serves the same data, cached for 15 seconds, with nothing sensitive in it.</p></div>
+      <div class="glass card"><h3>Modern admin</h3><p>Unfold theme with a glass skin, live counters, recent failures, badges, search and filters.</p></div>
+      <div class="glass card"><h3>Background worker</h3><p>Per-service interval and timeout, parallel checks, automatic pruning of old results.</p></div>
+      <div class="glass card"><h3>Safe by default</h3><p>Targets, ports and errors never leave the server. A per-service switch hides it from the public page.</p></div>
+    </div>
+  </section>
+
+  <section id="checks">
+    <h2>Check types</h2>
+    <div class="tags">
+      <code>ping</code><code>tcp</code><code>http</code><code>http_keyword</code><code>dns</code><code>ssl_cert</code>
+      <code>ssh</code><code>smtp</code><code>redis</code><code>postgres</code><code>mysql</code>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure class="glass"><img loading="lazy" src="screenshots/admin-dashboard.png" alt="Admin dashboard"><figcaption>Admin dashboard</figcaption></figure>
+      <figure class="glass"><img loading="lazy" src="screenshots/admin-services.png" alt="Services list"><figcaption>Services</figcaption></figure>
+      <figure class="glass"><img loading="lazy" src="screenshots/admin-service-form.png" alt="Add a service"><figcaption>Add a service</figcaption></figure>
+      <figure class="glass"><img loading="lazy" src="screenshots/public-dashboard.png" alt="Public status page"><figcaption>Public status page</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>© 2026 Mohammad Zarif</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // Hero globe: one glowing node per demo service (55), four of them "down" (red, faster pulse).
+  // Purely decorative: if WebGL or the CDN is unavailable the page is unchanged.
+  addEventListener("load", () => {
+    const box = document.getElementById("globe");
+    if (!window.THREE || !box) return;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { return; }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    box.append(renderer.domElement);
+
+    const N = 55, DOWN = new Set([3, 17, 29, 44]);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+    camera.position.z = 4.2;
+    const globe = new THREE.Group();
+    scene.add(globe);
+
+    // Fibonacci sphere: even spread of N points
+    const pts = [], phase = [], down = [];
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (2 * i + 1) / N, r = Math.sqrt(1 - y * y), a = i * 2.399963;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+      phase.push((i * 1.7) % 6.283); down.push(DOWN.has(i) ? 1 : 0);
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    geo.setAttribute("aPhase", new THREE.Float32BufferAttribute(phase, 1));
+    geo.setAttribute("aDown", new THREE.Float32BufferAttribute(down, 1));
+    const nodes = new THREE.Points(geo, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() } },
+      vertexShader: `
+        attribute float aPhase; attribute float aDown; uniform float uTime; uniform float uPx;
+        varying vec3 vCol; varying float vA;
+        void main() {
+          float pulse = 0.5 + 0.5 * sin(uTime * (aDown > 0.5 ? 4.0 : 1.4) + aPhase);
+          vCol = mix(vec3(0.20, 0.83, 0.60), vec3(0.97, 0.44, 0.44), aDown);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vA = clamp(1.0 - (-mv.z - 3.0) * 0.28, 0.3, 1.0);   // far side dimmer
+          gl_PointSize = uPx * (aDown > 0.5 ? 60.0 : 36.0) * (0.7 + 0.6 * pulse) * (4.2 / -mv.z);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        varying vec3 vCol; varying float vA;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          float core = smoothstep(0.14, 0.0, d), glow = pow(smoothstep(0.5, 0.0, d), 2.0);
+          gl_FragColor = vec4(vCol * (0.6 + core), (glow + core) * vA);
+        }`,
+    }));
+    globe.add(nodes);
+
+    // Edges between neighbours
+    const seg = [];
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++)
+      if (pts[i].distanceTo(pts[j]) < 0.52) seg.push(pts[i], pts[j]);
+    globe.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),
+      new THREE.LineBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+    // Faint orbit ring, tilted
+    const ring = new THREE.Mesh(new THREE.RingGeometry(1.42, 1.43, 128),
+      new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+    ring.rotation.x = 1.25; ring.rotation.y = 0.3;
+    scene.add(ring);
+
+    const size = () => {
+      const w = box.clientWidth, h = box.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      globe.scale.setScalar(Math.min(1, Math.max(0.45, w / 900)) * 1.5);
+      ring.scale.copy(globe.scale);
+      globe.position.y = ring.position.y = -0.35;
+      camera.updateProjectionMatrix();
+    };
+    new ResizeObserver(size).observe(box);
+    size();
+
+    let tx = 0, ty = 0, visible = true;
+    addEventListener("pointermove", e => { tx = (e.clientY / innerHeight - 0.5) * 0.5; ty = (e.clientX / innerWidth - 0.5) * 0.8; }, { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(box);
+
+    const clock = new THREE.Clock();
+    let raf = 0;
+    function frame() {
+      const t = clock.getElapsedTime();
+      nodes.material.uniforms.uTime.value = t;
+      globe.rotation.y = t * 0.12 + ty;
+      globe.rotation.x += (0.25 + tx - globe.rotation.x) * 0.05;
+      ring.rotation.z = t * 0.05;
+      renderer.render(scene, camera);
+    }
+    function loop() { cancelAnimationFrame(raf); if (!visible || still) return; frame(); raf = requestAnimationFrame(loop); }
+    frame();
+    box.classList.add("on");
+    loop();
+  });
+</script>
+<script>
+  const frame = document.querySelector(".viewport iframe");
+  const fit = () => { if (innerWidth <= 700) return; frame.style.transform = "scale(" + frame.parentElement.clientWidth / 1920 + ")"; };
+  new ResizeObserver(fit).observe(frame.parentElement);
+</script>
+</body>
+</html>

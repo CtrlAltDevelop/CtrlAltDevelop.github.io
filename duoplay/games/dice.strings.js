@@ -1,0 +1,23 @@
+// key: [Persian, English]
+export default {
+  dice: ['تاس خوک', 'Pig dice'],
+  diceHelp: ['تاس بینداز؛ عددها به جمع همین نوبت اضافه می‌شوند.\n«نگه‌دار» جمع را به امتیازت می‌برد و نوبت را رد می‌کند.\nاگر ۱ بیاید، جمع این نوبت می‌سوزد.\nدو تا ۶ پشت سر هم هم جمعِ نوبت را می‌سوزاند.\nاولین کسی که به هدف (۵۰ یا ۱۰۰ امتیازِ ثبت‌شده) برسد برنده است.\nدو تاس: یک ۱ جمعِ نوبت را می‌سوزاند، جفتِ ۱ همهٔ امتیازِ ثبت‌شده‌ات را هم می‌سوزاند و جفت‌های دیگر دو برابر حساب می‌شوند.\nدزدی: یک بار در هر بازی، وسطِ نوبتِ حریف جمعِ نوبتش را به امتیازِ خودت ببر.\nتاسِ ضربِ دو: یک بار در هر بازی، پرتابِ بعدی‌ات دو برابر حساب می‌شود.\nاین قانون‌ها را سازندهٔ اتاق از «تنظیمات» روشن می‌کند.', 'Roll to add to this turn\'s total.\nHold to bank the total and pass the turn.\nRoll a 1 and this turn\'s total is lost.\nTwo sixes in a row also lose the total.\nThe first to bank the target (50 or 100) wins.\nTwo dice: a single 1 loses the turn total, double 1s also wipe your banked score, and other doubles count twice.\nSteal: once a match, on your opponent\'s turn, move their turn total to your score.\n×2 die: once a match, your next roll counts double.\nThe room maker turns these rules on in Settings.'],
+  roll: ['🎲 بینداز', '🎲 Roll'],
+  hold: ['💰 نگه‌دار', '💰 Hold'],
+  diceInfo: ['جمع این نوبت: {pot} | تو {mine}، حریف {theirs} (هدف {target}؛ عدد ۱ همه را می‌سوزاند)', 'This turn: {pot} | You {mine}, opponent {theirs} (target {target}; a 1 loses it all)'],
+  diceRolled: ['تاس: {last} — جمع این نوبت: {pot} | تو {mine}، حریف {theirs} (هدف {target}؛ عدد ۱ همه را می‌سوزاند)', 'Rolled {last} — this turn: {pot} | You {mine}, opponent {theirs} (target {target}; a 1 loses it all)'],
+  diceTarget: ['هدف', 'Target'],
+  diceTarget50: ['۵۰ امتیاز', '50 points'],
+  diceTarget100: ['۱۰۰ امتیاز', '100 points'],
+  diceCount: ['تعداد تاس', 'Dice'],
+  diceOne: ['یک تاس', 'One die'],
+  diceTwo: ['دو تاس (جفت: جایزه و جریمه)', 'Two dice (doubles pay or punish)'],
+  diceStealRule: ['دزدیِ امتیاز', 'Stealing'],
+  diceStealOff: ['خاموش', 'Off'],
+  diceStealOn: ['یک بار برای هر نفر', 'Once per player'],
+  diceSteal: ['🥷 بدزد', '🥷 Steal'],
+  diceDoubleRule: ['تاسِ ضربِ دو', '×2 die'],
+  diceDoubleOff: ['خاموش', 'Off'],
+  diceDoubleOn: ['یک بار برای هر نفر', 'Once per player'],
+  diceDouble: ['✨ تاسِ ×۲', '✨ ×2 die'],
+};

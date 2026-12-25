@@ -1,0 +1,1 @@
+var e=`en-US`;export{e as t};
