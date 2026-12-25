@@ -21,19 +21,30 @@ Plain HTML, CSS and ES modules — no build step, no framework, no dependencies 
 [Three.js](https://threejs.org) is loaded from a CDN via an import map.
 
 ```
-index.html                  all page content
-assets/css/style.css        design tokens + every style rule
-assets/js/gallery-scene.js  background WebGL gallery, one exhibit per section
-assets/js/name-scene.js     hero name as particles: scatters on pointer move, re-forms
+index.html                  all page content; the only source for the 3D scene's text
+assets/css/home.css         home page styles
+assets/css/style.css        styles of the other pages (notes, packages, landing pages)
+assets/js/app.js            state, routing, album controls, search, live preview, keyboard
+assets/js/world.js          the WebGL scene: five stations, camera, picking
+assets/js/parts.js          springs, rounded boxes, keycaps, canvas labels
 assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI, GitHub
-assets/js/main.js           nav, scroll spy, reveals, counters, card tilt,
-                            magnetic buttons, role rotator
+assets/js/pkg-stats.js      pub.dev download totals
+assets/js/chat.js           AI chat
+assets/img/covers/          one 960x600 WebP of each project's own site
 ```
 
-The hero `<h1>` stays real text. `name-scene.js` samples the glyphs where the browser
-laid them out (so wrapping on mobile matches), draws them as particles only while they
-move, and fades back to the text at rest. With no WebGL or under reduced motion it
-does nothing and the plain text shows.
+The home page is a keyboard on a desk. **Ctrl** opens how I work, **Alt** opens experience and
+**Develop** opens the album: every project is a sleeve in a record crate with a screenshot of its
+own site on the cover. Opening one pulls it out, shows its case study, and can run the real site
+in a frame. The album also has a wall and a plain list layout.
+
+The page is not one long scroll. `app.js` turns the sections into views, and the wheel, swipes and
+arrow keys flick through whatever the current view holds. Every project has a link
+(`/#work/ohlcv_chart`), and the older anchors (`#open-source`, `#stack`, ...) still work.
+<kbd>Ctrl</kbd>+<kbd>K</kbd> searches, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> opens the album.
+
+Without JavaScript the page is an ordinary document. Without WebGL, or if the CDN is
+unreachable, the album uses the list layout.
 
 ## Running locally
 
@@ -47,15 +58,17 @@ Then open <http://localhost:4321>.
 
 ## Notes
 
-- All three WebGL scenes pause when scrolled off screen or when the tab is hidden,
-  and render a single static frame under `prefers-reduced-motion: reduce`.
-- The hero point cloud switches to a portrait-shaped box below 760px — a landscape
-  box viewed in portrait leaves most of the cloud outside the frustum.
-- Card tilt and magnetic buttons are gated on `(hover: hover) and (pointer: fine)`,
-  so they never fire on touch.
-- Scroll reveals are scoped to a `.js` class on `<html>`, so the page still renders
-  fully if the scripts fail to load.
-- Canvases size themselves with a `ResizeObserver` rather than window resize events.
+- Frames are rendered only while something moves; an idle scene costs nothing.
+- `prefers-reduced-motion` and the "Reduce effects" button replace every flight with a cut.
+- All geometry and labels are generated in code. The only 3D dependency is the Three.js core.
+- Bump the `?v=` query in `index.html` and `app.js` when a script or stylesheet changes.
+
+## Adding a project
+
+Add an `<article class="pkg pkg--mini" id="p-<slug>" data-kind="..." data-slug="<slug>">` to
+`#catalog` in `index.html` and a cover at `assets/img/covers/<slug>.webp`. The crate, wall, list,
+search and counters read the card. A public repository with a release and no card appears on its
+own with a plain cover.
 
 ## Updating the résumé
 
@@ -67,14 +80,9 @@ meta and Open Graph descriptions, the JSON-LD `Person`, and `assets/img/og-cover
 
 ## Page structure
 
-Sections run About, Work, Experience, Open source, Approach, Stack, Education,
-Contact. Work and experience come first on purpose, because that is what a hiring
-manager reads in the first thirty seconds. Section numbers (`.section__num`) are
-hardcoded 01–08, so inserting a section means renumbering everything after it.
-
-Count-up numbers carry their real value in the HTML (`<span class="count"
-data-to="8">8</span>`) and are only animated by `main.js`, so reader mode, print, ATS
-parsers and link previews never see a zero.
+Views run Home, Work, Experience, About, Contact. About holds five tabs: About, How I work, Stack,
+Education and Open source. The Stack chips are also the legends of the 3D keyboard, and the role
+buttons in Experience are its commit graph, so editing the HTML updates the scene.
 
 ## Project pages
 
@@ -84,20 +92,6 @@ Each project with a private repository has its public page in a folder here: `st
 - `storefront-demo/` and `summa/` are build output of the Flutter app and the Vite site in their own repositories; rebuild there and copy the result here.
 - `uptime-monitor/demo/` is rewritten by `make demo-site` in that repository.
 - This repository is public: put only what a visitor may see in it.
-
-## Open source
-
-The `#open-source` section lists twenty-one packages — seventeen Dart/Flutter packages on
-pub.dev and four Python packages on PyPI (`django-ninja-starter`, `matching-engine`,
-`mdp-outbox`, `django-reliable-outbox`) — plus the projects, each mirrored at
-`github.com/CtrlAltDevelop/<name>`. The flagship entries (`django-ninja-starter`,
-`ohlcv_chart`) use `.pkg--flagship`, two to a row with feature bullets. Below them a
-**Projects** group (`taskforge`, `summa`, `secure-letter-signing`, `uptime-monitor`,
-`oauth2-identity-platform`) is always visible as `.pkg--mini` cards. Two backend services
-(`oauth-dpop-server`, `ledger-service`) and the Python packages sit in a closed
-`<details class="more">`, and the remaining sixteen Dart packages in another, so they stay
-in the HTML for search engines without lengthening the page. The package tallies are
-counted from registry links, so a card with only a GitHub link is not counted as a package.
 
 ### Landing pages and live demos
 
