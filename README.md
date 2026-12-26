@@ -9,7 +9,6 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io/blob/main/LICENSE)
 [![Live site](https://img.shields.io/badge/site-live-brightgreen?style=flat)](https://ctrlaltdev.me)
 ![HTML](https://img.shields.io/badge/HTML-CSS%20%7C%20ES%20modules-E34F26?style=flat&logo=html5&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-WebGL-black?style=flat&logo=threedotjs&logoColor=white)
 ![Build](https://img.shields.io/badge/build-none-lightgrey?style=flat)
 [![Last commit](https://img.shields.io/github/last-commit/CtrlAltDevelop/CtrlAltDevelop.github.io/main?style=flat)](https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io/commits/main)
 
@@ -18,22 +17,41 @@ Personal résumé site for **Mohammad Zarif** — senior mobile & backend develo
 ## Stack
 
 Plain HTML, CSS and ES modules — no build step, no framework, no dependencies to install.
-[Three.js](https://threejs.org) is loaded from a CDN via an import map.
 
 ```
-index.html                  all page content
-assets/css/style.css        design tokens + every style rule
-assets/js/gallery-scene.js  background WebGL gallery, one exhibit per section
-assets/js/name-scene.js     hero name as particles: scatters on pointer move, re-forms
+index.html                  all page content; the only source for the scene's text
+assets/css/home.css         home page styles
+assets/css/style.css        styles of the other pages (notes, packages, landing pages)
+assets/js/app.js            state, routing, album controls, search, live preview, keyboard
+assets/js/favourites.js     what changes often: jazz link, guitars and songs, games, posters, books
+assets/js/scene.js          the scene: the owner's poses and walking, camera, album, picking
+assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
+assets/js/sound.js          the four guitar melodies, synthesised in the browser
 assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI, GitHub
-assets/js/main.js           nav, scroll spy, reveals, counters, card tilt,
-                            magnetic buttons, role rotator
+assets/js/pkg-stats.js      pub.dev download totals
+assets/js/chat.js           AI chat
+assets/img/covers/          one 960x600 WebP of each project's own site
 ```
 
-The hero `<h1>` stays real text. `name-scene.js` samples the glyphs where the browser
-laid them out (so wrapping on mobile matches), draws them as particles only while they
-move, and fades back to the text at rest. With no WebGL or under reduced motion it
-does nothing and the plain text shows.
+The home page is one flat wall with a desk seen from behind, and the owner sitting at it. Whatever is
+opened, he goes and does it: he takes a folder off the shelf and holds it open as an album of projects,
+works at the desk while a project is on the wide monitor, picks up a guitar and plays it, nods along
+to the gramophone, plays on the console, reads, waves in About and holds the phone in Contact. The album
+turns pages; opening a project shows its case study and can run the real site in a frame.
+
+It is a single SVG with no library. The owner is a few springs and two-joint arms and legs; a new pose
+is one line in `plan()` in `scene.js`. Colours are the `--s-*` variables in `home.css`.
+
+Dark is night, with the moon and the lamp on. Light is daytime with the curtain drawn. Clicking the
+desk lamp switches it too.
+
+The page is not one long scroll. `app.js` turns the sections into views, and the wheel, swipes and
+arrow keys flick through whatever the current view holds. Every project has a link
+(`/#work/ohlcv_chart`), and the older anchors (`#open-source`, `#stack`, ...) still work.
+<kbd>Ctrl</kbd>+<kbd>K</kbd> searches, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> opens the shelf.
+
+Without JavaScript the page is an ordinary document. If the scene fails to load, the work view
+uses the list layout.
 
 ## Running locally
 
@@ -47,15 +65,24 @@ Then open <http://localhost:4321>.
 
 ## Notes
 
-- All three WebGL scenes pause when scrolled off screen or when the tab is hidden,
-  and render a single static frame under `prefers-reduced-motion: reduce`.
-- The hero point cloud switches to a portrait-shaped box below 760px — a landscape
-  box viewed in portrait leaves most of the cloud outside the frustum.
-- Card tilt and magnetic buttons are gated on `(hover: hover) and (pointer: fine)`,
-  so they never fire on touch.
-- Scroll reveals are scoped to a `.js` class on `<html>`, so the page still renders
-  fully if the scripts fail to load.
-- Canvases size themselves with a `ResizeObserver` rather than window resize events.
+- The scene updates only while something moves, and stops after 40 seconds without input.
+- `prefers-reduced-motion` and the "Reduce effects" button replace every movement with a cut.
+- Everything in the scene is drawn in code; there are no image or model files for it.
+- Bump the `?v=` query in `index.html` and `app.js` when a script or stylesheet changes.
+
+## Changing the songs, games, posters and books
+
+Edit `assets/js/favourites.js`; the scene, the panels and the drawings all read it. Songs go in each
+guitar's `songs` list, and an optional `youtube` link makes a song playable. Posters and games take
+an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.youtube` in
+YouTube's own player on the small monitor, and nothing is requested from YouTube before a click.
+
+## Adding a project
+
+Add an `<article class="pkg pkg--mini" id="p-<slug>" data-kind="..." data-slug="<slug>">` to
+`#catalog` in `index.html` and a cover at `assets/img/covers/<slug>.webp`. The shelf, list,
+search and counters read the card. A public repository with a release and no card appears on its
+own with a plain cover. `data-kind` picks the folder; `data-folder="personal"` moves a card to Personal.
 
 ## Updating the résumé
 
@@ -67,28 +94,18 @@ meta and Open Graph descriptions, the JSON-LD `Person`, and `assets/img/og-cover
 
 ## Page structure
 
-Sections run About, Work, Experience, Open source, Approach, Stack, Education,
-Contact. Work and experience come first on purpose, because that is what a hiring
-manager reads in the first thirty seconds. Section numbers (`.section__num`) are
-hardcoded 01–08, so inserting a section means renumbering everything after it.
+Views run Home, Work, Experience, About, Contact, plus the personal corners `#music`, `#guitars`,
+`#games`, `#films` and `#books`. About holds five tabs: About, How I work, Stack, Education and Open source.
+The role buttons in Experience are the log on the vertical monitor.
 
-Count-up numbers carry their real value in the HTML (`<span class="count"
-data-to="8">8</span>`) and are only animated by `main.js`, so reader mode, print, ATS
-parsers and link previews never see a zero.
+## Project pages
 
-## Open source
+Each project with a private repository has its public page in a folder here: `storefront-demo/`, `duoplay/`, `summa/`, `taskforge/`, `ledger-service/`, `secure-letter-signing/`, `oauth-dpop-server/`, `oauth2-identity-platform/`, `phonedock/`, `uptime-monitor/`, `yalda-invitation/`, `btcb/`, `business-os/`. Merging into `main` publishes them.
 
-The `#open-source` section lists twenty-one packages — seventeen Dart/Flutter packages on
-pub.dev and four Python packages on PyPI (`django-ninja-starter`, `matching-engine`,
-`mdp-outbox`, `django-reliable-outbox`) — plus the projects, each mirrored at
-`github.com/CtrlAltDevelop/<name>`. The flagship entries (`django-ninja-starter`,
-`ohlcv_chart`) use `.pkg--flagship`, two to a row with feature bullets. Below them a
-**Projects** group (`taskforge`, `summa`, `secure-letter-signing`, `uptime-monitor`,
-`oauth2-identity-platform`) is always visible as `.pkg--mini` cards. Two backend services
-(`oauth-dpop-server`, `ledger-service`) and the Python packages sit in a closed
-`<details class="more">`, and the remaining sixteen Dart packages in another, so they stay
-in the HTML for search engines without lengthening the page. The package tallies are
-counted from registry links, so a card with only a GitHub link is not counted as a package.
+- Static pages are edited here.
+- `storefront-demo/` and `summa/` are build output of the Flutter app and the Vite site in their own repositories; rebuild there and copy the result here.
+- `uptime-monitor/demo/` is rewritten by `make demo-site` in that repository.
+- This repository is public: put only what a visitor may see in it.
 
 ### Landing pages and live demos
 

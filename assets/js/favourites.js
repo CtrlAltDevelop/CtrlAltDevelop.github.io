@@ -1,0 +1,44 @@
+/* The personal things in the scene. This is the only file to edit when a favourite changes.
+
+   song:   { title: 'Name', artist: 'Name', youtube: 'https://www.youtube.com/watch?v=...' }
+           youtube is optional. With it, the song gets a button that plays it on the top screen.
+   poster: { title: 'Name', note: 'One line', image: 'assets/img/posters/x.webp' }
+           image is optional (2:3). Without it a poster is drawn from the title.
+   game:   { title: 'Name', color: '#hex', image: 'assets/img/games/x.webp' }   image is optional (3:4). */
+export default {
+  jazz: {
+    youtube: 'https://www.youtube.com/watch?v=otz4Z79C2ns',
+    title: 'Late-night jazz',
+    artist: 'Rumi, set to jazz'
+  },
+
+  // Order on the wall, left to right. The id picks the drawing and the melody.
+  guitars: [
+    { id: 'strat', name: 'Stratocaster', look: 'Black with a white pickguard', songs: [] },
+    { id: 'semi', name: 'Semi-hollow electric', look: 'Light brown', songs: [] },
+    { id: 'acoustic', name: 'Acoustic', look: 'White with black binding', songs: [] },
+    { id: 'classical', name: 'Classical', look: 'Black with white binding', songs: [] }
+  ],
+
+  console: 'PlayStation 5 Pro',
+  games: [
+    { title: 'Mortal Kombat', color: '#E4465E' },
+    { title: 'GTA VI', color: '#A05BE0' },
+    { title: 'Watch Dogs: Legion', color: '#3F7FE0' }
+  ],
+
+  posters: [
+    { title: 'Friends', note: 'Sitcom, 1994 to 2004.' },
+    { title: 'Mr. Robot', note: 'Drama series, 2015 to 2019. A programmer who works at night.' },
+    { title: 'Recep İvedik', note: 'Turkish comedy films, since 2008.' }
+  ],
+
+  // The first book stands on the shelf with its cover facing the room.
+  books: [
+    { title: 'The Alchemist', author: 'Paulo Coelho', note: 'The book I love most.', color: '#D98A5A' },
+    { title: 'Fluent Python', author: 'Luciano Ramalho', note: 'How Python works underneath.', color: '#5A5C94' },
+    { title: 'Flutter Complete Reference', author: 'Alberto Miola', note: 'Dart and Flutter, end to end.', color: '#5C7CA6' }
+  ]
+};
+
+export const youtubeId = (url) => (/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/.exec(url || '') || [])[1] || '';
