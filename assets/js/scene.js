@@ -1,6 +1,6 @@
 /* The scene: one flat wall, a desk seen from behind, and the owner, who walks to whatever is opened.
    It is a single SVG. Work is done only while something moves; at rest it stops completely. */
-import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226p';
+import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226q';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (html) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g.childElementCount === 1 ? g.firstElementChild : g; };
@@ -18,6 +18,7 @@ class Spring {
 
 const STAND = 500, SIT = 568;                      // height of the hips
 const REST = { l: [-60, 18], r: [60, 18] };
+const PLACES = [[78, 252], [172, 252], [366, 640], [448, 640]];      // two guitars on the wall, two on stands
 const CARD = { w: 190, h: 156 };
 
 export function createScene(svg, hooks, opts) {
@@ -30,7 +31,7 @@ export function createScene(svg, hooks, opts) {
   const shelfG = $('#wall').appendChild(node('<g id="folders"></g>'));
   folders.forEach((f, i) => { f.el = shelfG.appendChild(node(folder(f, i))); f.lift = new Spring(0, 12); f.x = FOLD.x + i * FOLD.gap + FOLD.w / 2; });
   const guitarsG = $('#wall').appendChild(node('<g id="guitars-wall"></g>'));
-  const guitars = fav.guitars.slice(0, 4).map((g, i) => { const x = 80 + i * 86, y = 250, el = guitarsG.appendChild(node(guitar(g))); return { id: g.id, el, home: [x, y, 0], x: new Spring(x, 9), y: new Spring(y, 9), r: new Spring(0, 9) }; });
+  const guitars = fav.guitars.slice(0, 4).map((g, i) => { const [x, y] = PLACES[i], el = guitarsG.appendChild(node(guitar(g))); return { id: g.id, el, home: [x, y, 0], x: new Spring(x, 9), y: new Spring(y, 9), r: new Spring(0, 9) }; });
   const person = add(`<g id="me" data-p="spot:about">${me}</g>`), seat = add(chair);
   const veil = add('<rect x="-4000" y="-4000" width="9600" height="9600" id="veil"/>');
   const album = add('<g id="album"><g id="album-book"></g><g id="album-cards"></g></g>');
@@ -72,11 +73,12 @@ export function createScene(svg, hooks, opts) {
   /* ---------- what the owner does in each view. Hands are measured from the hips ---------- */
   function plan() {
     const sit = { x: SEAT, sit: true, back: true, type: true, l: [-64, -72], r: [64, -72] };
-    if (coffee) return { x: 420, l: [-24, -118], r: REST.r, prop: ['mug', 'l'], look: 0.3 };
+    if (coffee) return { x: 352, l: [-24, -118], r: REST.r, prop: ['mug', 'l'], look: 0.3 };
     if (inAlbum()) return { x: AT.x, l: [-104, AT.top - STAND + 3], r: [104, AT.top - STAND + 3], nod: 0.4, down: 4 };
     if (view === 'work' && !open) { const f = folders[cur] || folders[0], X = 1168; return { x: X, back: true, l: REST.l, r: [Math.min(160, f.x - X), FOLD.y + 88 - STAND], look: 0.6 }; }
-    if (view === 'guitars') return picked ? { x: 472, l: [-34, -20], r: [66, -72], hold: picked, look: 0.25, down: 3 } : { x: 452, back: true, l: [-128, -196], r: REST.r, look: -0.7 };
-    if (view === 'music') return deck ? { ...sit, type: false, nod: 1 } : { x: 300, l: [-112, -34], r: REST.r, look: -0.8, nod: 1 };
+    if (open) return { x: 448, l: [-56, 10], r: [26, -92], prop: ['mug', 'r'], look: 0.8 };      // stands aside, the screen belongs to the visitor
+    if (view === 'guitars') return picked ? { x: 270, l: [-34, -20], r: [66, -72], hold: picked, look: 0.25, down: 3 } : { x: 276, back: true, l: [-96, -190], r: REST.r, look: -0.7 };
+    if (view === 'music') return deck ? { ...sit, type: false, nod: 1 } : { x: 292, l: [-112, -34], r: REST.r, look: -0.8, nod: 1 };
     if (view === 'games') return { x: 1160, l: [-18, -62], r: [22, -62], prop: ['pad', 'm'], look: 0.8, jitter: true };
     if (view === 'films') return { x: 1030, back: true, l: [-52, -8], r: [104, -226], look: 0.2 };
     if (view === 'books') return { x: 1162, l: [-38, -66], r: [38, -66], prop: ['book', 'm'], down: 7 };
@@ -89,7 +91,7 @@ export function createScene(svg, hooks, opts) {
   function shot() {
     const t = tall(), side = t ? [0.5, 0.25, 0.96, 0.36] : [0.31, 0.53, 0.56, 0.8], f = (x, y, w, h, r = side) => ({ x, y, w, h, r });
     if (inAlbum()) { const { w, h } = size(); return f(AT.x, AT.top + (h - 124) / 2, w + 24, h + 140, t ? [0.5, 0.45, 0.95, 0.44] : [0.635, 0.54, 0.7, 0.78]); }
-    if (view === 'work' && open) return f(750, t ? 335 : 372, 480, t ? 200 : 300);
+    if (view === 'work' && open) return (t ? f(750, 332, 480, 224) : f(706, 356, 590, 330, [0.31, 0.53, 0.59, 0.8]));
     if (view === 'work') return t ? f(1385, 335, 400, 420, [0.5, 0.42, 0.96, 0.5]) : f(1320, 430, 520, 600, [0.64, 0.53, 0.66, 0.84]);
     if (view === 'experience') return t ? f(1068, 355, 130, 200) : f(1034, 366, 240, 250, [0.255, 0.54, 0.46, 0.8]);
     if (view === 'about') return f(765, 470, 420, 540, t ? side : [0.25, 0.53, 0.46, 0.82]);
@@ -211,6 +213,8 @@ export function createScene(svg, hooks, opts) {
     if (view === 'home') hooks.pins(PINS.map(([id, x, y]) => [id, ...place(x, y)]));
     if (view === 'music' && deck) { const a = place(TOP.x, TOP.y), b = place(TOP.x + TOP.w, TOP.y + TOP.h); hooks.screen({ x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }); }
 
+    if (open) { const a = place(WIDE.x, WIDE.y), b = place(WIDE.x + WIDE.w, WIDE.y + WIDE.h); hooks.live({ x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }); }
+
     if (coffee && now > coffee) { coffee = 0; svg.classList.remove('is-brewing'); aim(); on = true; }
     if (!calm && !open && who.there && g.type && now - lastType > 700) { lastType = now; typed = typed > codeRows.length + 3 ? 2 : typed + 1; paintCode(); }
     const q = Math.floor(t / 2.6) % tiles.length; if (q !== tile && (calm ? tile < 0 : true)) { tile = q; tiles.forEach((n, i) => n.classList.toggle('is-on', i === q)); }
@@ -219,7 +223,7 @@ export function createScene(svg, hooks, opts) {
     else if (!calm && !inAlbum() && (now - lastTouch < 40000 || playing || coffee)) timer = setTimeout(wake, 45);      // typing, blinking: about 20 frames a second while someone is here
     else last = 0;
   }
-  const PINS = [['guitars', 209, 78], ['music', 104, 398], ['experience', 1068, 262], ['films', 1036, 72], ['about', SEAT, 352], ['contact', 1143, 446], ['work', 1390, 288], ['books', 1500, 168], ['games', 1508, 452]];
+  const PINS = [['guitars', 125, 84], ['music', 112, 392], ['experience', 1068, 262], ['films', 1042, 56], ['about', SEAT, 366], ['contact', 1143, 446], ['work', 1390, 288], ['books', 1500, 168], ['games', 1508, 452]];
 
   /* ---------- picking ---------- */
   const OK = { home: /^(spot|folder|guitar)/, guitars: /^guitar/, games: /^spot:games/, music: /^spot:(music|deck)/, films: /^$/, books: /^$/, about: /^$/, contact: /^$/, experience: /^$/ };
