@@ -1,7 +1,7 @@
 /* Home page behaviour. The HTML holds all the content and is the only source for it:
    this file reads the project cards out of the page, turns the sections into views,
    and drives scene.js. If the scene fails to load, the list layout takes over. */
-import fav, { youtubeId } from './favourites.js?v=20261226q';
+import fav, { youtubeId } from './favourites.js?v=20261226u';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -49,6 +49,7 @@ const FOLDERS = [
 const VIEWS = ['home', 'work', 'experience', 'about', 'contact', 'music', 'guitars', 'games', 'films', 'books'];
 const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
 const runner = $('#runner'), stageEl = $('#runner-stage');
+const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // a phone, upright or on its side
 let full = false, liveRect = null, liveWait = 0;
 const state = { view: 'home', folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0 };
 let world = null;
@@ -202,7 +203,7 @@ function setOpen(it) {
 }
 function showLive(it) {
   clearTimeout(liveWait);
-  if (it && it.site && world) liveWait = setTimeout(() => { if (state.open === it && !runner.dataset.url) loadSite(it.name, it.site); }, 700);   // turning pages quickly loads nothing
+  if (it && it.site && world) liveWait = setTimeout(() => { if (state.open === it && !runner.dataset.url) small.matches ? showGrow() : loadSite(it.name, it.site); }, 700);   // turning pages quickly loads nothing
 }
 const closeItem = () => go(state.folder ? '#work/' + state.folder : '#work');
 const turn = (by) => { const it = state.list[state.cur + by]; if (it) openItem(it); };
@@ -220,21 +221,32 @@ function loadSite(name, path) {
   const url = (local ? 'https://ctrlaltdev.me' : '') + path, f = document.createElement('iframe');
   f.src = url; f.title = `${name}, live site`; f.allow = 'fullscreen; clipboard-write';
   f.addEventListener('load', () => {
-    runner.classList.add('is-ready');
+    runner.classList.add('is-ready'); shrinkToFit(); setTimeout(shrinkToFit, 1200);      // again once late fonts and scripts have settled
+    try { const n = getComputedStyle(f.contentDocument.body).color.match(/[\d.]+/g).slice(0, 3); f.style.background = n.reduce((a, b) => a + +b, 0) > 380 ? '#121212' : '#fff'; } catch (e) { /* another origin */ }      // a page that sets no background: dark behind light text
     try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) leaveSite(); }); } catch (e) { /* another origin while testing */ }
   });
   runner.dataset.url = url; runner.classList.remove('is-ready'); runner.hidden = false; stageEl.replaceChildren(f);
   $('#runner-url').textContent = 'ctrlaltdev.me' + path; $('#runner-out').href = url;
   fitSite();
 }
-function stopSite() { runner.hidden = true; delete runner.dataset.url; stageEl.replaceChildren(); }
+/* a phone gets the picture and a key: the site itself loads once, at its real size */
+function showGrow() { runner.classList.add('is-ready'); runner.hidden = false; fitSite(); }
+function stopSite() { runner.hidden = true; runner.classList.remove('is-full', 'is-ready'); delete runner.dataset.url; stageEl.replaceChildren(); }
 function fitSite() {
-  const f = stageEl.firstElementChild; if (!f) return;
+  const f = stageEl.firstElementChild; if (runner.hidden) return;
   runner.classList.toggle('is-full', full); runner.classList.toggle('is-screen', !full);
   const r = full ? null : liveRect, v = r && Math.max(1000, r.w);
   Object.assign(runner.style, r ? { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' } : { left: '', top: '', width: '', height: '' });
-  Object.assign(f.style, r ? { width: v + 'px', height: v * r.h / r.w + 'px', transform: `scale(${r.w / v})` } : { width: '', height: '', transform: '' });
+  if (f) Object.assign(f.style, r ? { width: v + 'px', height: v * r.h / r.w + 'px', transform: `scale(${r.w / v})` } : { width: '', height: '', transform: '' });
 }
+/* a site wider than the phone is drawn smaller, so all of it is on the screen */
+function shrinkToFit() {
+  const f = stageEl.firstElementChild; if (!f || !full || !small.matches) return;
+  Object.assign(f.style, { width: '', height: '', transform: '' });
+  let need = 0; try { need = f.contentDocument.documentElement.scrollWidth; } catch (e) { return; /* another origin while testing */ }
+  const w = stageEl.clientWidth, h = stageEl.clientHeight; if (need > w + 2) Object.assign(f.style, { width: need + 'px', height: h * need / w + 'px', transform: `scale(${w / need})` });
+}
+addEventListener('resize', shrinkToFit);
 const onLive = (r) => { if (liveRect && Math.abs(liveRect.x - r.x) + Math.abs(liveRect.y - r.y) + Math.abs(liveRect.w - r.w) < 0.3) return; liveRect = r; if (!full) fitSite(); };
 let before = null, depth = 0;
 function runSite(name, path) {
@@ -248,7 +260,7 @@ function runSite(name, path) {
 }
 function shrinkSite() {
   full = false; $$('main, .bar, .deck').forEach((n) => { n.inert = false; }); $('#spots').inert = state.view !== 'home';
-  if (state.open && world && liveRect) fitSite(); else stopSite();
+  if (small.matches || !state.open || !world || !liveRect) { stopSite(); showLive(state.open); } else fitSite();
   if (before && before.isConnected) before.focus({ preventScroll: true });
 }
 function closeSite() { if (!full) return; shrinkSite(); if (history.state && history.state.full && history.length === depth) history.back(); }
@@ -278,7 +290,6 @@ $('#games-body').append(el('h3', '', fav.console), rows(fav.games.map((g) => [g.
    away from it, it docks in a corner and stays visible, as YouTube asks. Nothing loads before a click. */
 const deck = $('#deck'), deckScreen = $('#deck-screen'), deckHome = document.createComment('deck');
 deck.before(deckHome);
-const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // no room for a floating player: it plays inside the panel, and only there
 let song = null, deckRect = null, deckWait = 0;
 const musicBody = $('#music-body'), playJazz = button('Play', 'key--go', () => (song ? stopSong() : playSong(fav.jazz)));
 { const p = el('p', 'song'); p.append(el('b', '', fav.jazz.title), el('span', '', fav.jazz.artist)); const a = el('a', '', 'Open on YouTube ↗'); a.href = fav.jazz.youtube; a.target = '_blank'; a.rel = 'noopener'; const acts = el('div', 'actions'); acts.append(playJazz, a); musicBody.append(p, acts, el('p', 'fine', 'Plays from YouTube, so YouTube has to be reachable from where you are.')); }
@@ -322,7 +333,7 @@ function pickGuitar(id) {
 async function strum(id) {
   if (!guitar || guitar.id !== id || state.view !== 'guitars') go('#guitars/' + id, { focus: false });
   if (song) stopSong();
-  sound ||= await import('./sound.js?v=20261226q');
+  sound ||= await import('./sound.js?v=20261226u');
   const s = sound.play(id, () => {}); if (s && world && !calm) world.strum(id, s.hits, s.start, s.ctx);
 }
 
@@ -479,7 +490,7 @@ const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
 
 (async () => {
   try {
-    const { createScene } = await import('./scene.js?v=20261226q');
+    const { createScene } = await import('./scene.js?v=20261226u');
     world = createScene(canvas, { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive }, {
       calm, fav, folders: FOLDERS,
       jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date }))

@@ -1,6 +1,6 @@
 /* The scene: one flat wall, a desk seen from behind, and the owner, who walks to whatever is opened.
    It is a single SVG. Work is done only while something moves; at rest it stops completely. */
-import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226q';
+import { wall, me, chair, guitar, folder, esc, FLOOR, SEAT, FOLD, WIDE, LOG, TOP } from './things.js?v=20261226u';
 
 const NS = 'http://www.w3.org/2000/svg';
 const node = (html) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g.childElementCount === 1 ? g.firstElementChild : g; };
@@ -91,11 +91,13 @@ export function createScene(svg, hooks, opts) {
   function shot() {
     const t = tall(), side = t ? [0.5, 0.25, 0.96, 0.36] : [0.31, 0.53, 0.56, 0.8], f = (x, y, w, h, r = side) => ({ x, y, w, h, r });
     if (inAlbum()) { const { w, h } = size(); return f(AT.x, AT.top + (h - 124) / 2, w + 24, h + 140, t ? [0.5, 0.45, 0.95, 0.44] : [0.635, 0.54, 0.7, 0.78]); }
-    if (view === 'work' && open) return (t ? f(750, 332, 480, 224) : f(706, 356, 590, 330, [0.31, 0.53, 0.59, 0.8]));
+    const top = Math.max(vh * 0.36, 240);                                    // where the project sheet starts on a phone
+    if (view === 'work' && open) return (t ? f(750, 330, 470, 222, [0.5, (top + 56) / 2 / vh, 0.96, (top - 72) / vh]) : f(706, 356, 590, 330, [0.31, 0.53, 0.59, 0.8]));
     if (view === 'work') return t ? f(1385, 335, 400, 420, [0.5, 0.42, 0.96, 0.5]) : f(1320, 430, 520, 600, [0.64, 0.53, 0.66, 0.84]);
     if (view === 'experience') return t ? f(1068, 355, 130, 200) : f(1034, 366, 240, 250, [0.255, 0.54, 0.46, 0.8]);
     if (view === 'about') return f(765, 470, 420, 540, t ? side : [0.25, 0.53, 0.46, 0.82]);
-    if (view === 'contact') return t ? f(1030, 330, 260, 200, [0.5, 0.2, 0.9, 0.26]) : f(1000, 480, 420, 520, [0.72, 0.52, 0.5, 0.82]);
+    const card = t && view === 'contact' ? document.querySelector('.contact').getBoundingClientRect().top - 60 : 0;      // room above the card: the owner if he fits, else the shelf
+    if (view === 'contact') return t ? (card > 130 ? f(1010, 345, 260, 150, [0.5, (60 + card / 2) / vh, 0.9, card / vh]) : f(1400, 330, 360, 380, [0.5, 0.2, 0.96, 0.4])) : f(1000, 480, 420, 520, [0.72, 0.52, 0.5, 0.82]);
     if (view === 'music') return deck ? f(750, 157, 204, 122, t ? [0.5, 0.27, 0.98, 0.34] : [0.35, 0.53, 0.58, 0.78]) : f(230, 480, 380, 460);
     if (view === 'games') return f(1330, 480, 440, 460);
     if (view === 'films') return f(1040, 200, 380, 290);
