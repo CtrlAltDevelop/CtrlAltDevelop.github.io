@@ -44,7 +44,7 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261226p">
+<link rel="stylesheet" href="assets/css/home.css?v=20261226q">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
 <script type="application/ld+json">
@@ -576,8 +576,8 @@
 <svg id="world" aria-hidden="true"></svg>
 
 <header class="bar">
+  <a class="key bar__back" id="back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a>
   <a class="bar__name" href="#home">Mohammad Zarif</a>
-  <a class="key bar__back" id="back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Room</span></a>
   <nav class="bar__nav" aria-label="Primary">
     <a class="key" href="#work">Work</a>
     <a class="key" href="#experience">Experience</a>
@@ -642,6 +642,7 @@
     </div>
   </div>
   <div class="hud hud--now" id="now">
+    <a class="key key--back now__back" id="now-back" href="#work" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back</a>
     <div aria-live="polite">
       <p class="now__n" id="now-n"></p>
       <p class="now__name" id="now-name"></p>
@@ -655,13 +656,13 @@
   </div>
   <aside class="hud panel detail" id="detail" aria-label="Project details" hidden>
     <div class="detail__bar">
+      <button type="button" class="key key--back" id="d-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
       <button type="button" class="key key--icon" id="d-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button type="button" class="key key--icon" id="d-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button type="button" class="key" id="d-close">Close</button>
     </div>
     <div class="detail__slot" id="d-slot"></div>
     <div class="detail__cmd" id="d-cmd" hidden><code></code><button type="button" class="key">Copy</button></div>
-    <button type="button" class="key key--go" id="d-run">Run the site here</button>
+    <button type="button" class="key key--go" id="d-run">Open full screen</button>
   </aside>
 
   <div class="catalog" id="catalog">
@@ -1898,26 +1899,29 @@
   <div class="deck__screen" id="deck-screen"></div>
   <div class="deck__bar"><a href="#music" id="deck-title"></a><button type="button" class="key" id="deck-stop">Stop</button></div>
 </div>
-<dialog class="runner" id="runner" aria-label="Live project">
+<!-- A project's own site. It runs on the main screen of the desk and grows to the whole window without reloading -->
+<div class="runner" id="runner" role="dialog" aria-label="Live project" hidden>
   <div class="runner__bar">
+    <button type="button" class="key key--back" id="runner-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
     <p class="runner__url" id="runner-url"></p>
     <div class="seg" role="group" aria-label="Preview width">
       <button type="button" class="seg__b" data-w="full" aria-pressed="true">Desktop</button>
       <button type="button" class="seg__b" data-w="phone" aria-pressed="false">Phone</button>
     </div>
     <a class="key" id="runner-out" target="_blank" rel="noopener">New tab</a>
-    <button type="button" class="key" id="runner-close">Close</button>
   </div>
   <div class="runner__stage" id="runner-stage"></div>
-</dialog>
+  <button type="button" class="runner__grow" id="runner-grow"><span>Tap to use it</span></button>
+</div>
 
 <dialog class="palette" id="palette" aria-label="Search">
+  <button type="button" class="key palette__close" id="palette-close">Close</button>
   <input id="palette-q" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search projects and pages" placeholder="Search projects, topics, pages" autocomplete="off" spellcheck="false">
   <ul id="palette-list" role="listbox" aria-label="Results"></ul>
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261226p"></script>
+<script type="module" src="assets/js/app.js?v=20261226q"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>

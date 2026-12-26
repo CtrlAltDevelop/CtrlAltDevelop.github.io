@@ -1,7 +1,7 @@
 /* Home page behaviour. The HTML holds all the content and is the only source for it:
    this file reads the project cards out of the page, turns the sections into views,
    and drives scene.js. If the scene fails to load, the list layout takes over. */
-import fav, { youtubeId } from './favourites.js?v=20261226p';
+import fav, { youtubeId } from './favourites.js?v=20261226q';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -48,6 +48,8 @@ const FOLDERS = [
 ];
 const VIEWS = ['home', 'work', 'experience', 'about', 'contact', 'music', 'guitars', 'games', 'films', 'books'];
 const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
+const runner = $('#runner'), stageEl = $('#runner-stage');
+let full = false, liveRect = null, liveWait = 0;
 const state = { view: 'home', folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0 };
 let world = null;
 const inFolder = (id) => all.filter((x) => x.folder === id);
@@ -98,14 +100,13 @@ function go(hash, { push = true, focus = true } = {}) {
   const it = r.view === 'work' && r.item ? all.find((x) => x.slug === r.item) : null;
   if (r.view === 'work') setFolder(it ? (state.folder === it.folder || state.folder === null && state.layout === 'list' ? state.folder : it.folder) : FOLDERS.some((f) => f.id === r.item) ? r.item : null);
   setOpen(it || null);
-  $('#back').href = r.view === 'work' && state.folder && !it && state.layout === 'room' ? '#work' : '#home';
-  $('#back span').textContent = $('#back').getAttribute('href') === '#work' ? 'Shelf' : 'Room';
+  $('#back').href = it ? (state.folder ? '#work/' + state.folder : '#work') : r.view === 'work' && state.folder ? '#work' : '#home';   // one step out
   if (r.view === 'guitars') pickGuitar(r.item, false); else if (changed) hushGuitar();
   placeDeck();
   if (world) world.show(r.view);
   if (changed && focus) { const h = $(`.view[data-view="${r.view}"] [tabindex="-1"]`); if (h) h.focus({ preventScroll: true }); }
 }
-addEventListener('popstate', () => go(location.hash, { push: false }));
+addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); });
 // the browser also jumps to the anchor inside a panel; start panels from the top instead
 const toTop = () => $$('.panel').forEach((p) => { p.scrollTop = 0; });
 addEventListener('hashchange', toTop);
@@ -125,6 +126,7 @@ function paintNow() {
   const n = folder ? inFolder(it.id).length : 0;
   now.n.textContent = folder ? `${n} ${n === 1 ? 'project' : 'projects'}` : `${state.cur + 1} / ${list.length}`;
   now.name.textContent = it.name; now.desc.textContent = it.desc;
+  $('#now-back').hidden = folder || !state.folder;
   $('#now-open').textContent = folder ? 'Open folder' : 'Open project';
   $('#now-prev').disabled = state.cur === 0; $('#now-next').disabled = state.cur === list.length - 1;
 }
@@ -195,6 +197,12 @@ function setOpen(it) {
     if (!detail.contains(document.activeElement)) $('#d-close').focus({ preventScroll: true });
   } else if (opener && opener.isConnected) { opener.focus({ preventScroll: true }); opener = null; }
   if (world) world.open(it);
+  if (!full) stopSite();
+  showLive(it);
+}
+function showLive(it) {
+  clearTimeout(liveWait);
+  if (it && it.site && world) liveWait = setTimeout(() => { if (state.open === it && !runner.dataset.url) loadSite(it.name, it.site); }, 700);   // turning pages quickly loads nothing
 }
 const closeItem = () => go(state.folder ? '#work/' + state.folder : '#work');
 const turn = (by) => { const it = state.list[state.cur + by]; if (it) openItem(it); };
@@ -206,25 +214,57 @@ $('button', cmd).addEventListener('click', async (e) => {
   catch (err) { getSelection().selectAllChildren($('code', cmd)); e.target.textContent = 'Selected'; }
 });
 
-/* ---------- run a project's own site inside the page ---------- */
-const runner = $('#runner'), stageEl = $('#runner-stage');
-function runSite(name, path) {
+/* ---------- run a project's own site: on the main screen of the desk, or over the whole window ----------
+   It is one iframe in both places, so growing it keeps whatever was being done inside. */
+function loadSite(name, path) {
   const url = (local ? 'https://ctrlaltdev.me' : '') + path, f = document.createElement('iframe');
   f.src = url; f.title = `${name}, live site`; f.allow = 'fullscreen; clipboard-write';
-  stageEl.replaceChildren(f);
-  $('#runner-url').textContent = 'ctrlaltdev.me' + path;
-  $('#runner-out').href = url;
-  runner.showModal();
+  f.addEventListener('load', () => {
+    runner.classList.add('is-ready');
+    try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) leaveSite(); }); } catch (e) { /* another origin while testing */ }
+  });
+  runner.dataset.url = url; runner.classList.remove('is-ready'); runner.hidden = false; stageEl.replaceChildren(f);
+  $('#runner-url').textContent = 'ctrlaltdev.me' + path; $('#runner-out').href = url;
+  fitSite();
 }
+function stopSite() { runner.hidden = true; delete runner.dataset.url; stageEl.replaceChildren(); }
+function fitSite() {
+  const f = stageEl.firstElementChild; if (!f) return;
+  runner.classList.toggle('is-full', full); runner.classList.toggle('is-screen', !full);
+  const r = full ? null : liveRect, v = r && Math.max(1000, r.w);
+  Object.assign(runner.style, r ? { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' } : { left: '', top: '', width: '', height: '' });
+  Object.assign(f.style, r ? { width: v + 'px', height: v * r.h / r.w + 'px', transform: `scale(${r.w / v})` } : { width: '', height: '', transform: '' });
+}
+const onLive = (r) => { if (liveRect && Math.abs(liveRect.x - r.x) + Math.abs(liveRect.y - r.y) + Math.abs(liveRect.w - r.w) < 0.3) return; liveRect = r; if (!full) fitSite(); };
+let before = null, depth = 0;
+function runSite(name, path) {
+  if (full) return;
+  const url = (local ? 'https://ctrlaltdev.me' : '') + path; clearTimeout(liveWait);
+  full = true; before = document.activeElement;
+  if (runner.dataset.url === url) fitSite(); else loadSite(name, path);
+  history.pushState({ full: true }, '', location.hash); depth = history.length;     // the phone's own back key closes it too
+  $$('main, .bar, .spots, .deck').forEach((n) => { n.inert = true; });
+  $('#runner-close').focus({ preventScroll: true });
+}
+function shrinkSite() {
+  full = false; $$('main, .bar, .deck').forEach((n) => { n.inert = false; }); $('#spots').inert = state.view !== 'home';
+  if (state.open && world && liveRect) fitSite(); else stopSite();
+  if (before && before.isConnected) before.focus({ preventScroll: true });
+}
+function closeSite() { if (!full) return; shrinkSite(); if (history.state && history.state.full && history.length === depth) history.back(); }
+const leaveSite = () => { if (full) closeSite(); else if (state.open) closeItem(); };
 $('#d-run').addEventListener('click', () => runSite(state.open.name, state.open.site));
+$('#runner-grow').addEventListener('click', () => runSite(state.open.name, state.open.site));
 $('#duoplay-run').addEventListener('click', (e) => { e.preventDefault(); runSite('DuoPlay', '/duoplay/'); });
-$('#runner-close').addEventListener('click', () => runner.close());
-runner.addEventListener('close', () => stageEl.replaceChildren());
+$('#runner-close').addEventListener('click', closeSite);
 runner.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-w]'); if (!b) return;
+  const b = e.target.closest('[data-w]'); if (!b || b === stageEl) return;
   stageEl.dataset.w = b.dataset.w;
-  $$('[data-w]', runner).forEach((x) => { if (x !== stageEl) x.setAttribute('aria-pressed', String(x === b)); });
+  $$('.seg [data-w]', runner).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
 });
+
+/* ---------- a way back in every box ---------- */
+$$('.view--side .panel, .contact').forEach((p) => { const a = $('#back').cloneNode(true); a.id = ''; a.removeAttribute('id'); a.className = 'key key--back panel__back'; p.prepend(a); });
 
 /* ---------- the personal corners, filled from favourites.js ---------- */
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) { n.textContent = text; n.dir = 'auto'; } return n; };
@@ -236,21 +276,26 @@ $('#games-body').append(el('h3', '', fav.console), rows(fav.games.map((g) => [g.
 
 /* One player for the jazz and for any song with a link. It sits on the top screen of the desk;
    away from it, it docks in a corner and stays visible, as YouTube asks. Nothing loads before a click. */
-const deck = $('#deck'), deckScreen = $('#deck-screen');
+const deck = $('#deck'), deckScreen = $('#deck-screen'), deckHome = document.createComment('deck');
+deck.before(deckHome);
+const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // no room for a floating player: it plays inside the panel, and only there
 let song = null, deckRect = null, deckWait = 0;
 const musicBody = $('#music-body'), playJazz = button('Play', 'key--go', () => (song ? stopSong() : playSong(fav.jazz)));
 { const p = el('p', 'song'); p.append(el('b', '', fav.jazz.title), el('span', '', fav.jazz.artist)); const a = el('a', '', 'Open on YouTube ↗'); a.href = fav.jazz.youtube; a.target = '_blank'; a.rel = 'noopener'; const acts = el('div', 'actions'); acts.append(playJazz, a); musicBody.append(p, acts, el('p', 'fine', 'Plays from YouTube, so YouTube has to be reachable from where you are.')); }
 function playSong(s) {
   hushGuitar(); const id = youtubeId(s.youtube); if (!id) return;
   song = s; const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = s.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  const inside = small.matches || !world; deck.classList.toggle('is-inside', inside);
+  if (inside) musicBody.prepend(deck); else deckHome.after(deck);
   deckScreen.replaceChildren(f); $('#deck-title').textContent = s.title; playJazz.textContent = 'Stop'; deck.hidden = false;
-  if (world) { world.play(true, s); if (state.view === 'music') { clearTimeout(deckWait); deckWait = setTimeout(() => { if (song && world) { world.deck(true); placeDeck(); } }, calm ? 0 : 1300); } }
+  if (world) { world.play(true, s); if (state.view === 'music' && !inside) { clearTimeout(deckWait); deckWait = setTimeout(() => { if (song && world) { world.deck(true); placeDeck(); } }, calm ? 0 : 1300); } }
   if (state.view !== 'music') go('#music'); else placeDeck();
 }
 function stopSong() { clearTimeout(deckWait); song = null; deckScreen.replaceChildren(); deck.hidden = true; playJazz.textContent = 'Play'; if (world) { world.play(false, fav.jazz); world.deck(false); } }
 $('#deck-stop').addEventListener('click', stopSong);
 function placeDeck() {
   if (!song) return;
+  if (deck.classList.contains('is-inside')) { if (state.view !== 'music') stopSong(); return; }
   if (world && state.view !== 'music') world.deck(true);          // next time, straight to the screen
   const on = state.view === 'music' && world && deckRect;
   deck.classList.toggle('is-screen', !!on);
@@ -277,7 +322,7 @@ function pickGuitar(id) {
 async function strum(id) {
   if (!guitar || guitar.id !== id || state.view !== 'guitars') go('#guitars/' + id, { focus: false });
   if (song) stopSong();
-  sound ||= await import('./sound.js?v=20261226p');
+  sound ||= await import('./sound.js?v=20261226q');
   const s = sound.play(id, () => {}); if (s && world && !calm) world.strum(id, s.hits, s.start, s.ctx);
 }
 
@@ -313,13 +358,14 @@ function take(i) {
   palette.close();
   if (p.href[0] === '#') go(p.href); else location.href = p.href;
 }
-function openPalette() { if (runner.open || palette.open) return; q.value = ''; palette.showModal(); search(); q.focus(); }
+function openPalette() { if (full || palette.open) return; q.value = ''; palette.showModal(); search(); q.focus(); }
 $('#find').addEventListener('click', openPalette);
 q.addEventListener('input', search);
 q.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % (found.length || 1); mark(); }
   if (e.key === 'Enter') { e.preventDefault(); take(at); }
 });
+$('#palette-close').addEventListener('click', () => palette.close());
 palette.addEventListener('click', (e) => { if (e.target === palette) palette.close(); });
 
 /* ---------- theme and effects ---------- */
@@ -345,9 +391,10 @@ calmBtn.addEventListener('click', () => { try { localStorage.setItem('calm', cal
 addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); openPalette(); return; }
   if (e.ctrlKey && e.altKey && e.code === 'KeyD') { e.preventDefault(); go('#work'); return; }
-  if (palette.open || runner.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (full && e.key === 'Escape') { closeSite(); return; }
+  if (palette.open || full || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.closest('input, textarea, select, .chat')) return;
-  if (e.key === 'Escape' && state.view !== 'home') { if (state.open) closeItem(); else go($('#back').getAttribute('href')); return; }
+  if (e.key === 'Escape' && state.view !== 'home') { go($('#back').getAttribute('href')); return; }
   if (state.view !== 'work' || state.layout === 'list' && !state.open || e.target.closest('[role="tab"]')) return;
   const cols = world && state.folder ? world.cols() : 1, by = { ArrowRight: 1, ArrowDown: cols, ArrowLeft: -1, ArrowUp: -cols }[e.key];
   if (by) {
@@ -371,7 +418,7 @@ function canScroll(el, dy) {
   return false;
 }
 addEventListener('wheel', (e) => {
-  if (!world || palette.open || runner.open || e.ctrlKey || e.target.closest('.chat')) return;
+  if (!world || palette.open || full || e.ctrlKey || e.target.closest('.chat')) return;
   const dy = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode ? 30 : 1), t = performance.now();
   if (canScroll(e.target, dy)) { acc = 0; lockUntil = t + 350; return; }
   if (t < lockUntil) return;
@@ -432,8 +479,8 @@ const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
 
 (async () => {
   try {
-    const { createScene } = await import('./scene.js?v=20261226p');
-    world = createScene(canvas, { pick: onPick, hover: onHover, pins: onPins, screen: onScreen }, {
+    const { createScene } = await import('./scene.js?v=20261226q');
+    world = createScene(canvas, { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive }, {
       calm, fav, folders: FOLDERS,
       jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date }))
     });
@@ -442,7 +489,7 @@ const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
     setLayout('room');
     world.job(state.job);
     go(location.hash || '#home', { push: false, focus: false });
-    if (state.open) { state.cur = state.list.indexOf(state.open); paintNow(); world.cursor(state.cur); world.open(state.open); }   // opened by its link, before the scene was there
+    if (state.open) { state.cur = state.list.indexOf(state.open); paintNow(); world.cursor(state.cur); world.open(state.open); showLive(state.open); }   // opened by its link, before the scene was there
   } catch (e) {
     world = null; root.classList.add('flat');          // the list layout has everything
     console.warn('Scene unavailable, showing the list.', e);
