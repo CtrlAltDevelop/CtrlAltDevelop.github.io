@@ -44,7 +44,7 @@ export const ROUTES = {
   approach: { at: [-0.55, 0.95, -1.7], yaw: 0, pitch: 4, see: [2.1, 1.5], me: { at: [-0.55, -1.28], pose: 'type', via: [-0.55, -0.9] } },
   collaborations: { at: [0, 1.05, -1.9], yaw: 0, pitch: 3, see: [2.3, 1.8], me: by('fold') },
   client: { at: [0, 1, -1.9], yaw: 0, pitch: 3, see: [2.2, 1.6], me: by('mug') },
-  contact: { at: [0.5, 0.95, -1.6], yaw: 0, pitch: 3, see: [1.5, 1.3], me: by('phone'), pin: [0.07, 0.72, -1.5] },
+  contact: { at: [0.5, 0.95, -1.6], yaw: 0, pitch: 3, see: [1.5, 1.3], me: by('phone'), pin: [-0.07, 0.72, -1.5] },
   developer: shelf,
   stack: shelf,
   work: { ...shelf, pin: [1.6, 1.4, -1.75] },
@@ -63,5 +63,8 @@ export const ROUTES = {
   films: { at: [R, 1.12, 0.5], yaw: 90, pitch: 2, see: [2.1, 2.15], me: sofa('sofa'), pin: [R, 1.75, 0.5] },
   games: { at: [1.4, 0.65, 0.5], yaw: 90, pitch: 10, see: [1.8, 1.2], me: sofa('pad'), pin: [1, 0.32, 0.5] }
 };
+
+/* a dot that opens no address: pressing it does something in the room */
+export const SPOTS = { coffee: { pin: [0.25, 1.02, -1.55], yaw: 0, me: by('brew'), then: by('mug') } };
 
 export const find = (key) => ROUTES[key] || ROUTES[key.split('/')[0] + '/*'] || ROUTES[key.split('/')[0]] || ROUTES.home;

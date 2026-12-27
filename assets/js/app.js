@@ -499,6 +499,7 @@ document.addEventListener('pointerleave', () => world && world.leave());
 /* ---------- the dots over the room ---------- */
 const pins = Object.fromEntries($$('.spot').map((s) => [s.dataset.spot, s]));
 const onPins = (list) => list.forEach(([id, x, y]) => { const p = pins[id]; if (p) { p.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; p.classList.toggle('is-off', x < 14 || x > innerWidth - 14 || y < 60); } });
+pins.coffee.addEventListener('click', () => onPick({ spot: 'coffee' }));
 pins.music.addEventListener('click', () => { if (!song && world) setTimeout(() => playSong(fav.jazz)); });
 function onHover(p) {
   for (const k in pins) pins[k].classList.toggle('is-hot', !!p && p.spot === k);
@@ -530,12 +531,12 @@ const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
   const opts = { calm, fav, folders: FOLDERS, jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=7')).createRoom : (await import('./scene.js?v=20261227b')).createScene;
+  const make = kind === '3d' ? (await import('./room.js?v=12')).createRoom : (await import('./scene.js?v=20261227b')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;
   root.classList.toggle('room3d', kind === '3d'); root.classList.add('live');
-  setLayout('room'); world.job(state.job);
+  setLayout('room'); world.job(state.job); if (song) world.play(true, song);
   go(location.hash || '#welcome', { push: false, focus: false });
   if (state.open) { state.cur = state.list.indexOf(state.open); paintNow(); world.cursor(state.cur); world.open(state.open); showLive(state.open); }   // opened by its link, before the scene was there
 }
