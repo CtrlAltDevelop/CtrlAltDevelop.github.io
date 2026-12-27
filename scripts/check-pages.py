@@ -28,5 +28,9 @@ for page in ROOT.rglob("*.html"):
             target /= "index.html"
         if not target.exists():
             bad.append(f"{name}: missing {ref}")
+home = (ROOT / "index.html").read_text(encoding="utf-8")
+answers = re.findall(r'class="who" href="#([\w-]+)"', home)
+bad += [f"index.html: the answer #{a} has no view" for a in answers if f'id="{a}" data-view="{a}"' not in home]
+bad += [f"index.html: no answer leads to #{v}" for v in re.findall(r'class="view view--screen" id="([\w-]+)"', home) if v not in answers]
 print("\n".join(bad) or "all pages ok")
 sys.exit(1 if bad else 0)
