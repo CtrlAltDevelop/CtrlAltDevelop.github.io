@@ -44,7 +44,7 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261227e">
+<link rel="stylesheet" href="assets/css/home.css?v=20261227f">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
 <script type="application/ld+json">
@@ -576,8 +576,8 @@
 <svg id="world" aria-hidden="true"></svg>
 
 <header class="bar">
-  <a class="key bar__back" id="back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a>
-  <a class="bar__name" href="#home">Mohammad Zarif</a>
+  <a class="key bar__back" id="back" href="#welcome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a>
+  <a class="bar__name" href="#welcome">Mohammad Zarif</a>
   <nav class="bar__nav" aria-label="Primary">
     <a class="key" href="#work">Work</a>
     <a class="key" href="#experience">Experience</a>
@@ -598,16 +598,169 @@
 
 <main id="main">
 
-<!-- ─────────────  HOME  ───────────── -->
+<!-- ─────────────  WELCOME: the owner asks who is visiting  ───────────── -->
+<section class="view view--side view--welcome" id="welcome" data-view="welcome">
+  <div class="panel">
+    <h1 class="welcome__name" tabindex="-1">Hi, I’m Mohammad Zarif.</h1>
+    <p class="lede">Senior Flutter, Dart and Python developer. I build trading apps and the services behind them.</p>
+    <h2 class="welcome__ask" id="who-q">Who’s visiting?</h2>
+    <nav class="whos" aria-labelledby="who-q">
+      <a class="who" href="#hiring"><b>I’m hiring</b><span>My résumé on one page</span></a>
+      <a class="who" href="#manager"><b>I lead a team</b><span>Results and how I deliver</span></a>
+      <a class="who" href="#developer"><b>I write code</b><span>Packages and source</span></a>
+      <a class="who" href="#client"><b>I have a project</b><span>Products and how to start</span></a>
+      <a class="who" href="#academic"><b>I’m a researcher</b><span>Papers and education</span></a>
+      <a class="who" href="#home"><b>Just looking around</b><span>Explore the room</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ─────────────  HOME: the room  ───────────── -->
 <section class="view view--home" id="home" data-view="home">
   <div class="home">
-    <h1 class="home__name" tabindex="-1">Mohammad <span>Zarif</span></h1>
-    <p class="home__role">Senior Flutter, Dart and Python developer for hire</p>
-    <p class="home__line">I build trading apps in Flutter and Dart and the services behind them in Python and .NET. My work spans live market data, trading accounts and payments.</p>
-    <p class="home__hint">Tap a dot, or swipe to look around.</p>
+    <h2 class="home__name" tabindex="-1">Mohammad <span>Zarif</span></h2>
+    <p class="home__role">Tap a dot to see what is there</p>
     <div class="actions">
       <a class="key key--go" href="#work">Browse the work</a>
-      <a class="key" href="assets/Mohammad-Zarif-Resume.pdf" download>Download résumé</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────  ONE PAGE PER VISITOR, shown on the main monitor  ─────────────
+     Short versions of what Experience, About and Work say in full: change both together. -->
+<section class="view view--screen" id="hiring" data-view="hiring">
+  <div class="sheet">
+    <header class="sheet__head">
+      <div>
+        <h2 tabindex="-1">Mohammad Zarif</h2>
+        <p class="lede">Senior Flutter, Dart and Python developer · Mashhad, Iran (UTC+3:30) · Remote</p>
+      </div>
+      <div class="actions"><a class="key key--go" href="assets/Mohammad-Zarif-Resume.pdf" download>Download PDF</a><a class="key" href="mailto:contact@ctrlaltdev.me">Email me</a><a class="key" href="https://www.linkedin.com/in/mohammad-zarif-dev/" target="_blank" rel="noopener">LinkedIn</a></div>
+    </header>
+    <div class="sheet__cols sheet__cols--cv">
+      <section>
+        <h3>Experience</h3>
+        <ol class="cv">
+        <li><span>2026–now</span><div><b>DeltaFX Broker</b> Senior Full-Stack Developer<p>Flutter client portal with 11 feature modules, and a Django backend with 90 endpoints.</p></div></li>
+        <li><span>2025–2026</span><div><b>BTCB</b> Senior Flutter Developer<p>Spot, futures and OTC trading app, on Google Play in nine languages.</p></div></li>
+        <li><span>2024–2025</span><div><b>Alpha Niro</b> Senior Backend Developer<p>Cut an analytics job from seven days to two hours.</p></div></li>
+        <li><span>2023–2024</span><div><b>Freelance</b> Software Developer<p>Copy-trading platform that analyzes each trader’s own history.</p></div></li>
+        <li><span>2020–2023</span><div><b>Bull-x-Bear</b> Application &amp; Backend Developer<p>Accounting suite, investor app and KPI reporting.</p></div></li>
+        <li><span>2018–2020</span><div><b>Katana</b> Backend Developer<p>Trading robots in MQL and Python; profit up by as much as 15%.</p></div></li>
+        </ol>
+      </section>
+      <section>
+        <h3>Summary</h3>
+        <p>Nine years writing software, eight of them professionally, mostly in FinTech. Available for freelance and contract engagements.</p>
+        <h3>Skills</h3>
+        <dl class="facts">
+          <dt>Mobile</dt><dd>Flutter, Dart, BLoC</dd>
+          <dt>Backend</dt><dd>Python, Django, FastAPI, .NET</dd>
+          <dt>Data</dt><dd>PostgreSQL, Redis, WebSocket</dd>
+          <dt>Delivery</dt><dd>Docker, GitHub Actions</dd>
+        </dl>
+        <h3>Education</h3>
+        <p>B.Sc. Biomedical Engineering, 2019</p>
+        <h3>Languages</h3>
+        <p>Persian (native), English (B2), German (A1)</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="view view--screen" id="manager" data-view="manager">
+  <div class="sheet">
+    <header class="sheet__head">
+      <div>
+        <h2 tabindex="-1">What your team gets</h2>
+        <p class="lede">Results from recent work, and the habits behind them.</p>
+      </div>
+      <div class="actions"><a class="key key--go" href="#experience">Full experience</a><a class="key" href="#contact">Contact</a></div>
+    </header>
+    <ul class="wins">
+      <li><b>7 days → 2 hours</b><span>Analytics job at Alpha Niro, after I rebuilt the batch pipeline</span></li>
+      <li><b>11 modules</b><span>DeltaFX client portal, split so each feature changes on its own</span></li>
+      <li><b>488 tests</b><span>DeltaFX backend, plus 132 unit and BLoC suites in the app</span></li>
+    </ul>
+    <div class="sheet__cols sheet__cols--even">
+      <section><h3>Changes stay small</h3><p>Each module owns its business rules. A developer can change the wallet flow without tracing ten others.</p></section>
+      <section><h3>Failures are visible</h3><p>I use a result type that makes callers handle both outcomes, so a failed refresh keeps the last data and offers a retry.</p></section>
+      <section><h3>Contracts drive the code</h3><p>API clients, themes and translations are generated from OpenAPI, Figma and translation files.</p></section>
+      <section><h3>Every pull request is checked</h3><p>Static analysis and tests run on each one, and reviewers get a build they can try.</p></section>
+    </div>
+    <p class="sheet__more"><a href="#approach">How I work, in detail</a> <a href="#stack">Stack</a></p>
+  </div>
+</section>
+
+<section class="view view--screen" id="developer" data-view="developer">
+  <div class="sheet">
+    <header class="sheet__head">
+      <div>
+        <h2 tabindex="-1">Read the code</h2>
+        <p class="lede">21 packages published: 17 on pub.dev and 4 on PyPI.</p>
+      </div>
+      <div class="actions"><a class="key key--go" href="https://github.com/CtrlAltDevelop" target="_blank" rel="noopener">GitHub</a><a class="key" href="#work">All projects</a></div>
+    </header>
+    <ul class="tiles">
+        <li><a class="tile-link" href="#work/ohlcv_chart"><img src="assets/img/covers/ohlcv_chart.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>ohlcv_chart</b><span>Candlestick charts in pure Flutter</span></a></li>
+        <li><a class="tile-link" href="#work/matching-engine"><img src="assets/img/covers/matching-engine.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>matching-engine</b><span>Price-time priority matching in Python</span></a></li>
+        <li><a class="tile-link" href="#work/verdict"><img src="assets/img/covers/verdict.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>verdict</b><span>A sealed Result type for Dart</span></a></li>
+        <li><a class="tile-link" href="#work/ledger-service"><img src="assets/img/covers/ledger-service.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>ledger-service</b><span>Double-entry ledger, safe to retry</span></a></li>
+        <li><a class="tile-link" href="#work/socket_hub"><img src="assets/img/covers/socket_hub.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>socket_hub</b><span>One WebSocket, many channels</span></a></li>
+        <li><a class="tile-link" href="#work/django-ninja-starter"><img src="assets/img/covers/django-ninja-starter.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>django-ninja-starter</b><span>API starter with auth and tests</span></a></li>
+    </ul>
+    <p class="sheet__more"><a href="#work/flutter">Dart &amp; Flutter</a> <a href="#work/python">Python</a> <a href="/notes/">Engineering notes</a> <a href="#stack">Stack</a></p>
+  </div>
+</section>
+
+<section class="view view--screen" id="client" data-view="client">
+  <div class="sheet">
+    <header class="sheet__head">
+      <div>
+        <h2 tabindex="-1">Let’s build your product</h2>
+        <p class="lede">Mobile app, backend, or both. Remote, freelance or contract.</p>
+      </div>
+      <div class="actions"><a class="key key--go" href="mailto:contact@ctrlaltdev.me?subject=Project%20enquiry&amp;body=Hi%20Mohammad%2C%0A%0AProject%3A%20%0AGoal%3A%20%0ATimeline%3A%20%0ABudget%20range%3A%20%0ALinks%3A%20%0A">Send a brief</a><a class="key" href="#work/product">All products</a></div>
+    </header>
+    <ul class="tiles">
+        <li><a class="tile-link" href="#work/btcb"><img src="assets/img/covers/btcb.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>BTCB Exchange</b><span>Spot, futures and OTC trading in one app</span></a></li>
+        <li><a class="tile-link" href="#work/business-os"><img src="assets/img/covers/business-os.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>Business OS</b><span>Orders, customers and reports by conversation</span></a></li>
+        <li><a class="tile-link" href="#work/cheshmak"><img src="assets/img/covers/cheshmak.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><b>Cheshmak</b><span>Persian app for collecting ideas</span></a></li>
+    </ul>
+    <div class="sheet__cols sheet__cols--three">
+      <section><h3>What I build</h3><p>Flutter apps, Python and .NET backends, and the integrations between them.</p></section>
+      <section><h3>What to send</h3><p>Your goal, timeline, budget range and any links. A short brief is enough.</p></section>
+      <section><h3>Terms</h3><p>Fully remote, UTC+3:30. Engagement and payment are under <a href="#contact">Contact</a>.</p></section>
+    </div>
+  </div>
+</section>
+
+<section class="view view--screen" id="academic" data-view="academic">
+  <div class="sheet">
+    <header class="sheet__head">
+      <div>
+        <h2 tabindex="-1">Research</h2>
+        <p class="lede">Biomedical signal processing and neural networks.</p>
+      </div>
+      <div class="actions"><a class="key key--go" href="/assets/papers/alzheimer-early-diagnosis.pdf" target="_blank" rel="noopener" data-paper="Early Diagnosis of Alzheimer’s Diseases">Read the latest paper</a><a class="key" href="mailto:contact@ctrlaltdev.me">Email me</a></div>
+    </header>
+    <div class="sheet__cols sheet__cols--cv">
+      <section id="academic-papers">
+        <h3>Publications</h3>
+        <p class="nojs"><a href="#research">All five papers</a></p>
+      </section>
+      <section>
+        <h3>Education</h3>
+        <p>B.Sc. Biomedical Engineering (Bioelectric), Khavaran Institute of Higher Education, 2014–2019. GPA 17.6 / 20.</p>
+        <h3>Final project</h3>
+        <p>Early diagnosis of Alzheimer’s disease using neural networks and a genetic algorithm.</p>
+        <h3>Roles and awards</h3>
+        <ul class="plain">
+          <li>Head of the Robotics &amp; Biomedical Engineering Laboratory, 2017 and 2018</li>
+          <li>Top student in Biomedical Engineering, 2017 and 2018</li>
+          <li>3rd place, 6th CanSat competition, 2019</li>
+        </ul>
+      </section>
     </div>
   </div>
 </section>
@@ -1926,7 +2079,7 @@
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261227c"></script>
+<script type="module" src="assets/js/app.js?v=20261227d"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>

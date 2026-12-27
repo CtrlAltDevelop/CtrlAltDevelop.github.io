@@ -39,7 +39,7 @@ export function createScene(svg, hooks, opts) {
   const props = Object.fromEntries([...P['me-prop'].children].map((n) => [n.dataset.prop, n]));
 
   /* ---------- state ---------- */
-  let view = 'home', open = null, folderId = null, list = [], cur = 0, page = 0, picked = null, deck = false, playing = false, ringing = false, coffee = 0, vw = 1, vh = 1, typed = calm ? 99 : 3;
+  let view = 'welcome', sheet = null, open = null, folderId = null, list = [], cur = 0, page = 0, picked = null, deck = false, playing = false, ringing = false, coffee = 0, vw = 1, vh = 1, typed = calm ? 99 : 3;
   const C = { x: new Spring(780, 5), y: new Spring(400, 5), s: new Spring(1, 5), ox: new Spring(0.5, 5), oy: new Spring(0.5, 5) };
   const B = { hip: new Spring(SIT, 11), lx: new Spring(-62), ly: new Spring(-78), rx: new Spring(62), ry: new Spring(-78), hx: new Spring(0), hr: new Spring(0), look: new Spring(0) };
   const A = { x: new Spring(1400, 8), y: new Spring(340, 8), s: new Spring(0, 8) };
@@ -68,6 +68,7 @@ export function createScene(svg, hooks, opts) {
   }
   const markCard = () => [...$('#album-cards').children].forEach((c, k) => c.classList.toggle('is-cur', page * per() + k === cur));
   const inAlbum = () => view === 'work' && folderId && !open;
+  const dimmed = () => inAlbum() || !!sheet && !tall() || view === 'welcome';         // the room steps back while he asks, and behind a visitor's page
   function setPage(p) { const last = Math.max(0, Math.ceil(list.length / per()) - 1), q = Math.max(0, Math.min(last, p)); if (q === page) return false; const dir = q - page; page = q; paintAlbum(dir); return true; }
 
   /* ---------- what the owner does in each view. Hands are measured from the hips ---------- */
@@ -76,13 +77,13 @@ export function createScene(svg, hooks, opts) {
     if (coffee) return { x: 352, l: [-24, -118], r: REST.r, prop: ['mug', 'l'], look: 0.3 };
     if (inAlbum()) return { x: AT.x, l: [-104, AT.top - STAND + 3], r: [104, AT.top - STAND + 3], nod: 0.4, down: 4 };
     if (view === 'work' && !open) { const f = folders[cur] || folders[0], X = 1168; return { x: X, back: true, l: REST.l, r: [Math.min(160, f.x - X), FOLD.y + 88 - STAND], look: 0.6 }; }
-    if (open) return { x: 448, l: [-56, 10], r: [26, -92], prop: ['mug', 'r'], look: 0.8 };      // stands aside, the screen belongs to the visitor
+    if (open || sheet) return { x: 448, l: [-56, 10], r: [26, -92], prop: ['mug', 'r'], look: 0.8 };      // stands aside, the screen belongs to the visitor
     if (view === 'guitars') return picked ? { x: 270, l: [-34, -20], r: [66, -72], hold: picked, look: 0.25, down: 3 } : { x: 276, back: true, l: [-96, -190], r: REST.r, look: -0.7 };
     if (view === 'music') return deck ? { ...sit, type: false, nod: 1 } : { x: 292, l: [-112, -34], r: REST.r, look: -0.8, nod: 1 };
     if (view === 'games') return { x: 1160, l: [-18, -62], r: [22, -62], prop: ['pad', 'm'], look: 0.8, jitter: true };
     if (view === 'films') return { x: 1030, back: true, l: [-52, -8], r: [104, -226], look: 0.2 };
     if (view === 'books') return { x: 1162, l: [-38, -66], r: [38, -66], prop: ['book', 'm'], down: 7 };
-    if (view === 'about') return calm || who.there && performance.now() - who.since > 3200 ? { x: SEAT, l: [36, -66], r: [-36, -74], look: 0.15 } : { x: SEAT, l: [-56, -2], r: [96, -186], wave: true, look: 0.15 };
+    if (view === 'about' || view === 'welcome') return calm || who.there && performance.now() - who.since > 3200 ? { x: SEAT, l: [36, -66], r: [-36, -74], look: 0.15 } : { x: SEAT, l: [-56, -2], r: [96, -186], wave: true, look: 0.15 };
     if (view === 'contact') return { x: 1010, l: [-58, 14], r: [30, -72], prop: ['phone', 'r'], look: 0.45, down: 3 };
     return sit;                                       // home, a project on the screen, the career log
   }
@@ -93,9 +94,10 @@ export function createScene(svg, hooks, opts) {
     if (inAlbum()) { const { w, h } = size(); return f(AT.x, AT.top + (h - 124) / 2, w + 24, h + 140, t ? [0.5, 0.45, 0.95, 0.44] : [0.635, 0.54, 0.7, 0.78]); }
     const top = Math.max(vh * 0.36, 240);                                    // where the project sheet starts on a phone
     if (view === 'work' && open) return (t ? f(750, 330, 470, 222, [0.5, (top + 56) / 2 / vh, 0.96, (top - 72) / vh]) : f(706, 356, 590, 330, [0.31, 0.53, 0.59, 0.8]));
+    if (sheet) return t ? f(750, 330, 470, 222, [0.5, 0.23, 0.96, 0.32]) : f(696, 334, 580, 270, [0.5, (vh + 76) / 2 / vh, 0.98, (vh - 92) / vh]);
     if (view === 'work') return t ? f(1385, 335, 400, 420, [0.5, 0.42, 0.96, 0.5]) : f(1320, 430, 520, 600, [0.64, 0.53, 0.66, 0.84]);
     if (view === 'experience') return t ? f(1068, 355, 130, 200) : f(1034, 366, 240, 250, [0.255, 0.54, 0.46, 0.8]);
-    if (view === 'about') return f(765, 470, 420, 540, t ? side : [0.25, 0.53, 0.46, 0.82]);
+    if (view === 'about' || view === 'welcome') return f(765, 470, 420, 540, t ? side : [0.25, 0.53, 0.46, 0.82]);
     const card = t && view === 'contact' ? document.querySelector('.contact').getBoundingClientRect().top - 60 : 0;      // room above the card: the owner if he fits, else the shelf
     if (view === 'contact') return t ? (card > 130 ? f(1010, 345, 260, 150, [0.5, (60 + card / 2) / vh, 0.9, card / vh]) : f(1400, 330, 360, 380, [0.5, 0.2, 0.96, 0.4])) : f(1000, 480, 420, 520, [0.72, 0.52, 0.5, 0.82]);
     if (view === 'music') return deck ? f(750, 157, 204, 122, t ? [0.5, 0.27, 0.98, 0.34] : [0.35, 0.53, 0.58, 0.78]) : f(230, 480, 380, 460);
@@ -117,8 +119,8 @@ export function createScene(svg, hooks, opts) {
 
   /* ---------- screens ---------- */
   function paintWide() {
-    const G = $('#shown'); $('#code').style.display = open ? 'none' : ''; G.replaceChildren(); if (!open) return;
-    G.append(node(`<g>${`<rect x="${WIDE.x}" y="${WIDE.y}" width="${WIDE.w}" height="${WIDE.h}" rx="3" fill="var(--s-screen)"/>`}${open.cover ? `<image href="${esc(open.cover)}" x="${WIDE.x}" y="${WIDE.y}" width="${WIDE.w}" height="${WIDE.h}" preserveAspectRatio="xMidYMin slice"/>` : `<text x="750" y="330" text-anchor="middle" font-size="30" font-weight="700" fill="${open.color}">${esc(open.name)}</text>`}</g>`));
+    const G = $('#shown'); const it = open || sheet; $('#code').style.display = it ? 'none' : ''; G.replaceChildren(); if (!it) return;
+    G.append(node(`<g>${`<rect x="${WIDE.x}" y="${WIDE.y}" width="${WIDE.w}" height="${WIDE.h}" rx="3" fill="var(--s-screen)"/>`}${it.cover ? `<image href="${esc(it.cover)}" x="${WIDE.x}" y="${WIDE.y}" width="${WIDE.w}" height="${WIDE.h}" preserveAspectRatio="xMidYMin slice"/>` : `<text x="750" y="330" text-anchor="middle" font-size="30" font-weight="700" fill="${it.color}">${esc(it.name)}</text>`}</g>`));
   }
   const rowsOf = (s) => [...svg.querySelectorAll(s)];
   const jobRows = rowsOf('.job-row'), codeRows = rowsOf('.code'), tiles = rowsOf('.tile'); let job = 0, tile = -1;
@@ -128,14 +130,14 @@ export function createScene(svg, hooks, opts) {
   function arrange() {
     const on = inAlbum(), f = folders.find((q) => q.id === folderId);
     A.x.t = on ? AT.x : f ? f.x : A.x.t; A.y.t = on ? AT.top : FOLD.y + 30; A.s.t = on ? 100 : 0;
-    veil.classList.toggle('is-on', !!on); album.classList.toggle('is-on', !!on);
+    veil.classList.toggle('is-on', !!dimmed()); album.classList.toggle('is-on', !!on);
     folders.forEach((q, i) => { q.lift.t = on && q === f ? -40 : view === 'work' && !folderId && i === cur || q.hover ? -9 : 0; q.el.classList.toggle('is-out', !!on && q === f); });
     person.classList.toggle('is-above', !!on);
     order(); wake();
   }
   /* The owner sits behind the chair back, walks in front of it, and stands behind the album. */
   function order() {
-    const up = !(who.x === SEAT && who.back && plan().sit), wantVeil = inAlbum();
+    const up = !(who.x === SEAT && who.back && plan().sit), wantVeil = dimmed();
     const seq = up ? wantVeil ? [seat, veil, person, album] : [seat, person, veil, album] : [person, seat, veil, album], now = [...cam.children].slice(1);
     if (seq.some((n, i) => now[i] !== n)) cam.append(...seq);
   }
@@ -217,10 +219,10 @@ export function createScene(svg, hooks, opts) {
     if (view === 'home') hooks.pins(PINS.map(([id, x, y]) => [id, ...place(x, y)]));
     if (view === 'music' && deck) { const a = place(TOP.x, TOP.y), b = place(TOP.x + TOP.w, TOP.y + TOP.h); hooks.screen({ x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }); }
 
-    if (open) { const a = place(WIDE.x, WIDE.y), b = place(WIDE.x + WIDE.w, WIDE.y + WIDE.h); hooks.live({ x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }); }
+    if (open || sheet) { const a = place(WIDE.x, WIDE.y), b = place(WIDE.x + WIDE.w, WIDE.y + WIDE.h); hooks.live({ x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }); }
 
     if (coffee && now > coffee) { coffee = 0; svg.classList.remove('is-brewing'); aim(); on = true; }
-    if (!calm && !open && who.there && g.type && now - lastType > 700) { lastType = now; typed = typed > codeRows.length + 3 ? 2 : typed + 1; paintCode(); }
+    if (!calm && !open && !sheet && who.there && g.type && now - lastType > 700) { lastType = now; typed = typed > codeRows.length + 3 ? 2 : typed + 1; paintCode(); }
     const q = Math.floor(t / 2.6) % tiles.length; if (q !== tile && (calm ? tile < 0 : true)) { tile = q; tiles.forEach((n, i) => n.classList.toggle('is-on', i === q)); }
 
     if (on || ringing) raf = requestAnimationFrame(frame);
@@ -233,7 +235,7 @@ export function createScene(svg, hooks, opts) {
   const OK = { home: /^(spot|folder|guitar)/, guitars: /^guitar/, games: /^spot:games/, music: /^spot:(music|deck)/, films: /^$/, books: /^$/, about: /^$/, contact: /^$/, experience: /^$/ };
   function hit(cx, cy) {
     const e = document.elementFromPoint(cx, cy), n = e && svg.contains(e) ? e.closest('[data-p]') : null; if (!n) return null;
-    const p = n.dataset.p, ok = view === 'work' ? (open ? /^$/ : folderId ? /^item/ : /^folder/) : OK[view]; if (!ok.test(p)) return null;
+    const p = n.dataset.p, ok = view === 'work' ? (open ? /^$/ : folderId ? /^item/ : /^folder/) : OK[view] || /^$/; if (!ok.test(p)) return null;
     const i = p.indexOf(':'); return { kind: p.slice(0, i), id: p.slice(i + 1), n };
   }
   const say = (h) => (h ? h.kind === 'item' ? { item: { slug: h.id } } : view === 'home' && h.kind !== 'spot' ? { spot: h.kind === 'folder' ? 'work' : 'guitars', [h.kind]: h.id } : { [h.kind]: h.id } : null);
@@ -248,7 +250,7 @@ export function createScene(svg, hooks, opts) {
 
   const api = {
     theme: wake, add() {}, wake, who, hit,
-    show(v) { if (v !== view) { view = v; coffee = 0; svg.classList.remove('is-brewing'); setHot(null); paintLog(); } arrange(); aim(); },
+    show(v, title) { sheet = title ? { name: title, color: 'var(--s-pale)' } : null; paintWide(); if (v !== view) { view = v; coffee = 0; svg.classList.remove('is-brewing'); setHot(null); paintLog(); } arrange(); aim(); },
     folder(id, items) { const same = id === folderId && items.length === list.length; folderId = id; list = items; if (!same) { page = 0; if (id) { const f = folders.find((q) => q.id === id); if (A.s.v < 1) { A.x.v = f.x; A.y.v = FOLD.y + 30; } } } if (id) paintAlbum(); arrange(); aim(); },
     cursor(i) { cur = i; if (folderId) { if (!setPage(Math.floor(i / per()))) markCard(); } arrange(); },
     cols: () => grid().pc,
