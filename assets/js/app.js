@@ -217,16 +217,17 @@ $('button', cmd).addEventListener('click', async (e) => {
 
 /* ---------- run a project's own site: on the main screen of the desk, or over the whole window ----------
    It is one iframe in both places, so growing it keeps whatever was being done inside. */
+const siteUrl = (path) => (path.startsWith('http') ? path : (local ? 'https://ctrlaltdev.me' : '') + path);      // a paper brings its full address
 function loadSite(name, path) {
-  const url = (local ? 'https://ctrlaltdev.me' : '') + path, f = document.createElement('iframe');
-  f.src = url; f.title = `${name}, live site`; f.allow = 'fullscreen; clipboard-write';
+  const url = siteUrl(path), f = document.createElement('iframe');
+  f.src = url; f.title = name; f.allow = 'fullscreen; clipboard-write';
   f.addEventListener('load', () => {
     runner.classList.add('is-ready'); shrinkToFit(); setTimeout(shrinkToFit, 1200);      // again once late fonts and scripts have settled
     try { const n = getComputedStyle(f.contentDocument.body).color.match(/[\d.]+/g).slice(0, 3); f.style.background = n.reduce((a, b) => a + +b, 0) > 380 ? '#121212' : '#fff'; } catch (e) { /* another origin */ }      // a page that sets no background: dark behind light text
     try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) leaveSite(); }); } catch (e) { /* another origin while testing */ }
   });
   runner.dataset.url = url; runner.classList.remove('is-ready'); runner.hidden = false; stageEl.replaceChildren(f);
-  $('#runner-url').textContent = 'ctrlaltdev.me' + path; $('#runner-out').href = url;
+  $('#runner-url').textContent = path.startsWith('http') ? path.replace(/^https?:\/\//, '') : 'ctrlaltdev.me' + path; $('#runner-out').href = url;
   fitSite();
 }
 /* a phone gets the picture and a key: the site itself loads once, at its real size */
@@ -251,7 +252,7 @@ const onLive = (r) => { if (liveRect && Math.abs(liveRect.x - r.x) + Math.abs(li
 let before = null, depth = 0;
 function runSite(name, path) {
   if (full) return;
-  const url = (local ? 'https://ctrlaltdev.me' : '') + path; clearTimeout(liveWait);
+  const url = siteUrl(path); clearTimeout(liveWait);
   full = true; before = document.activeElement;
   if (runner.dataset.url === url) fitSite(); else loadSite(name, path);
   history.pushState({ full: true }, '', location.hash); depth = history.length;     // the phone's own back key closes it too
@@ -268,6 +269,7 @@ const leaveSite = () => { if (full) closeSite(); else if (state.open) closeItem(
 $('#d-run').addEventListener('click', () => runSite(state.open.name, state.open.site));
 $('#runner-grow').addEventListener('click', () => runSite(state.open.name, state.open.site));
 $('#duoplay-run').addEventListener('click', (e) => { e.preventDefault(); runSite('DuoPlay', '/duoplay/'); });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-paper]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); runSite(a.textContent, a.href); });
 $('#runner-close').addEventListener('click', closeSite);
 runner.addEventListener('click', (e) => {
   const b = e.target.closest('[data-w]'); if (!b || b === stageEl) return;
@@ -283,7 +285,7 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 const button = (text, cls, fn) => { const b = el('button', 'key ' + (cls || ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; };
 function rows(items) { const ul = el('ul', 'faves'); items.forEach(([a, b, extra]) => { const li = el('li'), d = el('div'); d.append(el('b', '', a)); if (b) d.append(el('span', '', b)); li.append(d); if (extra) li.append(extra); ul.append(li); }); return ul; }
 $('#films-body').append(rows(fav.posters.map((p) => [p.title, p.note])));
-$('#books-body').append(rows(fav.books.map((b) => [b.title, `${b.author}. ${b.note}`])));
+$('#books-body').append(rows(fav.books.map((b) => [b.title, `${b.author}. ${b.note}`])), el('h3', '', 'My papers'), $('.paper-list').cloneNode(true));      // one list, written once under Education
 $('#games-body').append(el('h3', '', fav.console), rows(fav.games.map((g) => [g.title])));
 
 /* One player for the jazz and for any song with a link. It sits on the top screen of the desk;

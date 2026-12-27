@@ -131,7 +131,7 @@ kbd { background: var(--cap); color: var(--cap-ink); border-radius: 5px; padding
 .panel #music-body .actions { align-items: center; gap: 1.1rem; }
 .fine { color: var(--ink-2); font-size: .85rem; margin-top: 1.2rem; }
 .panel .lede + .actions { margin-top: 1.1rem; }
-#games-body h3 { margin-top: 1.8rem; }
+:is(#games-body, #books-body) h3 { margin-top: 1.8rem; }
 .seg--wrap { flex-wrap: wrap; background: none; padding: 0; gap: .4rem; margin: 1rem 0 0; }
 .seg--wrap .seg__b { background: var(--panel-2); color: var(--ink); min-height: 2.6rem; }
 .seg--wrap .seg__b[aria-pressed="true"] { background: var(--on); color: var(--on-ink); }
