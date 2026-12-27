@@ -26,7 +26,7 @@ assets/js/app.js            state, routing, album controls, search, live preview
 assets/js/favourites.js     what changes often: jazz link, guitars and songs, games, posters, books
 assets/js/routes.js         3D room: where the camera looks and where the owner stands, one line per address
 assets/js/room.js           3D room: the furniture, the camera and pressing things
-assets/js/me.js             3D room: the owner, his poses and walking
+assets/js/me.js             3D room: the owner, a small skeleton with his poses and walk
 assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
 assets/js/sound.js          the four guitar melodies, synthesised in the browser
