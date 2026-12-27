@@ -77,6 +77,8 @@ guitar's `songs` list, and an optional `youtube` link makes a song playable. Pos
 an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.youtube` in
 YouTube's own player on the small monitor, and nothing is requested from YouTube before a click.
 
+The papers on the shelf are a copy of the list under Education in `index.html`; edit them there.
+
 ## Adding a project
 
 Add an `<article class="pkg pkg--mini" id="p-<slug>" data-kind="..." data-slug="<slug>">` to
