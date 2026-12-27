@@ -56,7 +56,9 @@ cd worker && npx wrangler dev            # run locally (needs GEMINI_API_KEY in 
 
 ## Notes
 
-- The model is `gemini-flash-latest` (change `MODEL` in `wrangler.toml`).
+- The models are listed in `MODELS` in `index.js`. The next one is tried when one fails or takes over 12 seconds; the
+  reason is in the worker's log (`npx wrangler tail`). A `MODELS` variable on the worker overrides the list.
+- After a change to `index.js` or to the site's address, deploy again. Pushing the site does not update the worker.
 - Rate limiting is per Worker instance and best effort. For a hard limit, add Cloudflare's
   [rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 - Messages are sent to Google's Gemini API; they are not stored by this worker.
