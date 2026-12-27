@@ -2,14 +2,17 @@
 
    song:   { title: 'Name', artist: 'Name', youtube: 'https://www.youtube.com/watch?v=...' }
            youtube is optional. With it, the song gets a button that plays it on the top screen.
+   jazz:   { title: 'Name', artist: 'Name', audio: 'assets/audio/x.mp3', source: 'https://...' }
+           The gramophone's record, a file on this site. source is the page it came from.
    poster: { title: 'Name', note: 'One line', image: 'assets/img/posters/x.webp' }
            image is optional (2:3). Without it a poster is drawn from the title.
    game:   { title: 'Name', color: '#hex', image: 'assets/img/games/x.webp' }   image is optional (3:4). */
 export default {
   jazz: {
-    youtube: 'https://www.youtube.com/watch?v=otz4Z79C2ns',
-    title: 'Late-night jazz',
-    artist: 'Rumi, set to jazz'
+    title: 'Bi Man Maro',
+    artist: 'Fa-Noose Virtual Band',
+    audio: 'assets/audio/bi-man-maro.mp3',
+    source: 'https://archive.org/details/09-fa-noose-bi-man-maro'   // CC0
   },
 
   // Order on the wall, left to right. The id picks the drawing and the melody.

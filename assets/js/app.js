@@ -1,7 +1,7 @@
 /* Home page behaviour. The HTML holds all the content and is the only source for it:
    this file reads the project cards out of the page, turns the sections into views,
    and drives scene.js. If the scene fails to load, the list layout takes over. */
-import fav, { youtubeId } from './favourites.js?v=20261226u';
+import fav, { youtubeId } from './favourites.js?v=20261227e';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -305,22 +305,33 @@ $('#academic-papers').append($('.paper-list').cloneNode(true)); $('#academic-pap
 $('#games-body').append(el('h3', '', fav.console), rows(fav.games.map((g) => [g.title])));
 
 /* One player for the jazz and for any song with a link. It sits on the top screen of the desk;
-   away from it, it docks in a corner and stays visible, as YouTube asks. Nothing loads before a click. */
+   away from it, it docks in a corner and stays visible, as YouTube asks. The jazz is a file on this site. Nothing loads before a click. */
 const deck = $('#deck'), deckScreen = $('#deck-screen'), deckHome = document.createComment('deck');
 deck.before(deckHome);
 let song = null, deckRect = null, deckWait = 0;
 const musicBody = $('#music-body'), playJazz = button('Play', 'key--go', () => (song ? stopSong() : playSong(fav.jazz)));
-{ const p = el('p', 'song'); p.append(el('b', '', fav.jazz.title), el('span', '', fav.jazz.artist)); const a = el('a', '', 'Open on YouTube ↗'); a.href = fav.jazz.youtube; a.target = '_blank'; a.rel = 'noopener'; const acts = el('div', 'actions'); acts.append(playJazz, a); musicBody.append(p, acts, el('p', 'fine', 'Plays from YouTube, so YouTube has to be reachable from where you are.')); }
+{ const p = el('p', 'song'); p.append(el('b', '', fav.jazz.title), el('span', '', fav.jazz.artist)); const a = el('a', '', 'Original on archive.org ↗'); a.href = fav.jazz.source; a.target = '_blank'; a.rel = 'noopener'; const acts = el('div', 'actions'); acts.append(playJazz, a); musicBody.append(p, acts, el('p', 'fine', 'Free to share, released under CC0.')); }
+function hushAudio() { const a = $('audio', deckScreen); if (a) a.pause(); }          // out of the page, an audio element keeps playing
+function audioPlayer(s) {
+  const a = document.createElement('audio'); a.src = s.audio; a.controls = a.autoplay = true; a.setAttribute('aria-label', s.title);
+  a.addEventListener('ended', stopSong); a.addEventListener('error', () => { if (a.isConnected) a.replaceWith(el('p', 'deck__error', 'The song did not load. Try again.')); });
+  return a;
+}
+function youtubePlayer(s) {
+  const id = youtubeId(s.youtube); if (!id) return null;
+  const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = s.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  return f;
+}
 function playSong(s) {
-  hushGuitar(); const id = youtubeId(s.youtube); if (!id) return;
-  song = s; const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = s.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  hushGuitar(); hushAudio(); const f = s.audio ? audioPlayer(s) : youtubePlayer(s); if (!f) return;
+  song = s;
   const inside = small.matches || !world; deck.classList.toggle('is-inside', inside);
   if (inside) musicBody.prepend(deck); else deckHome.after(deck);
   deckScreen.replaceChildren(f); $('#deck-title').textContent = s.title; playJazz.textContent = 'Stop'; deck.hidden = false;
   if (world) { world.play(true, s); if (state.view === 'music' && !inside) { clearTimeout(deckWait); deckWait = setTimeout(() => { if (song && world) { world.deck(true); placeDeck(); } }, calm ? 0 : 1300); } }
   if (state.view !== 'music') go('#music'); else placeDeck();
 }
-function stopSong() { clearTimeout(deckWait); song = null; deckScreen.replaceChildren(); deck.hidden = true; playJazz.textContent = 'Play'; if (world) { world.play(false, fav.jazz); world.deck(false); } }
+function stopSong() { clearTimeout(deckWait); hushAudio(); song = null; deckScreen.replaceChildren(); deck.hidden = true; playJazz.textContent = 'Play'; if (world) { world.play(false, fav.jazz); world.deck(false); } }
 $('#deck-stop').addEventListener('click', stopSong);
 function placeDeck() {
   if (!song) return;
