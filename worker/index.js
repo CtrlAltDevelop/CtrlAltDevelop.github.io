@@ -5,6 +5,9 @@
 
 const ALLOWED_ORIGINS = ['https://ctrlaltdev.me', 'http://localhost:5280'];
 const KNOWLEDGE_URL = 'https://ctrlaltdev.me/assets/knowledge.txt';
+// Tried in this order: on the free tier the newest Flash model is often overloaded or just hangs.
+const MODELS = 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-latest';
+const MODEL_TIMEOUT_MS = 12_000;
 const MAX_TURNS = 8;
 const MAX_CHARS = 600;
 const WINDOW_MS = 60_000;
@@ -62,24 +65,41 @@ export default {
       return reply({ error: 'Knowledge unavailable' }, 502);
     }
 
-    const model = env.MODEL || 'gemini-flash-latest';
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM + context }] },
-        contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-        generationConfig: { maxOutputTokens: 600, temperature: 0.3 },
-      }),
-    });
-    if (res.status === 429) return reply({ error: 'The assistant is busy, please try again shortly.' }, 429);
-    if (!res.ok) return reply({ error: 'The assistant is unavailable right now.' }, 502);
-
-    const data = await res.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
+    const { text, busy } = await generate(env, SYSTEM + context, messages);
+    if (text === null) return busy
+      ? reply({ error: 'The assistant is busy, please try again shortly.' }, 429)
+      : reply({ error: 'The assistant is unavailable right now.' }, 502);
     return reply({ reply: text || "I couldn't answer that. Try rephrasing, or email contact@ctrlaltdev.me." });
   },
 };
+
+/* The first model that answers wins. Each failure is logged (`wrangler tail`), never shown to the visitor. */
+async function generate(env, system, messages) {
+  let busy = false;
+  for (const model of (env.MODELS || MODELS).split(',').map((m) => m.trim())) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+          generationConfig: { maxOutputTokens: 1024 },
+        }),
+        signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return { text: (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim() };
+      }
+      busy = busy || res.status === 429;
+      console.error(model, res.status, (await res.text()).slice(0, 300));
+    } catch (e) {
+      console.error(model, String(e));
+    }
+  }
+  return { text: null, busy };
+}
 
 export function cleanMessages(input) {
   if (!Array.isArray(input) || !input.length) return null;
