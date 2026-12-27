@@ -24,7 +24,10 @@ assets/css/home.css         home page styles
 assets/css/style.css        styles of the other pages (notes, packages, landing pages)
 assets/js/app.js            state, routing, album controls, search, live preview, keyboard
 assets/js/favourites.js     what changes often: jazz link, guitars and songs, games, posters, books
-assets/js/scene.js          the scene: the owner's poses and walking, camera, album, picking
+assets/js/routes.js         3D room: where the camera looks and where the owner stands, one line per address
+assets/js/room.js           3D room: the furniture, the camera and pressing things
+assets/js/me.js             3D room: the owner, his poses and walking
+assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
 assets/js/sound.js          the four guitar melodies, synthesised in the browser
 assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI, GitHub
