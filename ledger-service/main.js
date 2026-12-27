@@ -13,10 +13,21 @@ const TRANSFER_S = 2.4;
 const CREDIT = 0xd9f36b;
 const DEBIT = 0xff8a5c;
 const FOG = 0x0b0f0d;
-const TAU = Math.PI * 2;
+const BACKDROP_OPACITY = 0.16;
 
 const canvas = document.getElementById("scene");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// The tape starts with a few settled transfers, with or without WebGL.
+for (let i = 0; i < 5; i++) recordTransfer(i, i + 3);
+
+// Full strength beside the hero, a faint backdrop once there is text to read.
+function dimOnScroll() {
+  const progress = Math.min(1, window.scrollY / (window.innerHeight * 0.6));
+  canvas.style.opacity = String(1 - progress * (1 - BACKDROP_OPACITY));
+}
+window.addEventListener("scroll", dimOnScroll, { passive: true });
+dimOnScroll();
 
 let renderer = null;
 try {
@@ -127,6 +138,7 @@ function start(gl) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(FOG, 9, 22);
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+  camera.position.z = 11;
   const world = new THREE.Group();
   scene.add(world);
 
@@ -149,9 +161,13 @@ function start(gl) {
     const h = window.innerHeight;
     gl.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = w < 860 ? 16 : 11;
-    // Shift the network left on wide screens so the tape has room.
-    world.position.x = w >= 860 ? -2.2 : 0;
+    // The network frames the tape (right column, or below the copy on phones), clear of the headline.
+    const wide = w > 860;
+    const halfWidth = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z * camera.aspect;
+    const tapeTop = document.querySelector(".tape").getBoundingClientRect().top + window.scrollY;
+    const tapeY = (halfWidth / camera.aspect) * (1 - (2 * (tapeTop + 40)) / h);
+    world.position.set(wide ? halfWidth * 0.5 : 0, wide ? 0 : tapeY, 0);
+    world.scale.setScalar(wide ? Math.min(0.8, halfWidth * 0.087) : 0.42);
     camera.updateProjectionMatrix();
     if (reduceMotion) gl.render(scene, camera);
   }
@@ -194,7 +210,6 @@ function start(gl) {
       tr.progress = 0.3 + Math.random() * 0.4;
       advanceTransfer(tr, 0);
     }
-    for (let i = 0; i < 4; i++) recordTransfer(i, i + 3);
     gl.render(scene, camera);
   } else {
     frame();

@@ -125,14 +125,23 @@ const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({
 }));
 scene.add(dust);
 
-// --- layout: scene sits to the right of the headline on wide screens, behind it on narrow ones
+// --- layout: scene sits to the right of the headline on wide screens, above it on narrow ones
+const NARROW_CENTRE = 132;
+const NARROW_UNIT = 46; // px per scene unit
+let baseY = 0;
 function resize() {
   const { clientWidth: w, clientHeight: h } = hero;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  const wide = camera.aspect > 1.15;
-  world.position.x = wide ? 2.6 : 0;
-  world.scale.setScalar(wide ? 0.92 : 0.72);
+  const wide = innerWidth > 820; // same breakpoint as site.css
+  const halfHeight = Math.tan((camera.fov * Math.PI) / 360) * BASE_Z;
+  const halfWidth = halfHeight * camera.aspect;
+  world.position.x = wide ? halfWidth * 0.6 : 0;
+  // On phones the core sits NARROW_CENTRE px from the top, in the space the CSS keeps above the copy.
+  baseY = wide ? 0 : halfHeight * (1 - (2 * NARROW_CENTRE) / h);
+  world.position.y = baseY;
+  // Phones: size in pixels, so a taller hero does not blow the scene up.
+  world.scale.setScalar(wide ? Math.min(0.78, halfWidth * 0.131) : (NARROW_UNIT * 2 * halfHeight) / h);
   camera.updateProjectionMatrix();
   if (reduceMotion) renderer.render(scene, camera);
 }
@@ -168,7 +177,7 @@ function frame() {
   world.rotation.y += (pointer.x * 0.35 - world.rotation.y) * 0.04;
   world.rotation.x += (pointer.y * 0.2 - world.rotation.x) * 0.04;
   camera.position.z = BASE_Z + depth * 4;
-  world.position.y = depth * 1.4;
+  world.position.y = baseY + depth * 1.4;
   canvas.style.opacity = String(1 - depth * 0.85);
   renderer.render(scene, camera);
 }

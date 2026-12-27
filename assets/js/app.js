@@ -46,12 +46,14 @@ const FOLDERS = [
   { id: 'product', name: 'Products', short: 'Products', color: '#C9566A', desc: 'Apps built for a business.' },
   { id: 'personal', name: 'Personal', short: 'Personal', color: '#865A8E', desc: 'Things I made for myself and for fun.' }
 ];
-const VIEWS = ['home', 'work', 'experience', 'about', 'contact', 'music', 'guitars', 'games', 'films', 'books'];
+/* who the visitor said they are: each has a page of that name on the main monitor */
+const ROLES = $$('.view--screen').map((v) => v.dataset.view);
+const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'music', 'guitars', 'games', 'films', 'books'];
 const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
 const runner = $('#runner'), stageEl = $('#runner-stage');
 const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // a phone, upright or on its side
 let full = false, liveRect = null, liveWait = 0;
-const state = { view: 'home', folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0 };
+const state = { view: 'welcome', role: null, straight: false, folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0 };
 let world = null;
 const inFolder = (id) => all.filter((x) => x.folder === id);
 
@@ -79,32 +81,39 @@ const jobTabs = tabs('job', (i) => { state.job = i; if (world) world.job(i); });
 const aboutTabs = tabs('about', (i) => { if (world) world.note(i); });
 /* ---------- routing ----------
    #work, #work/<folder>, #work/<project>, #guitars/<id>, #about, #stack ... every old anchor still lands. */
-const ALIAS = { top: 'home', hero: 'home', main: 'home', 'open-source': 'work', story: 'experience' };
+const ALIAS = { top: 'welcome', hero: 'welcome', main: 'welcome', 'open-source': 'work', story: 'experience' };
 function parse(hash) {
   const [a, b] = decodeURIComponent(hash.replace(/^#/, '')).split('/');
   if (a === 'products') return { view: 'work', item: 'product' };
-  const v = ALIAS[a] || a || 'home';
+  const v = ALIAS[a] || a;
   if (ABOUT.includes(v)) return { view: 'about', tab: ABOUT.indexOf(v) };
   if (VIEWS.includes(v)) return { view: v, item: b };
-  return { view: 'home' };
+  return { view: 'welcome' };
 }
+/* every way out leads to the page the visitor started from, and from there to the question */
+const backTo = () => (state.view === 'home' || ROLES.includes(state.view) ? '#welcome' : '#' + (state.role || 'home'));
+/* a project opened from a visitor's page closes back to that page, not through the folders */
+const outOfItem = () => (state.straight && state.role ? '#' + state.role : state.folder ? '#work/' + state.folder : '#work');
 function go(hash, { push = true, focus = true } = {}) {
   const r = parse(hash);
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
-  const changed = state.view !== r.view;
+  const changed = state.view !== r.view, fromPage = ROLES.includes(state.view);
   state.view = r.view;
+  if (ROLES.includes(r.view)) state.role = r.view; else if (r.view === 'home' || r.view === 'welcome') state.role = null;
   root.dataset.view = r.view;
   $$('.view').forEach((v) => { const on = v.dataset.view === r.view; v.classList.toggle('is-on', on); v.inert = !on; });
   $('#spots').inert = r.view !== 'home';
   $$('.bar__nav a').forEach((a) => { if (a.getAttribute('href') === '#' + r.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const it = r.view === 'work' && r.item ? all.find((x) => x.slug === r.item) : null;
   if (r.view === 'work') setFolder(it ? (state.folder === it.folder || state.folder === null && state.layout === 'list' ? state.folder : it.folder) : FOLDERS.some((f) => f.id === r.item) ? r.item : null);
+  state.straight = !!it && (fromPage || state.straight);
   setOpen(it || null);
-  $('#back').href = it ? (state.folder ? '#work/' + state.folder : '#work') : r.view === 'work' && state.folder ? '#work' : '#home';   // one step out
+  $$('.panel__back').forEach((a) => { a.href = backTo(); });
+  $('#back').href = it ? outOfItem() : r.view === 'work' && state.folder ? '#work' : backTo();   // one step out
   if (r.view === 'guitars') pickGuitar(r.item, false); else if (changed) hushGuitar();
   placeDeck();
-  if (world) world.show(r.view);
+  if (world) world.show(r.view, ROLES.includes(r.view) && $('h2', $('#' + r.view)).textContent);
   if (changed && focus) { const h = $(`.view[data-view="${r.view}"] [tabindex="-1"]`); if (h) h.focus({ preventScroll: true }); }
 }
 addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); });
@@ -205,7 +214,7 @@ function showLive(it) {
   clearTimeout(liveWait);
   if (it && it.site && world) liveWait = setTimeout(() => { if (state.open === it && !runner.dataset.url) small.matches ? showGrow() : loadSite(it.name, it.site); }, 700);   // turning pages quickly loads nothing
 }
-const closeItem = () => go(state.folder ? '#work/' + state.folder : '#work');
+const closeItem = () => go(outOfItem());
 const turn = (by) => { const it = state.list[state.cur + by]; if (it) openItem(it); };
 $('#d-close').addEventListener('click', closeItem);
 $('#d-prev').addEventListener('click', () => turn(-1));
@@ -217,16 +226,17 @@ $('button', cmd).addEventListener('click', async (e) => {
 
 /* ---------- run a project's own site: on the main screen of the desk, or over the whole window ----------
    It is one iframe in both places, so growing it keeps whatever was being done inside. */
+const siteUrl = (path) => (path.startsWith('http') ? path : (local ? 'https://ctrlaltdev.me' : '') + path);      // a paper brings its full address
 function loadSite(name, path) {
-  const url = (local ? 'https://ctrlaltdev.me' : '') + path, f = document.createElement('iframe');
-  f.src = url; f.title = `${name}, live site`; f.allow = 'fullscreen; clipboard-write';
+  const url = siteUrl(path), f = document.createElement('iframe');
+  f.src = url; f.title = name; f.allow = 'fullscreen; clipboard-write';
   f.addEventListener('load', () => {
     runner.classList.add('is-ready'); shrinkToFit(); setTimeout(shrinkToFit, 1200);      // again once late fonts and scripts have settled
     try { const n = getComputedStyle(f.contentDocument.body).color.match(/[\d.]+/g).slice(0, 3); f.style.background = n.reduce((a, b) => a + +b, 0) > 380 ? '#121212' : '#fff'; } catch (e) { /* another origin */ }      // a page that sets no background: dark behind light text
     try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) leaveSite(); }); } catch (e) { /* another origin while testing */ }
   });
   runner.dataset.url = url; runner.classList.remove('is-ready'); runner.hidden = false; stageEl.replaceChildren(f);
-  $('#runner-url').textContent = 'ctrlaltdev.me' + path; $('#runner-out').href = url;
+  $('#runner-url').textContent = path.startsWith('http') ? path.replace(/^https?:\/\//, '') : 'ctrlaltdev.me' + path; $('#runner-out').href = url;
   fitSite();
 }
 /* a phone gets the picture and a key: the site itself loads once, at its real size */
@@ -247,11 +257,17 @@ function shrinkToFit() {
   const w = stageEl.clientWidth, h = stageEl.clientHeight; if (need > w + 2) Object.assign(f.style, { width: need + 'px', height: h * need / w + 'px', transform: `scale(${w / need})` });
 }
 addEventListener('resize', shrinkToFit);
-const onLive = (r) => { if (liveRect && Math.abs(liveRect.x - r.x) + Math.abs(liveRect.y - r.y) + Math.abs(liveRect.w - r.w) < 0.3) return; liveRect = r; if (!full) fitSite(); };
+const onLive = (r) => { placeSheet(r); if (liveRect && Math.abs(liveRect.x - r.x) + Math.abs(liveRect.y - r.y) + Math.abs(liveRect.w - r.w) < 0.3) return; liveRect = r; if (!full) fitSite(); };
+/* a visitor's page is laid out once at a readable width and scaled with the glass, as the camera moves */
+const SHEET_MAX = 1120, SHEET_OF_WINDOW = 0.78;
+function placeSheet(r) {
+  const w = Math.min(SHEET_MAX, innerWidth * SHEET_OF_WINDOW);
+  for (const [k, v] of Object.entries({ x: r.x + 'px', y: r.y + 'px', w: w + 'px', h: w * r.h / r.w + 'px', k: r.w / w })) root.style.setProperty('--glass-' + k, v);
+}
 let before = null, depth = 0;
 function runSite(name, path) {
   if (full) return;
-  const url = (local ? 'https://ctrlaltdev.me' : '') + path; clearTimeout(liveWait);
+  const url = siteUrl(path); clearTimeout(liveWait);
   full = true; before = document.activeElement;
   if (runner.dataset.url === url) fitSite(); else loadSite(name, path);
   history.pushState({ full: true }, '', location.hash); depth = history.length;     // the phone's own back key closes it too
@@ -268,6 +284,7 @@ const leaveSite = () => { if (full) closeSite(); else if (state.open) closeItem(
 $('#d-run').addEventListener('click', () => runSite(state.open.name, state.open.site));
 $('#runner-grow').addEventListener('click', () => runSite(state.open.name, state.open.site));
 $('#duoplay-run').addEventListener('click', (e) => { e.preventDefault(); runSite('DuoPlay', '/duoplay/'); });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-paper]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); runSite(a.dataset.paper || a.textContent, a.href); });
 $('#runner-close').addEventListener('click', closeSite);
 runner.addEventListener('click', (e) => {
   const b = e.target.closest('[data-w]'); if (!b || b === stageEl) return;
@@ -276,14 +293,15 @@ runner.addEventListener('click', (e) => {
 });
 
 /* ---------- a way back in every box ---------- */
-$$('.view--side .panel, .contact').forEach((p) => { const a = $('#back').cloneNode(true); a.id = ''; a.removeAttribute('id'); a.className = 'key key--back panel__back'; p.prepend(a); });
+$$('.view--side:not(.view--welcome) .panel, .contact').forEach((p) => { const a = $('#back').cloneNode(true); a.id = ''; a.removeAttribute('id'); a.className = 'key key--back panel__back'; p.prepend(a); });
 
 /* ---------- the personal corners, filled from favourites.js ---------- */
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) { n.textContent = text; n.dir = 'auto'; } return n; };
 const button = (text, cls, fn) => { const b = el('button', 'key ' + (cls || ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; };
 function rows(items) { const ul = el('ul', 'faves'); items.forEach(([a, b, extra]) => { const li = el('li'), d = el('div'); d.append(el('b', '', a)); if (b) d.append(el('span', '', b)); li.append(d); if (extra) li.append(extra); ul.append(li); }); return ul; }
 $('#films-body').append(rows(fav.posters.map((p) => [p.title, p.note])));
-$('#books-body').append(rows(fav.books.map((b) => [b.title, `${b.author}. ${b.note}`])));
+$('#books-body').append(rows(fav.books.map((b) => [b.title, `${b.author}. ${b.note}`])), el('h3', '', 'My papers'), $('.paper-list').cloneNode(true));      // one list, written once under Education
+$('#academic-papers').append($('.paper-list').cloneNode(true)); $('#academic-papers .nojs').remove();
 $('#games-body').append(el('h3', '', fav.console), rows(fav.games.map((g) => [g.title])));
 
 /* One player for the jazz and for any song with a link. It sits on the top screen of the desk;
@@ -340,7 +358,7 @@ async function strum(id) {
 /* ---------- search palette ---------- */
 const palette = $('#palette'), q = $('#palette-q'), results = $('#palette-list');
 let found = [], at = 0;
-const PAGES = [['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
+const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
   .map(([name, href]) => ({ name, href, desc: 'Page', hay: name.toLowerCase() }));
 function search() {
   const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -405,7 +423,7 @@ addEventListener('keydown', (e) => {
   if (full && e.key === 'Escape') { closeSite(); return; }
   if (palette.open || full || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.closest('input, textarea, select, .chat')) return;
-  if (e.key === 'Escape' && state.view !== 'home') { go($('#back').getAttribute('href')); return; }
+  if (e.key === 'Escape' && state.view !== 'welcome') { go($('#back').getAttribute('href')); return; }
   if (state.view !== 'work' || state.layout === 'list' && !state.open || e.target.closest('[role="tab"]')) return;
   const cols = world && state.folder ? world.cols() : 1, by = { ArrowRight: 1, ArrowDown: cols, ArrowLeft: -1, ArrowUp: -cols }[e.key];
   if (by) {
@@ -484,13 +502,13 @@ function onPick(p) {
 /* ---------- start ---------- */
 jobTabs.pick(0); aboutTabs.pick(0); paintNow(); setLayout('list');
 history.scrollRestoration = 'manual';
-go(location.hash || '#home', { push: false, focus: false });
+go(location.hash || '#welcome', { push: false, focus: false });
 
 const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
 
 (async () => {
   try {
-    const { createScene } = await import('./scene.js?v=20261226u');
+    const { createScene } = await import('./scene.js?v=20261227b');
     world = createScene(canvas, { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive }, {
       calm, fav, folders: FOLDERS,
       jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date }))
@@ -499,7 +517,7 @@ const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
     root.classList.add('live');
     setLayout('room');
     world.job(state.job);
-    go(location.hash || '#home', { push: false, focus: false });
+    go(location.hash || '#welcome', { push: false, focus: false });
     if (state.open) { state.cur = state.list.indexOf(state.open); paintNow(); world.cursor(state.cur); world.open(state.open); showLive(state.open); }   // opened by its link, before the scene was there
   } catch (e) {
     world = null; root.classList.add('flat');          // the list layout has everything

@@ -64,7 +64,7 @@ const I18N = {
     mock_s2:"مشتری فعال", mock_s2v:"۳۴۲", mock_s2u:"۸٪",
     mock_s3:"سفارش امروز", mock_s3v:"۲۷", mock_s3u:"۵٪",
     prob_eyebrow:"مشکل",
-    prob_title:"صاحب یک کسب‌وکار کوچک بودن،<br>یعنی همه‌کاره بودنِ یک‌نفره",
+    prob_title:"صاحب یک کسب‌وکار کوچک بودن، <br>یعنی همه‌کاره بودنِ یک‌نفره",
     prob_sub:"مدیریت یک کافی‌شاپ یا فروشگاه بدون تیم و ابزار، تقریباً غیرممکن شده. این‌ها روزمرّه‌ی هر صاحب‌کاری است:",
     prob1_t:"وقت کم است", prob1_d:"از ۸ صبح تا نیمه‌شب درگیر کاری. فرصت تحلیل و برنامه‌ریزی نداری.",
     prob2_t:"داده‌ای نیست", prob2_d:"دقیق نمی‌دانی سودت چقدر است. حساب‌ها با نوک‌انگشت و حافظه.",
@@ -73,7 +73,7 @@ const I18N = {
     prob5_t:"تنهایی تصمیم‌گیری", prob5_d:"کسی نیست بگوید «این کار را نکن» یا «الان وقتش است».",
     prob6_t:"وابستگی به افراد", prob6_d:"اگر باریستا برود، فروش می‌افتد. سیستمی نداری که بماند.",
     feat_eyebrow:"راه‌حل",
-    feat_title:"همه‌ی ابزارهای یک تیم حرفه‌ای،<br>در یک پلتفرم هوشمند",
+    feat_title:"همه‌ی ابزارهای یک تیم حرفه‌ای، <br>در یک پلتفرم هوشمند",
     feat_sub:"Business OS جای یک تیم ۱۰ تا ۲۰ نفره را می‌گیرد: مشاور، مدیر فروش، بازاریاب، تحلیلگر مالی و دستیار اجرایی — همه در یک‌جا.",
     f1_t:"CRM هوشمند", f1_d:"مدیریت مشتریان با پیگیری خودکار تعاملات، تاریخچه‌ی خرید و تشخیص هوشمند مشتری VIP و در معرض ریزش.",
     f2_t:"تحلیل مالی", f2_d:"سود و زیان، نقطه‌ی سر‌به‌سر، جریان نقدی و پیش‌بینی فروش — بدون نیاز به حسابدار.",
@@ -97,12 +97,12 @@ const I18N = {
     ap_3:"کمپین اینستاگرام این هفته پیشنهاد شد",
     ap_run:"در حال بررسی قیمت رقبا",
     cap_fin_eyebrow:"۰۱ — مالی",
-    cap_fin_title:"پول‌ت را <span class=\"g\">خودش</span><br>می‌بیند.",
+    cap_fin_title:"پول‌ت را <span class=\"g\">خودش</span> <br>می‌بیند.",
     cap_fin_lead:"جریان نقدی، سود و فاکتورها را لحظه‌ای رصد می‌کند، الگوها را می‌فهمد و پیش از این‌که مشکلی پیش بیاید هشدار می‌دهد — بدون نیاز به حسابدار.",
     cap_fin_cv_h:"وضعیت مالی — این ماه", cap_fin_cv_up:"۲۴٪",
     cap_fin_s1:"درآمد ماه", cap_fin_s1v:"۱۲۴.۸ م", cap_fin_s2:"سود خالص", cap_fin_s2v:"۳۸.۲ م", cap_fin_s3:"فاکتور باز", cap_fin_s3v:"۹",
     cap_crm_eyebrow:"۰۲ — CRM",
-    cap_crm_title:"مشتری‌ها را <span class=\"g\">دسته‌بندی</span><br>می‌کند.",
+    cap_crm_title:"مشتری‌ها را <span class=\"g\">دسته‌بندی</span> <br>می‌کند.",
     cap_crm_lead:"هر مشتری را بر اساس رفتار خریدش امتیاز می‌دهد، VIP و در معرض ریزش را جدا می‌کند و می‌گوید نفر بعدی که باید با او تماس بگیری کیست.",
     cap_crm_cv_h:"اولویت تماس امروز", cap_crm_cv_c:"۲ مورد",
     cap_crm_l1n:"سارا محمدی", cap_crm_l1s:"آماده‌ی خرید · ۳ بازدید این هفته", cap_crm_l1t:"داغ",
@@ -171,7 +171,7 @@ const I18N = {
     mock_s2:"Active customers", mock_s2v:"342", mock_s2u:"8%",
     mock_s3:"Orders today", mock_s3v:"27", mock_s3u:"5%",
     prob_eyebrow:"The problem",
-    prob_title:"Running a small business means<br>being a whole team of one",
+    prob_title:"Running a small business means <br>being a whole team of one",
     prob_sub:"Managing a coffee shop or store without a team or tools has become nearly impossible. This is every owner's daily reality:",
     prob1_t:"No time", prob1_d:"On the floor from 8am to midnight. No room to analyze or plan ahead.",
     prob2_t:"No data", prob2_d:"You don't really know your profit. The books live in your head.",
@@ -180,7 +180,7 @@ const I18N = {
     prob5_t:"Deciding alone", prob5_d:"No one to say “don't do that” or “now is the moment.”",
     prob6_t:"Reliance on people", prob6_d:"If a barista leaves, sales drop. There's no system that stays.",
     feat_eyebrow:"The solution",
-    feat_title:"Every tool a pro team gives you,<br>in one intelligent platform",
+    feat_title:"Every tool a pro team gives you, <br>in one intelligent platform",
     feat_sub:"Business OS replaces a 10–20 person team: advisor, sales manager, marketer, financial analyst and executive assistant — all in one place.",
     f1_t:"Smart CRM", f1_d:"Manage customers with automatic interaction tracking, purchase history and smart detection of VIPs and churn risk.",
     f2_t:"Financial analytics", f2_d:"Profit & loss, break-even, cash flow and sales forecasting — no accountant required.",
@@ -204,12 +204,12 @@ const I18N = {
     ap_3:"This week's Instagram campaign drafted",
     ap_run:"Scanning competitor prices",
     cap_fin_eyebrow:"01 — Finance",
-    cap_fin_title:"It watches your<br><span class=\"g\">money</span> for you.",
+    cap_fin_title:"It watches your <br><span class=\"g\">money</span> for you.",
     cap_fin_lead:"Tracks cash flow, profit and invoices in real time, learns the patterns and warns you before anything goes wrong — no accountant required.",
     cap_fin_cv_h:"Financials — this month", cap_fin_cv_up:"24%",
     cap_fin_s1:"Revenue", cap_fin_s1v:"$12.4K", cap_fin_s2:"Net profit", cap_fin_s2v:"$3.8K", cap_fin_s3:"Open invoices", cap_fin_s3v:"9",
     cap_crm_eyebrow:"02 — CRM",
-    cap_crm_title:"It sorts your<br><span class=\"g\">customers</span>.",
+    cap_crm_title:"It sorts your <br><span class=\"g\">customers</span>.",
     cap_crm_lead:"Scores every customer by their buying behavior, separates VIPs from churn risks, and tells you exactly who to call next.",
     cap_crm_cv_h:"Today's call priority", cap_crm_cv_c:"2 leads",
     cap_crm_l1n:"Sara Mohammadi", cap_crm_l1s:"Ready to buy · 3 visits this week", cap_crm_l1t:"Hot",
@@ -376,12 +376,13 @@ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(placeThumb
 
 /* ============ nav + mobile ============ */
 const nav = document.getElementById('nav');
-const onScroll = ()=> nav.classList.toggle('scrolled', window.scrollY > 20);
-onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
-menuBtn.addEventListener('click', ()=> mobileMenu.classList.toggle('open'));
-mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+const onScroll = ()=> nav.classList.toggle('scrolled', window.scrollY > 20 || mobileMenu.classList.contains('open'));
+onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+const setMenu = open=>{ mobileMenu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); onScroll(); };
+menuBtn.addEventListener('click', ()=> setMenu(!mobileMenu.classList.contains('open')));
+mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> setMenu(false)));
 
 /* ============ reveal ============ */
 const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
@@ -574,7 +575,8 @@ if(!REDUCE){
     const w = Math.round(canvas.clientWidth*dpr), h = Math.round(canvas.clientHeight*dpr);
     if(canvas.width!==w || canvas.height!==h){ canvas.width=w; canvas.height=h; gl.viewport(0,0,w,h); }
   }
-  window.addEventListener('resize', resize, {passive:true});
+  // resizing clears the canvas; with reduced motion there is no loop to repaint it
+  window.addEventListener('resize', ()=>{ resize(); if(reduce) requestAnimationFrame(frame); }, {passive:true});
   window.addEventListener('pointermove', (e)=>{ tMouse=[e.clientX/window.innerWidth, 1-e.clientY/window.innerHeight]; }, {passive:true});
   resize();
   let startT = null;

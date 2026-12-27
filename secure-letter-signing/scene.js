@@ -85,7 +85,8 @@ if (renderer) {
   function layout() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const narrow = w < 720, rtl = document.documentElement.dir === 'rtl';
+    // Same query as the stacked hero in index.html.
+    const narrow = matchMedia('(max-width:720px),(max-width:900px) and (orientation:portrait)').matches, rtl = document.documentElement.dir === 'rtl';
     hero.position.set(narrow ? 0 : (rtl ? -3 : 3), narrow ? -2.6 : 0, 0);
     hero.scale.setScalar(narrow ? 0.5 : 1);
   }

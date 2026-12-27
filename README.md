@@ -45,6 +45,12 @@ is one line in `plan()` in `scene.js`. Colours are the `--s-*` variables in `hom
 Dark is night, with the moon and the lamp on. Light is daytime with the curtain drawn. Clicking the
 desk lamp switches it too.
 
+The first view asks who is visiting. Each answer has its own page on the main monitor: `#hiring` (the
+résumé on one page), `#manager`, `#developer`, `#client` and `#academic`. "Just looking around" opens the
+room (`#home`). Back always returns to the visitor's page, and from there to the question.
+To add a visitor, add a `.who` link in `#welcome` and a `<section class="view view--screen">` with the same
+id; `app.js` picks it up. On phones the monitor shows the title and the page is a sheet below it.
+
 The page is not one long scroll. `app.js` turns the sections into views, and the wheel, swipes and
 arrow keys flick through whatever the current view holds. Every project has a link
 (`/#work/ohlcv_chart`), and the older anchors (`#open-source`, `#stack`, ...) still work.
@@ -77,6 +83,8 @@ guitar's `songs` list, and an optional `youtube` link makes a song playable. Pos
 an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.youtube` in
 YouTube's own player on the small monitor, and nothing is requested from YouTube before a click.
 
+The papers on the shelf are a copy of the list under Education in `index.html`; edit them there.
+
 ## Adding a project
 
 Add an `<article class="pkg pkg--mini" id="p-<slug>" data-kind="..." data-slug="<slug>">` to
@@ -88,13 +96,13 @@ own with a plain cover. `data-kind` picks the folder; `data-folder="personal"` m
 
 The résumé is edited on FlowCV and exported to `assets/Mohammad-Zarif-Resume.pdf`, linked from the nav
 and hero. Edit it there, re-export the PDF over that file, then update the matching content in
-`index.html` (experience timeline, work cards, open-source packages, education).
+`index.html` (the `#hiring` summary, experience timeline, work cards, open-source packages, education).
 Experience is framed as nine years writing software (since 2017), eight professionally (since 2018). Keep that consistent everywhere it appears: the hero fact, the
 meta and Open Graph descriptions, the JSON-LD `Person`, and `assets/img/og-cover.png`.
 
 ## Page structure
 
-Views run Home, Work, Experience, About, Contact, plus the personal corners `#music`, `#guitars`,
+Views run Welcome, the five visitor pages, Home (the room), Work, Experience, About, Contact, plus the personal corners `#music`, `#guitars`,
 `#games`, `#films` and `#books`. About holds five tabs: About, How I work, Stack, Education and Open source.
 The role buttons in Experience are the log on the vertical monitor.
 

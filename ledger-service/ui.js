@@ -14,7 +14,7 @@
           }
         });
       },
-      { threshold: 0.15 },
+      { rootMargin: "0px 0px -8% 0px" },
     );
     revealed.forEach((el, i) => {
       el.style.transitionDelay = `${(i % 3) * 60}ms`;

@@ -4,11 +4,12 @@ Email: contact@ctrlaltdev.me. Notes: https://ctrlaltdev.me/notes/
 Each package or project may also have a page at https://ctrlaltdev.me/<repository-name>/ (live demo or landing page), and source at https://github.com/CtrlAltDevelop/<repository-name>.
 The content below is copied from the portfolio page.
 
+Hi, I’m Mohammad Zarif.
+Senior Flutter, Dart and Python developer. I build trading apps and the services behind them.
+Who’s visiting?
 Mohammad Zarif
-Senior Flutter, Dart and Python developer for hire
-I build trading apps in Flutter and Dart and the services behind them in Python and .NET. My work spans live market data, trading accounts and payments.
+Tap a dot to see what is there
 Browse the work
-Download résumé
 Products
 Business OS
 Retail teams can manage orders, customers, payments and reports through a conversational interface.
@@ -534,8 +535,8 @@ WebSocket
 Passkeys
 DPoP
 2FA
-View on Google Play
-(https://play.google.com/store/apps/details?id=com.btcb.app)
+Explore BTCB Exchange
+(https://ctrlaltdev.me/btcb/)
 Alpha Niro
 Analytics pipeline rebuild
 Senior Backend Developer · Remote, Berlin · Nov 2024–Aug 2025
@@ -710,20 +711,25 @@ Secretary — Scientific Association 2016, 2017
 Most active student — university award 2016
 Publications
 12 / 2018
-Early Diagnosis of Alzheimer’s Diseases Using a Combination of Images Processing and Brain Signals
-International Journal of Biomedical and Biological Engineering ISI
+Early Diagnosis of Alzheimer’s Diseases Using a Combination of Images Processing and Brain Signals (https://ctrlaltdev.me/assets/papers/alzheimer-early-diagnosis.pdf)
+International Journal of Biomedical and Biological Engineering ISI · CC BY 4.0
+Read on Zenodo (https://doi.org/10.5281/zenodo.1316574)
 04 / 2017
-Epilepsy Diseases Detection using Cross-Correlation with Support Vector Machine for Brain Signal Classification
+Epilepsy Diseases Detection using Cross-Correlation with Support Vector Machine for Brain Signal Classification (https://civilica.com/doc/572097/)
 13th Symposium of Advances in Science and Technology
+Read on Civilica (https://civilica.com/doc/572097/)
 11 / 2016
-Speech Accuracy Detection Using Psychophysiological Signals Based on Nonlinear Methods
+Speech Accuracy Detection Using Psychophysiological Signals Based on Nonlinear Methods (https://civilica.com/doc/572095/)
 National Conference on Electrical, Electronic and Biomedical Engineering
+Read on Civilica (https://civilica.com/doc/572095/)
 04 / 2016
-Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing
+Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing (https://civilica.com/doc/572118/)
 12th Symposium of Advances in Science and Technology
+Read on Civilica (https://civilica.com/doc/572118/)
 01 / 2016
-Research and Analysis on Android-Based Applications in the Health Sector
+Research and Analysis on Android-Based Applications in the Health Sector (https://civilica.com/doc/726301/)
 National Conference on Novel Research in Electrical and Biomedical Engineering
+Read on Civilica (https://civilica.com/doc/726301/)
 Open source
 21packages published
 17Dart & Flutter on pub.dev
@@ -803,23 +809,23 @@ ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
 Repositories marked archived are older, retired projects kept for reference.
 
 LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
-- anchored_popover (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 970 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A popover that anchors to a widget instead of the screen. It follows its anchor as the list scrolls, flips and clamps to stay on screen, and fades itself back out. https://pub.dev/packages/anchored_popover
-- capsule_nav_bar (Dart/Flutter, pub.dev): version 1.7.0, published 2026-12-22; 1038 downloads in 30 days, 4 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A bottom navigation bar that floats over the content as a rounded capsule, its selection marked by a pill sliding between destinations. https://pub.dev/packages/capsule_nav_bar
-- diamond_percent_slider (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1041 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An integer slider on a scale of diamonds, with a thumb that leans the way it is dragged and a bubble showing the value while it moves. https://pub.dev/packages/diamond_percent_slider
+- anchored_popover (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 995 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A popover that anchors to a widget instead of the screen. It follows its anchor as the list scrolls, flips and clamps to stay on screen, and fades itself back out. https://pub.dev/packages/anchored_popover
+- capsule_nav_bar (Dart/Flutter, pub.dev): version 1.7.0, published 2026-12-22; 1074 downloads in 30 days, 4 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A bottom navigation bar that floats over the content as a rounded capsule, its selection marked by a pill sliding between destinations. https://pub.dev/packages/capsule_nav_bar
+- diamond_percent_slider (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1070 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An integer slider on a scale of diamonds, with a thumb that leans the way it is dragged and a bubble showing the value while it moves. https://pub.dev/packages/diamond_percent_slider
 - dpop_client (Dart/Flutter, pub.dev): version 2.6.0, published 2026-12-22; 1142 downloads in 30 days, 1 likes, 150/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. DPoP proof JWTs for Dart (RFC 9449): ES256 and ES384 keys, PEM and JWK storage, key rotation, thumbprints, token binding, nonces and a test validator. https://pub.dev/packages/dpop_client
-- figma_tokens_gen (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 1034 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Generate Flutter Color constants, palette maps or a ThemeExtension from Figma design-token JSON exports. Ships a CLI and a customisable library API. https://pub.dev/packages/figma_tokens_gen
-- indicator_tab_bar (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 955 downloads in 30 days, 2 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A fixed-width tab indicator that underlines the label rather than the tab, and a sliver AnimatedSwitcher for cross-fading the body each tab selects. https://pub.dev/packages/indicator_tab_bar
-- offline_mutations (Dart/Flutter, pub.dev): version 0.3.0, published 2026-12-22; 879 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Persistent offline outbox for Dart and Flutter: ordered per-entity queue, parallel entities, retry with backoff, idempotency keys and a dead-letter queue. https://pub.dev/packages/offline_mutations
-- ohlcv_chart (Dart/Flutter, pub.dev): version 3.5.0, published 2026-12-22; 1468 downloads in 30 days, 3 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Candlestick charts for Flutter: 46 indicators, 29 drawing tools and 55 more chart types. Pure CustomPainter, no WebView. https://pub.dev/packages/ohlcv_chart
-- openapi_enum_patch (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 990 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
-- queued_toast (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 960 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
-- ruler_scrubber (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 891 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A performant, accessible ruler-style numeric scrubber for Flutter. https://pub.dev/packages/ruler_scrubber
-- safe_json_cast (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1021 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
-- sliding_segmented_control (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1573 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A themeable segmented control whose selection is marked by a pill sliding between segments, with an optional body that cross-fades underneath it. https://pub.dev/packages/sliding_segmented_control
-- socket_hub (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 926 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. One WebSocket, many channels — ref-counted subscriptions derived from stream listeners, batched frames, typed payload routing and resubscribe on reconnect. https://pub.dev/packages/socket_hub
-- toast_overlay (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 965 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An animated, themeable overlay toast for Flutter with an auto-dismiss countdown ring and an optional copyable support reference id. https://pub.dev/packages/toast_overlay
-- verdict (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1024 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. A sealed Result type and a structured Failure hierarchy for Dart, so calls return a typed verdict instead of throwing across layer boundaries. https://pub.dev/packages/verdict
-- verdict_bloc (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 990 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://pub.dev/packages/verdict_bloc
+- figma_tokens_gen (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 1072 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Generate Flutter Color constants, palette maps or a ThemeExtension from Figma design-token JSON exports. Ships a CLI and a customisable library API. https://pub.dev/packages/figma_tokens_gen
+- indicator_tab_bar (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 988 downloads in 30 days, 2 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A fixed-width tab indicator that underlines the label rather than the tab, and a sliver AnimatedSwitcher for cross-fading the body each tab selects. https://pub.dev/packages/indicator_tab_bar
+- offline_mutations (Dart/Flutter, pub.dev): version 0.3.0, published 2026-12-22; 919 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Persistent offline outbox for Dart and Flutter: ordered per-entity queue, parallel entities, retry with backoff, idempotency keys and a dead-letter queue. https://pub.dev/packages/offline_mutations
+- ohlcv_chart (Dart/Flutter, pub.dev): version 3.5.0, published 2026-12-22; 1406 downloads in 30 days, 3 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Candlestick charts for Flutter: 46 indicators, 29 drawing tools and 55 more chart types. Pure CustomPainter, no WebView. https://pub.dev/packages/ohlcv_chart
+- openapi_enum_patch (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1030 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
+- queued_toast (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 994 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
+- ruler_scrubber (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 926 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A performant, accessible ruler-style numeric scrubber for Flutter. https://pub.dev/packages/ruler_scrubber
+- safe_json_cast (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1019 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
+- sliding_segmented_control (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1606 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A themeable segmented control whose selection is marked by a pill sliding between segments, with an optional body that cross-fades underneath it. https://pub.dev/packages/sliding_segmented_control
+- socket_hub (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 954 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. One WebSocket, many channels — ref-counted subscriptions derived from stream listeners, batched frames, typed payload routing and resubscribe on reconnect. https://pub.dev/packages/socket_hub
+- toast_overlay (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1000 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An animated, themeable overlay toast for Flutter with an auto-dismiss countdown ring and an optional copyable support reference id. https://pub.dev/packages/toast_overlay
+- verdict (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1047 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. A sealed Result type and a structured Failure hierarchy for Dart, so calls return a typed verdict instead of throwing across layer boundaries. https://pub.dev/packages/verdict
+- verdict_bloc (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1028 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://pub.dev/packages/verdict_bloc
 - django-ninja-starter (Python, PyPI): version 2.4.0, published 2026-12-22; requires Python >=3.12. A production-oriented Django Ninja API template and project generator https://pypi.org/project/django-ninja-starter/
 - django-reliable-outbox (Python, PyPI): version 0.4.0, published 2026-12-22; requires Python >=3.12. Transactional outbox and reliable background jobs for Django on PostgreSQL. https://pypi.org/project/django-reliable-outbox/
 - matching-engine (Python, PyPI): version 0.4.0, published 2026-12-22; requires Python >=3.12. A deterministic price-time priority matching engine with a checksummed write-ahead log, snapshots and a FastAPI gateway. https://pypi.org/project/matching-engine/

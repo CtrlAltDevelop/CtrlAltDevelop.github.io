@@ -154,6 +154,9 @@ window.addEventListener(
   () => {
     const max = document.body.scrollHeight - window.innerHeight;
     scrollRatio = max > 0 ? window.scrollY / max : 0;
+    // Past the hero the chart is only a backdrop: keep it out of the text.
+    const past = Math.min(window.scrollY / (window.innerHeight * 0.7), 1);
+    renderer.domElement.style.filter = past > 0 ? `opacity(${1 - past * 0.82})` : '';
   },
   { passive: true },
 );

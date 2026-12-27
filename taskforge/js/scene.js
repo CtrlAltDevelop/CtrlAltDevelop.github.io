@@ -109,12 +109,14 @@ export function createScene(canvas, { reduceMotion, onHover }) {
     const [bw, bh] = LAYOUTS[layout].bounds;
     const H = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
     const W = H * camera.aspect;
-    const mode = view.w < WIDE ? 'top' : place; // narrow screens: scene above the text
+    const mode = view.w < WIDE ? (place === 'center' ? 'topHero' : 'top') : place; // narrow screens: scene above the text
     const area = {
       // right half only: clear of the text column (46vw) and the page rail (~4vw)
       side: { w: W * 0.42, h: H * 0.8, x: W * 0.215, y: 0 },
-      center: { w: W * 0.9, h: H * 0.52, x: 0, y: H * 0.2 },
+      // right of the headline, above the intro text
+      center: { w: W * 0.5, h: H * 0.5, x: W * 0.19, y: H * 0.15 },
       top: { w: W * 0.96, h: H * 0.44, x: 0, y: H * 0.24 },
+      topHero: { w: W * 0.84, h: H * 0.32, x: 0, y: H * 0.26 }, // the headline starts right under it
     }[mode];
     Object.assign(rootTo, { s: Math.min(area.w / bw, area.h / bh, 1.25), x: area.x, y: area.y });
   }
@@ -213,7 +215,8 @@ export function createScene(canvas, { reduceMotion, onHover }) {
     forgeNow += (forgeTarget - forgeNow) * k;
     forge.scale.setScalar(Math.max(forgeNow, 0.0001));
     forge.visible = forgeNow > 0.01;
-    glow.intensity = forgeNow * (theme === 'dark' ? 90 : 25) * (1 + sparks.flash * 0.5);
+    glow.position.set(root.position.x, root.position.y - 1.2, 3); // the forge glow stays with the anvil
+    glow.intensity = forgeNow * (theme === 'dark' ? 40 : 25) * (1 + sparks.flash * 0.5);
     anvilMat.emissiveIntensity = 0.2 + sparks.flash * 0.3;
     tilt.rotation.y += (pointer.x * 0.22 - tilt.rotation.y) * k * 0.6;
     tilt.rotation.x += (-pointer.y * 0.14 - tilt.rotation.x) * k * 0.6;
