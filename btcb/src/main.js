@@ -52,7 +52,9 @@ const observer = new IntersectionObserver(
   { threshold: 0.12 },
 );
 
-for (const section of document.querySelectorAll('.panel')) {
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+for (const section of reduceMotion.matches ? [] : document.querySelectorAll('.panel')) {
   section.style.opacity = '0';
   section.style.transform = 'translateY(24px)';
   section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
