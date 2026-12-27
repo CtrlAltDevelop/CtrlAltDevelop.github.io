@@ -20,31 +20,38 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 Vazirmatn,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 a{color:var(--gold)}
-.w{max-width:1120px;margin:0 auto;padding:0 16px}
+.w{max-width:1136px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.logo:focus-visible{border-radius:8px}
 /* hero */
 header{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(120% 80% at 70% 20%,#12305e 0%,var(--bg) 60%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 header .w{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;width:100%;pointer-events:none}
 header .w>*{pointer-events:auto}
 nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-.logo{font-weight:700;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo{min-height:44px;font-weight:700;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
 .logo i{width:30px;height:30px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-style:normal}
+.logo i svg,.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav div{display:flex;gap:8px}
-button,.btn{font:inherit;cursor:pointer;border-radius:12px;padding:9px 18px;border:1px solid var(--line);background:var(--glass);color:#fff;text-decoration:none;display:inline-block;backdrop-filter:blur(10px);transition:transform .2s,background .2s}
+button,.btn{min-width:48px;min-height:44px;font:inherit;cursor:pointer;border-radius:12px;padding:9px 18px;border:1px solid var(--line);background:var(--glass);color:#fff;text-decoration:none;display:inline-block;backdrop-filter:blur(10px);transition:transform .2s,background .2s}
 .btn:hover,button:hover{transform:translateY(-2px);background:#ffffff1a}
+.btn:active,button:active{transform:none}
 .btn.p{background:var(--act);border-color:var(--act);box-shadow:0 8px 30px #165EF666}
-.hero{margin:auto 0;padding:32px 0 96px;max-width:560px}
-.hero h1{font-size:clamp(32px,6.4vw,60px);line-height:1.25;margin:0 0 16px}
+.hero{margin:auto 0;padding:32px 0 96px;max-width:660px}
+.hero h1{font-size:clamp(32px,4.2vw,50px);line-height:1.28;letter-spacing:-.01em;text-wrap:balance;margin:0 0 20px}
+html[lang=fa] .hero h1{letter-spacing:0;line-height:1.45}
 .hero h1 b{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);font-size:18px;margin:0 0 28px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero p{color:#bccbea;font-size:18px;max-width:540px;margin:0;text-wrap:pretty}
+.hero p+p{margin-top:0}
+@media(min-width:721px) and (orientation:landscape){.hero p{max-width:min(540px,56vw)}}
 .scroll{position:absolute;bottom:20px;left:50%;translate:-50% 0;z-index:1;color:var(--mut);font-size:13px;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{translate:-50% 6px}}
-@media(max-width:720px){.hero{padding-bottom:320px}header{background:radial-gradient(120% 70% at 50% 85%,#12305e 0%,var(--bg) 65%)}}
+@media(max-width:720px),(max-width:900px) and (orientation:portrait){.scroll,.hero h1 br{display:none}.hero h1{font-size:clamp(28px,8.2vw,40px)}.hero{margin-top:0;padding-bottom:320px}header{background:radial-gradient(120% 70% at 50% 85%,#12305e 0%,var(--bg) 65%)}}
 /* sections */
-section{padding:88px 0 0}
-h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}
-.lead{color:var(--mut);margin:0 0 32px;max-width:640px}
+section{padding:104px 0 0}
+@media(max-width:720px){section{padding-top:72px}}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.4;text-wrap:balance;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 32px;max-width:640px;text-wrap:pretty}
 .rev{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .rev.in{opacity:1;transform:none}
 /* showcase */
@@ -64,22 +71,26 @@ h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}
 @media(min-width:900px){.shots2{grid-template-columns:1fr 1fr}}
 .shots2 .dev img{aspect-ratio:1440/900;object-fit:cover;object-position:top}
 /* cards */
-.g3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.c{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s}
+.g3,.steps{display:grid;gap:16px;margin-top:28px}
+@media(min-width:600px){.g3{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.g3,.steps{grid-template-columns:repeat(3,1fr)}}
+.c{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s}
 .c:hover{transform:translateY(-4px);border-color:#FBD57F66}
-.c h3{margin:0 0 6px;font-size:17px}
-.c p{margin:0;color:var(--mut);font-size:15px;line-height:1.75}
-.c .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#165EF633,#FBD57F22);margin-bottom:12px;font-size:20px}
-.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.steps .c:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--act);color:#fff;font-weight:700;margin-bottom:12px;box-shadow:0 6px 20px #165EF677}
-.tags{display:flex;flex-wrap:wrap;gap:10px}
-.tags span{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:5px 18px;font-size:15px;color:var(--mut)}
-pre{direction:ltr;text-align:left;background:#050e1c;color:#cfe0ff;border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto;font-size:14px;line-height:1.7}
-footer{margin-top:88px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mut);font-size:14px}
+.c h3{margin:0 0 6px;font-size:18px;line-height:1.5}
+.c p{margin:0;color:#b4c5ea;font-size:15px;line-height:1.75}
+.c .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--gold);border:1px solid #FBD57F33;background:linear-gradient(135deg,#165EF633,#FBD57F22);margin-bottom:16px}
+.c .ic svg{width:23px;height:23px}
+.steps{counter-reset:s}
+.steps .c:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--act);color:#fff;font-weight:700;margin-bottom:16px;box-shadow:0 6px 20px #165EF677}
+html[lang=fa] .steps .c:before{content:counter(s,persian)}
+@media(max-width:899px){.steps .c{padding-inline-start:76px}.steps .c:before{position:absolute;inset-inline-start:24px;top:22px;margin:0}}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tags span{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:7px 20px;font-size:15px;color:#cbd8f3}
+footer{margin-top:104px;border-top:1px solid var(--line);background:#0a1a31;padding:24px 0}
 [data-l]{display:none}
 html[lang=fa] [data-l=fa],html[lang=en] [data-l=en]{display:revert}
 html[lang=fa] span[data-l=fa],html[lang=en] span[data-l=en]{display:inline}
-@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.scroll{animation:none}.tilt{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.scroll{animation:none}.tilt,.c,.btn,button{transition:none}.c:hover,.btn:hover,button:hover{transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -87,21 +98,17 @@ html[lang=fa] span[data-l=fa],html[lang=en] span[data-l=en]{display:inline}
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="w">
 <nav>
-<a class="logo" href="#"><i>✍</i>Secure Letter Signing</a>
+<a class="logo" href="#"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-8 5-8 6-2 .8 3 2.3 2 6-4M4 20h16"/><path d="m15 9 4.5-4.5 1.5 1.500L16.5 10.5 14.5 11z"/></svg></i>Secure Letter Signing</a>
 <div>
 <button id="lang" type="button" aria-label="Language">EN</button>
 
 </div>
 </nav>
 <div class="hero">
-<h1 data-l="fa">نامه‌های <b>امضاشده</b> و محرمانه،<br>در فضای کاری خودِ شما</h1>
-<h1 data-l="en"><b>Signed</b>, confidential letters<br>in a workspace you host</h1>
+<h1 data-l="fa">نامه‌های <b>امضاشده</b> و محرمانه، <br>در فضای کاری خودِ شما</h1>
+<h1 data-l="en"><b>Signed</b>, confidential letters <br>in a workspace you host</h1>
 <p data-l="fa">نامه بنویسید، برای مدیر بفرستید، تأیید یا اصلاح بگیرید و پاسخ امضاشده‌ی غیرقابل‌دستکاری دریافت کنید. کنار آن: وظیفه، پروژه و گانت، جلسه، گفتگو، نظرسنجی، CRM، مالی و فروش.</p>
 <p data-l="en">Write a letter, send it to the manager, get an approval or a revision request, and receive a tamper-evident signed reply. Plus tasks, projects with Gantt, meetings, chat, polls, CRM, finance and sales.</p>
-<div class="cta">
-
-
-</div>
 </div>
 </div>
 <div class="scroll">↓</div>
@@ -123,7 +130,7 @@ html[lang=fa] span[data-l=fa],html[lang=en] span[data-l=en]{display:inline}
 <div class="shots2">
 <div class="tilt"><div class="dev"><img src="img/manager-desktop.png" alt="Manager page: open, decide and sign" loading="lazy"></div>
 <div class="cap" data-l="fa">پنل مدیر: تأیید، اصلاح یا رد، و امضا</div><div class="cap" data-l="en">Manager panel: approve, revise or reject, and sign</div></div>
-<div class="c" style="align-self:center"><div class="ic">🔏</div>
+<div class="c" style="align-self:center"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></div>
 <h3 data-l="fa">همه‌چیز روی دستگاه شما</h3><h3 data-l="en">Everything stays on your device</h3>
 <p data-l="fa">این صفحه‌ها سه فایل HTML مستقل‌اند: بدون سرور، بدون CDN، بدون هیچ درخواست شبکه. کلید خصوصی هرگز دستگاه را ترک نمی‌کند.</p>
 <p data-l="en">These pages are three self-contained HTML files: no server, no CDN, no network request. The private key never leaves the device.</p></div>
@@ -132,23 +139,23 @@ html[lang=fa] span[data-l=fa],html[lang=en] span[data-l=en]{display:inline}
 
 <section class="rev">
 <h2 data-l="fa">چرا؟</h2><h2 data-l="en">Why</h2>
-<div class="g3" style="margin-top:24px">
-<div class="c"><div class="ic">✅</div><h3 data-l="fa">امضای قابل‌راستی‌آزمایی</h3><h3 data-l="en">Verifiable signatures</h3>
+<div class="g3">
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.5 2.5 5-5.3"/></svg></div><h3 data-l="fa">امضای قابل‌راستی‌آزمایی</h3><h3 data-l="en">Verifiable signatures</h3>
 <p data-l="fa">تغییر یک حرف، امضا را نامعتبر می‌کند. هر امضا روی کل محتوا و سربرگ بسته می‌شود.</p>
 <p data-l="en">Change one character and the signature fails. Every seal covers the whole content and letterhead.</p></div>
-<div class="c"><div class="ic">🗄️</div><h3 data-l="fa">رمزگذاری در سرور</h3><h3 data-l="en">Encrypted at rest</h3>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.600s7-1.2 7-2.600V6M5 12c0 1.4 3.1 2.6 7 2.600s7-1.2 7-2.6"/></svg></div><h3 data-l="fa">رمزگذاری در سرور</h3><h3 data-l="en">Encrypted at rest</h3>
 <p data-l="fa">متن نامه‌ها رمزشده ذخیره می‌شود؛ زنجیره‌ی هش برای ممیزی؛ هیچ‌چیز حذف نمی‌شود.</p>
 <p data-l="en">Letter bodies are stored encrypted, the audit log is a hash chain, and nothing is ever deleted.</p></div>
-<div class="c"><div class="ic">🏠</div><h3 data-l="fa">میزبانی شخصی</h3><h3 data-l="en">Self-hosted</h3>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="6.5" rx="1.8"/><rect x="4" y="13" width="16" height="6.5" rx="1.8"/><path d="M7.5 7.800h.01M7.5 16.300h.01M11 7.800h5.500M11 16.300h5.5"/></svg></div><h3 data-l="fa">میزبانی شخصی</h3><h3 data-l="en">Self-hosted</h3>
 <p data-l="fa">هر شرکت یک استقرار جدا با پایگاه‌داده، Redis و کلیدهای خودش؛ با Docker در چند دقیقه.</p>
 <p data-l="en">One company per deployment, with its own database, Redis and keys. Docker up in minutes.</p></div>
-<div class="c"><div class="ic">👆</div><h3 data-l="fa">امضا با PIN یا بیومتریک</h3><h3 data-l="en">PIN or biometric signing</h3>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17.500c1-1.6 1.5-3.4 1.5-5.500a4.5 4.5 0 0 1 9 0c0 1.7-.2 3.3-.6 4.800M12 12c0 3.2-.8 6-2.3 8.500M14.3 20c.3-.7.5-1.3.7-2M4.5 13.500C4.6 8 8 4 12 4c3.5 0 6.5 2.4 7.3 6"/></svg></div><h3 data-l="fa">امضا با PIN یا بیومتریک</h3><h3 data-l="en">PIN or biometric signing</h3>
 <p data-l="fa">اپ Flutter برای اندروید، iOS، macOS و ویندوز؛ درخواست امضا از دستگاه دیگر.</p>
 <p data-l="en">Flutter app for Android, iOS, macOS and Windows, with sign requests approved from another device.</p></div>
-<div class="c"><div class="ic">📴</div><h3 data-l="fa">نسخه‌ی کاملاً آفلاین</h3><h3 data-l="en">A fully offline edition</h3>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M8.5 15.500a5 5 0 0 1 5.3-1.200M5.5 12.300a9.3 9.3 0 0 1 4-2.300M13 9.600a9.3 9.3 0 0 1 5.5 2.700M12 19h.01"/></svg></div><h3 data-l="fa">نسخه‌ی کاملاً آفلاین</h3><h3 data-l="en">A fully offline edition</h3>
 <p data-l="fa">سه فایل HTML مستقل با ECDSA و AES-GCM، بدون هیچ درخواست شبکه.</p>
 <p data-l="en">Three self-contained HTML files using ECDSA and AES-GCM, with zero network requests.</p></div>
-<div class="c"><div class="ic">🌐</div><h3 data-l="fa">فارسی و راست‌به‌چپ</h3><h3 data-l="en">Persian, RTL-first</h3>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></svg></div><h3 data-l="fa">فارسی و راست‌به‌چپ</h3><h3 data-l="en">Persian, RTL-first</h3>
 <p data-l="fa">رابط فارسی، تقویم جلالی و فونت وزیرمتن.</p>
 <p data-l="en">Persian UI, Jalali calendar and the Vazirmatn font.</p></div>
 </div>
@@ -156,7 +163,7 @@ html[lang=fa] span[data-l=fa],html[lang=en] span[data-l=en]{display:inline}
 
 <section class="rev">
 <h2 data-l="fa">جریان کار</h2><h2 data-l="en">How it works</h2>
-<div class="steps" style="margin-top:24px">
+<div class="steps">
 <div class="c"><h3 data-l="fa">کارمند می‌نویسد</h3><h3 data-l="en">Employee drafts</h3><p data-l="fa">موضوع و متن با سربرگ شرکت، پیش‌نمایش و ارسال.</p><p data-l="en">Subject and body on the company letterhead, preview, send.</p></div>
 <div class="c"><h3 data-l="fa">مدیر تصمیم می‌گیرد</h3><h3 data-l="en">Manager decides</h3><p data-l="fa">تأیید، نیاز به اصلاح (با توضیح) یا رد.</p><p data-l="en">Approve, request a revision (with a note) or reject.</p></div>
 <div class="c"><h3 data-l="fa">امضا و بازگشت</h3><h3 data-l="en">Signed reply</h3><p data-l="fa">پاسخ مهرشده برمی‌گردد؛ نسخه‌های اصلاحی زنجیره‌ی قابل‌بررسی می‌سازند.</p><p data-l="en">A sealed reply comes back; revisions form a verifiable chain.</p></div>
@@ -165,14 +172,13 @@ html[lang=fa] span[data-l=fa],html[lang=en] span[data-l=en]{display:inline}
 
 <section class="rev">
 <h2 data-l="fa">ماژول‌ها</h2><h2 data-l="en">Modules</h2>
-<div class="tags" style="margin-top:20px"><span data-l="fa">نامه‌ها</span><span data-l="en">Letters</span><span data-l="fa">وظایف</span><span data-l="en">Tasks</span><span data-l="fa">پروژه و گانت</span><span data-l="en">Projects &amp; Gantt</span><span data-l="fa">جلسات (LiveKit)</span><span data-l="en">Meetings (LiveKit)</span><span data-l="fa">گفتگو</span><span data-l="en">Chat</span><span data-l="fa">نظرسنجی</span><span data-l="en">Polls</span><span data-l="fa">یادداشت</span><span data-l="en">Notes</span><span>CRM</span><span data-l="fa">مالی</span><span data-l="en">Finance</span><span data-l="fa">فروش</span><span data-l="en">Sales</span></div>
+<div class="tags"><span data-l="fa">نامه‌ها</span><span data-l="en">Letters</span><span data-l="fa">وظایف</span><span data-l="en">Tasks</span><span data-l="fa">پروژه و گانت</span><span data-l="en">Projects &amp; Gantt</span><span data-l="fa">جلسات (LiveKit)</span><span data-l="en">Meetings (LiveKit)</span><span data-l="fa">گفتگو</span><span data-l="en">Chat</span><span data-l="fa">نظرسنجی</span><span data-l="en">Polls</span><span data-l="fa">یادداشت</span><span data-l="en">Notes</span><span>CRM</span><span data-l="fa">مالی</span><span data-l="en">Finance</span><span data-l="fa">فروش</span><span data-l="en">Sales</span></div>
 </section>
 
 </main>
 
 <footer><div class="w">
-
-
+<a class="logo" href="#"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-8 5-8 6-2 .8 3 2.300 2 6-4M4 20h16"/><path d="m15 9 4.500-4.500 1.500 1.500L16.500 10.500 14.500 11z"/></svg></i>Secure Letter Signing</a>
 </div></footer>
 
 <script>

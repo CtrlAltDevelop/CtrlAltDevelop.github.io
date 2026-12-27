@@ -9,13 +9,18 @@ import {
 
 const ACCENT = '#4f8cff';
 const PARTICLES = 90;
-// The focused device sits opposite each section's text card.
+const PHONE_FRONT = [3.5, -0.1, 0.4];
+const MONITOR_BACK = [2.3, 0.6, -3];
+const MONITOR_FRONT = [-3.6, 0.3, 0];
+// Both devices stay opposite each section's text card, never behind it.
 const STAGES = [
-  { pos: [1.0, 1.0, 8.5], look: [1.0, 0.1, 0], monitor: 0, focusX: 3.3 },
-  { pos: [0.8, 0.6, 7.2], look: [0.8, 0, 0], monitor: 1, focusX: 3.3 },
-  { pos: [-1.2, 0.9, 9.5], look: [-1.2, 0.2, 0], monitor: 1, focusX: -3.2 },
-  { pos: [1.8, 0.3, 5.6], look: [1.8, -0.1, 0], monitor: 1, focusX: 3.3 },
+  { pos: [1.0, 1.0, 8.5], look: [1.0, 0.1, 0], monitor: MONITOR_BACK, phone: PHONE_FRONT, focusX: 3.1 },
+  { pos: [0.8, 0.6, 7.2], look: [0.8, 0, 0], monitor: MONITOR_BACK, phone: PHONE_FRONT, focusX: 3.1 },
+  { pos: [-1.2, 0.9, 9.5], look: [-1.2, 0.2, 0], monitor: MONITOR_FRONT, phone: [-1.3, -0.7, 1.2], focusX: -3 },
+  { pos: [1.8, 0.3, 6.6], look: [1.8, -0.1, 0], monitor: [3.6, 0.5, -3], phone: [4.1, -0.1, 0.4], focusX: 3.7 },
 ];
+const READING_STAGE = STAGES.length; // the widget list: same view, dimmed by the CSS
+const NARROW = 1240; // same breakpoint as style.css
 
 const canvas = document.getElementById('scene');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,24 +57,25 @@ function drawPanel(ctx, w, h, t) {
   ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, w, h);
   const now = new Date();
   ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-  ctx.font = '600 92px system-ui, sans-serif';
-  ctx.fillText(now.toTimeString().slice(0, 5), w / 2, 130);
-  ctx.fillStyle = '#9aa6bd'; ctx.font = '28px system-ui, sans-serif';
-  ctx.fillText(now.toDateString().slice(0, 10), w / 2, 175);
-  roundRect(ctx, 24, 210, w - 48, 250, 24, 'rgba(255,255,255,0.07)');
+  ctx.font = '600 130px system-ui, sans-serif';
+  ctx.fillText(now.toTimeString().slice(0, 5), w / 2, 200);
+  ctx.fillStyle = '#9aa6bd'; ctx.font = '36px system-ui, sans-serif';
+  ctx.fillText(now.toDateString().slice(0, 10), w / 2, 262);
+  roundRect(ctx, 24, 330, w - 48, 370, 32, 'rgba(255,255,255,0.07)');
   ['CPU', 'RAM', 'DISK'].forEach((label, i) => {
     const v = 0.5 + 0.35 * Math.sin(t * (0.8 + i * 0.45) + i * 2);
-    const y = 255 + i * 70;
-    ctx.fillStyle = '#9aa6bd'; ctx.textAlign = 'left'; ctx.font = '26px system-ui, sans-serif';
-    ctx.fillText(label, 50, y + 8);
-    roundRect(ctx, 150, y - 14, w - 230, 26, 13, 'rgba(255,255,255,0.1)');
-    roundRect(ctx, 150, y - 14, Math.max(26, (w - 230) * v), 26, 13, ACCENT);
+    const y = 410 + i * 105;
+    ctx.fillStyle = '#9aa6bd'; ctx.textAlign = 'left'; ctx.font = '34px system-ui, sans-serif';
+    ctx.fillText(label, 54, y + 12);
+    roundRect(ctx, 160, y - 16, w - 216, 32, 16, 'rgba(255,255,255,0.1)');
+    roundRect(ctx, 160, y - 16, Math.max(32, (w - 216) * v), 32, 16, ACCENT);
   });
-  roundRect(ctx, 24, 484, (w - 72) / 2, 130, 24, 'rgba(255,255,255,0.07)');
-  roundRect(ctx, 48 + (w - 72) / 2, 484, (w - 72) / 2, 130, 24, 'rgba(255,255,255,0.07)');
-  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = '600 44px system-ui, sans-serif';
-  ctx.fillText('21°', 24 + (w - 72) / 4, 560);
-  ctx.fillText('⏮  ⏯  ⏭', 48 + (w - 72) * 0.75, 560);
+  roundRect(ctx, 24, 724, (w - 72) / 2, 240, 32, 'rgba(255,255,255,0.07)');
+  roundRect(ctx, 48 + (w - 72) / 2, 724, (w - 72) / 2, 240, 32, 'rgba(255,255,255,0.07)');
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = '600 76px system-ui, sans-serif';
+  ctx.fillText('21°', 24 + (w - 72) / 4, 870);
+  ctx.font = '600 44px system-ui, sans-serif';
+  ctx.fillText('⏮  ⏯  ⏭', 48 + (w - 72) * 0.75, 860);
 }
 
 function drawEditor(ctx, w, h, t) {
@@ -90,14 +96,14 @@ function drawEditor(ctx, w, h, t) {
   ctx.fillStyle = '#e8ecf5'; ctx.fillText('Weather', gx + 14 + cell * 2 * drag, gy + cell * 3 + 42);
   roundRect(ctx, 400, 90, 90, 44, 12, ACCENT);
   ctx.fillStyle = '#fff'; ctx.font = '600 22px system-ui, sans-serif'; ctx.fillText('Save', 424, 120);
-  ctx.fillStyle = '#9aa6bd'; ctx.font = '20px system-ui, sans-serif';
-  ctx.fillText('drag to move', 400, 170); ctx.fillText('corner to resize', 400, 200);
+  ctx.fillStyle = '#9aa6bd'; ctx.font = '24px system-ui, sans-serif';
+  ctx.fillText('drag to move', 400, 176); ctx.fillText('corner to resize', 400, 210);
 }
 
 function buildMonitor() {
   const g = new Group();
   const body = new Mesh(new BoxGeometry(4.2, 2.6, 0.18), new MeshStandardMaterial({ color: '#1b2233', metalness: 0.5, roughness: 0.4 }));
-  const screen = makeScreen(512, 512 * 2.4 / 4, drawEditor);
+  const screen = makeScreen(928, 552, drawEditor);
   const face = new Mesh(new PlaneGeometry(3.95, 2.35), new MeshBasicMaterial({ map: screen.texture }));
   face.position.z = 0.096;
   const stand = new Mesh(new BoxGeometry(0.25, 0.7, 0.12), body.material);
@@ -105,23 +111,23 @@ function buildMonitor() {
   const foot = new Mesh(new BoxGeometry(1.3, 0.08, 0.7), body.material);
   foot.position.y = -1.98;
   g.add(body, face, stand, foot);
-  body.material.transparent = true; face.material.transparent = true;
-  body.material.opacity = face.material.opacity = STAGES[0].monitor;
-  return { group: g, screen, materials: [body.material, face.material] };
+  return { group: g, screen };
 }
 
 function buildPhone() {
   const g = new Group();
   const body = new Mesh(new BoxGeometry(1.3, 2.5, 0.12), new MeshStandardMaterial({ color: '#232b40', metalness: 0.6, roughness: 0.35 }));
-  const screen = makeScreen(512, 640, drawPanel);
+  const screen = makeScreen(512, 1032, drawPanel);
   const face = new Mesh(new PlaneGeometry(1.18, 2.38), new MeshBasicMaterial({ map: screen.texture }));
   face.position.z = 0.065;
   g.add(body, face);
   return { group: g, screen };
 }
 
-function buildStreams(from, to) {
-  const curve = new CatmullRomCurve3([from, new Vector3(from.x + 1.6, from.y + 1.1, 0.8), new Vector3(to.x - 1.6, to.y + 0.8, 0.8), to]);
+/** Particles arc from the top of the monitor to the top of the phone, wherever the two are. */
+function buildStreams(monitor, phone) {
+  const curve = new CatmullRomCurve3([new Vector3(), new Vector3(), new Vector3(), new Vector3()]);
+  const [start, rise, fall, end] = curve.points;
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(new Float32Array(PARTICLES * 3), 3));
   const points = new Points(geometry, new PointsMaterial({ color: new Color(ACCENT), size: 0.07, blending: AdditiveBlending, transparent: true, depthWrite: false }));
@@ -131,6 +137,10 @@ function buildStreams(from, to) {
     points,
     update(t) {
       const attr = geometry.attributes.position;
+      start.copy(monitor).add(tmp.set(-1.2, 1.3, 0.1));
+      end.copy(phone).add(tmp.set(0, 1.25, 0));
+      rise.lerpVectors(start, end, 0.3).add(tmp.set(0, 0.6, 0));
+      fall.lerpVectors(start, end, 0.75).add(tmp.set(0, 0.6, 0));
       offsets.forEach((o, i) => {
         curve.getPoint((o + t * 0.12) % 1, tmp);
         attr.setXYZ(i, tmp.x, tmp.y, tmp.z);
@@ -143,7 +153,6 @@ function buildStreams(from, to) {
 function buildRings(center) {
   const rings = [0, 1, 2].map((i) => {
     const m = new Mesh(new RingGeometry(0.98, 1, 64), new MeshBasicMaterial({ color: ACCENT, transparent: true, side: DoubleSide, depthWrite: false }));
-    m.position.copy(center);
     m.userData.phase = i / 3;
     return m;
   });
@@ -151,6 +160,7 @@ function buildRings(center) {
     rings,
     update(t, strength) {
       rings.forEach((m) => {
+        m.position.copy(center);
         const p = (t * 0.35 + m.userData.phase) % 1;
         m.scale.setScalar(0.6 + p * 3.2);
         m.material.opacity = (1 - p) * 0.5 * strength;
@@ -167,30 +177,37 @@ function init() {
   scene.add(new AmbientLight(0xffffff, 1.1));
   const key = new DirectionalLight(0xffffff, 2); key.position.set(3, 4, 6); scene.add(key);
 
-  const monitor = buildMonitor(); monitor.group.position.set(-3.2, 0.3, 0);
-  const phone = buildPhone(); phone.group.position.set(3.3, -0.1, 0.4);
-  const streams = buildStreams(new Vector3(-1.1, 0.4, 0.3), new Vector3(2.5, 0.3, 0.5));
+  const monitor = buildMonitor(); monitor.group.position.set(...STAGES[0].monitor);
+  const phone = buildPhone(); phone.group.position.set(...STAGES[0].phone);
+  const streams = buildStreams(monitor.group.position, phone.group.position);
   const rings = buildRings(phone.group.position);
   scene.add(monitor.group, phone.group, streams.points, ...rings.rings);
 
   let stage = 0;
+  function setStage(next) {
+    if (next === stage) return;
+    stage = next;
+    canvas.classList.toggle('dim', stage === READING_STAGE);
+    if (reduceMotion) requestAnimationFrame(frame); // no loop then: draw the new view once
+  }
   const camPos = new Vector3(...STAGES[0].pos), camLook = new Vector3(...STAGES[0].look);
-  const wantPos = new Vector3(), wantLook = new Vector3(), look = new Vector3();
+  const wantPos = new Vector3(), wantLook = new Vector3(), look = new Vector3(), place = new Vector3();
   const mouse = { x: 0, y: 0 };
   addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
 
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) stage = Number(e.target.dataset.stage); });
+    entries.forEach((e) => { if (e.isIntersecting) setStage(Number(e.target.dataset.stage)); });
   }, { rootMargin: '-45% 0px -45% 0px' });
   document.querySelectorAll('[data-stage]').forEach((el) => observer.observe(el));
-  addEventListener('scroll', () => { if (scrollY < 40) stage = 0; if (innerHeight + scrollY >= document.body.scrollHeight - 40) stage = 3; }, { passive: true });
+  addEventListener('scroll', () => { if (scrollY < 40) setStage(0); if (innerHeight + scrollY >= document.body.scrollHeight - 40) setStage(READING_STAGE); }, { passive: true });
 
   function resize() {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
     // Narrow screens need the camera further back to keep both devices in view.
-    camera.userData.narrow = innerWidth < 720;
+    camera.userData.narrow = innerWidth <= NARROW;
     camera.updateProjectionMatrix();
+    if (reduceMotion) requestAnimationFrame(frame);
   }
   addEventListener('resize', resize); resize();
 
@@ -200,13 +217,14 @@ function init() {
     // Frame-rate independent damping, so a throttled tab still converges.
     const ease = reduceMotion || !last ? 1 : 1 - Math.exp(-Math.min((ms - last) / 1000, 1) * 3.5);
     last = ms;
-    const s = STAGES[stage];
+    const s = STAGES[Math.min(stage, STAGES.length - 1)];
     if (camera.userData.narrow) {
       // Phones: centre the focused device in the top half, text sits below.
-      wantPos.set(s.focusX, s.pos[1], s.pos[2] * 1.8);
-      wantLook.set(s.focusX, s.look[1] - 3.4, 0);
+      wantPos.set(s.focusX, s.pos[1], Math.max(s.pos[2] * 1.8, 15.3));
+      wantLook.set(s.focusX, s.look[1] - 2.7, 0);
     } else {
-      wantPos.set(...s.pos);
+      // Squarer windows step back so the width in view stays the same.
+      wantPos.set(s.pos[0], s.pos[1], s.pos[2] * Math.max(1, 1.6 / camera.aspect));
       wantLook.set(...s.look);
     }
     camPos.lerp(wantPos, ease); camLook.lerp(wantLook, ease);
@@ -214,12 +232,13 @@ function init() {
     look.copy(camLook); camera.lookAt(look);
 
     phone.group.rotation.y = -0.25 + Math.sin(t * 0.6) * 0.06;
-    phone.group.position.y = -0.1 + Math.sin(t * 0.9) * 0.05;
+    phone.group.position.lerp(place.set(...s.phone), ease);
+    phone.group.position.y += Math.sin(t * 0.9) * 0.003;
+    monitor.group.position.lerp(place.set(...s.monitor), ease);
     monitor.group.rotation.y = 0.18 + Math.sin(t * 0.5) * 0.03;
-    monitor.materials.forEach((m) => { m.opacity += (s.monitor - m.opacity) * ease; });
     streams.update(t);
     rings.update(t, stage <= 1 ? 1 : 0.25);
-    streams.points.material.opacity = stage >= 1 ? 1 : 0.35;
+    streams.points.material.opacity = stage >= 1 ? 1 : 0.6;
     phone.screen.draw(t); monitor.screen.draw(t);
     renderer.render(scene, camera);
     if (!reduceMotion) requestAnimationFrame(frame);

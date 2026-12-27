@@ -173,6 +173,7 @@ function syncLayout() {
 }
 function updateProgress() {
   const max = document.documentElement.scrollHeight - innerHeight;
+  $('.nav').classList.toggle('stuck', scrollY > 40);
   $('#progress i').style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`;
 }
 let queued = false;
