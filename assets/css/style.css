@@ -110,3 +110,5 @@ code { font: .9em var(--mono); background: var(--panel-2); border-radius: var(--
 @media (max-height: 560px) and (min-width: 701px) { html { scroll-padding-top: 1rem; } .bar { position: static; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .skip-link, .bar { display: none; } :root { --bg: #fff; --panel: #fff; --panel-2: #fff; --cap: #fff; --ink: #1C1A34; --ink-2: #504C78; --cap-ink: #1C1A34; } }
+.study__cover { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-s); margin: 1.4rem 0; }
+.notes code { font-family: var(--mono); font-size: .92em; }

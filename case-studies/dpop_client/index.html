@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dpop_client: Case study by Mohammad Zarif</title>
+<meta name="description" content="Makes a stolen access token useless, by signing every request with a key that never leaves the device.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/dpop_client/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="dpop_client: Case study by Mohammad Zarif">
+<meta property="og:description" content="Makes a stolen access token useless, by signing every request with a key that never leaves the device.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/dpop_client/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / dpop_client</p>
+<h1>dpop_client</h1>
+<p>Makes a stolen access token useless, by signing every request with a key that never leaves the device.</p>
+<img class="study__cover" src="/assets/img/covers/dpop_client.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>A normal access token works for whoever holds it. The DPoP standard (RFC 9449) fixes this with a small signature on each request, but the rules are strict and servers rarely say which one was broken.</p>
+<h2>Approach</h2>
+<p>The package creates and stores the key, builds the proof, handles nonces from the server and rotates keys. It includes a validator for tests. It never sends anything itself, so it fits any HTTP client.</p>
+<h2>A decision worth explaining</h2>
+<p>Signing was too slow, so I replaced the slow part: one multiplication on the elliptic curve. A table prepared in advance turns hundreds of steps into 64. A proof went from about 2.8 ms to 0.23 ms. Changing cryptographic code calls for proof, so the tests compare the result with the original library for 250 random values and every single-bit value.</p>
+<h2>Result</h2>
+<p>The same package signs requests in Flutter apps, servers and command-line tools. It is tested in CI against my own OAuth server, and has about 250 tests.</p>
+<h2>Limits</h2>
+<p>Arithmetic in Dart is not constant-time. Where an attacker may be on the device itself, the key belongs in the platform&#x27;s secure storage, and the package accepts such an external signer. The speed-up covers the common curve only.</p>
+<p class="actions"><a class="key key--go" href="/dpop_client/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/dpop_client">Source on GitHub</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

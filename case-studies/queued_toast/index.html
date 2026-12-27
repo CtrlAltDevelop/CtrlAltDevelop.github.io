@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>queued_toast: Case study by Mohammad Zarif</title>
+<meta name="description" content="Short messages that wait their turn instead of covering each other.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/queued_toast/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="queued_toast: Case study by Mohammad Zarif">
+<meta property="og:description" content="Short messages that wait their turn instead of covering each other.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/queued_toast/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / queued_toast</p>
+<h1>queued_toast</h1>
+<p>Short messages that wait their turn instead of covering each other.</p>
+<img class="study__cover" src="/assets/img/covers/queued_toast.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>Three things finish at once and three messages fight for the same place. Or a failing request repeats, and the same message appears ten times.</p>
+<h2>Approach</h2>
+<p>Top, centre and bottom each have their own queue. Up to five messages show together and the rest wait. A repeated message is dropped, or counted as ×3 if the app prefers. Any part of the code can show one, without passing a screen context around.</p>
+<h2>A decision worth explaining</h2>
+<p>The timer pauses while a finger or mouse is on the message. A person who reaches for &quot;Undo&quot; should not see it disappear at that moment. For the same reason, a message with no action never blocks a tap meant for the screen below.</p>
+<h2>Result</h2>
+<p>Five styles, light and dark, urgent messages that go first, and an undo helper. Messages are read aloud by screen readers, and animation is skipped for people who turn motion off. BTCB Exchange uses it.</p>
+<h2>Limits</h2>
+<p>The test suite is small, 21 tests, compared with my other packages. The app must give the package its navigator key once at startup.</p>
+<p class="actions"><a class="key key--go" href="/queued_toast/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/queued_toast">Source on GitHub</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

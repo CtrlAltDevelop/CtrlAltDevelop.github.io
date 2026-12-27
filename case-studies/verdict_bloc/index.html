@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>verdict_bloc: Case study by Mohammad Zarif</title>
+<meta name="description" content="Shows an error without wiping the screen behind it.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/verdict_bloc/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="verdict_bloc: Case study by Mohammad Zarif">
+<meta property="og:description" content="Shows an error without wiping the screen behind it.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/verdict_bloc/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / verdict_bloc</p>
+<h1>verdict_bloc</h1>
+<p>Shows an error without wiping the screen behind it.</p>
+<img class="study__cover" src="/assets/img/covers/verdict_bloc.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>A common pattern has three states: loading, loaded and error. When a refresh fails, the state becomes &quot;error&quot; and the list the user was reading is gone, although the data was still perfectly good.</p>
+<h2>Approach</h2>
+<p>The last good data is always available. An error or success message is a separate, passing state that carries that data along, so the screen stays and only a message appears. Paginated lists are included: first load, refresh, endless scroll, filters and search.</p>
+<h2>A decision worth explaining</h2>
+<p>Requests can finish in the wrong order. Someone changes a filter while the old page is still loading, and the old answer arrives last. The list drops any response that has been overtaken by a newer request. This is easy to forget in each screen and hard to notice in testing.</p>
+<h2>Result</h2>
+<p>A working list takes about twenty lines: a page size, a default filter and one function that fetches a page. There are about 160 tests.</p>
+<h2>Limits</h2>
+<p>The package decides when to report something, not how it looks. The app must connect its own toast or dialog, and without one, messages are dropped silently. It assumes the BLoC pattern and the <code>verdict</code> package.</p>
+<p class="actions"><a class="key key--go" href="/verdict_bloc/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/verdict_bloc">Source on GitHub</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>
