@@ -335,6 +335,7 @@ kbd { background: var(--cap); color: var(--cap-ink); border-radius: var(--r-s); 
 #me .on-back, #me.is-back .on-front { display: none; } #me.is-back .on-back { display: inline; }
 #veil { fill: #0B091A; opacity: 0; pointer-events: none; transition: opacity .35s; } #veil.is-on { opacity: .62; }
 [data-theme="light"] #veil { fill: #E6E2F4; } [data-theme="light"] #veil.is-on { opacity: .72; }
+.stage[data-view="welcome"] #veil.is-on { opacity: .87; } .stage[data-theme="light"][data-view="welcome"] #veil.is-on { opacity: .92; }      /* the first page keeps the room faint behind the question */
 #album { pointer-events: none; } #album.is-on { pointer-events: auto; }
 #album .card { animation: card .3s calc(var(--k) * 28ms + .12s) both; }
 @keyframes card { from { opacity: 0; } }
