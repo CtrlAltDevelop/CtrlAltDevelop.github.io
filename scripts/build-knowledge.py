@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ctrlaltdev.me"
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "div", "section", "article", "header", "dt", "dd", "ol", "ul", "br", "time"}
 SKIP = {"script", "style", "canvas", "svg", "noscript", "button"}
-SKIP_CLASS = {"hud", "tabs", "contact__label", "home__hint", "road", "pkgstat", "intro", "sr-only", "dots", "scroll-progress", "skip-link", "term", "to-top", "spots", "deck", "folders"}
+SKIP_CLASS = {"hud", "tabs", "contact__label", "home__hint", "road", "pkgstat", "intro", "sr-only", "dots", "scroll-progress", "skip-link", "term", "to-top", "spots", "deck", "folders", "whos", "view--screen"}
+VOID = {"img", "br", "hr", "input", "source", "wbr"}  # these never close
 
 
 class Text(HTMLParser):
@@ -24,9 +25,9 @@ class Text(HTMLParser):
         a = dict(attrs)
         classes = set((a.get("class") or "").split())
         skip = tag in SKIP or bool(classes & SKIP_CLASS)
-        self.stack.append(skip)
-        if skip:
-            self.skip += 1
+        if tag not in VOID:
+            self.stack.append(skip)
+            self.skip += skip
         if tag in BLOCK:
             self.out.append("\n")
         if tag == "a" and not self.skip:
