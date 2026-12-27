@@ -80,8 +80,10 @@ Then open <http://localhost:4321>.
 
 Edit `assets/js/favourites.js`; the scene, the panels and the drawings all read it. Songs go in each
 guitar's `songs` list, and an optional `youtube` link makes a song playable. Posters and games take
-an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.youtube` in
-YouTube's own player on the small monitor, and nothing is requested from YouTube before a click.
+an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.audio`, a file
+in `assets/audio/`, on the small monitor, and links to `jazz.source`. Use only music that is free to share:
+the current track is "Bi Man Maro" by Fa-Noose Virtual Band, CC0, from archive.org. A guitar song plays in
+YouTube's own player. Nothing is loaded before a click.
 
 The papers on the shelf are a copy of the list under Education in `index.html`; edit them there.
 
