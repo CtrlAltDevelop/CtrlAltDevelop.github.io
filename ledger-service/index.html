@@ -30,7 +30,6 @@
       <a href="#lifecycle">How it works</a>
       <a href="#api">API</a>
       <a href="#proof">Proof</a>
-
     </nav>
   </header>
 
@@ -42,7 +41,6 @@
         <p class="lead">Atomic, idempotent and append-only. Whatever the concurrency, the retries or the crashes, each transfer sums to zero in every currency — and PostgreSQL refuses to commit one that doesn't.</p>
         <div class="cta">
           <a class="btn" href="/#contact">Get in touch</a>
-
         </div>
         <ul class="stack" aria-label="Tech stack">
           <li>Python 3.12+</li><li>Django 6.1</li><li>Django Ninja</li><li>PostgreSQL 16</li><li>Redis (optional)</li>
@@ -104,7 +102,7 @@
         </div>
       </div>
 
-      <div class="endpoints reveal" role="table" aria-label="Endpoints">
+      <div class="endpoints reveal" role="group" aria-label="Endpoints">
         <div class="ep-group"><h3>Accounts</h3>
           <p><b class="m post">POST</b><code>/v1/accounts</code><span>Open an account</span></p>
           <p><b class="m get">GET</b><code>/v1/accounts/{id}</code><span>Read an account</span></p>
@@ -189,9 +187,10 @@
     </section>
 
     <section id="quickstart" class="section" aria-labelledby="q-heading">
-      <h2 id="q-heading">Source</h2>
-      <p>The source code is private. Get in touch to hear how it was built.</p>
-    
+      <div class="source reveal">
+        <h2 id="q-heading">Source</h2>
+        <p>The source code is private. <a href="/#contact">Get in touch</a> to hear how it was built.</p>
+      </div>
     </section>
 
     <section class="final reveal" aria-labelledby="f-heading">
@@ -201,13 +200,6 @@
 
   <footer class="footer">
     <span>Ledger Service</span>
-    <nav aria-label="Footer">
-
-
-
-
-
-    </nav>
   </footer>
 
   <script type="module" src="main.js"></script>
