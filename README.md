@@ -24,7 +24,10 @@ assets/css/home.css         home page styles
 assets/css/style.css        styles of the other pages (notes, packages, landing pages)
 assets/js/app.js            state, routing, album controls, search, live preview, keyboard
 assets/js/favourites.js     what changes often: jazz link, guitars and songs, games, posters, books
-assets/js/scene.js          the scene: the owner's poses and walking, camera, album, picking
+assets/js/routes.js         3D room: where the camera looks and where the owner stands, one line per address
+assets/js/room.js           3D room: the furniture, the camera and pressing things
+assets/js/me.js             3D room: the owner, a small skeleton with his poses and walk
+assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
 assets/js/sound.js          the four guitar melodies, synthesised in the browser
 assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI, GitHub
@@ -80,8 +83,10 @@ Then open <http://localhost:4321>.
 
 Edit `assets/js/favourites.js`; the scene, the panels and the drawings all read it. Songs go in each
 guitar's `songs` list, and an optional `youtube` link makes a song playable. Posters and games take
-an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.youtube` in
-YouTube's own player on the small monitor, and nothing is requested from YouTube before a click.
+an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.audio`, a file
+in `assets/audio/`, on the small monitor, and links to `jazz.source`. Use only music that is free to share:
+the current track is "Bi Man Maro" by Fa-Noose Virtual Band, CC0, from archive.org. A guitar song plays in
+YouTube's own player. Nothing is loaded before a click.
 
 The papers on the shelf are a copy of the list under Education in `index.html`; edit them there.
 

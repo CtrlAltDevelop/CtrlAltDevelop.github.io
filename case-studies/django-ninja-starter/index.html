@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>django-ninja-starter: Case study by Mohammad Zarif</title>
+<meta name="description" content="Starts a Django API project with the slow, risky parts already done, and only the ones you ask for.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/django-ninja-starter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="django-ninja-starter: Case study by Mohammad Zarif">
+<meta property="og:description" content="Starts a Django API project with the slow, risky parts already done, and only the ones you ask for.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/django-ninja-starter/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / django-ninja-starter</p>
+<h1>django-ninja-starter</h1>
+<p>Starts a Django API project with the slow, risky parts already done, and only the ones you ask for.</p>
+<img class="study__cover" src="/assets/img/covers/django-ninja-starter.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>The first weeks of a backend are always the same: settings, sign-in, second factor, tests, admin. They are dull enough to rush, and mistakes in sign-in are expensive.</p>
+<h2>Approach</h2>
+<p>One command creates a project. Sign-in methods, second factors, social providers, content pages, notifications, shop, wallet and support are separate apps. An app that is not named in the settings adds no tables, no routes and no admin screens.</p>
+<h2>A decision worth explaining</h2>
+<p>Sign-in never reveals whether an account exists. An unknown address gets the same reply as a real one, and a password check does the same amount of work either way, so even the response time gives nothing away. It makes some error messages less helpful, and that is the right trade.</p>
+<h2>Result</h2>
+<p>Several of my own projects started from it, among them TaskForge and the AI platform. A complete shop, storefront-demo, switches everything on to test the published package. The repository has more than 5,500 tests.</p>
+<h2>Limits</h2>
+<p>A generated project is yours: later versions do not update it automatically. Social sign-in and payments need accounts with each provider. For a tiny service, it is more structure than necessary.</p>
+<p class="actions"><a class="key key--go" href="/django-ninja-starter/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/django-ninja-starter">Source on GitHub</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

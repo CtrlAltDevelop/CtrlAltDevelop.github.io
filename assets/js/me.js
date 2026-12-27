@@ -1,0 +1,157 @@
+/* The owner in the 3D room: the very drawing of the flat room (things.js), moved by a small skeleton.
+   Head, body and props are painted once; arms and legs are strokes. They are put together on a canvas for every
+   frame he moves in, and shown on a sheet that always faces the camera. Everything is measured from the hips. */
+import * as THREE from './vendor/three.module.min.js';
+import { me, guitar, FLOOR } from './things.js?v=20261226u';
+
+const UNIT = 0.0031, BOX = { x: -190, y: 235, w: 380, h: 490 };      // metres per drawing unit, and the part of the drawing that is shown
+const STAND = 500, SIT = 568, SOFA = 608, REST = { l: [-53, 29], r: [53, 29] };      // height of the hips, and arms that just hang
+const POSES = {
+  wave: { l: REST.l, r: [96, -186], look: 0.15, secs: 2.8, then: 'fold' },
+  fold: { l: [36, -66], r: [-36, -74], look: 0.1, free: true },
+  left: { l: [-118, -150], r: REST.r, look: -0.7 },
+  right: { l: REST.l, r: [118, -150], look: 0.7 },
+  mug: { l: REST.l, r: [30, -88], prop: ['mug', 'r'], look: -0.2, free: true, sip: true },
+  brew: { l: [-120, -54], r: REST.r, look: -0.8, down: 3 },
+  phone: { l: REST.l, r: [30, -72], prop: ['phone', 'r'], look: 0.45, down: 3 },
+  book: { l: [-38, -66], r: [38, -66], prop: ['book', 'm'], down: 7 },
+  hold: { l: [-34, -20], r: [66, -72], hold: true, look: 0.25, down: 3 },
+  sofa: { hip: SOFA, l: [-13, -30], r: [13, -34], look: -0.2, free: true },
+  pad: { hip: SOFA, l: [-18, -48], r: [22, -48], prop: ['pad', 'm'], down: 4 },
+  type: { hip: SIT, back: true, l: [-64, -72], r: [64, -72] }
+};
+
+/* Critically damped spring, stepped exactly, as in scene.js: it can be re-aimed in flight and never jerks. */
+class Spring {
+  constructor(v, w) { this.v = this.t = v; this.d = 0; this.w = w; }
+  step(dt, jump) {
+    const x = this.v - this.t, near = Math.abs(this.t) > 5 ? 0.05 : 0.002; if (jump || Math.abs(x) < near && Math.abs(this.d) < near * 8) { this.v = this.t; this.d = 0; return false; }
+    const e = Math.exp(-this.w * dt), k = (this.d + this.w * x) * dt; this.d = (this.d - this.w * k) * e; this.v = this.t + (x + k) * e; return true;
+  }
+}
+const mix = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+export function createMe({ calm, fav, small, wake }) {
+  const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim(), K = small ? 1.1 : 1.6;
+  /* the canvas goes to the graphics card for every frame he moves in, so it is sent just as it is stored and shown just as it is painted:
+     asking for a change of colour space on the way took three frames out of four on a busy computer */
+  const canvas = document.createElement('canvas'); canvas.width = Math.round(BOX.w * K); canvas.height = Math.round(BOX.h * K); const g = canvas.getContext('2d', { willReadFrequently: true });
+  const map = new THREE.CanvasTexture(canvas); map.premultiplyAlpha = true; map.generateMipmaps = false; map.minFilter = THREE.LinearFilter;
+  const root = new THREE.Group(), sheet = new THREE.Mesh(new THREE.PlaneGeometry(BOX.w * UNIT, BOX.h * UNIT).translate(0, (FLOOR - BOX.y - BOX.h / 2) * UNIT, 0), new THREE.ShaderMaterial({
+    uniforms: { map: { value: map } }, transparent: true, premultipliedAlpha: true, depthWrite: false,
+    vertexShader: 'varying vec2 at; void main() { at = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'uniform sampler2D map; varying vec2 at; void main() { gl_FragColor = texture2D(map, at); }'
+  }));
+  sheet.raycast = () => {}; sheet.renderOrder = 2; root.add(sheet);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.4, 0.1).translate(0, 0.7, 0), new THREE.MeshBasicMaterial({ visible: false })); body.userData.tag = { spot: 'about' }; root.add(body);      // what a press hits
+
+  /* ---------- the painted parts ---------- */
+  let gone = false; const parts = {}, NS = 'http://www.w3.org/2000/svg';
+  function part(name, html, [x, y, w, h]) {
+    const img = new Image(); parts[name] = null;
+    img.onload = () => { if (gone) return; const n = document.createElement('canvas'); n.width = Math.ceil(w * K * 1.25); n.height = Math.ceil(h * K * 1.25); n.getContext('2d').drawImage(img, 0, 0, n.width, n.height); parts[name] = { n, x, y, w, h }; wake(); };
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="${NS}" viewBox="${x} ${y} ${w} ${h}" width="${w * 3}" height="${h * 3}" font-family="monospace">${html}</svg>`.replace(/var\(--s-([\w-]+)\)/g, (_, n) => c(n)));
+  }
+  const doc = document.createElementNS(NS, 'svg'); doc.innerHTML = me; const pick = (id, off = []) => { const n = doc.querySelector(id).cloneNode(true); off.forEach((s) => n.querySelectorAll(s).forEach((m) => m.remove())); n.removeAttribute('transform'); return new XMLSerializer().serializeToString(n); };
+  const TORSO = [-72, -152, 144, 176], HEAD = [-54, -66, 108, 158];
+  part('front', pick('#me-torso', ['.on-back']), TORSO); part('back', pick('#me-torso', ['.on-front']), TORSO);
+  part('head', pick('#me-head', ['.on-back', '#me-face']), HEAD); part('nape', pick('#me-head', ['.on-front']), HEAD); part('face', pick('#me-face', ['#me-eyes']), HEAD); part('eyes', pick('#me-eyes'), HEAD);
+  doc.querySelectorAll('#me-prop > g').forEach((n) => part(n.dataset.prop, new XMLSerializer().serializeToString(n), [-46, -48, 92, 80]));
+  fav.guitars.forEach((x) => part('guitar-' + x.id, guitar(x), [-60, -190, 120, 270]));
+  const SHOE = new Path2D('M-17 0Q-17 -15 0 -15Q17 -15 17 0Z'), TINT = { leg: c('jeans'), far: '#' + new THREE.Color(c('jeans')).lerp(new THREE.Color(c('black')), 0.28).getHexString(), edge: c('edge'), arm: c('jacket-m'), shine: c('shine'), hand: c('skin'), shoe: c('pale') };
+  function stamp(name, x, y, turn = 0, sx = 1, sy = 1) { const p = parts[name]; if (!p) return; g.save(); g.translate(x, y); g.rotate(turn); g.scale(sx, sy); g.drawImage(p.n, p.x, p.y, p.w, p.h); g.restore(); }
+  function stroke(points, color, width) { g.strokeStyle = color; g.lineWidth = width; g.beginPath(); points.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.stroke(); }
+  /* two equal bones from a to b; bend -1..1 says to which side the joint goes, and how far */
+  function bones([ax, ay], [bx, by], len, bend) {
+    let dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1; const most = 2 * len - 0.5; if (d > most) { dx *= most / d; dy *= most / d; d = most; }
+    const t = Math.atan2(dy, dx) + bend * Math.acos(Math.min(1, d / (2 * len))); return [[ax, ay], [ax + Math.cos(t) * len, ay + Math.sin(t) * len], [ax + dx, ay + dy]];
+  }
+
+  /* ---------- state ---------- */
+  const s = { hip: new Spring(STAND, 7), lx: new Spring(REST.l[0], 8), ly: new Spring(REST.l[1], 8), rx: new Spring(REST.r[0], 8), ry: new Spring(REST.r[1], 8), look: new Spring(0, 6), tilt: new Spring(0, 6), down: new Spring(0, 7), side: new Spring(0, 7), walk: new Spring(0, 6), back: new Spring(0, 9), prop: new Spring(0, 11) };
+  let path = [], pose = 'fold', item = '', since = 0, leave = null, speed = 0, top = 1, phase = 0, shown = null, gaze = 0, music = false, tune = null, pluck = 0, fret = 0, fresh = true;
+  const arrived = () => !path.length;
+
+  /* ---------- one picture ---------- */
+  function paint(t) {
+    const w = s.walk.v, side = s.side.v * w, turn = Math.abs(side), away = s.back.v > 0.5, P = POSES[pose], still = calm ? 0 : 1, breath = still * Math.sin(t * 1.7) * (1 - w);
+    const sit = clamp((s.hip.v - STAND) / (SOFA - STAND)), stride = strideOf(speed), hip = s.hip.v + w * (4 + 2 * Math.cos((phase - 0.05) * Math.PI * 4)), sway = w * (1 - turn) * Math.sin(phase * Math.PI * 2) * 4, lean = side * 0.045;
+    g.setTransform(K, 0, 0, K, 0, 0); g.clearRect(0, 0, BOX.w, BOX.h); g.translate(-BOX.x, -BOX.y); g.scale(Math.max(0.12, Math.abs(1 - 2 * s.back.v)), 1); g.lineCap = g.lineJoin = 'round';      // turning round: he narrows, and widens again as his other side
+
+    /* where a foot is (1 ahead, -1 behind), how high, and how far it is tipped on its toes. It stands for three fifths of a step, lifts
+       its heel, and swings forward low, leaving and meeting the floor at the speed the floor has under him, so nothing jerks */
+    const foot = (k) => { const p = (phase + (k > 0 ? 0.5 : 0)) % 1; if (p < 0.6) { const heel = soft((p - 0.38) / 0.22); return [1 - 2 * p / 0.6, heel * 0.55, heel * 0.7 - 0.3 * (1 - soft(p / 0.1))]; } const q = (p - 0.6) / 0.4; return [-1 + 2 * soft(q) - 4 / 3 * q * (1 - q) * (1 - 2 * q), 0.55 * (1 - soft(q / 0.8)) + 0.6 * Math.sin(Math.PI * q) ** 2, 0.7 - soft(q / 0.85)]; };
+    const far = side > 0.25 ? 1 : side < -0.25 ? -1 : 0;
+    const leg = (k) => {
+      if (away && sit > 0.35) return;      // under the desk, behind the chair
+      const [f, up, roll] = foot(k), hx = sway + k * mix(25, 13, turn), hy = hip + 8, fx = mix(k * mix(26, 35, sit), k * 7, turn) + side * f * stride, fy = FLOOR - 6 - w * up * mix(14, 15, turn) + w * (1 - turn) * f * 4 * (away ? -1 : 1);
+      const bent = bones([hx, hy], [fx, fy - 8], 99.5, side > 0 ? -1 : 1), front = [mix(hx, fx, 0.5) + k * 5 * sit, mix((hy + fy) / 2, hy + 14, sit) - w * up * 8], knee = [mix(front[0], bent[1][0], turn), mix(front[1], bent[1][1], turn)], end = turn > 0.5 ? bent[2] : [fx, fy - 8];
+      stroke([[hx, hy], knee, end], k === far ? TINT.far : TINT.leg, 37); g.save(); g.translate(end[0] + side * 6, end[1] + 14); g.rotate(side * roll * 0.6); g.scale(1 + turn * 0.18, 1); g.fillStyle = TINT.shoe; g.fill(SHOE); g.restore();
+    };
+    const sw = 46 * (1 - 0.2 * turn), sy = hip - 114 - breath * 0.8, ends = {};
+    const arm = (n) => {
+      const k = n === 'l' ? -1 : 1, sx = sway + k * sw + lean * 114, swing = Math.cos(phase * Math.PI * 2) * k, ahead = Math.max(0, swing);
+      /* walking: the arm hangs from the shoulder and swings against the leg of its side */
+      const free = [sx + k * 7 * (1 - turn) - k * ahead * 9 * (1 - turn) + side * swing * 33, sy + 143 - ahead * 13 - Math.abs(swing) * 3], at = [mix(sway + s[n + 'x'].v, free[0], w), mix(hip + s[n + 'y'].v - breath, free[1], w)];
+      const d = Math.hypot(at[0] - sx, at[1] - sy), hang = clamp((at[1] - sy - 95) / 40), len = Math.min(78, mix(d * 0.58 + 14, d / 2 + 2.2, hang)), up = clamp((at[1] - sy + 14) / 22, -1, 1), line = bones([sx, sy], at, len, mix(-k * (up < 0 ? -1 : 1) * Math.abs(up), Math.sign(side) || 1, turn));
+      stroke(line, TINT.edge, 37); stroke(line, TINT.arm, 32); g.save(); g.translate(k * 7, -4); g.setLineDash([len * 0.3, len * 0.55]); g.lineDashOffset = -len * 0.3; stroke(line, TINT.shine, 3.4); g.restore();
+      g.fillStyle = TINT.hand; g.beginPath(); g.arc(...line[2], 11.5, 0, 7); g.fill(); ends[n] = line[2];
+    };
+    const legs = far < 0 ? [-1, 1] : [1, -1]; legs.forEach(leg);
+    if (away) { arm('l'); arm('r'); } else if (far) arm(far > 0 ? 'r' : 'l');      // the arm on the far side goes behind him
+    stamp(away ? 'back' : 'front', sway, hip, lean, 1 - 0.13 * turn, 1 + breath * 0.004);
+    const nod = music && !away && w < 0.1 ? Math.sin(t * 5.2) * 0.04 : 0, hx = sway + lean * 185 + side * 4, hy = hip - 185 + s.down.v - breath * 1.4 + Math.abs(nod) * 14, tilt = s.tilt.v + nod + lean * 0.4;
+    stamp(away ? 'nape' : 'head', hx, hy, tilt);
+    if (!away) { const x = hx + s.look.v * 5; stamp('face', x, hy, tilt); stamp('eyes', x + s.look.v, hy, tilt, 1, still && t % 4.3 < 0.13 ? 0.12 : 1); }
+    if (P.hold && s.prop.v > 0.02) stamp('guitar-' + item, -30, hip - 22, 62 * Math.PI / 180, s.prop.v, s.prop.v);
+    if (!away) { if (far) arm(far > 0 ? 'l' : 'r'); else { arm('l'); arm('r'); } }
+    if (P.prop && s.prop.v > 0.02) { const q = P.prop[1], a = q === 'm' ? [(ends.l[0] + ends.r[0]) / 2, (ends.l[1] + ends.r[1]) / 2] : ends[q]; stamp(P.prop[0], ...a, s.tilt.v * (P.sip ? 3 : 1), s.prop.v, s.prop.v); }
+    map.needsUpdate = true;
+  }
+
+  function set(name) { pose = name; since = 0; }
+  return {
+    root, seated: () => arrived() && pose === 'type' && s.hip.v > SIT - 30, state: () => ({ x: root.position.x, z: root.position.z, leave, music, tune }),
+    holds: () => (s.prop.t < 0.5 ? null : POSES[pose].prop ? POSES[pose].prop[0] : POSES[pose].hold ? item : null),
+    gaze(x) { gaze = clamp(x, -1, 1); }, music(on) { music = on; }, strum(x) { tune = x; },
+    at(o) { root.position.set(o.x, 0, o.z); leave = o.leave; music = o.music; tune = o.tune; },
+    go(to, what, jump) {
+      const { x, z } = root.position, far = Math.hypot(to.at[0] - x, to.at[1] - z) > 0.02; item = to.pose === 'hold' ? what : '';
+      const next = item !== '' && !fav.guitars.some((q) => q.id === item) ? 'left' : to.pose; set(next);
+      path = !far ? [] : leave && to.via && leave.join() === to.via.join() ? [to.at] : [leave, to.via, to.at].filter(Boolean); leave = to.via || null;
+      let long = 0, a = [x, z]; for (const q of path) { long += Math.hypot(q[0] - a[0], q[1] - a[1]); a = q; } top = clamp(long / 3, 0.5, 0.7);      // a stroll; a little quicker across the room
+      if (jump || calm) { path = []; root.position.set(to.at[0], 0, to.at[1]); if (calm && POSES[pose].then) set(POSES[pose].then); fresh = true; }
+    },
+    /* one step in time. 2: he is on the move, 1: he only breathes and blinks, 0: at rest */
+    tick(now, dt, yaw) {
+      const t = now / 1000, up = s.hip.v < STAND + 22, p = root.position; root.rotation.y = -yaw;
+      let left = 0, vx = 0, vz = 0; { let a = [p.x, p.z]; for (const q of path) { left += Math.hypot(q[0] - a[0], q[1] - a[1]); a = q; } }
+      if (path.length && up) {      // he stands up first, starts slowly and slows down before he stops
+        speed += clamp(Math.min(top, Math.sqrt(1.1 * left) + 0.05) - speed, -4 * dt, 1.3 * dt); let go = speed * dt; phase = (phase + go / (stepOf(speed))) % 1;
+        while (go > 0 && path.length) { const dx = path[0][0] - p.x, dz = path[0][1] - p.z, d = Math.hypot(dx, dz); if (d > 0) { vx = dx / d; vz = dz / d; } if (d <= go) { p.x = path[0][0]; p.z = path[0][1]; go -= d; path.shift(); } else { p.x += vx * go; p.z += vz * go; go = 0; } }
+      } else if (!path.length) speed = 0;
+      const walking = path.length > 0, P = POSES[pose], on = !walking && s.walk.v < 0.35; if (on) since ||= now; const age = on ? (now - since) / 1000 : 0;
+      if (on && P.then && age > P.secs) { set(P.then); return 2; }
+      const across = vx * Math.cos(yaw) + vz * Math.sin(yaw), depth = -vx * Math.sin(yaw) + vz * Math.cos(yaw);      // to the right, and towards the camera
+      s.walk.t = walking && up ? clamp(speed / 0.3) : 0; if (walking && up) { s.side.t = Math.abs(across) < 0.3 ? 0 : Math.sign(across) * clamp(Math.abs(across) * 1.3); s.back.t = depth < -0.8 ? 1 : 0; } else if (on) { s.side.t = 0; s.back.t = P.back ? 1 : 0; } else if (walking) s.back.t = 0;
+      let l = on ? P.l : REST.l, r = on ? P.r : REST.r, tilt = 0, look = on ? P.look || 0 : s.side.t, quick = false;
+      s.hip.t = on && P.hip || STAND; s.down.t = on ? P.down || 0 : 0; s.prop.t = on && (P.prop || P.hold) && (calm || age > 0.12) ? 1 : 0;
+      if (on && !calm) {
+        if (pose === 'wave') { r = [r[0] + Math.sin(t * 6.5) * 15, r[1] + Math.abs(Math.sin(t * 6.5)) * 4]; tilt = 0.05; quick = true; }
+        if (P.sip) { const q = age % 7.5, k = soft((q - 2.6) / 0.8) * (1 - soft((q - 4.6) / 0.9)); r = [mix(r[0], 9, k), mix(r[1], -146, k)]; tilt = -0.07 * k; quick = q > 2.5 && q < 5.8; }
+        if (pose === 'type') { l = [l[0], l[1] + Math.sin(t * 15) * 3 * (Math.sin(t * 1.9) > -0.5)]; r = [r[0] + Math.sin(t * 0.8) * 5, r[1] + Math.sin(t * 18 + 1) * 3 * (Math.sin(t * 1.4 + 1) > -0.5)]; }
+        if (pose === 'pad') { l = [l[0], l[1] + Math.sin(t * 9) * 1.6]; r = [r[0], r[1] + Math.sin(t * 11) * 1.6]; tilt = Math.sin(t * 0.7) * 0.03; }
+        if (pose === 'left' || pose === 'right') { const n = Math.sin(t * 2.2) * 4; if (pose === 'left') l = [l[0], l[1] + n]; else r = [r[0], r[1] + n]; look *= Math.sin(t * 0.8) > 0.55 ? 0.1 : 1; }
+        if (pose === 'phone') r = [r[0], r[1] + Math.sin(t * 1.3) * 2];
+        if (P.free) look += gaze * 0.8;
+        if (P.hold && tune) {      // the hand strikes with the notes that are heard
+          const at = tune.ctx.currentTime - tune.start; while (tune.i < tune.hits.length && tune.hits[tune.i][0] <= at) { pluck = pluck > 0 ? -1 : 1; fret = (tune.i * 7 % 5 - 2) / 2; tune.i++; } l = [l[0] + pluck * 3, l[1] + pluck * 9]; r = [r[0] - fret * 6, r[1] + fret * 3]; quick = true;
+        }
+      }
+      s.lx.t = l[0]; s.ly.t = l[1]; s.rx.t = r[0]; s.ry.t = r[1]; s.tilt.t = tilt; s.look.t = clamp(look, -1, 1); for (const n of ['lx', 'ly', 'rx', 'ry']) s[n].w = tune ? 26 : pose === 'wave' || pose === 'type' ? 14 : 8;
+      const jump = calm || fresh; fresh = false; let moves = false; for (const n in s) if (s[n].step(dt, jump) && n !== 'look') moves = true;
+      paint(t); return walking || quick || moves && pose !== 'type' && pose !== 'pad' && pose !== 'left' && pose !== 'right' && pose !== 'phone' || moves && age < 1.5 ? 2 : calm ? 0 : 1;
+    },
+    destroy() { gone = true; map.dispose(); }
+  };
+}
+const strideOf = (v) => 26 + 20 * clamp(v / 0.7), stepOf = (v) => 2 * strideOf(v) / 0.6 * UNIT;      // metres in one full cycle of both legs, so that the feet do not slide
