@@ -161,6 +161,7 @@ function setFolder(id) {
 function setLayout(l) {
   if (!world) l = 'list';
   state.layout = l; root.dataset.layout = l;
+  $('#other').hidden = !!f;
   $$('[data-layout]', $('#filters')).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layout === l)));
   state.cur = 0; setFolder(state.folder);
 }
