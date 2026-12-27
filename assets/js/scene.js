@@ -103,7 +103,9 @@ export function createScene(svg, hooks, opts) {
     if (view === 'films') return f(1040, 200, 380, 290);
     if (view === 'books') return f(1310, 330, 420, 400);
     if (view === 'guitars') return f(290, 400, 560, 660);
-    return t ? f(750 + pan * 420, 410, 740, 640, [0.5, 0.35, 1, 0.56]) : f(800, 396, 1560, 700, [0.5, 0.455, 0.98, 0.8]);
+    if (t) return f(750 + pan * 420, 410, 740, 640, [0.5, Math.max(0.35, (84 + 360 * Math.min(vw / 740, 0.56 * vh / 640)) / vh), 1, 0.56]);      // lower when the posters would reach the header keys
+    const head = 92 / vh, foot = 0.855;                                      // the wall starts below the header keys
+    return f(800, 396, 1560, 700, [0.5, (head + foot) / 2, 0.98, foot - head]);
   }
   function aim() {
     const s = shot(), k = Math.min(s.r[2] * vw / s.w, s.r[3] * vh / s.h);

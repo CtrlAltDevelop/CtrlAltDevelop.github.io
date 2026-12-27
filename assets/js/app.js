@@ -492,7 +492,7 @@ const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
 
 (async () => {
   try {
-    const { createScene } = await import('./scene.js?v=20261226u');
+    const { createScene } = await import('./scene.js?v=20261227a');
     world = createScene(canvas, { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive }, {
       calm, fav, folders: FOLDERS,
       jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date }))
