@@ -126,7 +126,7 @@ Each project with a private repository has its public page in a folder here: `st
 Every project has a page at `/case-studies/<slug>/`, built from `case-studies/content/en/<slug>.md`. Edit the
 Markdown, then run `python3 scripts/build-case-studies.py`; it also rewrites the index and the sitemap.
 
-- `kind` is `product` or `service` for a private repository (no source link), `dart` or `python` for a public package.
+- `kind` is `dart` or `python` for a public package, and `product`, `service` or `tool` for a project. A project gets a source link only with a `source: public` line.
 - Pictures are `![caption](name.webp)` lines in `assets/img/studies/<slug>/`; lines without a blank line between them share
   a row. Save them with `cwebp -noalpha`, and use sample data only.
 
@@ -144,7 +144,7 @@ same route, so every Dart and Flutter package has one or the other.
 
 Demo and landing links are plain links. A route 404s until its repository's Pages workflow
 has run on `main` (the widget demos deploy when `develop` is merged), then starts working with
-no edit here. `oauth2-identity-platform` is public and its landing page is live.
+no edit here.
 
 ## AI chat
 
