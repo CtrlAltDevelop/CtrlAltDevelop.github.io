@@ -3,7 +3,7 @@
 
 Run after editing a study:  python scripts/build-case-studies.py
 A translation is the same file under another language folder, plus its line in LANGS; it is served at /case-studies/<lang>/<slug>/.
-`kind` is dart or python for a public package, product or service for a project with a private repository (no source link).
+`kind` is dart or python for a public package, product, service or tool for a project; it gets a source link only with a `source: public` line.
 Pictures are lines of ![caption](name.webp) in a paragraph of their own, from assets/img/studies/<slug>/; several lines make one row.
 This repository is public: write only what a visitor may read.
 """
@@ -14,11 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ctrlaltdev.me"
 CONTENT = ROOT / "case-studies" / "content"
 PICTURE = re.compile(r"!\[([^\]]+)\]\(([\w-]+\.webp)\)")
-KINDS = ("product", "service", "dart", "python")
+KINDS = ("product", "service", "tool", "dart", "python")
 PUBLIC = ("dart", "python")
 LANGS = {
     "en": dict(dir="ltr", locale="en_US", home="Home", all="Case studies", lead="How my projects and open-source packages came to be shaped the way they are: the problem, the approach, one decision and the limits.",
-               product="Products", service="Services and security", dart="Flutter and Dart packages", python="Python packages", demo="Live page", repo="Source on GitHub", back="Back to the portfolio", packages="Packages", by="Case study by Mohammad Zarif"),
+               product="Products", service="Services and security", tool="Tools", dart="Flutter and Dart packages", python="Python packages", demo="Live page", repo="Source on GitHub", back="Back to the portfolio", packages="Packages", by="Case study by Mohammad Zarif"),
 }
 
 
@@ -57,7 +57,7 @@ def actions(t, s):
     slug, links = s["slug"], []
     if s["kind"] in PUBLIC or (ROOT / slug / "index.html").exists():
         links.append(f'<a class="key key--go" href="/{slug}/">{t["demo"]}</a>')
-    if s["kind"] in PUBLIC:
+    if s["kind"] in PUBLIC or s.get("source") == "public":
         links.append(f'<a class="key" href="https://github.com/CtrlAltDevelop/{slug}">{t["repo"]}</a>')
     return f'<p class="actions">{" ".join(links)}</p>\n' if links else ""
 
