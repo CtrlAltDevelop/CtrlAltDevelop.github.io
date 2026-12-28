@@ -369,6 +369,22 @@ I gave each subscription a stream and made the hub track active listeners across
 Outcome
 After reconnecting, the hub can restore the channels still in use and leave canceled subscriptions closed.
 Read the full case study (https://ctrlaltdev.me/case-studies/socket_hub/)
+sse_connect
+Read server-sent events as a Dart stream that reconnects and picks up where it left off.
+Pure Dart
+SSE
+Streaming
+pub.dev (https://pub.dev/packages/sse_connect)
+Project overview ↗ (https://ctrlaltdev.me/sse_connect/)
+GitHub (https://github.com/CtrlAltDevelop/sse_connect)
+Case study
+Challenge
+A live stream from a server drops often on phones, and the app has to find out what it missed.
+Approach
+I made the connection a Dart stream that reconnects by itself and tells the server the last event it saw.
+Outcome
+The screen sees a gap instead of an error, and a dropped POST is never repeated without permission.
+Read the full case study (https://ctrlaltdev.me/case-studies/sse_connect/)
 safe_json_cast
 Cast JSON values in Dart and identify the exact field and value behind a format error.
 Pure Dart
@@ -561,9 +577,46 @@ I persisted writes in an outbox, preserved order for each record and processed i
 Outcome
 When connectivity returns, a queued create precedes its edits while other records can sync concurrently.
 Read the full case study (https://ctrlaltdev.me/case-studies/offline_mutations/)
-Other
-power_cut: a reminder that appears a few minutes before a scheduled power cut, on macOS and Windows.
-app_bugsink: a self-hosted error tracker, packaged with backup and restore scripts.
+ci-workflows
+Share one set of checks and release steps between all my Python and Flutter repositories.
+GitHub Actions
+CI
+Security scanning
+GitHub (https://github.com/CtrlAltDevelop/ci-workflows)
+Case study
+Challenge
+Checks copied into every repository drift apart, and a fix has to be repeated in each one.
+Approach
+I moved them into reusable workflows that a project calls from a short file, pinned to an exact version.
+Outcome
+Packages and apps are checked by the same rules, and releases need no stored publishing token.
+Read the full case study (https://ctrlaltdev.me/case-studies/ci-workflows/)
+app_bugsink
+Run an error tracker on your own server, with safe updates, backups and restores.
+Docker
+PostgreSQL
+Shell
+Case study
+Challenge
+Hosting your own error tracker means an update or a restore can lose the data.
+Approach
+I packaged Bugsink with scripts that back up before an update and restore into a separate database first.
+Outcome
+A backup can be tested without touching live data, and an unsafe update stops before it changes anything.
+Read the full case study (https://ctrlaltdev.me/case-studies/app_bugsink/)
+power_cut
+Show a warning a few minutes before a scheduled power cut, on macOS and Windows.
+Shell
+PowerShell
+macOS and Windows
+Case study
+Challenge
+Scheduled power cuts are easy to forget until the computer goes off with unsaved work.
+Approach
+I used the schedulers built into macOS and Windows, with a double-click menu and nothing to install.
+Outcome
+A pop-up offers to shut down in time, and a warning that would come too late is not shown.
+Read the full case study (https://ctrlaltdev.me/case-studies/power_cut/)
 Experience
 I’ve worked with teams in Iran, the UAE, Germany and Turkey.
 DeltaFX Broker
@@ -818,8 +871,8 @@ Identification of Parkinson’s Disease Stages through Brain Signal Analysis and
 National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land
 Read on Civilica (https://civilica.com/doc/572118/)
 Open source
-21packages published
-17Dart & Flutter on pub.dev
+22packages published
+18Dart & Flutter on pub.dev
 4Python on PyPI
 25public repositories
 Collaborations
@@ -887,9 +940,10 @@ ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
 - openapi_enum_patch (Dart; BSD-3-Clause; topics: cli, code-generation, dart, enums, flutter, openapi, swagger, swagger-parser; last push 2026-12-24): Prepare an OpenAPI export for codegen and give real names to the integer enums swagger_parser generates, fill in skipped enum files, and audit what still needs naming https://github.com/CtrlAltDevelop/openapi_enum_patch
 - queued_toast (Dart; BSD-3-Clause; topics: dart, flutter, notifications, overlay, snackbar, toast, ui, widget; last push 2026-12-24): Overlay toasts for Flutter that queue per screen position, de-duplicate messages, stack up to five, and need no BuildContext at the call site https://github.com/CtrlAltDevelop/queued_toast
 - ruler_scrubber (Dart; BSD-3-Clause; topics: accessibility, dart, flutter, numeric-input, picker, ruler, scrubber, ui, widget; last push 2026-12-24): An accessible, performant ruler-style numeric input for Flutter — the ruler scrolls under a stationary needle, so wide ranges stay scrubbable at a fine grain https://github.com/CtrlAltDevelop/ruler_scrubber
-- safe_json_cast (Dart; BSD-3-Clause; topics: dart, error-handling, flutter, json, parsing, serialization, type-safety; last push 2026-12-24): Typed casts for decoded JSON that fail loudly and name the field, so malformed payloads surface at the parse site. No codegen, no dependencies https://github.com/CtrlAltDevelop/safe_json_cast
+- safe_json_cast (Dart; BSD-3-Clause; topics: dart, error-handling, flutter, json, parsing, serialization, type-safety; last push 2026-12-28): Typed casts for decoded JSON that fail loudly and name the field, so malformed payloads surface at the parse site. No codegen, no dependencies https://github.com/CtrlAltDevelop/safe_json_cast
 - sliding_segmented_control (Dart; BSD-3-Clause; topics: animation, dart, flutter, material, segmented-control, tabs, ui, widget; last push 2026-12-24): A Flutter segmented control with a pill you can tap, drag or arrow-key between segments, plus SegmentedBody for a cross-fading body https://github.com/CtrlAltDevelop/sliding_segmented_control
 - socket_hub (Dart; BSD-3-Clause; topics: dart, flutter, networking, pubsub, realtime, streams, websocket; last push 2026-12-24): One WebSocket, many channels — a hub that hands out a stream per subscription and coalesces everything asked for in the same event-loop turn into one frame https://github.com/CtrlAltDevelop/socket_hub
+- sse_connect (Dart; BSD-3-Clause; topics: dart, eventsource, flutter, llm, server-sent-events, sse, streaming; last push 2026-12-28): Server-sent events (SSE) client for Dart and Flutter: one Stream per connection, GET or POST, automatic reconnect, typed errors, web support https://github.com/CtrlAltDevelop/sse_connect
 - toast_overlay (Dart; BSD-3-Clause; topics: dart, flutter, notifications, overlay, snackbar, toast, ui, widget; last push 2026-12-24): An animated, themeable Flutter overlay toast with an auto-dismiss countdown ring and a copyable support reference id — renders above dialogs and survives route changes https://github.com/CtrlAltDevelop/toast_overlay
 - verdict (Dart; BSD-3-Clause; topics: dart, either, error-handling, flutter, functional, result-type, sealed-classes; last push 2026-12-24): A sealed Result type and structured Failure hierarchy for Dart, so fallible calls return a typed verdict instead of throwing across layer boundaries https://github.com/CtrlAltDevelop/verdict
 - verdict_bloc (Dart; BSD-3-Clause; topics: bloc, dart, error-handling, flutter, pagination, state-management; last push 2026-12-24): BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://github.com/CtrlAltDevelop/verdict_bloc
@@ -907,9 +961,10 @@ LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
 - openapi_enum_patch (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1042 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
 - queued_toast (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 1003 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
 - ruler_scrubber (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 929 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A performant, accessible ruler-style numeric scrubber for Flutter. https://pub.dev/packages/ruler_scrubber
-- safe_json_cast (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1012 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
+- safe_json_cast (Dart/Flutter, pub.dev): version 1.7.0, published 2026-12-28; 1012 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
 - sliding_segmented_control (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1607 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A themeable segmented control whose selection is marked by a pill sliding between segments, with an optional body that cross-fades underneath it. https://pub.dev/packages/sliding_segmented_control
 - socket_hub (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 964 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. One WebSocket, many channels — ref-counted subscriptions derived from stream listeners, batched frames, typed payload routing and resubscribe on reconnect. https://pub.dev/packages/socket_hub
+- sse_connect (Dart/Flutter, pub.dev): version 0.1.0, published 2026-12-28; 0 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Server-sent events (SSE) client for Dart and Flutter. One Stream per connection, GET or POST, automatic reconnect, typed errors, web support. https://pub.dev/packages/sse_connect
 - toast_overlay (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1001 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An animated, themeable overlay toast for Flutter with an auto-dismiss countdown ring and an optional copyable support reference id. https://pub.dev/packages/toast_overlay
 - verdict (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1048 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. A sealed Result type and a structured Failure hierarchy for Dart, so calls return a typed verdict instead of throwing across layer boundaries. https://pub.dev/packages/verdict
 - verdict_bloc (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1030 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://pub.dev/packages/verdict_bloc

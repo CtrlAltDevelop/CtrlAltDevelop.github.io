@@ -44,7 +44,7 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261227o">
+<link rel="stylesheet" href="assets/css/home.css?v=20261228a">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
 <script type="application/ld+json">
@@ -1429,6 +1429,18 @@
           <a class="pkg__link" href="/sse_connect/" target="_blank" rel="noopener" aria-label="Project overview for sse_connect">Project overview ↗</a>
           <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/sse_connect" target="_blank" rel="noopener" aria-label="sse_connect on GitHub">GitHub</a>
         </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for sse_connect</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>A live stream from a server drops often on phones, and the app has to find out what it missed.</dd>
+            <dt>Approach</dt>
+            <dd>I made the connection a Dart stream that reconnects by itself and tells the server the last event it saw.</dd>
+            <dt>Outcome</dt>
+            <dd>The screen sees a gap instead of an error, and a dropped POST is never repeated without permission.</dd>
+          </dl>
+          <p class="study__more"><a href="/case-studies/sse_connect/">Read the full case study<span class="sr-only"> of sse_connect</span></a></p>
+        </details>
       </article>
       <article class="pkg pkg--mini" id="p-safe_json_cast" data-kind="flutter" data-slug="safe_json_cast">
         <img class="pkg__cover" src="assets/img/covers/safe_json_cast.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
@@ -1730,15 +1742,71 @@
           <p class="study__more"><a href="/case-studies/offline_mutations/">Read the full case study<span class="sr-only"> of offline_mutations</span></a></p>
         </details>
       </article>
+      <article class="pkg pkg--mini" id="p-ci-workflows" data-kind="project" data-slug="ci-workflows">
+        <img class="pkg__cover" src="assets/img/covers/ci-workflows.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">ci-workflows</h4>
+        </div>
+        <p class="pkg__desc">Share one set of checks and release steps between all my Python and Flutter repositories.</p>
+        <ul class="tags"><li>GitHub Actions</li><li>CI</li><li>Security scanning</li></ul>
+        <div class="pkg__links">
+          <a class="pkg__link pkg__link--quiet" href="https://github.com/CtrlAltDevelop/ci-workflows" target="_blank" rel="noopener" aria-label="ci-workflows on GitHub">GitHub</a>
+        </div>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for ci-workflows</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Checks copied into every repository drift apart, and a fix has to be repeated in each one.</dd>
+            <dt>Approach</dt>
+            <dd>I moved them into reusable workflows that a project calls from a short file, pinned to an exact version.</dd>
+            <dt>Outcome</dt>
+            <dd>Packages and apps are checked by the same rules, and releases need no stored publishing token.</dd>
+          </dl>
+          <p class="study__more"><a href="/case-studies/ci-workflows/">Read the full case study<span class="sr-only"> of ci-workflows</span></a></p>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-app_bugsink" data-kind="project" data-slug="app_bugsink">
+        <img class="pkg__cover" src="assets/img/covers/app_bugsink.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">app_bugsink</h4>
+        </div>
+        <p class="pkg__desc">Run an error tracker on your own server, with safe updates, backups and restores.</p>
+        <ul class="tags"><li>Docker</li><li>PostgreSQL</li><li>Shell</li></ul>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for app_bugsink</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Hosting your own error tracker means an update or a restore can lose the data.</dd>
+            <dt>Approach</dt>
+            <dd>I packaged Bugsink with scripts that back up before an update and restore into a separate database first.</dd>
+            <dt>Outcome</dt>
+            <dd>A backup can be tested without touching live data, and an unsafe update stops before it changes anything.</dd>
+          </dl>
+          <p class="study__more"><a href="/case-studies/app_bugsink/">Read the full case study<span class="sr-only"> of app_bugsink</span></a></p>
+        </details>
+      </article>
+      <article class="pkg pkg--mini" id="p-power_cut" data-kind="project" data-slug="power_cut">
+        <img class="pkg__cover" src="assets/img/covers/power_cut.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
+        <div class="pkg__top">
+          <h4 class="pkg__name">power_cut</h4>
+        </div>
+        <p class="pkg__desc">Show a warning a few minutes before a scheduled power cut, on macOS and Windows.</p>
+        <ul class="tags"><li>Shell</li><li>PowerShell</li><li>macOS and Windows</li></ul>
+        <details class="case study">
+          <summary>Case study<span class="sr-only"> for power_cut</span></summary>
+          <dl>
+            <dt>Challenge</dt>
+            <dd>Scheduled power cuts are easy to forget until the computer goes off with unsaved work.</dd>
+            <dt>Approach</dt>
+            <dd>I used the schedulers built into macOS and Windows, with a double-click menu and nothing to install.</dd>
+            <dt>Outcome</dt>
+            <dd>A pop-up offers to shut down in time, and a warning that would come too late is not shown.</dd>
+          </dl>
+          <p class="study__more"><a href="/case-studies/power_cut/">Read the full case study<span class="sr-only"> of power_cut</span></a></p>
+        </details>
+      </article>
       </div>
     </div>
-    <aside class="other" id="other">
-      <h3 class="catalog__h">Other</h3>
-      <ul class="card__list">
-        <li><b>power_cut</b>: a reminder that appears a few minutes before a scheduled power cut, on macOS and Windows.</li>
-        <li><b>app_bugsink</b>: a self-hosted error tracker, packaged with backup and restore scripts.</li>
-      </ul>
-    </aside>
   </div>
 </section>
 
@@ -2233,7 +2301,7 @@
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261227r"></script>
+<script type="module" src="assets/js/app.js?v=20261228a"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>
