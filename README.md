@@ -138,7 +138,7 @@ Each repository publishes its own GitHub Pages site under this domain, so the ro
 widget packages with an example app (`ohlcv_chart`, `capsule_nav_bar`, `toast_overlay`,
 `queued_toast`, `sliding_segmented_control`, `ruler_scrubber`, `indicator_tab_bar`,
 `diamond_percent_slider`, `anchored_popover`) and `offline_mutations` (a Flutter demo app) link it as **Live demo** at `/<package>/`. The
-seven other Dart packages (`verdict`, `verdict_bloc`, `dpop_client`, `socket_hub`,
+eight other Dart packages (`verdict`, `verdict_bloc`, `dpop_client`, `socket_hub`, `sse_connect`,
 `safe_json_cast`, `openapi_enum_patch`, `figma_tokens_gen`) link a **Landing page** at the
 same route, so every Dart and Flutter package has one or the other.
 
