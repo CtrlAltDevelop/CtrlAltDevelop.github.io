@@ -27,7 +27,7 @@ Approach
 I connected those workflows through a conversational interface backed by Django services and background tasks.
 Outcome
 The team can ask about orders, review customer activity and check sales reports in the same workspace.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/business-os/)
 BTCB Exchange
 Trade spot, futures and OTC markets from one app with live prices, interactive charts and passkey support.
 Flutter
@@ -41,7 +41,7 @@ Approach
 I used a shared Flutter interface for charting and authentication, with separate trading flows for each market.
 Outcome
 The app brings all three markets to one account and supports nine interface languages.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/btcb/)
 Cheshmak
 Capture thoughts in Persian, organize them and choose one idea to focus on.
 Flutter
@@ -55,7 +55,7 @@ Approach
 I separated capturing a thought from choosing what to focus on. The Persian interface lets people collect ideas first and organize them later.
 Outcome
 A user can record several ideas in one sitting, then pick a single thought to work on.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/cheshmak/)
 DuoPlay
 A hobby project: small two-player browser games with voice chat and no backend, in English and Persian.
 JavaScript
@@ -69,7 +69,7 @@ Approach
 One browser holds the rules and sends the other only what its player may see. The robot opponent plays through the same messages.
 Outcome
 Twenty-seven games with voice chat run from a static site, in English and Persian at the same time.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/duoplay/)
 Yalda invitation
 A Persian invitation that opens like a sealed envelope on any phone.
 Three.js
@@ -83,7 +83,7 @@ Approach
 I kept the page for touch and layout, and painted the same card on a canvas for those browsers. Phones without 3D get a flat envelope.
 Outcome
 Guests open one link and see the same card, with music and directions to the venue.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/yalda-invitation/)
 Projects & packages
 oauth-dpop-server
 Issue OAuth 2.1 access tokens bound to a client key using DPoP (RFC 9449).
@@ -98,7 +98,7 @@ Approach
 The server binds the access token to a public key and checks a signed proof with each request.
 Outcome
 A client holding only a copied token cannot demonstrate possession of the corresponding private key.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/oauth-dpop-server/)
 ai-platform-api
 Give several projects one private, limited and measured way to use local AI models.
 Django Ninja
@@ -111,7 +111,7 @@ Approach
 I put a gateway in front, with a key, limits and a budget for each project, a short queue, and the API format that existing tools already speak.
 Outcome
 A project changes one address and one key. The gateway serves chat, document search and speech without sending data to an outside provider.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/ai-platform-api/)
 ledger-service
 Record double-entry transfers over HTTP. Retrying a request leaves the original transfer intact.
 Python
@@ -125,7 +125,7 @@ Approach
 I paired balanced, append-only ledger entries with an idempotency key for each write.
 Outcome
 Retrying the same request with its original key returns the stored result. The ledger records a single transfer.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/ledger-service/)
 django-ninja-starter
 Start a Django Ninja API with authentication, token storage, versioning and tests already configured.
 Python
@@ -171,7 +171,7 @@ Approach
 I built a shared Flutter client with Django Ninja APIs, typed gRPC services and WebSocket updates.
 Outcome
 Teams can host the workspace themselves and work with the same projects across web, mobile and desktop.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/taskforge/)
 summa
 Track expenses, installments and assets in a personal accounting app designed for Iran.
 Flutter
@@ -185,7 +185,7 @@ Approach
 I built a Persian-first accounting flow that combines bank SMS input with expense, installment and asset tracking.
 Outcome
 A user can review spending and upcoming payments alongside assets in multiple currencies.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/summa/)
 secure-letter-signing
 Send confidential letters with digital signatures and a record of changes.
 Django
@@ -199,7 +199,7 @@ Approach
 I connected the review workflow to digital signatures. Managers can approve, reject or request a revision before sending a signed reply.
 Outcome
 The recipient can check the signed reply for changes, and the organization can host the correspondence internally.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/secure-letter-signing/)
 uptime-monitor
 Monitor services with 11 check types and share their status on a public dashboard.
 Django
@@ -214,7 +214,7 @@ Approach
 I separated check configuration in Django admin from the worker that runs checks and the public page that displays results.
 Outcome
 Operators can choose among 11 check types and publish a concise status view suitable for a wall display.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/uptime-monitor/)
 oauth2-identity-platform
 Explore OAuth 2.1 and OpenID Connect flows in a reference identity provider.
 Python
@@ -228,7 +228,7 @@ Approach
 I implemented OAuth and OpenID Connect flows together, including PKCE, passkeys, refresh-token rotation and back-channel logout.
 Outcome
 Developers can trace an entire session and inspect how the server handles refresh-token reuse.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/oauth2-identity-platform/)
 phonedock
 Turn an old phone or tablet into a desk panel for your computer, with a layout per device and live system stats.
 Python
@@ -242,7 +242,7 @@ Approach
 The phone reports its real screen, and an editor on the computer lays out widgets for it. A touch can only start actions saved in that layout.
 Outcome
 Android and iOS devices, or any browser, become a desk panel with their own pages and live data.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/phonedock/)
 storefront-demo
 A Flutter Web storefront that shows what a backend generated by django-ninja-starter can do.
 Flutter Web
@@ -256,7 +256,7 @@ Approach
 I installed the published package like any user, switched everything on and built a full shop on it.
 Outcome
 Building it exposed two form defects, both fixed. Backend tests, live HTTP checks and complete user journeys all passed.
-Request the full case study
+Read the full case study (https://ctrlaltdev.me/case-studies/storefront-demo/)
 matching-engine
 Match orders by price and time, then recover the order book from snapshots and a write-ahead log.
 Python
@@ -896,23 +896,23 @@ ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:
 Repositories marked archived are older, retired projects kept for reference.
 
 LIVE PACKAGE DATA from pub.dev and PyPI (at build time):
-- anchored_popover (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 995 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A popover that anchors to a widget instead of the screen. It follows its anchor as the list scrolls, flips and clamps to stay on screen, and fades itself back out. https://pub.dev/packages/anchored_popover
-- capsule_nav_bar (Dart/Flutter, pub.dev): version 1.7.0, published 2026-12-22; 1074 downloads in 30 days, 4 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A bottom navigation bar that floats over the content as a rounded capsule, its selection marked by a pill sliding between destinations. https://pub.dev/packages/capsule_nav_bar
-- diamond_percent_slider (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1070 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An integer slider on a scale of diamonds, with a thumb that leans the way it is dragged and a bubble showing the value while it moves. https://pub.dev/packages/diamond_percent_slider
+- anchored_popover (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 991 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A popover that anchors to a widget instead of the screen. It follows its anchor as the list scrolls, flips and clamps to stay on screen, and fades itself back out. https://pub.dev/packages/anchored_popover
+- capsule_nav_bar (Dart/Flutter, pub.dev): version 1.7.0, published 2026-12-22; 1067 downloads in 30 days, 4 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A bottom navigation bar that floats over the content as a rounded capsule, its selection marked by a pill sliding between destinations. https://pub.dev/packages/capsule_nav_bar
+- diamond_percent_slider (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1067 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An integer slider on a scale of diamonds, with a thumb that leans the way it is dragged and a bubble showing the value while it moves. https://pub.dev/packages/diamond_percent_slider
 - dpop_client (Dart/Flutter, pub.dev): version 2.6.0, published 2026-12-22; 1132 downloads in 30 days, 1 likes, 150/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. DPoP proof JWTs for Dart (RFC 9449): ES256 and ES384 keys, PEM and JWK storage, key rotation, thumbprints, token binding, nonces and a test validator. https://pub.dev/packages/dpop_client
-- figma_tokens_gen (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 1072 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Generate Flutter Color constants, palette maps or a ThemeExtension from Figma design-token JSON exports. Ships a CLI and a customisable library API. https://pub.dev/packages/figma_tokens_gen
-- indicator_tab_bar (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 988 downloads in 30 days, 2 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A fixed-width tab indicator that underlines the label rather than the tab, and a sliver AnimatedSwitcher for cross-fading the body each tab selects. https://pub.dev/packages/indicator_tab_bar
-- offline_mutations (Dart/Flutter, pub.dev): version 0.3.0, published 2026-12-22; 919 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Persistent offline outbox for Dart and Flutter: ordered per-entity queue, parallel entities, retry with backoff, idempotency keys and a dead-letter queue. https://pub.dev/packages/offline_mutations
-- ohlcv_chart (Dart/Flutter, pub.dev): version 3.5.0, published 2026-12-22; 1406 downloads in 30 days, 3 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Candlestick charts for Flutter: 46 indicators, 29 drawing tools and 55 more chart types. Pure CustomPainter, no WebView. https://pub.dev/packages/ohlcv_chart
-- openapi_enum_patch (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1030 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
-- queued_toast (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 994 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
+- figma_tokens_gen (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 1068 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Generate Flutter Color constants, palette maps or a ThemeExtension from Figma design-token JSON exports. Ships a CLI and a customisable library API. https://pub.dev/packages/figma_tokens_gen
+- indicator_tab_bar (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 984 downloads in 30 days, 2 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A fixed-width tab indicator that underlines the label rather than the tab, and a sliver AnimatedSwitcher for cross-fading the body each tab selects. https://pub.dev/packages/indicator_tab_bar
+- offline_mutations (Dart/Flutter, pub.dev): version 0.3.0, published 2026-12-22; 920 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Persistent offline outbox for Dart and Flutter: ordered per-entity queue, parallel entities, retry with backoff, idempotency keys and a dead-letter queue. https://pub.dev/packages/offline_mutations
+- ohlcv_chart (Dart/Flutter, pub.dev): version 3.5.0, published 2026-12-22; 1402 downloads in 30 days, 3 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Candlestick charts for Flutter: 46 indicators, 29 drawing tools and 55 more chart types. Pure CustomPainter, no WebView. https://pub.dev/packages/ohlcv_chart
+- openapi_enum_patch (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1042 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos. Prepare an OpenAPI export for codegen, name the integer enums swagger_parser produces, generate the enum files it skips, and audit the enums that still need names. https://pub.dev/packages/openapi_enum_patch
+- queued_toast (Dart/Flutter, pub.dev): version 1.5.0, published 2026-12-22; 1003 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. Overlay toasts for Flutter that queue per screen position, de-duplicate identical messages, stack up to five at a time and fade in and out. https://pub.dev/packages/queued_toast
 - ruler_scrubber (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 929 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A performant, accessible ruler-style numeric scrubber for Flutter. https://pub.dev/packages/ruler_scrubber
-- safe_json_cast (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1019 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
-- sliding_segmented_control (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1606 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A themeable segmented control whose selection is marked by a pill sliding between segments, with an optional body that cross-fades underneath it. https://pub.dev/packages/sliding_segmented_control
-- socket_hub (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 954 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. One WebSocket, many channels — ref-counted subscriptions derived from stream listeners, batched frames, typed payload routing and resubscribe on reconnect. https://pub.dev/packages/socket_hub
-- toast_overlay (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1000 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An animated, themeable overlay toast for Flutter with an auto-dismiss countdown ring and an optional copyable support reference id. https://pub.dev/packages/toast_overlay
-- verdict (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1047 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. A sealed Result type and a structured Failure hierarchy for Dart, so calls return a typed verdict instead of throwing across layer boundaries. https://pub.dev/packages/verdict
-- verdict_bloc (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1028 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://pub.dev/packages/verdict_bloc
+- safe_json_cast (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1012 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. Typed casts for decoded JSON that fail loudly and name the field, so a malformed payload surfaces at the parse site instead of deep in the UI. https://pub.dev/packages/safe_json_cast
+- sliding_segmented_control (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1607 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. A themeable segmented control whose selection is marked by a pill sliding between segments, with an optional body that cross-fades underneath it. https://pub.dev/packages/sliding_segmented_control
+- socket_hub (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 964 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. One WebSocket, many channels — ref-counted subscriptions derived from stream listeners, batched frames, typed payload routing and resubscribe on reconnect. https://pub.dev/packages/socket_hub
+- toast_overlay (Dart/Flutter, pub.dev): version 1.6.0, published 2026-12-22; 1001 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. An animated, themeable overlay toast for Flutter with an auto-dismiss countdown ring and an optional copyable support reference id. https://pub.dev/packages/toast_overlay
+- verdict (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1048 downloads in 30 days, 1 likes, 160/160 pub points; SDK: dart, flutter; platforms: android, ios, windows, linux, macos, web. A sealed Result type and a structured Failure hierarchy for Dart, so calls return a typed verdict instead of throwing across layer boundaries. https://pub.dev/packages/verdict
+- verdict_bloc (Dart/Flutter, pub.dev): version 2.5.0, published 2026-12-22; 1030 downloads in 30 days, 1 likes, 160/160 pub points; SDK: flutter; platforms: android, ios, windows, linux, macos, web. BLoC states that keep the last known good data through error and loading, plus a paginated list bloc, built on verdict's Result and Failure. https://pub.dev/packages/verdict_bloc
 - django-ninja-starter (Python, PyPI): version 2.4.1, published 2026-12-27; requires Python >=3.12. A production-oriented Django Ninja API template and project generator https://pypi.org/project/django-ninja-starter/
 - django-reliable-outbox (Python, PyPI): version 0.4.1, published 2026-12-27; requires Python >=3.12. Transactional outbox and reliable background jobs for Django on PostgreSQL. https://pypi.org/project/django-reliable-outbox/
 - matching-engine (Python, PyPI): version 0.4.1, published 2026-12-27; requires Python >=3.12. A deterministic price-time priority matching engine with a checksummed write-ahead log, snapshots and a FastAPI gateway. https://pypi.org/project/matching-engine/
