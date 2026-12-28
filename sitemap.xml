@@ -274,6 +274,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ctrlaltdev.me/case-studies/app_bugsink/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ctrlaltdev.me/case-studies/btcb/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -290,6 +295,11 @@
   </url>
   <url>
     <loc>https://ctrlaltdev.me/case-studies/cheshmak/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ctrlaltdev.me/case-studies/ci-workflows/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -374,6 +384,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ctrlaltdev.me/case-studies/power_cut/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ctrlaltdev.me/case-studies/queued_toast/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -400,6 +415,11 @@
   </url>
   <url>
     <loc>https://ctrlaltdev.me/case-studies/socket_hub/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ctrlaltdev.me/case-studies/sse_connect/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

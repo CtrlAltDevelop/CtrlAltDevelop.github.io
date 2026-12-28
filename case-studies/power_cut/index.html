@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>power_cut: Case study by Mohammad Zarif</title>
+<meta name="description" content="Warns a few minutes before a scheduled power cut, so the work is saved in time.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/power_cut/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="power_cut: Case study by Mohammad Zarif">
+<meta property="og:description" content="Warns a few minutes before a scheduled power cut, so the work is saved in time.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/power_cut/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / power_cut</p>
+<h1>power_cut</h1>
+<p>Warns a few minutes before a scheduled power cut, so the work is saved in time.</p>
+<img class="study__cover" src="/assets/img/covers/power_cut.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>When power cuts follow a timetable, everybody knows the time and still forgets it. The computer goes off in the middle of a sentence. A calendar reminder is easy to miss, and it does not help to shut down.</p>
+<h2>Approach</h2>
+<p>A pop-up appears a few minutes before each cut and stays until it is answered. It can be snoozed for a minute, and it can shut the computer down. It is built only on what macOS and Windows already have, so there is no program to install and nothing runs in the background.</p>
+<div class="study__shots"><figure style="--r:2.400"><a href="/assets/img/studies/power_cut/dry-run.webp"><img src="/assets/img/studies/power_cut/dry-run.webp" width="1440" height="600" loading="lazy" decoding="async" alt="A preview shows what would change; a wrong time is refused"></a><figcaption>A preview shows what would change; a wrong time is refused</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>A late warning is not shown. If the computer was off at the time of the cut and is switched on an hour later, the system would normally deliver the missed reminder. A warning about something that has already happened teaches people to ignore the next one, so it is dropped.</p>
+<h2>For people who do not use a terminal</h2>
+<p>A menu opens with a double-click and can set up, test, pause and remove the reminders. The user enters the real time of the cut, and the script works out when to warn. The guide is in English and Persian.</p>
+<h2>Result</h2>
+<p>It is set up once and survives restarts and power cuts. It can run on chosen days only, or skip just today. Removing it leaves nothing behind.</p>
+<h2>Limits</h2>
+<p>It follows the times it is given and does not read the electricity company&#x27;s timetable. The computer has to be awake for the warning to appear.</p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>
