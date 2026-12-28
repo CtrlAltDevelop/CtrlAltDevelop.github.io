@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ledger-service: Case study by Mohammad Zarif</title>
+<meta name="description" content="Moves money between accounts once, even when the request arrives twice.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/ledger-service/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="ledger-service: Case study by Mohammad Zarif">
+<meta property="og:description" content="Moves money between accounts once, even when the request arrives twice.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/ledger-service/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / ledger-service</p>
+<h1>ledger-service</h1>
+<p>Moves money between accounts once, even when the request arrives twice.</p>
+<img class="study__cover" src="/assets/img/covers/ledger-service.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>A payment request times out. Did the money move? If the client tries again it may pay twice, and if it does not, it may not pay at all. A balance kept as a single number makes it worse, because nobody can say how it got there.</p>
+<h2>Approach</h2>
+<p>Every movement is written as two or more entries that add up to zero. Entries are never changed or deleted, and a mistake is corrected with a new, opposite transaction. No balance is stored as the truth; it is worked out from the entries, with snapshots to keep reading fast.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/ledger-service/guarantees.webp"><img src="/assets/img/studies/ledger-service/guarantees.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The guarantees, from the project page"></a><figcaption>The guarantees, from the project page</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>The rules are also enforced by the database, not only by the application. PostgreSQL itself refuses to commit a transaction that does not add up to zero, and refuses to edit an old entry. A bug in the code, or a person with a database console, meets the same wall.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/ledger-service/life-of-a-transfer.webp"><img src="/assets/img/studies/ledger-service/life-of-a-transfer.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The life of a transfer, from the project page"></a><figcaption>The life of a transfer, from the project page</figcaption></figure></div>
+<h2>Safe to repeat</h2>
+<p>Every write carries a key chosen by the client. The same key returns the first answer again, including a refusal, and the same key with different content is rejected. The key and the money are saved in one database transaction, so there is no moment when only one of them exists.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/ledger-service/api.webp"><img src="/assets/img/studies/ledger-service/api.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The API, from the project page"></a><figcaption>The API, from the project page</figcaption></figure></div>
+<h2>Result</h2>
+<p>In one test a hundred withdrawals race for a balance that covers ten, and exactly ten succeed. There are 179 tests, and a separate job checks the books against the raw tables and reports any difference.</p>
+<h2>Limits</h2>
+<p>The real bank or chain behind a deposit is outside its scope. Events are delivered at least once, so whoever receives them must ignore repeats. Transfers that touch the same account wait for each other, which is the price of never overdrawing it.</p>
+<p class="actions"><a class="key key--go" href="/ledger-service/">Live page</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

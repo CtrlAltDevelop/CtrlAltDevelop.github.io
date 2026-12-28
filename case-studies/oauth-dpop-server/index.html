@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oauth-dpop-server: Case study by Mohammad Zarif</title>
+<meta name="description" content="Issues access tokens that are useless to anyone who copies them.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/oauth-dpop-server/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="oauth-dpop-server: Case study by Mohammad Zarif">
+<meta property="og:description" content="Issues access tokens that are useless to anyone who copies them.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/oauth-dpop-server/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / oauth-dpop-server</p>
+<h1>oauth-dpop-server</h1>
+<p>Issues access tokens that are useless to anyone who copies them.</p>
+<img class="study__cover" src="/assets/img/covers/oauth-dpop-server.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>An ordinary access token works for whoever holds it. If one is copied from a log, a proxy or a browser extension, the server cannot tell the thief from the owner until the token expires.</p>
+<h2>Approach</h2>
+<p>Every token is tied to a key that stays on the user&#x27;s device, using the DPoP standard. Each request carries a small signed proof made for that one address and that moment. A copied token arrives without a valid proof and is refused.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/oauth-dpop-server/why.webp"><img src="/assets/img/studies/oauth-dpop-server/why.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A bearer token compared with a bound one, from the project page"></a><figcaption>A bearer token compared with a bound one, from the project page</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>DPoP is not a setting here. Every token is bound, for every client, and there is no weaker mode to fall into. The same strictness goes for the older parts of the flow: PKCE is required, and redirect addresses must match exactly.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/oauth-dpop-server/flow.webp"><img src="/assets/img/studies/oauth-dpop-server/flow.webp" width="1440" height="900" loading="lazy" decoding="async" alt="What happens in one request, from the project page"></a><figcaption>What happens in one request, from the project page</figcaption></figure></div>
+<h2>Following the standard to the letter</h2>
+<p>Each check the DPoP standard requires has its own test, named after the step. The Dart package <code>dpop_client</code> is the other half of the conversation, and it is run against this server on every push, so the two cannot drift apart.</p>
+<h2>Result</h2>
+<p>Refresh tokens change on every use, and reusing an old one ends the whole grant. Signing keys can be replaced without signing anyone out. A small library, <code>ninja_dpop</code>, lets another Django Ninja API accept these tokens with the same checks.</p>
+<h2>Limits</h2>
+<p>A stolen private key is still a stolen key. An API that checks tokens by itself accepts a revoked one until it expires, at most five minutes later. Without Redis the protection against repeated proofs is lost, and there is deliberately no fallback.</p>
+<p class="actions"><a class="key key--go" href="/oauth-dpop-server/">Live page</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

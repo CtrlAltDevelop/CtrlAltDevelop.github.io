@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskForge: Case study by Mohammad Zarif</title>
+<meta name="description" content="Sprints, tasks and documents in a workspace the team hosts itself.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/taskforge/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="TaskForge: Case study by Mohammad Zarif">
+<meta property="og:description" content="Sprints, tasks and documents in a workspace the team hosts itself.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/taskforge/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / taskforge</p>
+<h1>TaskForge</h1>
+<p>Sprints, tasks and documents in a workspace the team hosts itself.</p>
+<img class="study__cover" src="/assets/img/covers/taskforge.webp" width="960" height="600" alt="">
+<h2>Problem</h2>
+<p>Teams that outgrow a simple task list usually rent a large one. Basic features sit behind higher plans, pages load slowly, and the project&#x27;s history lives on somebody else&#x27;s server.</p>
+<h2>Approach</h2>
+<p>One Flutter client covers the web, phones, tablets and desktop. The Django backend speaks three ways, each with one job: REST for sign-in, files and outside tools, gRPC for the app&#x27;s own data, and WebSocket to tell clients that something changed.</p>
+<div class="study__shots"><figure style="--r:1.467"><a href="/assets/img/studies/taskforge/macos-board.webp"><img src="/assets/img/studies/taskforge/macos-board.webp" width="1320" height="900" loading="lazy" decoding="async" alt="The board on macOS"></a><figcaption>The board on macOS</figcaption></figure><figure style="--r:1.467"><a href="/assets/img/studies/taskforge/macos-list.webp"><img src="/assets/img/studies/taskforge/macos-list.webp" width="1320" height="900" loading="lazy" decoding="async" alt="The list on macOS"></a><figcaption>The list on macOS</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>Every row that can be edited has a version number, and an edit says which version it started from. If somebody else saved first, the server refuses and returns the current row, so the app can merge the two. Without this, the last person to press save silently erases the other&#x27;s work.</p>
+<h2>One set of rules</h2>
+<p>Permissions and business rules live in one layer, and the three ways in are thin covers over it. A person who may not see a project cannot reach it by a different door.</p>
+<div class="study__shots"><figure style="--r:0.750"><a href="/assets/img/studies/taskforge/ipad-timeline.webp"><img src="/assets/img/studies/taskforge/ipad-timeline.webp" width="1290" height="1720" loading="lazy" decoding="async" alt="The timeline on an iPad"></a><figcaption>The timeline on an iPad</figcaption></figure><figure style="--r:1.600"><a href="/assets/img/studies/taskforge/board-fa-rtl.webp"><img src="/assets/img/studies/taskforge/board-fa-rtl.webp" width="800" height="500" loading="lazy" decoding="async" alt="The board in Persian, right to left"></a><figcaption>The board in Persian, right to left</figcaption></figure></div>
+<h2>On a phone</h2>
+<p>The same projects open on iOS, with the layout rearranged for one hand.</p>
+<div class="study__shots"><figure style="--r:0.460"><a href="/assets/img/studies/taskforge/ios-home.webp"><img src="/assets/img/studies/taskforge/ios-home.webp" width="660" height="1434" loading="lazy" decoding="async" alt="Home"></a><figcaption>Home</figcaption></figure><figure style="--r:0.460"><a href="/assets/img/studies/taskforge/ios-project.webp"><img src="/assets/img/studies/taskforge/ios-project.webp" width="660" height="1434" loading="lazy" decoding="async" alt="List"></a><figcaption>List</figcaption></figure><figure style="--r:0.460"><a href="/assets/img/studies/taskforge/ios-board.webp"><img src="/assets/img/studies/taskforge/ios-board.webp" width="660" height="1434" loading="lazy" decoding="async" alt="Board"></a><figcaption>Board</figcaption></figure></div>
+<h2>Result</h2>
+<p>Tasks with subtasks and dependencies can be seen as a list, board, calendar or timeline. Sprints, documents, chat, time tracking, automations and dashboards share the same workspace, and projects can be imported from Jira, ClickUp or CSV.</p>
+<h2>Limits</h2>
+<p>It does not match everything Jira and ClickUp offer, and some features still need further checking. A team that hosts it is responsible for its own updates and backups. The pictures show a demo workspace.</p>
+<p class="actions"><a class="key key--go" href="/taskforge/">Live page</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>
