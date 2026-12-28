@@ -3,17 +3,22 @@
 
 Run after editing a study:  python scripts/build-case-studies.py
 A translation is the same file under another language folder, plus its line in LANGS; it is served at /case-studies/<lang>/<slug>/.
-Only packages live here. The full studies of private projects are in docs/case-studies/ and are never published by this script.
+`kind` is dart or python for a public package, product or service for a project with a private repository (no source link).
+Pictures are lines of ![caption](name.webp) in a paragraph of their own, from assets/img/studies/<slug>/; several lines make one row.
+This repository is public: write only what a visitor may read.
 """
-import html, re
+import html, re, struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ctrlaltdev.me"
 CONTENT = ROOT / "case-studies" / "content"
+PICTURE = re.compile(r"!\[([^\]]+)\]\(([\w-]+\.webp)\)")
+KINDS = ("product", "service", "dart", "python")
+PUBLIC = ("dart", "python")
 LANGS = {
-    "en": dict(dir="ltr", locale="en_US", home="Home", all="Case studies", lead="How each of my open-source packages came to be shaped the way it is: the problem, the approach, one decision and the limits.",
-               dart="Flutter and Dart", python="Python", demo="Live page", repo="Source on GitHub", back="Back to the portfolio", packages="Packages", by="Case study by Mohammad Zarif"),
+    "en": dict(dir="ltr", locale="en_US", home="Home", all="Case studies", lead="How my projects and open-source packages came to be shaped the way they are: the problem, the approach, one decision and the limits.",
+               product="Products", service="Services and security", dart="Flutter and Dart packages", python="Python packages", demo="Live page", repo="Source on GitHub", back="Back to the portfolio", packages="Packages", by="Case study by Mohammad Zarif"),
 }
 
 
@@ -23,6 +28,38 @@ def esc(s):
 
 def inline(s):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(s))
+
+
+def webp_size(path):
+    """Width and height of a plain lossy WebP, which is what cwebp -noalpha writes."""
+    head = path.read_bytes()[:30]
+    if head[12:16] == b"VP8X":
+        return tuple(int.from_bytes(head[i:i + 3], "little") + 1 for i in (24, 27))
+    if head[12:16] != b"VP8 ":
+        raise ValueError(f"{path}: save it with cwebp -noalpha")
+    return tuple(n & 0x3FFF for n in struct.unpack("<HH", head[26:30]))
+
+
+def block(slug, paragraph):
+    pictures = PICTURE.findall(paragraph)
+    if not pictures:
+        return f"<p>{inline(' '.join(paragraph.split()))}</p>"
+    figures = ""
+    for caption, name in pictures:
+        src = f"assets/img/studies/{slug}/{name}"
+        w, h = webp_size(ROOT / src)
+        figures += (f'<figure style="--r:{w / h:.3f}"><a href="/{src}"><img src="/{src}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(caption)}"></a>'
+                    f"<figcaption>{inline(caption)}</figcaption></figure>")
+    return f'<div class="study__shots">{figures}</div>'
+
+
+def actions(t, s):
+    slug, links = s["slug"], []
+    if s["kind"] in PUBLIC or (ROOT / slug / "index.html").exists():
+        links.append(f'<a class="key key--go" href="/{slug}/">{t["demo"]}</a>')
+    if s["kind"] in PUBLIC:
+        links.append(f'<a class="key" href="https://github.com/CtrlAltDevelop/{slug}">{t["repo"]}</a>')
+    return f'<p class="actions">{" ".join(links)}</p>\n' if links else ""
 
 
 def read(path):
@@ -97,18 +134,17 @@ def main():
         t = LANGS[lang]
         for slug, s in studies[lang].items():
             url = f"{base(lang)}{slug}/"
-            body = "\n".join(f"<h2>{inline(h)}</h2>\n" + "\n".join(f"<p>{inline(' '.join(p.split()))}</p>" for p in ps) for h, ps in s["sections"])
+            body = "\n".join(f"<h2>{inline(h)}</h2>\n" + "\n".join(block(slug, p) for p in ps) for h, ps in s["sections"])
             main_html = f"""<p class="crumbs"><a href="/">{t['home']}</a> / <a href="{base(lang)}">{t['all']}</a> / {slug}</p>
 <h1>{esc(s['title'])}</h1>
 <p>{inline(s['summary'])}</p>
 <img class="study__cover" src="/assets/img/covers/{slug}.webp" width="960" height="600" alt="">
 {body}
-<p class="actions"><a class="key key--go" href="/{slug}/">{t['demo']}</a> <a class="key" href="https://github.com/CtrlAltDevelop/{slug}">{t['repo']}</a></p>
-<p class="more"><a href="{base(lang)}">{t['all']}</a> · <a href="/packages/">{t['packages']}</a> · <a href="/">{t['back']}</a></p>"""
+{actions(t, s)}<p class="more"><a href="{base(lang)}">{t['all']}</a> · <a href="/packages/">{t['packages']}</a> · <a href="/">{t['back']}</a></p>"""
             alternates = {l: f"{base(l)}{slug}/" for l in langs if slug in studies[l]}
             write(ROOT / url.strip("/") / "index.html", shell(lang, f"{s['title']}: {t['by']}", s["summary"], url, alternates, main_html))
             pages.append(url)
-        groups = "\n".join(f"<h2>{t[k]}</h2>\n<ul>" + "".join(f'<li><a href="{base(lang)}{x["slug"]}/">{esc(x["title"])}</a>: {inline(x["summary"])}</li>' for x in studies[lang].values() if x["kind"] == k) + "</ul>" for k in ("dart", "python"))
+        groups = "\n".join(f"<h2>{t[k]}</h2>\n<ul>" + "".join(f'<li><a href="{base(lang)}{x["slug"]}/">{esc(x["title"])}</a>: {inline(x["summary"])}</li>' for x in studies[lang].values() if x["kind"] == k) + "</ul>" for k in KINDS)
         write(ROOT / base(lang).strip("/") / "index.html", shell(lang, f"{t['all']} — Mohammad Zarif", t["lead"], base(lang), {l: base(l) for l in langs},
               f'<p class="crumbs"><a href="/">{t["home"]}</a> / {t["all"]}</p>\n<h1>{t["all"]}</h1>\n<p>{t["lead"]}</p>\n{groups}\n<p class="more"><a href="/packages/">{t["packages"]}</a> · <a href="/">{t["back"]}</a></p>'))
         pages.append(base(lang))
