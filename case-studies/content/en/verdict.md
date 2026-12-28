@@ -8,6 +8,8 @@ A Dart function that can fail looks exactly like one that cannot. The person cal
 ## Approach
 A call returns either `Ok` with a value or `Err` with a structured failure. Both types are sealed, so a `switch` must cover each case. When a new kind of failure is added, the analyzer marks every place that has to deal with it.
 
+![The example, run in the browser](example.webp)
+
 ## A decision worth explaining
 The package contains no translations for particular HTTP or database libraries. It provides the place to plug them in. Each mapper handles the errors it knows and passes on the rest. Including them would have tied every user to the versions I happen to use.
 

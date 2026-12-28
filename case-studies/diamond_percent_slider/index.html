@@ -44,6 +44,7 @@
 <p>Trading apps let people pick 25, 50 or 100 percent of a balance on a slider with diamond marks. Flutter&#x27;s slider can be coloured, but not given this shape and behaviour. Hand-made versions usually lose keyboard and screen reader support.</p>
 <h2>Approach</h2>
 <p>The package builds on Flutter&#x27;s own slider and replaces its shapes. The thumb leans slightly in the direction it moves. The marks and the step size are independent: marks at each quarter, values at every percent.</p>
+<div class="study__shots"><figure style="--r:1.692"><a href="/assets/img/studies/diamond_percent_slider/slider.webp"><img src="/assets/img/studies/diamond_percent_slider/slider.webp" width="880" height="520" loading="lazy" decoding="async" alt="Sliders with diamond marks"></a><figcaption>Sliders with diamond marks</figcaption></figure><figure style="--r:1.467"><a href="/assets/img/studies/diamond_percent_slider/variants.webp"><img src="/assets/img/studies/diamond_percent_slider/variants.webp" width="880" height="600" loading="lazy" decoding="async" alt="Different colours and a disabled one"></a><figcaption>Different colours and a disabled one</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>Drawing a new control from nothing would have given more freedom. Working inside the standard slider&#x27;s drawing rules keeps the behaviour people already know, and its shapes can also be used with a plain slider.</p>
 <h2>Result</h2>

@@ -8,6 +8,9 @@ A designer changes a colour in Figma. A developer copies the code by hand, misse
 ## Approach
 One command reads the exported file and writes a Dart file with a named constant for each colour. It can also write a theme that changes between light and dark, along with spacing, type, shadows and gradients. The result is stored with the code, so a change of design appears in review like any other change.
 
+![Colours read from an export, in the playground](colours.webp)
+![The Dart file it writes](dart.webp)
+
 ## A decision worth explaining
 A colour that points to a missing colour, or to itself in a circle, is reported and not guessed. A silent fallback would have produced a file that compiles and a screen that is wrong. A report lists every problem, and can stop the build.
 

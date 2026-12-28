@@ -44,10 +44,12 @@
 <p>An exchange must match buyers and sellers in strict order and never lose an order it has confirmed. Speed is the part people talk about. Being able to prove what happened is the harder one.</p>
 <h2>Approach</h2>
 <p>Each market has one thread, so there are no races to reason about. An order is written to a log and flushed to disk before it is matched. The engine uses no clock and no randomness, so replaying the log gives the same book, down to each place in the queue. A fingerprint of the state confirms it.</p>
+<div class="study__shots"><figure style="--r:3.892"><a href="/assets/img/studies/matching-engine/architecture.webp"><img src="/assets/img/studies/matching-engine/architecture.webp" width="1440" height="370" loading="lazy" decoding="async" alt="The path of an order, from the project page"></a><figcaption>The path of an order, from the project page</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>Prices are whole numbers of the smallest step, never decimals with rounding. Text decimals exist only at the edge, where clients send and read them.</p>
 <h2>Result</h2>
 <p>On a laptop, the engine processed about 200,000 commands per second, and a million records were recovered from a snapshot in about 4 seconds. Over HTTP it accepted about 900 orders per second. The web layer is the limit, not the matching, and the README shows both figures. Tests kill a real process under load. There are about 190.</p>
+<div class="study__shots"><figure style="--r:1.946"><a href="/assets/img/studies/matching-engine/benchmarks.webp"><img src="/assets/img/studies/matching-engine/benchmarks.webp" width="1440" height="740" loading="lazy" decoding="async" alt="Benchmarks, from the project page"></a><figcaption>Benchmarks, from the project page</figcaption></figure></div>
 <h2>Limits</h2>
 <p>There are no accounts, balances or risk checks. All markets share one Python process. It shows how an engine works and is not a ready exchange.</p>
 <p class="actions"><a class="key key--go" href="/matching-engine/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/matching-engine">Source on GitHub</a></p>

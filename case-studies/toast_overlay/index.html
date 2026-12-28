@@ -44,10 +44,12 @@
 <p>&quot;Something went wrong&quot; helps nobody. The user has nothing to quote, and support has nothing to search for. In Flutter, the standard message can also end up hidden behind a dialog.</p>
 <h2>Approach</h2>
 <p>The message appears above everything, including dialogs, and survives a change of screen. It can show a reference id with a copy button, and a ring that counts down to dismissal.</p>
+<div class="study__shots"><figure style="--r:3.385"><a href="/assets/img/studies/toast_overlay/reference.webp"><img src="/assets/img/studies/toast_overlay/reference.webp" width="880" height="260" loading="lazy" decoding="async" alt="A reference id that can be copied"></a><figcaption>A reference id that can be copied</figcaption></figure><figure style="--r:1.760"><a href="/assets/img/studies/toast_overlay/stacked.webp"><img src="/assets/img/studies/toast_overlay/stacked.webp" width="880" height="500" loading="lazy" decoding="async" alt="Several messages, stacked"></a><figcaption>Several messages, stacked</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The package does not depend on the app&#x27;s texts, theme or images; they are handed to it. A message shown at the worst moment should not fail because a translation or asset is missing.</p>
 <h2>Result</h2>
 <p>A running task can be followed in one message: working, then done or failed. Repeats are grouped with a counter. Errors are announced to screen readers at once and other messages politely. There are about 130 tests.</p>
+<div class="study__shots"><figure style="--r:0.876"><a href="/assets/img/studies/toast_overlay/kinds.webp"><img src="/assets/img/studies/toast_overlay/kinds.webp" width="438" height="500" loading="lazy" decoding="async" alt="The four kinds of message"></a><figcaption>The four kinds of message</figcaption></figure></div>
 <h2>How it differs from queued_toast</h2>
 <p><code>queued_toast</code> is for many short messages. This one is for the few that matter, where the person may need to act or report something.</p>
 <h2>Limits</h2>

@@ -8,6 +8,9 @@ Many designs have a small bar of the same width under every tab. Flutter offers 
 ## Approach
 The package draws the line itself at a chosen width, with gradients, shadows or a stretch while moving. For the content, it provides a switcher made for scrolling pages.
 
+![One line width under every tab, in several styles](indicator.webp)
+![Tab content inside a scrolling page](switcher.webp)
+
 ## A decision worth explaining
 Only the new content fades in; the old content leaves at once. Scrolling sections cannot be stacked on top of each other, so a true cross-fade would need a trick that breaks scrolling. I kept the honest version and left out the settings that would have had no effect.
 

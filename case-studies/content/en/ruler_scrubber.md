@@ -8,6 +8,9 @@ A slider squeezes its whole range into the width of a phone. From 0 to 100 in st
 ## Approach
 The ruler moves and the needle stays still. Each tick is always the same distance, however wide the range is. A flick keeps rolling, so a distant value takes one gesture.
 
+![Three rulers, light theme](light.webp)
+![Dark theme](dark.webp)
+
 ## A decision worth explaining
 The ticks are drawn from the scroll position and are not real elements. A ruler with thousands of ticks costs the same per frame as one with twelve, because only the visible few are drawn, and nothing around the ruler is rebuilt while it moves.
 

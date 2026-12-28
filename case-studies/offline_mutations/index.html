@@ -44,10 +44,12 @@
 <p>Someone creates a note on a train and renames it. If the rename reaches the server first, it fails. If everything waits in a single line, one bad request blocks the rest.</p>
 <h2>Approach</h2>
 <p>Each change belongs to an entity. Changes to one entity go strictly in order, and different entities go in parallel. The queue is stored on disk and survives a restart. Failed changes wait longer each time, and those that can never succeed are set aside with the reason.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/offline_mutations/waiting.webp"><img src="/assets/img/studies/offline_mutations/waiting.webp" width="960" height="600" loading="lazy" decoding="async" alt="Two changes made offline, in the demo"></a><figcaption>Two changes made offline, in the demo</figcaption></figure><figure style="--r:1.600"><a href="/assets/img/studies/offline_mutations/queue.webp"><img src="/assets/img/studies/offline_mutations/queue.webp" width="960" height="600" loading="lazy" decoding="async" alt="The queue keeps them in order"></a><figcaption>The queue keeps them in order</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The queue does not check whether the device is online. A phone can be on Wi-Fi and still not reach the server, so the &quot;online&quot; signal is misleading. The app decides when to try, and the result of a real request is the only evidence used.</p>
 <h2>Result</h2>
 <p>Every change has an id to send as an idempotency key, so a retry after a lost answer does not create a duplicate. A damaged queue file raises an error instead of being silently emptied. There are about 90 tests, no dependencies, and a demo where you can switch the server off.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/offline_mutations/log.webp"><img src="/assets/img/studies/offline_mutations/log.webp" width="960" height="600" loading="lazy" decoding="async" alt="Back online, both are sent"></a><figcaption>Back online, both are sent</figcaption></figure></div>
 <h2>Limits</h2>
 <p>The whole queue is rewritten at each save. That suits hundreds of changes, not millions. On the web, the app must supply its own storage.</p>
 <p class="actions"><a class="key key--go" href="/offline_mutations/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/offline_mutations">Source on GitHub</a></p>

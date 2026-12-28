@@ -44,10 +44,12 @@
 <p>A floating navigation bar looks light in a design file. In a real app, text scrolls behind it, long labels do not fit, and phones with a gesture area push it into the wrong place.</p>
 <h2>Approach</h2>
 <p>The bar sits over the content and fades what passes beneath it. A pill slides between destinations while each icon changes from outline to filled. If labels are long, only the selected one can be shown, and its tab grows to make space.</p>
+<div class="study__shots"><figure style="--r:0.836"><a href="/assets/img/studies/capsule_nav_bar/bar.webp"><img src="/assets/img/studies/capsule_nav_bar/bar.webp" width="876" height="1048" loading="lazy" decoding="async" alt="Content fades beneath the bar"></a><figcaption>Content fades beneath the bar</figcaption></figure><figure style="--r:1.288"><a href="/assets/img/studies/capsule_nav_bar/one-label.webp"><img src="/assets/img/studies/capsule_nav_bar/one-label.webp" width="876" height="680" loading="lazy" decoding="async" alt="Only the selected label is shown"></a><figcaption>Only the selected label is shown</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The bar grows with the user&#x27;s text size, up to a limit. Fixing the height would have kept the design exact and cut off the labels of the people who need larger text most.</p>
 <h2>Result</h2>
 <p>Tabs are at least 48 points high, work with a keyboard and are announced with their state. The pill moves the correct way in right-to-left languages, and does not animate when motion is reduced. Colours come from the app&#x27;s own theme if none are given. There are about 110 tests.</p>
+<div class="study__shots"><figure style="--r:1.288"><a href="/assets/img/studies/capsule_nav_bar/states.webp"><img src="/assets/img/studies/capsule_nav_bar/states.webp" width="876" height="680" loading="lazy" decoding="async" alt="The pill at three destinations"></a><figcaption>The pill at three destinations</figcaption></figure></div>
 <h2>Limits</h2>
 <p>The app must place it over the content itself, and must use the <code>material_ui</code> package. Beyond five or so destinations, any bottom bar becomes crowded.</p>
 <p class="actions"><a class="key key--go" href="/capsule_nav_bar/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/capsule_nav_bar">Source on GitHub</a></p>

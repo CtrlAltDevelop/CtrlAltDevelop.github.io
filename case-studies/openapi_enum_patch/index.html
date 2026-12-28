@@ -46,6 +46,7 @@
 <p>Names are written once in a small file and applied after each generation. If the API description already hides the names in one of the common extensions, they are read from there and nothing has to be written.</p>
 <h2>A decision worth explaining</h2>
 <p>The tool also lists what has no name yet, and can fail the build. Naming the current values is easy. The real problem is the value a backend team adds three months later, which nobody would notice.</p>
+<div class="study__shots"><figure style="--r:1.447"><a href="/assets/img/studies/openapi_enum_patch/audit.webp"><img src="/assets/img/studies/openapi_enum_patch/audit.webp" width="1430" height="988" loading="lazy" decoding="async" alt="The audit names what is missing, in the browser"></a><figcaption>The audit names what is missing, in the browser</figcaption></figure></div>
 <h2>Result</h2>
 <p>It also creates files that the generator forgets, for values used only in a query. The audit runs in the browser, with nothing uploaded. There are 200 tests.</p>
 <h2>Limits</h2>

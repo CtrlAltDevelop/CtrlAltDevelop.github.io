@@ -44,8 +44,10 @@
 <p>Saving an order and telling another system are two separate writes. If the process stops between them, the order exists and nobody hears about it. In the opposite order, a message can announce an order that was never saved.</p>
 <h2>Approach</h2>
 <p>The message is stored in the same database transaction as the order: both exist or neither does. A separate worker delivers it and retries until it succeeds. For simple cases, no message broker is needed.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/django-reliable-outbox/code.webp"><img src="/assets/img/studies/django-reliable-outbox/code.webp" width="1440" height="900" loading="lazy" decoding="async" alt="An event and a job in one transaction, from the project page"></a><figcaption>An event and a job in one transaction, from the project page</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The package promises &quot;at least once&quot;, and says plainly that it is not &quot;exactly once&quot;. If a worker dies just after an email is sent, the email is sent again. No library can remove that gap for an outside system, so it provides ids and an inbox to recognise repeats.</p>
+<div class="study__shots"><figure style="--r:2.323"><a href="/assets/img/studies/django-reliable-outbox/guarantees.webp"><img src="/assets/img/studies/django-reliable-outbox/guarantees.webp" width="1440" height="620" loading="lazy" decoding="async" alt="What is promised and what is not, from the project page"></a><figcaption>What is promised and what is not, from the project page</figcaption></figure></div>
 <h2>Result</h2>
 <p>On a 2017 laptop, one worker handled about 100 messages per second and sixteen about 840. A message usually started within 19 ms of being saved. Results vary widely between runs, and the README says so. Tests use real PostgreSQL and include a worker killed in the middle of its job. There are about 235.</p>
 <h2>Limits</h2>

@@ -44,6 +44,7 @@
 <p>A Dart function that can fail looks exactly like one that cannot. The person calling it learns about the exception in production.</p>
 <h2>Approach</h2>
 <p>A call returns either <code>Ok</code> with a value or <code>Err</code> with a structured failure. Both types are sealed, so a <code>switch</code> must cover each case. When a new kind of failure is added, the analyzer marks every place that has to deal with it.</p>
+<div class="study__shots"><figure style="--r:1.667"><a href="/assets/img/studies/verdict/example.webp"><img src="/assets/img/studies/verdict/example.webp" width="1400" height="840" loading="lazy" decoding="async" alt="The example, run in the browser"></a><figcaption>The example, run in the browser</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The package contains no translations for particular HTTP or database libraries. It provides the place to plug them in. Each mapper handles the errors it knows and passes on the rest. Including them would have tied every user to the versions I happen to use.</p>
 <h2>Result</h2>

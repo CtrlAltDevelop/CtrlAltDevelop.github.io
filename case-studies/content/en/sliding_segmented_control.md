@@ -8,6 +8,10 @@ Choosing between "Day", "Week" and "Month" looks trivial. Then labels have diffe
 ## Approach
 A pill marks the choice and slides to the next one. Segments can share the width, fit their text or scroll. A companion widget fades the content below in step with the pill.
 
+![Equal segments](control.webp)
+![Segments that fit their text or scroll](sizing.webp)
+![Content that changes with the choice](body.webp)
+
 ## A decision worth explaining
 Dragging starts only when the finger lands on the pill. A press anywhere else is an ordinary tap. That way a swipe across the control does not change the choice by accident.
 

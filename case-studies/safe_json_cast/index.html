@@ -44,6 +44,7 @@
 <p>A server sends a price as text instead of a number. Dart either throws an error that names neither the field nor the value, or a cautious fallback turns it into zero. The zero is worse: it reaches the screen and looks like a drawing bug.</p>
 <h2>Approach</h2>
 <p>Each value is read by name and type. Differences that carry no doubt are accepted, such as <code>&quot;64,120.55&quot;</code> for a number. Everything else stops with a message such as <code>Field &quot;levels[1].price&quot;=&quot;oops&quot; cannot be parsed as double</code>.</p>
+<div class="study__shots"><figure style="--r:1.471"><a href="/assets/img/studies/safe_json_cast/errors.webp"><img src="/assets/img/studies/safe_json_cast/errors.webp" width="1400" height="952" loading="lazy" decoding="async" alt="Each bad field is named, on the live page"></a><figcaption>Each bad field is named, on the live page</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>There is no code generation. Generated parsers are convenient, but they add a build step, and their errors point into generated files. These are ordinary function calls that work in any Dart project.</p>
 <h2>Result</h2>

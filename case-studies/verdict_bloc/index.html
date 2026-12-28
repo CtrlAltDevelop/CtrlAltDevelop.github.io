@@ -44,6 +44,7 @@
 <p>A common pattern has three states: loading, loaded and error. When a refresh fails, the state becomes &quot;error&quot; and the list the user was reading is gone, although the data was still perfectly good.</p>
 <h2>Approach</h2>
 <p>The last good data is always available. An error or success message is a separate, passing state that carries that data along, so the screen stays and only a message appears. Paginated lists are included: first load, refresh, endless scroll, filters and search.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/verdict_bloc/form.webp"><img src="/assets/img/studies/verdict_bloc/form.webp" width="960" height="600" loading="lazy" decoding="async" alt="A failed save keeps the form"></a><figcaption>A failed save keeps the form</figcaption></figure><figure style="--r:1.600"><a href="/assets/img/studies/verdict_bloc/list.webp"><img src="/assets/img/studies/verdict_bloc/list.webp" width="960" height="600" loading="lazy" decoding="async" alt="A failed page keeps the list"></a><figcaption>A failed page keeps the list</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>Requests can finish in the wrong order. Someone changes a filter while the old page is still loading, and the old answer arrives last. The list drops any response that has been overtaken by a newer request. This is easy to forget in each screen and hard to notice in testing.</p>
 <h2>Result</h2>

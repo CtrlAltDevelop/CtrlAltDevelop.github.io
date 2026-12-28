@@ -44,6 +44,7 @@
 <p>A designer changes a colour in Figma. A developer copies the code by hand, misses one of nine places, and nobody notices until a screenshot looks wrong.</p>
 <h2>Approach</h2>
 <p>One command reads the exported file and writes a Dart file with a named constant for each colour. It can also write a theme that changes between light and dark, along with spacing, type, shadows and gradients. The result is stored with the code, so a change of design appears in review like any other change.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/figma_tokens_gen/colours.webp"><img src="/assets/img/studies/figma_tokens_gen/colours.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Colours read from an export, in the playground"></a><figcaption>Colours read from an export, in the playground</figcaption></figure><figure style="--r:1.600"><a href="/assets/img/studies/figma_tokens_gen/dart.webp"><img src="/assets/img/studies/figma_tokens_gen/dart.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Dart file it writes"></a><figcaption>The Dart file it writes</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>A colour that points to a missing colour, or to itself in a circle, is reported and not guessed. A silent fallback would have produced a file that compiles and a screen that is wrong. A report lists every problem, and can stop the build.</p>
 <h2>Result</h2>

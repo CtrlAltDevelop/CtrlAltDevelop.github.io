@@ -44,8 +44,10 @@
 <p>Ten widgets want live prices, three of them for the same symbol. Someone has to count who is still looking, send subscribe and unsubscribe messages, and rebuild everything after the connection drops. A forgotten unsubscribe keeps data flowing that nobody reads.</p>
 <h2>Approach</h2>
 <p>The hub gives out a stream for each subscription. The first listener subscribes, the last one to leave unsubscribes, and there is no separate call to forget. Requests made in the same moment leave as one message.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/socket_hub/live.webp"><img src="/assets/img/studies/socket_hub/live.webp" width="960" height="600" loading="lazy" decoding="async" alt="Three live subscriptions over one connection"></a><figcaption>Three live subscriptions over one connection</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The hub does not keep a list of changes to send. It compares what is wanted with what the server has been told, and sends the difference. After a reconnection the server has been told nothing, so everything still wanted is sent again. Reconnecting needs no code of its own, which is where such libraries usually break.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/socket_hub/reconnecting.webp"><img src="/assets/img/studies/socket_hub/reconnecting.webp" width="960" height="600" loading="lazy" decoding="async" alt="The connection is dropped; the values stay and it reconnects"></a><figcaption>The connection is dropped; the values stay and it reconnects</figcaption></figure></div>
 <h2>Result</h2>
 <p>A screen sees a pause in events after a drop, not an ended stream. Retry times are randomised so that many clients do not return at the same second. A fake transport lets an app run and be tested with no network. There are about 120 tests.</p>
 <h2>Limits</h2>

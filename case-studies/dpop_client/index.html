@@ -44,6 +44,7 @@
 <p>A normal access token works for whoever holds it. The DPoP standard (RFC 9449) fixes this with a small signature on each request, but the rules are strict and servers rarely say which one was broken.</p>
 <h2>Approach</h2>
 <p>The package creates and stores the key, builds the proof, handles nonces from the server and rotates keys. It includes a validator for tests. It never sends anything itself, so it fits any HTTP client.</p>
+<div class="study__shots"><figure style="--r:1.471"><a href="/assets/img/studies/dpop_client/proof.webp"><img src="/assets/img/studies/dpop_client/proof.webp" width="1400" height="952" loading="lazy" decoding="async" alt="A proof built in the browser, from the live page"></a><figcaption>A proof built in the browser, from the live page</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>Signing was too slow, so I replaced the slow part: one multiplication on the elliptic curve. A table prepared in advance turns hundreds of steps into 64. A proof went from about 2.8 ms to 0.23 ms. Changing cryptographic code calls for proof, so the tests compare the result with the original library for 250 random values and every single-bit value.</p>
 <h2>Result</h2>

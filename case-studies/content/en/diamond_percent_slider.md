@@ -8,6 +8,9 @@ Trading apps let people pick 25, 50 or 100 percent of a balance on a slider with
 ## Approach
 The package builds on Flutter's own slider and replaces its shapes. The thumb leans slightly in the direction it moves. The marks and the step size are independent: marks at each quarter, values at every percent.
 
+![Sliders with diamond marks](slider.webp)
+![Different colours and a disabled one](variants.webp)
+
 ## A decision worth explaining
 Drawing a new control from nothing would have given more freedom. Working inside the standard slider's drawing rules keeps the behaviour people already know, and its shapes can also be used with a plain slider.
 

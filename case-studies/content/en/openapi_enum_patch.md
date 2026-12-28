@@ -11,6 +11,8 @@ Names are written once in a small file and applied after each generation. If the
 ## A decision worth explaining
 The tool also lists what has no name yet, and can fail the build. Naming the current values is easy. The real problem is the value a backend team adds three months later, which nobody would notice.
 
+![The audit names what is missing, in the browser](audit.webp)
+
 ## Result
 It also creates files that the generator forgets, for values used only in a query. The audit runs in the browser, with nothing uploaded. There are 200 tests.
 

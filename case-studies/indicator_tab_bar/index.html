@@ -44,6 +44,7 @@
 <p>Many designs have a small bar of the same width under every tab. Flutter offers only the width of the tab or the width of its label, so the line keeps changing size. The second problem is below: content inside a scrolling page cannot use Flutter&#x27;s normal fade between two views.</p>
 <h2>Approach</h2>
 <p>The package draws the line itself at a chosen width, with gradients, shadows or a stretch while moving. For the content, it provides a switcher made for scrolling pages.</p>
+<div class="study__shots"><figure style="--r:0.720"><a href="/assets/img/studies/indicator_tab_bar/indicator.webp"><img src="/assets/img/studies/indicator_tab_bar/indicator.webp" width="1440" height="2000" loading="lazy" decoding="async" alt="One line width under every tab, in several styles"></a><figcaption>One line width under every tab, in several styles</figcaption></figure><figure style="--r:1.125"><a href="/assets/img/studies/indicator_tab_bar/switcher.webp"><img src="/assets/img/studies/indicator_tab_bar/switcher.webp" width="1440" height="1280" loading="lazy" decoding="async" alt="Tab content inside a scrolling page"></a><figcaption>Tab content inside a scrolling page</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>Only the new content fades in; the old content leaves at once. Scrolling sections cannot be stacked on top of each other, so a true cross-fade would need a trick that breaks scrolling. I kept the honest version and left out the settings that would have had no effect.</p>
 <h2>Result</h2>

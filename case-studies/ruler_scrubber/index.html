@@ -44,6 +44,7 @@
 <p>A slider squeezes its whole range into the width of a phone. From 0 to 100 in steps of 0.01, a single pixel covers many values, and the exact one is reached by luck.</p>
 <h2>Approach</h2>
 <p>The ruler moves and the needle stays still. Each tick is always the same distance, however wide the range is. A flick keeps rolling, so a distant value takes one gesture.</p>
+<div class="study__shots"><figure style="--r:1.407"><a href="/assets/img/studies/ruler_scrubber/light.webp"><img src="/assets/img/studies/ruler_scrubber/light.webp" width="1280" height="910" loading="lazy" decoding="async" alt="Three rulers, light theme"></a><figcaption>Three rulers, light theme</figcaption></figure><figure style="--r:1.407"><a href="/assets/img/studies/ruler_scrubber/dark.webp"><img src="/assets/img/studies/ruler_scrubber/dark.webp" width="1280" height="910" loading="lazy" decoding="async" alt="Dark theme"></a><figcaption>Dark theme</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The ticks are drawn from the scroll position and are not real elements. A ruler with thousands of ticks costs the same per frame as one with twelve, because only the visible few are drawn, and nothing around the ruler is rebuilt while it moves.</p>
 <h2>Result</h2>

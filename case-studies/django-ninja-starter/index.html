@@ -44,10 +44,12 @@
 <p>The first weeks of a backend are always the same: settings, sign-in, second factor, tests, admin. They are dull enough to rush, and mistakes in sign-in are expensive.</p>
 <h2>Approach</h2>
 <p>One command creates a project. Sign-in methods, second factors, social providers, content pages, notifications, shop, wallet and support are separate apps. An app that is not named in the settings adds no tables, no routes and no admin screens.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/django-ninja-starter/apps.webp"><img src="/assets/img/studies/django-ninja-starter/apps.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Optional apps, from the project page"></a><figcaption>Optional apps, from the project page</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>Sign-in never reveals whether an account exists. An unknown address gets the same reply as a real one, and a password check does the same amount of work either way, so even the response time gives nothing away. It makes some error messages less helpful, and that is the right trade.</p>
 <h2>Result</h2>
 <p>Several of my own projects started from it, among them TaskForge and the AI platform. A complete shop, storefront-demo, switches everything on to test the published package. The repository has more than 5,500 tests.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/django-ninja-starter/start.webp"><img src="/assets/img/studies/django-ninja-starter/start.webp" width="1440" height="900" loading="lazy" decoding="async" alt="From install to a running API, from the project page"></a><figcaption>From install to a running API, from the project page</figcaption></figure></div>
 <h2>Limits</h2>
 <p>A generated project is yours: later versions do not update it automatically. Social sign-in and payments need accounts with each provider. For a tiny service, it is more structure than necessary.</p>
 <p class="actions"><a class="key key--go" href="/django-ninja-starter/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/django-ninja-starter">Source on GitHub</a></p>
