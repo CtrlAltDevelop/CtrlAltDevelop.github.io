@@ -34,6 +34,7 @@ assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI,
 assets/js/pkg-stats.js      pub.dev download totals
 assets/js/chat.js           AI chat
 assets/img/covers/          one 960x600 WebP of each project's own site
+assets/img/studies/         screenshots for the case studies, one folder per project
 ```
 
 The home page is one flat wall with a desk seen from behind, and the owner sitting at it. Whatever is
@@ -119,6 +120,15 @@ Each project with a private repository has its public page in a folder here: `st
 - `storefront-demo/` and `summa/` are build output of the Flutter app and the Vite site in their own repositories; rebuild there and copy the result here.
 - `uptime-monitor/demo/` is rewritten by `make demo-site` in that repository.
 - This repository is public: put only what a visitor may see in it.
+
+### Case studies
+
+Every project has a page at `/case-studies/<slug>/`, built from `case-studies/content/en/<slug>.md`. Edit the
+Markdown, then run `python3 scripts/build-case-studies.py`; it also rewrites the index and the sitemap.
+
+- `kind` is `product` or `service` for a private repository (no source link), `dart` or `python` for a public package.
+- Pictures are `![caption](name.webp)` lines in `assets/img/studies/<slug>/`; lines without a blank line between them share
+  a row. Save them with `cwebp -noalpha`, and use sample data only.
 
 ### Landing pages and live demos
 
