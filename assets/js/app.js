@@ -586,7 +586,7 @@ const SCREENS = () => [
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
   const opts = { calm, fav, folders: FOLDERS, screens: SCREENS(), jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=17')).createRoom : (await import('./scene.js?v=20261229b')).createScene;
+  const make = kind === '3d' ? (await import('./room.js?v=20')).createRoom : (await import('./scene.js?v=20261229d')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;

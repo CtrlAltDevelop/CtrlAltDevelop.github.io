@@ -78,7 +78,7 @@ export const ROUTES = {
   'guitars/*': { at: [1.6, 0.9, -1.15], yaw: 90, pitch: 2, see: [1.5, 1.4], me: { at: [1.6, -1.05], pose: 'hold' } },
   music: { at: [1.9, 0.9, -0.95], yaw: 90, pitch: 3, see: [1.9, 1.85], me: { at: [1.6, -1.12], pose: 'fold' }, pin: [1.95, 0.72, -0.72] },
   films: { at: [R, 1.12, 0.5], yaw: 90, pitch: 2, see: [2.1, 2.15], me: sofa('sofa'), pin: [R, 1.75, 0.5] },
-  games: { at: [1.4, 0.65, 0.5], yaw: 90, pitch: 10, see: [1.8, 1.2], me: sofa('pad'), pin: [1.06, 0.32, 0.02] }
+  games: { at: [1.9, 1.08, 0.16], yaw: 90, pitch: 3, see: [2.5, 1.95], phone: { at: [1.9, 1.15, 0.16], see: [2.15, 1.75] }, me: sofa('pad'), pin: [2.25, 1.62, -0.71] }
 };
 
 /* a dot that opens no address: pressing it does something in the room */

@@ -9,6 +9,7 @@ import { createMe } from './me.js?v=13';
 import { furnishDoor, furnishDesk } from './room-door.js?v=4';
 import { furnishSill } from './room-season.js?v=1';
 import { season, drawFall } from './season.js?v=1';
+import { furnishGuitars, furnishGames } from './room-play.js?v=1';
 import { furnishPapers } from './room-papers.js?v=1';
 import { furnishScreens } from './room-desk.js?v=2';
 
@@ -157,14 +158,7 @@ function build(gl, light, { fav, folders, screens, wake }) {
     if (i === 2) { g.fillStyle = b; g.beginPath(); g.arc(w / 2, h * 0.37, w * 0.24, 0, 7); g.fill(); bar(g, a, w * 0.34, h * 0.4, w * 0.32, h * 0.035); }
     g.fillStyle = d; g.textAlign = 'center'; g.font = `700 ${w * 0.115}px "JetBrains Mono"`; g.fillText(p.title, w / 2, h * 0.8, w * 0.86);
   }, 384), 0.022), { spot: 'films' }));
-  function guitar(body, trim, electric) {
-    const g = new THREE.Group(), s = new THREE.Shape(); s.moveTo(0, -0.24); s.bezierCurveTo(0.24, -0.25, 0.22, 0, 0.115, 0.03); s.bezierCurveTo(0.09, 0.05, 0.17, 0.1, 0.14, 0.18);
-    if (electric) { s.bezierCurveTo(0.12, 0.22, 0.07, 0.19, 0.045, 0.13); s.lineTo(-0.045, 0.13); s.bezierCurveTo(-0.06, 0.2, -0.11, 0.24, -0.14, 0.18); } else { s.bezierCurveTo(0.12, 0.23, 0.04, 0.24, 0, 0.235); s.bezierCurveTo(-0.04, 0.24, -0.12, 0.23, -0.14, 0.18); }
-    s.bezierCurveTo(-0.17, 0.1, -0.09, 0.05, -0.115, 0.03); s.bezierCurveTo(-0.22, 0, -0.24, -0.25, 0, -0.24);
-    put(new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: false, curveSegments: 14 }), plain(body), g); if (electric) for (const y of [-0.06, 0.05]) put(box(0.09, 0.024, 0.008), plain(trim), g, 0, y, 0.044); else put(new THREE.CircleGeometry(0.045, 24), plain(trim), g, 0, 0.05, 0.042);
-    put(box(0.11, 0.018, 0.008), plain(trim), g, 0, -0.13, 0.044); put(box(0.045, 0.6, 0.016), plain(c('honey')), g, 0, 0.44, 0.045); put(box(0.07, 0.13, 0.016), plain(body), g, 0, 0.79, 0.045); return g;
-  }
-  [[c('black'), c('pale'), true], [c('honey'), c('black'), true], [c('pale'), c('black'), false], [c('black'), c('honey'), false]].forEach(([a, b, e], i) => { const { id } = fav.guitars[i], up = i < 2, g = parts.guitars[id] = guitar(a, b, e); right.add(g); g.position.set(-1.82 + i % 2 * 0.44, up ? 1.52 : 0.5, 0.02); g.scale.setScalar(0.85); tag(g, { guitar: id }); });
+  furnishGuitars(right, kit, fav.guitars); furnishGames(right, kit, fav);
   const gram = group(right, -0.72, 0, 0.34, 0.8); put(box(0.42, 0.5, 0.38), c('furn'), gram, 0, 0.25, 0); put(box(0.32, 0.1, 0.3), c('honey'), gram, 0, 0.55, 0); put(rod(0.13, 0.13, 0.012, 36), plain(c('black')), gram, 0, 0.606, 0); put(rod(0.04, 0.04, 0.014), plain(c('coral')), gram, 0, 0.607, 0);
   put(new THREE.LatheGeometry([[0.012, 0], [0.018, 0.14], [0.06, 0.27], [0.19, 0.36]].map((p) => new THREE.Vector2(...p)), 28), mat(c('maple'), true), gram, 0, 0.64, -0.11).rotation.set(0.7, 0, 0.12); tag(gram, { spot: 'music' });
   const mark = put(new THREE.CircleGeometry(0.009, 10).rotateX(-Math.PI / 2), plain(c('pale')), gram, 0.024, 0.6145, 0), shine = put(new THREE.PlaneGeometry(0.075, 0.006).rotateX(-Math.PI / 2), plain(c('dim')), gram, 0, 0.6125, 0);
@@ -242,7 +236,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     const alive = me.tick(now, dt, cam.yaw); if (alive === 2) busy = true;
     for (const [id, from] of running) { const q = room.parts.toys[id], t = (now - from) / 1000; q.step(Math.min(t, q.secs)); if (t >= q.secs) running.delete(id); busy = true; }
     const pour = brewing ? (now - brewing) / 1000 : -1; room.parts.brew(calm && brewing ? 5 : pour); if (brewing) { if (pour < 5) busy = true; else if (pour > 24) endBrew(); if (pour > 4.4 && !brewed) { brewed = true; me.go(SPOTS.coffee.then); busy = true; } }
-    { const to = key === 'city' ? 1 : 0, d = to - ajar; if (Math.abs(d) > 0.002) { ajar += d * (calm ? 1 : Math.min(1, dt * 4)); busy = true; } else ajar = to; room.parts.door(ajar); } if (find(key).yaw === 180) room.parts.swim(calm ? 0 : now / 1000);
+    { const to = key === 'city' ? 1 : 0, d = to - ajar; if (Math.abs(d) > 0.002) { ajar += d * (calm ? 1 : Math.min(1, dt * 4)); busy = true; } else ajar = to; room.parts.door(ajar); } if (find(key).yaw === 180) room.parts.swim(calm ? 0 : now / 1000); if (find(key).yaw === 90) room.parts.match(calm ? 0 : now / 1000);
     room.parts.time(); if (playing || played) { room.parts.record(calm ? 0 : now / 1000, playing && !calm); room.parts.beat(now / 1000, playing && !calm); played = playing; }
     room.parts.sit(me.seated()); const holds = me.holds(); room.parts.cell.visible = holds !== 'phone'; room.parts.pad.visible = holds !== 'pad'; for (const id in room.parts.guitars) room.parts.guitars[id].visible = holds !== id;
     camera.setViewOffset(vw, vh, cam.ox, cam.oy, vw, vh); camera.updateMatrixWorld();

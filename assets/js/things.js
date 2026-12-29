@@ -13,12 +13,23 @@ const mirror = (half) => `<g>${half}<g transform="scale(-1 1)">${half}</g></g>`;
 const neck = (c, top) => box(-5, top, 10, -top - 20, c, 2) + [0.18, 0.33, 0.46, 0.58, 0.69, 0.79].map((k) => `<path d="M-5 ${top + (-top - 40) * k}h10" stroke="var(--s-black)" stroke-width="1.2" opacity=".5"/>`).join('');
 const pegs = (y0) => mirror([0, 9, 18].map((d) => dot(11, y0 + d, 2.6, 'pale')).join(''));
 const strings = '<path class="strings" d="M-2.4 -158V40M0 -158V40M2.4 -158V40" stroke="var(--s-pale)" stroke-width=".7" fill="none"/>';
-const ROUND = 'M0 -58C22 -61 36 -50 34 -34C33 -20 25 -16 27 -4C29 9 45 13 45 34C45 55 25 65 0 65Z';
+/* the outlines; room-play.js cuts the guitars of the 3D wall from the same ones, so only M, C, L and Z are used */
+export const SHAPES = {
+  strat: 'M-8 -34C-10 -46 -20 -66 -30 -62C-41 -57 -32 -34 -34 -18C-36 0 -46 12 -44 34C-42 57 -20 65 2 64C28 63 45 52 42 28C40 10 31 2 31 -14C31 -28 37 -40 31 -47C23 -54 12 -44 8 -34Z',
+  guard: 'M-6 -30C-16 -44 -24 -52 -27 -48C-31 -42 -22 -28 -23 -12C-24 4 -14 12 -12 28L20 44C28 40 25 20 20 8C16 -4 25 -24 22 -32C16 -36 11 -32 8 -30Z',
+  stratHead: 'M-6 -144L-8 -160C-8 -178 2 -186 10 -178C16 -170 8 -160 7 -144Z',
+  semi: 'M0 -30L9 -30C12 -46 20 -62 32 -58C44 -52 31 -30 32 -14C33 2 48 8 48 32C48 55 26 65 0 65Z',
+  semiHead: 'M-7 -144L-10 -172L-4 -178L0 -173L4 -178L10 -172L7 -144Z',
+  round: 'M0 -58C22 -61 36 -50 34 -34C33 -20 25 -16 27 -4C29 9 45 13 45 34C45 55 25 65 0 65Z',
+  head: 'M-7 -144L-9 -176L9 -176L7 -144Z',
+  scratch: 'M8 -18C26 -14 28 6 14 16C10 8 6 2 14 -6Z'
+};
+const ROUND = SHAPES.round;
 const GUITARS = {
-  strat: () => path('M-8 -34C-10 -46 -20 -66 -30 -62C-41 -57 -32 -34 -34 -18C-36 0 -46 12 -44 34C-42 57 -20 65 2 64C28 63 45 52 42 28C40 10 31 2 31 -14C31 -28 37 -40 31 -47C23 -54 12 -44 8 -34Z', 'black') + path('M-6 -30C-16 -44 -24 -52 -27 -48C-31 -42 -22 -28 -23 -12C-24 4 -14 12 -12 28L20 44C28 40 25 20 20 8C16 -4 25 -24 22 -32C16 -36 11 -32 8 -30Z', 'pale') + neck('maple', -146) + path('M-6 -144L-8 -160C-8 -178 2 -186 10 -178C16 -170 8 -160 7 -144Z', 'maple') + [-168, -161, -154].map((y) => dot(-10, y, 2.4, 'pale')).join('') + [-14, 4, 22].map((y) => box(-10, y, 20, 5, 'black', 2.5)).join('') + box(-10, 34, 20, 7, 'dim', 2),
-  semi: () => mirror(path('M0 -30L9 -30C12 -46 20 -62 32 -58C44 -52 31 -30 32 -14C33 2 48 8 48 32C48 55 26 65 0 65Z', 'honey') + line('M31 6C25 10 33 24 27 32', 'black', 2.4)) + neck('dim', -146) + path('M-7 -144L-10 -172L-4 -178L0 -173L4 -178L10 -172L7 -144Z', 'dim') + pegs(-168) + [-10, 14].map((y) => box(-11, y, 22, 9, 'black', 2)).join('') + box(-12, 34, 24, 4, 'pale', 2) + dot(28, 46, 3, 'black') + dot(36, 36, 3, 'black'),
-  acoustic: () => mirror(path(ROUND, 'pale')) + mirror(line(ROUND.replace('Z', ''), 'black', 3)) + path('M8 -18C26 -14 28 6 14 16C10 8 6 2 14 -6Z', 'black') + dot(0, -12, 13, 'black') + neck('dim', -146) + path('M-7 -144L-9 -176H9L7 -144Z', 'dim') + pegs(-170) + box(-17, 34, 34, 6, 'black', 3),
-  classical: () => mirror(path(ROUND, 'black')) + mirror(line(ROUND.replace('Z', ''), 'pale', 2)) + dot(0, -12, 15, 'pale') + dot(0, -12, 12, 'black') + neck('dim', -146) + path('M-7 -144L-9 -176H9L7 -144Z', 'dim') + box(-5, -172, 3, 24, 'black', 1.5) + box(2, -172, 3, 24, 'black', 1.5) + pegs(-170) + box(-17, 34, 34, 6, 'pale', 3)
+  strat: () => path(SHAPES.strat, 'black') + path(SHAPES.guard, 'pale') + neck('maple', -146) + path(SHAPES.stratHead, 'maple') + [-168, -161, -154].map((y) => dot(-10, y, 2.4, 'pale')).join('') + [-14, 4, 22].map((y) => box(-10, y, 20, 5, 'black', 2.5)).join('') + box(-10, 34, 20, 7, 'dim', 2),
+  semi: () => mirror(path(SHAPES.semi, 'honey') + line('M31 6C25 10 33 24 27 32', 'black', 2.4)) + neck('dim', -146) + path(SHAPES.semiHead, 'dim') + pegs(-168) + [-10, 14].map((y) => box(-11, y, 22, 9, 'black', 2)).join('') + box(-12, 34, 24, 4, 'pale', 2) + dot(28, 46, 3, 'black') + dot(36, 36, 3, 'black'),
+  acoustic: () => mirror(path(ROUND, 'pale')) + mirror(line(ROUND.replace('Z', ''), 'black', 3)) + path(SHAPES.scratch, 'black') + dot(0, -12, 13, 'black') + neck('dim', -146) + path(SHAPES.head, 'dim') + pegs(-170) + box(-17, 34, 34, 6, 'black', 3),
+  classical: () => mirror(path(ROUND, 'black')) + mirror(line(ROUND.replace('Z', ''), 'pale', 2)) + dot(0, -12, 15, 'pale') + dot(0, -12, 12, 'black') + neck('dim', -146) + path(SHAPES.head, 'dim') + box(-5, -172, 3, 24, 'black', 1.5) + box(2, -172, 3, 24, 'black', 1.5) + pegs(-170) + box(-17, 34, 34, 6, 'pale', 3)
 };
 export const guitar = (g) => `<g class="guitar" data-p="guitar:${g.id}"><rect x="-50" y="-185" width="100" height="255" fill="transparent"/>${(GUITARS[g.id] || GUITARS.acoustic)()}${strings}</g>`;
 

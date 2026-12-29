@@ -2,7 +2,7 @@
    Head, body and props are painted once; arms and legs are strokes. They are put together on a canvas for every
    frame he moves in, and shown on a sheet that always faces the camera. Everything is measured from the hips. */
 import * as THREE from './vendor/three.module.min.js';
-import { me, guitar, FLOOR } from './things.js?v=20261229b';
+import { me, guitar, FLOOR } from './things.js?v=20261229d';
 
 const UNIT = 0.0031, ROOMY = { x: -190, y: 235, w: 380, h: 490 }, TALL = { x: -190, y: 130, w: 380, h: 595 };      // metres per drawing unit, and the part of the drawing that is shown
 const STAND = 500, SIT = 568, SOFA = 608, REST = { l: [-53, 29], r: [53, 29] };      // height of the hips, and arms that just hang
@@ -17,7 +17,7 @@ const POSES = {
   phone: { l: REST.l, r: [30, -72], prop: ['phone', 'r'], look: 0.45, down: 3 },
   call: { l: REST.l, r: [40, -172], prop: ['receiver', 'r'], look: -0.15, free: true },
   book: { l: [-38, -66], r: [38, -66], prop: ['book', 'm'], down: 7 },
-  hold: { l: [-34, -20], r: [66, -72], hold: true, look: 0.25, down: 3 },
+  hold: { l: [-36, -31], r: [86, -59], hold: true, look: 0.35, down: 4 },      // both hands follow the guitar, see spot()
   sofa: { hip: SOFA, l: [-128, -128], r: [46, 4], look: -0.2, free: true },
   pad: { hip: SOFA, l: [-35, -30], r: [35, -30], prop: ['pad', 'm'], down: 6 },
   type: { hip: SIT, back: true, l: [-64, -72], r: [64, -72] }
@@ -31,6 +31,8 @@ class Spring {
     const e = Math.exp(-this.w * dt), k = (this.d + this.w * x) * dt; this.d = (this.d - this.w * k) * e; this.v = this.t + (x + k) * e; return true;
   }
 }
+/* the guitar he holds: where the middle of its body is, how far its neck leans, and a point of its drawing (x across, y along) from his hips */
+const BODY = [-26, -34], LEAN = 74 * Math.PI / 180, spot = (x, y) => [BODY[0] + x * Math.cos(LEAN) - y * Math.sin(LEAN), BODY[1] + x * Math.sin(LEAN) + y * Math.cos(LEAN)], atFret = (n) => 38 - 183 * 2 ** (-n / 12);
 const mix = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 
 /* pace: how much quicker than a stroll in the room he goes; the street is longer than a room. wheels: the same on the scooter.
@@ -75,7 +77,7 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
 
   /* ---------- state ---------- */
   const s = { hip: new Spring(STAND, 7), lx: new Spring(REST.l[0], 8), ly: new Spring(REST.l[1], 8), rx: new Spring(REST.r[0], 8), ry: new Spring(REST.r[1], 8), look: new Spring(0, 6), tilt: new Spring(0, 6), down: new Spring(0, 7), side: new Spring(0, 7), walk: new Spring(0, 6), back: new Spring(0, 9), prop: new Spring(0, 11), ride: new Spring(0, 9), brolly: new Spring(0, 9) };
-  let path = [], pose = 'fold', item = '', since = 0, leave = null, speed = 0, top = 1, phase = 0, shown = null, gaze = 0, music = false, tune = null, pluck = 0, fret = 0, fresh = true, riding = false, carry = false, way = 1, roll = 0;
+  let path = [], pose = 'fold', item = '', since = 0, leave = null, speed = 0, top = 1, phase = 0, shown = null, gaze = 0, music = false, tune = null, pluck = 0, fret = 3, fresh = true, riding = false, carry = false, way = 1, roll = 0;
   const arrived = () => !path.length;
 
   /* ---------- what he takes along outside ---------- */
@@ -162,15 +164,18 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
       g.save(); g.translate(hx, hy); g.rotate(tilt); g.fillStyle = c('coral'); g.beginPath(); g.moveTo(-43, -26); g.bezierCurveTo(-46, -88, 46, -88, 43, -26); g.closePath(); g.fill(); g.strokeStyle = c('coral-d'); g.lineWidth = 3; for (const k of [-0.5, 0, 0.5]) { g.beginPath(); g.moveTo(k * 50, -34); g.quadraticCurveTo(k * 48, -60, k * 22, -70); g.stroke(); }
       g.fillStyle = c('coral-d'); g.beginPath(); g.roundRect(-47, -40, 94, 20, 9); g.fill(); g.fillStyle = c('pale'); g.beginPath(); g.arc(0, -77, 12, 0, 7); g.fill(); g.restore();
     }
-    if (P.hold && s.prop.v > 0.02) stamp('guitar-' + item, -30, hip - 22, 62 * Math.PI / 180, s.prop.v, s.prop.v);
-    if (!away) { if (far) arm(far > 0 ? 'l' : 'r'); else { arm('l'); arm('r'); } }
+    if (P.hold && s.prop.v > 0.02) {      // the strap, the arm behind the neck, the guitar, the fingers round the neck, and the arm that strikes the strings
+      const k = s.prop.v, [ax, ay] = spot(-20, -26); stroke([[sway + ax, hip + ay], [sway + 37, hip - 122]], c('coral'), 10 * k); arm('r'); stamp('guitar-' + item, sway + BODY[0], hip + BODY[1] - breath, LEAN, k, k);
+      g.save(); g.translate(...ends.r); g.rotate(LEAN); for (let i = 0; i < 4; i++) { stroke([[1, i * 7 - 10.5], [-14, i * 7 - 11.5]], TINT.edge, 7.6); stroke([[2, i * 7 - 10.5], [-14, i * 7 - 11.5]], TINT.hand, 6); } g.restore();
+      arm('l'); g.save(); g.translate(...ends.l); g.rotate(-0.25); for (let i = 0; i < 3; i++) stroke([[2, i * 6 - 5], [15 - i * 2, i * 6 - 2]], TINT.hand, 6.5); g.fillStyle = c('yellow'); if (item !== 'classical') { g.beginPath(); g.moveTo(14, -7); g.lineTo(23, 0); g.lineTo(13, 3); g.closePath(); g.fill(); } g.restore();
+    } else if (!away) { if (far) arm(far > 0 ? 'l' : 'r'); else { arm('l'); arm('r'); } }
     if (s.brolly.v > 0.02 && take !== 'umbrella') { const [x, y] = ends.r; THINGS[take](x + 6, y, s.brolly.v, side * 0.05, t); blob(TINT.hand, x, y, 11.5); }
     if (P.prop && s.prop.v > 0.02) { const q = P.prop[1], a = q === 'm' ? [(ends.l[0] + ends.r[0]) / 2, (ends.l[1] + ends.r[1]) / 2] : ends[q]; stamp(P.prop[0], ...a, s.tilt.v * (P.sip ? 3 : 1), s.prop.v, s.prop.v); if (P.prop[0] === 'pad') for (const [n, k] of [['l', 1], ['r', -1]]) { g.save(); g.translate(...ends[n]); g.rotate(k * 0.35); g.fillStyle = TINT.hand; g.beginPath(); g.roundRect(-6 + k * 5, -20, 12, 22, 6); g.fill(); g.restore(); } }      // the thumbs lie on the sticks
     g.restore();
     map.needsUpdate = true;
   }
 
-  function set(name) { pose = name; since = 0; }
+  function set(name) { pose = name; since = 0; fret = 3; }
   return {
     root, seated: () => arrived() && pose === 'type' && s.hip.v > SIT - 30, state: () => ({ x: root.position.x, z: root.position.z, leave, music, tune }),
     holds: () => (s.prop.t < 0.5 ? null : POSES[pose].prop ? POSES[pose].prop[0] : POSES[pose].hold ? item : null),
@@ -207,10 +212,11 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
         if (pose === 'left' || pose === 'right') { const n = Math.sin(t * 2.2) * 4; if (pose === 'left') l = [l[0], l[1] + n]; else r = [r[0], r[1] + n]; look *= Math.sin(t * 0.8) > 0.55 ? 0.1 : 1; }
         if (pose === 'phone') r = [r[0], r[1] + Math.sin(t * 1.3) * 2];
         if (P.free) look += gaze * 0.8;
-        if (P.hold && tune) {      // the hand strikes with the notes that are heard
-          const at = tune.ctx.currentTime - tune.start; while (tune.i < tune.hits.length && tune.hits[tune.i][0] <= at) { pluck = pluck > 0 ? -1 : 1; fret = (tune.i * 7 % 5 - 2) / 2; tune.i++; } l = [l[0] + pluck * 3, l[1] + pluck * 9]; r = [r[0] - fret * 6, r[1] + fret * 3]; quick = true;
+        if (P.hold && tune) {      // the hand strikes the string that is heard, and the other is at its fret
+          const at = tune.ctx.currentTime - tune.start; while (tune.i < tune.hits.length && tune.hits[tune.i][0] <= at) { pluck = pluck > 0 ? -1 : 1; const f = tune.hits[tune.i][2]; if (f > 0) fret = Math.abs(f - fret) > 1.5 ? clamp(f, 1, 13) : fret; tune.i++; } l = spot(pluck * 6, 10); quick = true;
         }
       }
+      if (on && P.hold) { if (!tune) l = spot(0, 10); r = spot(8, atFret(fret)); }
       if (riding && walking) { l = [way * 60, -50]; r = [way * 70, -50]; }
       if (carry) { if (pose === 'wave' && on) l = [-r[0], r[1]]; else if (pose === 'fold' && on) l = REST.l; r = HOLD; }
       s.lx.t = l[0]; s.ly.t = l[1]; s.rx.t = r[0]; s.ry.t = r[1]; s.tilt.t = tilt; s.look.t = clamp(look, -1, 1); for (const n of ['lx', 'ly', 'rx', 'ry']) s[n].w = tune ? 26 : pose === 'wave' || pose === 'type' ? 14 : 8;
