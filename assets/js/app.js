@@ -1,7 +1,7 @@
 /* Home page behaviour. The HTML holds all the content and is the only source for it:
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
-import fav, { youtubeId } from './favourites.js?v=20261229a';
+import fav, { youtubeId } from './favourites.js?v=20261229c';
 import { createOutside } from './outside.js?v=5';
 import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
 const root = document.documentElement;
@@ -341,7 +341,7 @@ $('#academic-papers').append($('.paper-list').cloneNode(true)); $('#academic-pap
 $('#games-body').append(el('h3', '', fav.console), rows(fav.games.map((g) => [g.title])));
 
 /* One player for the jazz and for any song with a link. It sits on the top screen of the desk;
-   away from it, it docks in a corner and stays visible, as YouTube asks. The jazz is a file on this site. Nothing loads before a click. */
+   away from it, it docks in a corner and stays visible, as YouTube asks. A guitar's song plays in the guitar's own card. The jazz is a file on this site. Nothing loads before a click. */
 const deck = $('#deck'), deckScreen = $('#deck-screen'), deckHome = document.createComment('deck');
 deck.before(deckHome);
 let song = null, deckRect = null, deckWait = 0;
@@ -361,17 +361,17 @@ function youtubePlayer(s) {
 function playSong(s) {
   hushGuitar(); hushAudio(); const f = s.audio ? audioPlayer(s) : youtubePlayer(s); if (!f) return;
   song = s;
-  const inside = small.matches || !world; deck.classList.toggle('is-inside', inside);
-  if (inside) musicBody.prepend(deck); else deckHome.after(deck);
+  const card = !s.audio, inside = card || small.matches || !world; deck.classList.toggle('is-inside', inside);
+  if (card) gSeg.after(deck); else if (inside) musicBody.prepend(deck); else deckHome.after(deck);
   deckScreen.replaceChildren(f); $('#deck-title').textContent = s.title; playJazz.textContent = 'Stop'; deck.hidden = false;
   if (world) { world.play(true, s); if (state.view === 'music' && !inside) { clearTimeout(deckWait); deckWait = setTimeout(() => { if (song && world) { world.deck(true); placeDeck(); } }, calm ? 0 : 1300); } }
-  if (state.view !== 'music') go('#music'); else placeDeck();
+  paintSong(); if (card) deck.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); else if (state.view !== 'music') go('#music'); else placeDeck();
 }
-function stopSong() { clearTimeout(deckWait); hushAudio(); song = null; deckScreen.replaceChildren(); deck.hidden = true; playJazz.textContent = 'Play'; if (world) { world.play(false, fav.jazz); world.deck(false); } }
+function stopSong() { clearTimeout(deckWait); hushAudio(); song = null; paintSong(); deckScreen.replaceChildren(); deck.hidden = true; playJazz.textContent = 'Play'; if (world) { world.play(false, fav.jazz); world.deck(false); } }
 $('#deck-stop').addEventListener('click', stopSong);
 function placeDeck() {
   if (!song) return;
-  if (deck.classList.contains('is-inside')) { if (state.view !== 'music') stopSong(); return; }
+  if (deck.classList.contains('is-inside')) { if (state.view !== (song.audio ? 'music' : 'guitars')) stopSong(); return; }
   if (world && state.view !== 'music') world.deck(true);          // next time, straight to the screen
   const on = state.view === 'music' && world && deckRect;
   deck.classList.toggle('is-screen', !!on);
@@ -381,6 +381,8 @@ function placeDeck() {
 const onScreen = (r) => { const same = deckRect && Math.abs(deckRect.x - r.x) + Math.abs(deckRect.y - r.y) + Math.abs(deckRect.w - r.w) < 0.5; deckRect = r; if (song && (!same || !deck.classList.contains('is-screen'))) placeDeck(); };
 
 let sound = null, guitar = null;
+const songKey = (s) => { const b = button('Play', '', () => (song === s ? stopSong() : playSong(s))); b.dataset.song = s.title; b.setAttribute('aria-label', `Play ${s.title} by ${s.artist}`); return b; };
+const paintSong = () => $$('[data-song]', gCard).forEach((b) => { const on = !!song && b.dataset.song === song.title; b.textContent = on ? 'Stop' : 'Play'; b.classList.toggle('key--go', on); });
 const gBody = $('#guitars-body'), gSeg = el('div', 'seg seg--wrap'), gCard = el('div', 'gcard'); gSeg.setAttribute('role', 'group'); gSeg.setAttribute('aria-label', 'Choose a guitar');
 fav.guitars.forEach((g) => { const b = el('button', 'seg__b', g.name); b.type = 'button'; b.dataset.guitar = g.id; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => strum(g.id)); gSeg.append(b); });
 gBody.append(gSeg, gCard);
@@ -390,8 +392,9 @@ function pickGuitar(id) {
   $$('[data-guitar]', gSeg).forEach((b) => b.setAttribute('aria-pressed', String(!!g && b.dataset.guitar === g.id)));
   gCard.replaceChildren();
   if (g) {
+    if (song && !song.audio && !g.songs.includes(song)) stopSong();
     const list = rows(g.riffs.map((r) => { const b = button('Play', '', () => strum(g.id, r.id)); b.dataset.riff = r.id; b.setAttribute('aria-label', 'Play ' + r.title); return [r.title, r.by, b]; }));
-    gCard.append(el('h3', '', g.name), el('p', 'lede', g.look + '.'), list); if (g.songs.length) gCard.append(el('h4', '', 'Songs I love on this one'), rows(g.songs.map((s) => [s.title, s.artist, youtubeId(s.youtube) ? button('Play', '', () => playSong(s)) : null])));
+    gCard.append(el('h3', '', g.name), el('p', 'lede', g.look + '.')); if (g.songs.length) gCard.append(el('h4', '', 'From bands I like'), rows(g.songs.map((s) => [s.title, s.artist, youtubeId(s.youtube) ? songKey(s) : null])), el('h4', '', 'Played by the site')); gCard.append(list); paintSong();
   }
   if (world) world.guitar(g ? g.id : null);
 }

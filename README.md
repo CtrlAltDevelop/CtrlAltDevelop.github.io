@@ -126,7 +126,7 @@ Edit `assets/js/favourites.js`; the scene, the panels and the drawings all read 
 guitar's `songs` list (its `riffs` are the tunes the site plays itself, with their notes in `sound.js`), and an optional `youtube` link makes a song playable. Posters and games take
 an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.audio`, a file
 in `assets/audio/`, on the small monitor, and links to `jazz.source`. Use only music that is free to share:
-the current track is "Bi Man Maro" by Fa-Noose Virtual Band, CC0, from archive.org. A guitar song plays in
+the current track is "Bi Man Maro" by Fa-Noose Virtual Band, CC0, from archive.org. A guitar song plays in the guitar's own card, in
 YouTube's own player. Nothing is loaded before a click.
 
 The papers on the shelf, on the wall (`#papers`) and alone (`#papers/<id>`) all come from the list under Education in `index.html`; edit them
