@@ -3,7 +3,7 @@
 import * as THREE from './vendor/three.module.min.js';
 import { plan, buildCity } from './city-build.js?v=4';
 import { buildInside } from './inside.js?v=3';
-import { createMe } from './me.js?v=12';
+import { createMe } from './me.js?v=13';
 import { BOOTH } from './towers.js?v=2';
 import { season } from './season.js?v=1';
 
@@ -30,7 +30,7 @@ export async function createCity(host, hooks, { calm, fav, towers }) {
   function paint() {
     const at = me ? me.state() : { x: stand(0), z: 0 }; if (city) city.destroy(); if (me) me.destroy();
     city = buildCity({ light: light(), stops, end, small: phone, wake }); city.street.uniforms.mirror.value = mirror.texture;
-    me = createMe({ calm, fav, small: phone, wake, pace: PACE, wheels: WHEELS, tall: true, warm: season().id === 'winter' }); me.at({ ...at, leave: null, music: false, tune: null }); me.go({ at: [at.x, at.z], pose: 'fold' }, '', true);
+    me = createMe({ calm, fav, small: phone, wake, pace: PACE, wheels: WHEELS, tall: true, warm: season().id === 'winter', take: season().take }); me.at({ ...at, leave: null, music: false, tune: null }); me.go({ at: [at.x, at.z], pose: 'fold' }, '', true);
     if (inside) { const { tower, floor } = inside; inside = null; within(tower, floor, true); } else { city.root.add(me.root); me.carry(umbrella); } if (size.x) city.street.uniforms.size.value.copy(size); wake();
   }
 

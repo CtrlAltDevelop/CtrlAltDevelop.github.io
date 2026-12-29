@@ -2,7 +2,7 @@
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
 import fav, { youtubeId } from './favourites.js?v=20261227e';
-import { createOutside } from './outside.js?v=4';
+import { createOutside } from './outside.js?v=5';
 import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);

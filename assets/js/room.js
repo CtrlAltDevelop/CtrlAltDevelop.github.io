@@ -5,8 +5,8 @@
 import * as THREE from './vendor/three.module.min.js';
 import { ROOM, ROUTES, SPOTS, GLASS, find } from './routes.js?v=10';
 import { createScreens, SCREEN_MS } from './screens.js?v=1';
-import { createMe } from './me.js?v=12';
-import { furnishDoor, furnishDesk } from './room-door.js?v=3';
+import { createMe } from './me.js?v=13';
+import { furnishDoor, furnishDesk } from './room-door.js?v=4';
 import { furnishSill } from './room-season.js?v=1';
 import { season, drawFall } from './season.js?v=1';
 import { furnishScreens } from './room-desk.js?v=2';

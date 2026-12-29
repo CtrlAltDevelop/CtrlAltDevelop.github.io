@@ -16,3 +16,12 @@ export function furnishWreath(leaf, { c, put, group, THREE }) {
   for (let i = 0; i < 26; i++) { const a = i * Math.PI * 2 / 26, r = 0.17 + (i % 2) * 0.022, n = ring[i % 3], b = put(new THREE.SphereGeometry(n === 'coral' ? 0.02 : 0.034, 12, 8), n[0] === '#' ? n : c(n), g, Math.cos(a) * r, Math.sin(a) * r, i % 3 * 0.008 + (n === 'coral' ? 0.025 : 0)); b.scale.z = 0.6; }
   for (const k of [-1, 1]) { const b = put(new THREE.SphereGeometry(0.04, 12, 8), c('coral'), g, k * 0.045, -0.18, 0.035); b.scale.set(1.2, 0.75, 0.5); b.rotation.z = -k * 0.4; } put(new THREE.SphereGeometry(0.018, 10, 8), c('coral-d'), g, 0, -0.18, 0.06);
 }
+
+/* what he takes along, waiting on the bench by the door. In autumn it is the umbrella in the stand, so there is nothing here */
+export function furnishTake(wall, { THREE, c, put, group, rod, plain }) {
+  const id = season().take; if (id === 'umbrella') return null; const g = group(wall, 1.4, 0.32, 0.17), ball = (r) => new THREE.SphereGeometry(r, 16, 12);
+  if (id === 'flowers') { put(rod(0.09, 0.03, 0.2), c('peach'), g, 0, 0.1, 0); put(rod(0.05, 0.05, 0.02), c('coral'), g, 0, 0.07, 0); [[0, 0.29, 0, 'pale'], [-0.075, 0.25, 0.02, 'coral'], [0.075, 0.25, 0.02, 'yellow'], [-0.035, 0.225, 0.07, 'lav'], [0.045, 0.22, 0.07, 'coral']].forEach(([x, y, z, n]) => { put(ball(0.04), c(n), g, x, y, z).scale.z = 0.6; put(ball(0.014), plain(c(n === 'yellow' ? 'honey' : 'yellow')), g, x, y, z + 0.022); }); }
+  if (id === 'icecream') { put(rod(0.07, 0.08, 0.06), c('pale'), g, 0, 0.03, 0); put(rod(0.055, 0.008, 0.17, 18), c('honey'), g, 0, 0.12, 0); [[-0.025, 0.225, 'coral'], [0.028, 0.225, 'pale'], [0, 0.275, 'peach']].forEach(([x, y, n]) => put(ball(0.042), c(n), g, x, y, 0)); put(ball(0.013), c('coral'), g, 0, 0.322, 0); }
+  if (id === 'flask') { put(rod(0.045, 0.045, 0.21), c('coral'), g, 0, 0.105, 0); put(rod(0.046, 0.046, 0.02), c('pale'), g, 0, 0.17, 0); put(rod(0.032, 0.032, 0.025), c('black'), g, 0, 0.222, 0); put(rod(0.042, 0.032, 0.06), c('pale'), g, 0, 0.263, 0); }
+  return g;
+}

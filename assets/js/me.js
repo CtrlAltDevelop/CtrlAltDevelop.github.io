@@ -34,8 +34,8 @@ class Spring {
 const mix = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 
 /* pace: how much quicker than a stroll in the room he goes; the street is longer than a room. wheels: the same on the scooter.
-   tall: leaves space above him for the umbrella. warm: a woollen hat and a scarf */
-export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = false, warm = false }) {
+   tall: leaves space above him for the umbrella. warm: a woollen hat and a scarf. take: what he carries outside, by the season */
+export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = false, warm = false, take = 'umbrella' }) {
   const BOX = tall ? TALL : ROOMY;
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim(), K = small ? 1.1 : 1.6;
   /* the canvas goes to the graphics card for every frame he moves in, so it is sent just as it is stored and shown just as it is painted:
@@ -87,6 +87,24 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
     g.fillStyle = c('coral-d'); g.beginPath(); g.moveTo(0, -5); g.quadraticCurveTo(-R * 0.42, 8, -R / 2, rim); g.quadraticCurveTo(-R / 4, rim - 20, 0, rim); g.fill(); g.beginPath(); g.moveTo(0, -5); g.quadraticCurveTo(R * 0.72, 0, R, rim); g.quadraticCurveTo(R * 0.75, rim - 20, R / 2, rim); g.quadraticCurveTo(R * 0.42, 8, 0, -5); g.fill();
     line(c('pale'), 5, [0, -5], [0, -16]); g.restore();
   }
+  /* the other things are held in front of him: each is drawn over his arm, and his hand over it */
+  const blob = (color, x, y, r, r2 = r) => { g.fillStyle = color; g.beginPath(); g.ellipse(x, y, r, r2, 0, 0, 7); g.fill(); }, shape = (color, ...p) => { g.fillStyle = color; g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
+  const THINGS = {
+    flowers(x, y, k, lean) {
+      g.save(); g.translate(x, y); g.rotate(0.14 + lean); g.scale(k, k); const at = [[-34, -84, 'coral'], [32, -88, 'yellow'], [0, -112, 'pale'], [-17, -62, 'lav'], [19, -64, 'coral'], [-46, -58, 'yellow'], [46, -60, 'lav']];
+      for (const [a, b] of at) line(c('cactus'), 5, [0, 8], [a, b]); for (const [a, b] of [[-52, -78], [54, -80], [-18, -100], [20, -106]]) blob(c('cactus'), a, b, 7, 14);
+      shape(c('peach'), [-9, 26], [-42, -46], [-16, -36], [0, -52], [18, -36], [42, -46], [9, 26]); shape(c('coral'), [-13, -4], [13, -4], [11, 8], [-11, 8]);
+      for (const [a, b, n] of at) { for (let i = 0; i < 5; i++) blob(c(n), a + Math.cos(i * 1.257 + a) * 9, b + Math.sin(i * 1.257 + a) * 9, 8.5); blob(c(n === 'yellow' ? 'honey' : 'yellow'), a, b, 5.5); } g.restore();
+    },
+    icecream(x, y, k, lean) {
+      g.save(); g.translate(x, y); g.rotate(0.1 + lean); g.scale(k, k); blob(c('coral'), -14, -62, 23); blob(c('pale'), 15, -62, 23); blob(c('peach'), 0, -90, 23); blob(c('coral'), 4, -116, 7); line(c('honey'), 6, [15, -92], [28, -124]);
+      shape(c('honey'), [-33, -50], [33, -50], [0, 34]); g.strokeStyle = c('coral-d'); g.globalAlpha = 0.5; g.lineWidth = 3; g.beginPath(); for (const a of [-18, 0, 18]) { g.moveTo(a, -48); g.lineTo(a * 0.3 + 11, 2); g.moveTo(a, -48); g.lineTo(a * 0.3 - 11, 2); } g.stroke(); g.globalAlpha = 1; line(c('honey'), 9, [-33, -50], [33, -50]); g.restore();
+    },
+    flask(x, y, k, lean, t) {      // a flask with its cup on top; the tea steams
+      g.save(); g.translate(x, y); g.rotate(0.06 + lean); g.scale(k, k); g.fillStyle = c('coral'); g.beginPath(); g.roundRect(-21, -62, 42, 92, 9); g.fill(); g.fillStyle = c('pale'); g.fillRect(-21, -46, 42, 9); g.fillRect(-21, 12, 42, 7); g.fillStyle = c('black'); g.fillRect(-15, -72, 30, 12);
+      shape(c('pale'), [-19, -98], [19, -98], [14, -70], [-14, -70]); blob(c('honey'), 0, -98, 18, 4.5); g.lineCap = 'round'; g.strokeStyle = c('pale'); g.lineWidth = 5; for (const a of [-8, 8]) { g.globalAlpha = 0.65; g.beginPath(); for (let i = 0; i <= 8; i++) g[i ? 'lineTo' : 'moveTo'](a + Math.sin(i * 0.9 + a - (calm ? 0 : t * 2.4)) * 5, -108 - i * 5); g.stroke(); } g.globalAlpha = 1; g.restore();
+    }
+  };
   function scooter(k) {
     g.save(); g.translate(0, FLOOR); g.scale(way * k, k); const y = -DECK;
     line(c('coral-d'), 9, [58, y - 2], [84, y + 2]); line(c('coral'), 10, [-72, y + 2], [60, y + 2]); line(c('pale'), 8, [82, y + 2], [66, -238]); line(c('black'), 11, [54, -240], [82, -236]);
@@ -103,7 +121,7 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
 
     if (ride > 0.02) scooter(ride);
     g.save(); g.translate(0, -DECK * ride);
-    if (s.brolly.v > 0.02) umbrella(sway + HOLD[0], hip + HOLD[1], s.brolly.v, side * 0.05);
+    if (s.brolly.v > 0.02 && take === 'umbrella') umbrella(sway + HOLD[0], hip + HOLD[1], s.brolly.v, side * 0.05);
 
     /* where a foot is (1 ahead, -1 behind), how high, and how far it is tipped on its toes. It stands for three fifths of a step, lifts
        its heel, and swings forward low, leaving and meeting the floor at the speed the floor has under him, so nothing jerks */
@@ -146,6 +164,7 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
     }
     if (P.hold && s.prop.v > 0.02) stamp('guitar-' + item, -30, hip - 22, 62 * Math.PI / 180, s.prop.v, s.prop.v);
     if (!away) { if (far) arm(far > 0 ? 'l' : 'r'); else { arm('l'); arm('r'); } }
+    if (s.brolly.v > 0.02 && take !== 'umbrella') { const [x, y] = ends.r; THINGS[take](x + 6, y, s.brolly.v, side * 0.05, t); blob(TINT.hand, x, y, 11.5); }
     if (P.prop && s.prop.v > 0.02) { const q = P.prop[1], a = q === 'm' ? [(ends.l[0] + ends.r[0]) / 2, (ends.l[1] + ends.r[1]) / 2] : ends[q]; stamp(P.prop[0], ...a, s.tilt.v * (P.sip ? 3 : 1), s.prop.v, s.prop.v); if (P.prop[0] === 'pad') for (const [n, k] of [['l', 1], ['r', -1]]) { g.save(); g.translate(...ends[n]); g.rotate(k * 0.35); g.fillStyle = TINT.hand; g.beginPath(); g.roundRect(-6 + k * 5, -20, 12, 22, 6); g.fill(); g.restore(); } }      // the thumbs lie on the sticks
     g.restore();
     map.needsUpdate = true;

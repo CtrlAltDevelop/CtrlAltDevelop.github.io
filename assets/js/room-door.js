@@ -2,7 +2,7 @@
    colours, the toys and the fading work as everywhere else in the room. On a wall x runs to the viewer's right, y up, z into the room. */
 
 import { season, drawFall } from './season.js?v=1';
-import { furnishWreath } from './room-season.js?v=1';
+import { furnishWreath, furnishTake } from './room-season.js?v=1';
 const BULBS = [['yellow'], ['coral', 'yellow', 'cyan', 'violet'], ['cyan', 'lav'], ['coral', 'peach'], ['coral', 'pale', 'cactus']];      // what the string lights change between
 
 export function furnishDesk(back, desk, { THREE, c, put, group, box, rod, plain, tag, toy, soft, drawn, parts }) {
@@ -54,7 +54,7 @@ export function furnishDoor(wall, { THREE, c, light, put, group, box, rod, pad, 
   /* ---------- umbrellas, coats and shoes ---------- */
   const stand = group(wall, 0.78, 0, 0.2); put(new THREE.CylinderGeometry(0.11, 0.09, 0.42, 24, 1, true), mat(c('furn-l'), true), stand, 0, 0.21, 0); put(rod(0.09, 0.09, 0.02), c('black'), stand, 0, 0.01, 0);
   const brolly = (color, x, lean) => { const g = group(stand, x, 0.08, 0); g.rotation.z = lean; put(rod(0.045, 0.012, 0.56, 12), c(color), g, 0, 0.36, 0); put(rod(0.007, 0.007, 0.2, 8), c('pale'), g, 0, 0.72, 0); put(new THREE.TorusGeometry(0.03, 0.009, 8, 14, Math.PI), c('honey'), g, 0.03, 0.82, 0); return g; };
-  brolly('cyan', -0.035, 0.09); parts.umbrella = brolly('coral', 0.03, -0.08);
+  brolly('cyan', -0.035, 0.09); const red = brolly('coral', 0.03, -0.08); parts.umbrella = furnishTake(wall, { THREE, c, put, group, box, rod, plain }) || red;
   toy('stand', stand, 'Umbrellas', 1.3, (t) => { stand.rotation.z = t < 1.3 ? Math.sin(t * 15) * 0.09 * Math.exp(-t * 3) : 0; });
   put(box(0.72, 0.07, 0.03), c('honey'), wall, 1.24, 1.72, 0.02); for (const x of [-0.27, 0, 0.27]) put(rod(0.012, 0.012, 0.07, 8).rotateX(Math.PI / 2), c('black'), wall, 1.24 + x, 1.71, 0.06);
   const coat = group(wall, 0.98, 1.7, 0.09); put(pad(0.3, 0.62, 0.08, 0.09), c('violet'), coat, 0, -0.33, 0); for (const k of [-1, 1]) { const n = put(pad(0.09, 0.52, 0.07, 0.04), c('violet'), coat, k * 0.17, -0.34, 0); n.rotation.z = k * 0.1; } put(box(0.008, 0.52, 0.01), c('black'), coat, 0, -0.36, 0.045); for (const y of [-0.24, -0.36, -0.48]) put(rod(0.011, 0.011, 0.01, 10).rotateX(Math.PI / 2), c('yellow'), coat, 0.03, y, 0.046);

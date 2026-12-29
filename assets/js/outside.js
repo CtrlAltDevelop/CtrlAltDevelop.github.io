@@ -27,7 +27,7 @@ export function createOutside({ all, fav, calm, go, run, rest, fail, room }) {
     lost() { drop(); fail(); }
   };
   function drop() { city = loading = null; $$('.city__canvas', host).forEach((n) => n.remove()); host.classList.remove('is-ready'); }
-  async function load() { const { createCity } = await import('./city.js?v=4'); return createCity(host, hooks, { calm, fav, towers }); }
+  async function load() { const { createCity } = await import('./city.js?v=5'); return createCity(host, hooks, { calm, fav, towers }); }
 
   /* ---------- the map: every building at its place on the road; pressing one sends him there ---------- */
   places.forEach((p, i) => {
@@ -77,7 +77,7 @@ export function createOutside({ all, fav, calm, go, run, rest, fail, room }) {
   function hide() { if (!on) return; on = false; at = null; still(); clearTimeout(resting); rest(false); hush(); if (city) city.hide(); host.classList.remove('is-ready'); }
   function hush() { raining = false; hear.setAttribute('aria-pressed', 'false'); if (sound) sound.stop(); }
 
-  function words() { const s = season(); $('#umbrella-q').textContent = s.ask; $('[data-umbrella="no"]', ask).textContent = s.no; hear.textContent = s.hear; } words();
+  function words() { const s = season(); $('#umbrella-q').textContent = s.ask; $('[data-umbrella="yes"]', ask).textContent = s.yes; brolly.textContent = s.key; $('[data-umbrella="no"]', ask).textContent = s.no; hear.textContent = s.hear; } words();
 
   /* ---------- the question at the door ---------- */
   let answer = null; const carry = (yes) => { taken = yes; brolly.setAttribute('aria-pressed', String(yes)); room.umbrella(yes); if (city) city.umbrella(yes); };
