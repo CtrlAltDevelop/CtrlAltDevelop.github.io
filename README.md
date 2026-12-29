@@ -27,6 +27,12 @@ assets/js/favourites.js     what changes often: jazz link, guitars and songs, ga
 assets/js/routes.js         3D room: where the camera looks and where the owner stands, one line per address
 assets/js/room.js           3D room: the furniture, the camera and pressing things
 assets/js/me.js             3D room: the owner, a small skeleton with his poses and walk
+assets/js/screens.js        3D room: what the desk's monitor takes turns with
+assets/js/outside.js        the city: the card, the districts, loading it on the first visit
+assets/js/city.js           the city: the camera, walking, pressing, drawing
+assets/js/city-build.js     the city: the street, one building per project card
+assets/js/city-weather.js   the city: rain, wet street, light
+assets/js/rain.js           the city: the sound of the rain, synthesised in the browser
 assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
 assets/js/sound.js          the four guitar melodies, synthesised in the browser
@@ -54,6 +60,15 @@ résumé on one page), `#manager`, `#developer`, `#client` and `#academic`. "Jus
 room (`#home`). Back always returns to the visitor's page, and from there to the question.
 To add a visitor, add a `.who` link in `#welcome` and a `<section class="view view--screen">` with the same
 id; `app.js` picks it up. On phones the monitor shows the title and the page is a sheet below it.
+
+The window leads outside, to `#city`: a street in the rain where every project card is a building, sorted into districts by
+folder. Arrow keys or a drag walk along it, a tap goes to a building, and going in opens the project; Back returns to the same
+door (`#city/<slug>`). Nothing is listed twice: a new card is a new building. It is loaded on the first visit and needs 3D;
+without it `#city` opens Work. By day the sun shines through the rain and the owner wears sunglasses, in the room too.
+
+While nothing is open, the monitor on the desk takes turns: code, the projects in numbers, the current job, a few projects and the
+street. Pressing it opens what it shows. The list is `SCREENS` and `FEATURED` in `app.js`. It stands still while the pointer is on it,
+and with "Reduce effects".
 
 The page is not one long scroll. `app.js` turns the sections into views, and the wheel, swipes and
 arrow keys flick through whatever the current view holds. Every project has a link
