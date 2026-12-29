@@ -8,6 +8,8 @@ A server sends a price as text instead of a number. Dart either throws an error 
 ## Approach
 Each value is read by name and type. Differences that carry no doubt are accepted, such as `"64,120.55"` for a number. Everything else stops with a message such as `Field "levels[1].price"="oops" cannot be parsed as double`.
 
+![Each bad field is named, on the live page](errors.webp)
+
 ## A decision worth explaining
 There is no code generation. Generated parsers are convenient, but they add a build step, and their errors point into generated files. These are ordinary function calls that work in any Dart project.
 

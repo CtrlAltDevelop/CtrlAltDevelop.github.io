@@ -34,6 +34,7 @@ assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI,
 assets/js/pkg-stats.js      pub.dev download totals
 assets/js/chat.js           AI chat
 assets/img/covers/          one 960x600 WebP of each project's own site
+assets/img/studies/         screenshots for the case studies, one folder per project
 ```
 
 The home page is one flat wall with a desk seen from behind, and the owner sitting at it. Whatever is
@@ -120,6 +121,21 @@ Each project with a private repository has its public page in a folder here: `st
 - `uptime-monitor/demo/` is rewritten by `make demo-site` in that repository.
 - This repository is public: put only what a visitor may see in it.
 
+### Case studies
+
+Every project has a page at `/case-studies/<slug>/`, built from `case-studies/content/en/<slug>.md`. Edit the
+Markdown, then run `python3 scripts/build-case-studies.py`; it also rewrites the index and the sitemap.
+
+- `kind` is `dart` or `python` for a public package, and `product`, `service` or `tool` for a project. A project gets a source link only with a `source: public` line.
+- Pictures are `![caption](name.webp)` lines in `assets/img/studies/<slug>/`; lines without a blank line between them share
+  a row. Save them with `cwebp -noalpha`, and use sample data only.
+- The picture shown when a page is shared is `assets/img/og/<slug>.jpg`, a JPEG copy of the cover:
+  `sips -s format jpeg -s formatOptions 82 assets/img/covers/<slug>.webp --out assets/img/og/<slug>.jpg`.
+- The script also writes each page's structured data and the sitemap dates of every page in this repository, taken from
+  the last commit that touched it. Run it before committing any page.
+
+`python3 scripts/check-pages.py` checks local links, preview images and that structured data parses.
+
 ### Landing pages and live demos
 
 Each repository publishes its own GitHub Pages site under this domain, so the routes are
@@ -128,13 +144,13 @@ Each repository publishes its own GitHub Pages site under this domain, so the ro
 widget packages with an example app (`ohlcv_chart`, `capsule_nav_bar`, `toast_overlay`,
 `queued_toast`, `sliding_segmented_control`, `ruler_scrubber`, `indicator_tab_bar`,
 `diamond_percent_slider`, `anchored_popover`) and `offline_mutations` (a Flutter demo app) link it as **Live demo** at `/<package>/`. The
-seven other Dart packages (`verdict`, `verdict_bloc`, `dpop_client`, `socket_hub`,
+eight other Dart packages (`verdict`, `verdict_bloc`, `dpop_client`, `socket_hub`, `sse_connect`,
 `safe_json_cast`, `openapi_enum_patch`, `figma_tokens_gen`) link a **Landing page** at the
 same route, so every Dart and Flutter package has one or the other.
 
 Demo and landing links are plain links. A route 404s until its repository's Pages workflow
 has run on `main` (the widget demos deploy when `develop` is merged), then starts working with
-no edit here. `oauth2-identity-platform` is public and its landing page is live.
+no edit here.
 
 ## AI chat
 

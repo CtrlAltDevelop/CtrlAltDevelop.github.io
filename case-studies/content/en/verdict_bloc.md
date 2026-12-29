@@ -8,6 +8,9 @@ A common pattern has three states: loading, loaded and error. When a refresh fai
 ## Approach
 The last good data is always available. An error or success message is a separate, passing state that carries that data along, so the screen stays and only a message appears. Paginated lists are included: first load, refresh, endless scroll, filters and search.
 
+![A failed save keeps the form](form.webp)
+![A failed page keeps the list](list.webp)
+
 ## A decision worth explaining
 Requests can finish in the wrong order. Someone changes a filter while the old page is still loading, and the old answer arrives last. The list drops any response that has been overtaken by a newer request. This is easy to forget in each screen and hard to notice in testing.
 

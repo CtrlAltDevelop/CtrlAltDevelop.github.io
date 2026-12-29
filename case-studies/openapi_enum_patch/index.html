@@ -8,21 +8,26 @@
 <meta name="author" content="Mohammad Zarif">
 <meta name="theme-color" content="#14122A">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdev.me/case-studies/openapi_enum_patch/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="openapi_enum_patch: Case study by Mohammad Zarif">
 <meta property="og:description" content="Replaces value2 with disabled in generated API code, and keeps it that way.">
 <meta property="og:url" content="https://ctrlaltdev.me/case-studies/openapi_enum_patch/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/openapi_enum_patch.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="openapi_enum_patch preview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/openapi_enum_patch/#article", "headline": "openapi_enum_patch: Case study by Mohammad Zarif", "description": "Replaces value2 with disabled in generated API code, and keeps it that way.", "url": "https://ctrlaltdev.me/case-studies/openapi_enum_patch/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/openapi_enum_patch/", "image": "https://ctrlaltdev.me/assets/img/og/openapi_enum_patch.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "SoftwareSourceCode", "name": "openapi_enum_patch", "description": "Replaces value2 with disabled in generated API code, and keeps it that way.", "codeRepository": "https://github.com/CtrlAltDevelop/openapi_enum_patch", "url": "https://ctrlaltdev.me/openapi_enum_patch/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "openapi_enum_patch", "item": "https://ctrlaltdev.me/case-studies/openapi_enum_patch/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,18 +44,20 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / openapi_enum_patch</p>
 <h1>openapi_enum_patch</h1>
 <p>Replaces value2 with disabled in generated API code, and keeps it that way.</p>
-<img class="study__cover" src="/assets/img/covers/openapi_enum_patch.webp" width="960" height="600" alt="">
+<img class="study__cover" src="/assets/img/covers/openapi_enum_patch.webp" width="960" height="600" fetchpriority="high" alt="openapi_enum_patch preview">
 <h2>Problem</h2>
 <p>An API description often lists a status as the numbers 1, 2 and 3 with no names. The generated Dart code then reads <code>status == value2</code>. Names added by hand vanish the next time the code is generated.</p>
 <h2>Approach</h2>
 <p>Names are written once in a small file and applied after each generation. If the API description already hides the names in one of the common extensions, they are read from there and nothing has to be written.</p>
 <h2>A decision worth explaining</h2>
 <p>The tool also lists what has no name yet, and can fail the build. Naming the current values is easy. The real problem is the value a backend team adds three months later, which nobody would notice.</p>
+<div class="study__shots"><figure style="--r:1.447"><a href="/assets/img/studies/openapi_enum_patch/audit.webp"><img src="/assets/img/studies/openapi_enum_patch/audit.webp" width="1430" height="988" loading="lazy" decoding="async" alt="The audit names what is missing, in the browser"></a><figcaption>The audit names what is missing, in the browser</figcaption></figure></div>
 <h2>Result</h2>
 <p>It also creates files that the generator forgets, for values used only in a query. The audit runs in the browser, with nothing uploaded. There are 200 tests.</p>
 <h2>Limits</h2>
 <p>It is made for one generator, <code>swagger_parser</code>. Values written directly inside a field, without a name in the schema, are not covered. Fixes for bugs in particular versions of other tools are left out on purpose, since they would harm projects that do not have the bug.</p>
 <p class="actions"><a class="key key--go" href="/openapi_enum_patch/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/openapi_enum_patch">Source on GitHub</a></p>
+<p>More case studies: <a href="/case-studies/queued_toast/">queued_toast</a>, <a href="/case-studies/ruler_scrubber/">ruler_scrubber</a>, <a href="/case-studies/safe_json_cast/">safe_json_cast</a></p>
 <p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
 </main>
 </body></html>

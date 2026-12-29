@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-platform-api: Case study by Mohammad Zarif</title>
+<meta name="description" content="One private door to local AI models, with a key and a limit for every project.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/ai-platform-api/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="ai-platform-api: Case study by Mohammad Zarif">
+<meta property="og:description" content="One private door to local AI models, with a key and a limit for every project.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/ai-platform-api/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/ai-platform-api.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="ai-platform-api preview">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/ai-platform-api/#article", "headline": "ai-platform-api: Case study by Mohammad Zarif", "description": "One private door to local AI models, with a key and a limit for every project.", "url": "https://ctrlaltdev.me/case-studies/ai-platform-api/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/ai-platform-api/", "image": "https://ctrlaltdev.me/assets/img/og/ai-platform-api.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "CreativeWork", "name": "ai-platform-api", "description": "One private door to local AI models, with a key and a limit for every project."}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "ai-platform-api", "item": "https://ctrlaltdev.me/case-studies/ai-platform-api/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / ai-platform-api</p>
+<h1>ai-platform-api</h1>
+<p>One private door to local AI models, with a key and a limit for every project.</p>
+<img class="study__cover" src="/assets/img/covers/ai-platform-api.webp" width="960" height="600" fetchpriority="high" alt="ai-platform-api preview">
+<h2>Problem</h2>
+<p>Several projects want the same thing from a language model: answers, document search, speech. Giving each its own setup repeats the work, and sharing one machine without rules lets a single busy project stop all the others. There is no graphics card, so capacity really is scarce.</p>
+<h2>Approach</h2>
+<p>A gateway stands in front of Ollama, which runs the models on the project&#x27;s own hardware. Each project gets a key that decides which models it may use, how often and how much. Requests beyond what the machine can handle wait in a short queue.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/ai-platform-api/keys.webp"><img src="/assets/img/studies/ai-platform-api/keys.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A key for each project, with sample data"></a><figcaption>A key for each project, with sample data</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>The gateway speaks the OpenAI format instead of one of its own. Existing libraries and coding tools work after changing an address and a key, and a project can leave just as easily. An internal service that is hard to leave is usually also hard to start using.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/ai-platform-api/key.webp"><img src="/assets/img/studies/ai-platform-api/key.webp" width="1440" height="900" loading="lazy" decoding="async" alt="What one key may do"></a><figcaption>What one key may do</figcaption></figure></div>
+<h2>Private by default</h2>
+<p>Prompts and answers are not logged; only the size, time and cost of each call are kept. Documents belong to the project whose key uploaded them, and that identity comes from the key, never from the request.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/ai-platform-api/models.webp"><img src="/assets/img/studies/ai-platform-api/models.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The installed models and their prices"></a><figcaption>The installed models and their prices</figcaption></figure></div>
+<h2>Result</h2>
+<p>The service handles chat, embeddings, speech, questions about uploaded documents and small agents that may use only approved tools. Search quality can be measured with a prepared set of questions, so a change can be judged by more than a feeling.</p>
+<h2>Limits</h2>
+<p>It is sized for a few projects on a private network and works best with small models. An operator can add an outside provider when a larger model is needed.</p>
+<p>More case studies: <a href="/case-studies/ledger-service/">ledger-service</a>, <a href="/case-studies/oauth-dpop-server/">oauth-dpop-server</a>, <a href="/case-studies/oauth2-identity-platform/">oauth2-identity-platform</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

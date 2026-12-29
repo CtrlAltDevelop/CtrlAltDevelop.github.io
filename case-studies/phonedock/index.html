@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhoneDock: Case study by Mohammad Zarif</title>
+<meta name="description" content="Gives an old phone or tablet a second job, as a panel on the desk.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/phonedock/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="PhoneDock: Case study by Mohammad Zarif">
+<meta property="og:description" content="Gives an old phone or tablet a second job, as a panel on the desk.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/phonedock/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/phonedock.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="PhoneDock preview">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/phonedock/#article", "headline": "PhoneDock: Case study by Mohammad Zarif", "description": "Gives an old phone or tablet a second job, as a panel on the desk.", "url": "https://ctrlaltdev.me/case-studies/phonedock/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/phonedock/", "image": "https://ctrlaltdev.me/assets/img/og/phonedock.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "CreativeWork", "name": "PhoneDock", "description": "Gives an old phone or tablet a second job, as a panel on the desk.", "url": "https://ctrlaltdev.me/phonedock/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "PhoneDock", "item": "https://ctrlaltdev.me/case-studies/phonedock/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / phonedock</p>
+<h1>PhoneDock</h1>
+<p>Gives an old phone or tablet a second job, as a panel on the desk.</p>
+<img class="study__cover" src="/assets/img/covers/phonedock.webp" width="960" height="600" fetchpriority="high" alt="PhoneDock preview">
+<h2>Problem</h2>
+<p>An old phone still has a good touch screen, a battery and Wi-Fi. Using it beside a computer is harder than it should be, because every model has a different size and shape, and a layout made for one looks wrong on the next.</p>
+<h2>Approach</h2>
+<p>A small program on the computer serves the panel, and a Flutter app on the phone finds it and shows it full screen. The phone reports its real screen size, so the layout is edited on the computer at the right shape, with a live preview beside it.</p>
+<div class="study__shots"><figure style="--r:2.164"><a href="/assets/img/studies/phonedock/panel-landscape.webp"><img src="/assets/img/studies/phonedock/panel-landscape.webp" width="1688" height="780" loading="lazy" decoding="async" alt="The panel on a phone"></a><figcaption>The panel on a phone</figcaption></figure></div>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/phonedock/layout-editor.webp"><img src="/assets/img/studies/phonedock/layout-editor.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The layout editor"></a><figcaption>The layout editor</figcaption></figure><figure style="--r:1.600"><a href="/assets/img/studies/phonedock/devices.webp"><img src="/assets/img/studies/phonedock/devices.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Paired devices"></a><figcaption>Paired devices</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>A touch can only start something that is already in that device&#x27;s saved layout. The phone never sends a command, only a request to press a button that the computer knows. A new phone also gets nothing until it is approved on the computer, so being on the same Wi-Fi is not enough.</p>
+<h2>Any screen will do</h2>
+<p>A phone that cannot run the app can open the panel in its browser. Each device keeps its own pages, and a change in the editor appears on the phone as soon as it is saved.</p>
+<div class="study__shots"><figure style="--r:0.462"><a href="/assets/img/studies/phonedock/panel-portrait.webp"><img src="/assets/img/studies/phonedock/panel-portrait.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The panel held upright"></a><figcaption>The panel held upright</figcaption></figure></div>
+<h2>Result</h2>
+<p>Widgets cover system load, weather, timers, checklists, media control and shortcuts to apps and addresses. The computer side runs on macOS, Windows and Linux, and the phone app on Android 7 and iOS 15 or newer.</p>
+<h2>Limits</h2>
+<p>It is designed for a home or office network that its owner trusts. The iOS app is signed by the person who installs it, and some widgets are still being extended.</p>
+<p class="actions"><a class="key key--go" href="/phonedock/">Live page</a></p>
+<p>More case studies: <a href="/case-studies/secure-letter-signing/">Secure Letter Signing</a>, <a href="/case-studies/storefront-demo/">storefront-demo</a>, <a href="/case-studies/summa/">Summa</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

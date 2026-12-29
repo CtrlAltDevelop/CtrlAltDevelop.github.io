@@ -8,6 +8,9 @@ Long-press a row in a list and a menu should open beside that row. Then the list
 ## Approach
 The card is placed relative to its anchor, not the screen. If there is no space above, it moves below, and it is then kept inside the safe area. While open, it follows the anchor through scrolling, resizing and the keyboard.
 
+![Opened beside a row, light theme](light.webp)
+![The same menu, dark theme](dark.webp)
+
 ## A decision worth explaining
 It changes sides only if the other side really has space. A simple rule, "flip when it does not fit", can move the card from a bad place to a worse one. Following an anchor on every frame is possible but off by default, because very few anchors move without scrolling.
 

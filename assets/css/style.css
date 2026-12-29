@@ -112,3 +112,8 @@ code { font: .9em var(--mono); background: var(--panel-2); border-radius: var(--
 @media print { .skip-link, .bar { display: none; } :root { --bg: #fff; --panel: #fff; --panel-2: #fff; --cap: #fff; --ink: #1C1A34; --ink-2: #504C78; --cap-ink: #1C1A34; } }
 .study__cover { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-s); margin: 1.4rem 0; }
 .notes code { font-family: var(--mono); font-size: .92em; }
+/* pictures in one row share a height: each takes width in proportion to its shape (--r = width / height) */
+.study__shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1.4rem 0; }
+.study__shots figure { flex: var(--r) 1 0; min-width: min(100%, calc(var(--r) * 13rem)); max-width: min(100%, calc(var(--r) * 34rem)); margin: 0; }
+.study__shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-s); }
+.study__shots figcaption { margin-top: .5rem; color: var(--ink-2); font-size: .82rem; line-height: 1.4; }

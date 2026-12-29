@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fail if a page points at a local file that is not there, or at a repository that is private."""
-import re, sys
+"""Fail if a page points at a local file that is not there or at a private repository, or has broken structured data."""
+import json, re, sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -9,7 +9,7 @@ PRIVATE = ("storefront-demo|duoplay|summa|taskforge|ledger-service|secure-letter
            "oauth2-identity-platform|phonedock|uptime-monitor|yalda-invitation|power_cut|app_bugsink|ai-platform-api|cheshmak|btcb|business-os")
 # Served by the GitHub Pages of the public package repositories, not from here.
 PACKAGES = set("""anchored_popover capsule_nav_bar diamond_percent_slider indicator_tab_bar ohlcv_chart queued_toast toast_overlay
-ruler_scrubber sliding_segmented_control dpop_client offline_mutations safe_json_cast socket_hub verdict verdict_bloc
+ruler_scrubber sliding_segmented_control dpop_client offline_mutations safe_json_cast socket_hub sse_connect verdict verdict_bloc
 figma_tokens_gen openapi_enum_patch django-ninja-starter django-reliable-outbox matching-engine mdp-outbox""".split())
 bad = []
 for page in ROOT.rglob("*.html"):
@@ -28,6 +28,15 @@ for page in ROOT.rglob("*.html"):
             target /= "index.html"
         if not target.exists():
             bad.append(f"{name}: missing {ref}")
+for page in ROOT.rglob("*.html"):
+    text, name = page.read_text(encoding="utf-8", errors="ignore"), page.relative_to(ROOT).as_posix()
+    bad += [f"{name}: missing preview image {src}" for src in re.findall(r'<meta property="og:image" content="([^"]+)"', text)
+            if not src.startswith("https://ctrlaltdev.me/") or not (ROOT / urlsplit(src).path.lstrip("/")).is_file()]
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+        try:
+            json.loads(block)
+        except ValueError as error:
+            bad.append(f"{name}: structured data is not valid JSON: {error}")
 home = (ROOT / "index.html").read_text(encoding="utf-8")
 answers = re.findall(r'class="who" href="#([\w-]+)"', home)
 bad += [f"index.html: the answer #{a} has no view" for a in answers if f'id="{a}" data-view="{a}"' not in home]

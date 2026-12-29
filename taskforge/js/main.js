@@ -99,7 +99,7 @@ function showDevice(name) {
   strip.dataset.kind = d.kind;
   strip.scrollLeft = 0;
   strip.replaceChildren(...d.shots.map(([f, cap]) => el('figure', {}, [
-    el('img', { src: `img/${f}.png`, alt: `${cap} on ${name}`, loading: 'lazy', decoding: 'async' }),
+    el('img', { src: `img/${f}.webp`, alt: `${cap} on ${name}`, loading: 'lazy', decoding: 'async' }),
     el('figcaption', { textContent: cap }),
   ])));
   $('#tabs').querySelectorAll('.chip').forEach((c) => {

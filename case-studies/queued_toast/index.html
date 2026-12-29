@@ -8,21 +8,26 @@
 <meta name="author" content="Mohammad Zarif">
 <meta name="theme-color" content="#14122A">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdev.me/case-studies/queued_toast/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="queued_toast: Case study by Mohammad Zarif">
 <meta property="og:description" content="Short messages that wait their turn instead of covering each other.">
 <meta property="og:url" content="https://ctrlaltdev.me/case-studies/queued_toast/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/queued_toast.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="queued_toast preview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/queued_toast/#article", "headline": "queued_toast: Case study by Mohammad Zarif", "description": "Short messages that wait their turn instead of covering each other.", "url": "https://ctrlaltdev.me/case-studies/queued_toast/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/queued_toast/", "image": "https://ctrlaltdev.me/assets/img/og/queued_toast.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "SoftwareSourceCode", "name": "queued_toast", "description": "Short messages that wait their turn instead of covering each other.", "codeRepository": "https://github.com/CtrlAltDevelop/queued_toast", "url": "https://ctrlaltdev.me/queued_toast/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "queued_toast", "item": "https://ctrlaltdev.me/case-studies/queued_toast/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,11 +44,12 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / queued_toast</p>
 <h1>queued_toast</h1>
 <p>Short messages that wait their turn instead of covering each other.</p>
-<img class="study__cover" src="/assets/img/covers/queued_toast.webp" width="960" height="600" alt="">
+<img class="study__cover" src="/assets/img/covers/queued_toast.webp" width="960" height="600" fetchpriority="high" alt="queued_toast preview">
 <h2>Problem</h2>
 <p>Three things finish at once and three messages fight for the same place. Or a failing request repeats, and the same message appears ten times.</p>
 <h2>Approach</h2>
 <p>Top, centre and bottom each have their own queue. Up to five messages show together and the rest wait. A repeated message is dropped, or counted as ×3 if the app prefers. Any part of the code can show one, without passing a screen context around.</p>
+<div class="study__shots"><figure style="--r:0.513"><a href="/assets/img/studies/queued_toast/positions.webp"><img src="/assets/img/studies/queued_toast/positions.webp" width="1170" height="2280" loading="lazy" decoding="async" alt="Each edge has its own queue"></a><figcaption>Each edge has its own queue</figcaption></figure><figure style="--r:0.513"><a href="/assets/img/studies/queued_toast/styles.webp"><img src="/assets/img/studies/queued_toast/styles.webp" width="1170" height="2280" loading="lazy" decoding="async" alt="The five styles"></a><figcaption>The five styles</figcaption></figure><figure style="--r:0.513"><a href="/assets/img/studies/queued_toast/dark.webp"><img src="/assets/img/studies/queued_toast/dark.webp" width="1170" height="2280" loading="lazy" decoding="async" alt="Dark theme"></a><figcaption>Dark theme</figcaption></figure></div>
 <h2>A decision worth explaining</h2>
 <p>The timer pauses while a finger or mouse is on the message. A person who reaches for &quot;Undo&quot; should not see it disappear at that moment. For the same reason, a message with no action never blocks a tap meant for the screen below.</p>
 <h2>Result</h2>
@@ -51,6 +57,7 @@
 <h2>Limits</h2>
 <p>The test suite is small, 21 tests, compared with my other packages. The app must give the package its navigator key once at startup.</p>
 <p class="actions"><a class="key key--go" href="/queued_toast/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/queued_toast">Source on GitHub</a></p>
+<p>More case studies: <a href="/case-studies/ruler_scrubber/">ruler_scrubber</a>, <a href="/case-studies/safe_json_cast/">safe_json_cast</a>, <a href="/case-studies/sliding_segmented_control/">sliding_segmented_control</a></p>
 <p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
 </main>
 </body></html>

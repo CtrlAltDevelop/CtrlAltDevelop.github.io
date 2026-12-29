@@ -161,7 +161,6 @@ function setFolder(id) {
   $$('[data-folder]', $('#filters')).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.folder === (state.folder || ''))));
   all.forEach((x) => { x.card.hidden = !!f && x.folder !== f.id; });
   $$('#catalog > div').forEach((g) => { g.hidden = !$('.pkg:not([hidden])', g); });
-  $('#other').hidden = !!f;
   paintNow();
   if (world) { world.folder(state.layout === 'room' ? state.folder : null, state.list); world.cursor(state.cur); }
 }

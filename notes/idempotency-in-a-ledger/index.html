@@ -21,7 +21,7 @@
 <meta property="og:title" content="Idempotency keys and row locks in a ledger — Mohammad Zarif">
 <meta property="og:description" content="How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.">
 <meta property="og:url" content="https://ctrlaltdev.me/notes/idempotency-in-a-ledger/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=7">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -34,10 +34,10 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=20261227b">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://ctrlaltdev.me/notes/"}, {"@type": "ListItem", "position": 3, "name": "Idempotency in a ledger", "item": "https://ctrlaltdev.me/notes/idempotency-in-a-ledger/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ctrlaltdev.me/notes/idempotency-in-a-ledger/#post", "isPartOf": {"@id": "https://ctrlaltdev.me/notes/#blog"}, "inLanguage": "en", "keywords": "idempotency, double-entry ledger, PostgreSQL, Django, row locks, transactional outbox", "wordCount": 330, "publisher": {"@type": "Person", "name": "Mohammad Zarif"}, "headline": "Idempotency keys and row locks in a double-entry ledger", "description": "How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "mainEntityOfPage": "https://ctrlaltdev.me/notes/idempotency-in-a-ledger/", "image": "https://ctrlaltdev.me/assets/img/og-cover.png?v=5"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ctrlaltdev.me/notes/idempotency-in-a-ledger/#post", "isPartOf": {"@id": "https://ctrlaltdev.me/notes/#blog"}, "inLanguage": "en", "keywords": "idempotency, double-entry ledger, PostgreSQL, Django, row locks, transactional outbox", "wordCount": 330, "publisher": {"@type": "Person", "name": "Mohammad Zarif"}, "headline": "Idempotency keys and row locks in a double-entry ledger", "description": "How ledger-service keeps concurrent, retried postings correct with idempotency keys, ordered row locks, a transactional outbox and reconciliation.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "mainEntityOfPage": "https://ctrlaltdev.me/notes/idempotency-in-a-ledger/", "image": "https://ctrlaltdev.me/assets/img/og-cover.png?v=7"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -66,6 +66,6 @@
 <h2>What I would tell my past self</h2>
 <ul><li>Decide the idempotency contract before the first endpoint exists.</li><li>Pick the lock order once and write it down.</li><li>Let the database be the last line of defence, not the first.</li></ul>
 
-<p class="more"><a href="/">← Back to the portfolio</a></p>
+<p class="more"><a href="/">← Back to the portfolio</a> · <a href="/notes/">Notes</a> · <a href="/packages/">Packages</a> · <a href="/case-studies/">Case studies</a></p>
 </main>
 </body></html>

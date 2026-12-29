@@ -8,6 +8,10 @@ Three things finish at once and three messages fight for the same place. Or a fa
 ## Approach
 Top, centre and bottom each have their own queue. Up to five messages show together and the rest wait. A repeated message is dropped, or counted as ×3 if the app prefers. Any part of the code can show one, without passing a screen context around.
 
+![Each edge has its own queue](positions.webp)
+![The five styles](styles.webp)
+![Dark theme](dark.webp)
+
 ## A decision worth explaining
 The timer pauses while a finger or mouse is on the message. A person who reaches for "Undo" should not see it disappear at that moment. For the same reason, a message with no action never blocks a tap meant for the screen below.
 

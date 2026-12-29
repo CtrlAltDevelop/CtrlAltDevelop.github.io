@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime Monitor: Case study by Mohammad Zarif</title>
+<meta name="description" content="Checks services in detail for the operators, and shows everyone else only what they need.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/uptime-monitor/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="Uptime Monitor: Case study by Mohammad Zarif">
+<meta property="og:description" content="Checks services in detail for the operators, and shows everyone else only what they need.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/uptime-monitor/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/uptime-monitor.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Uptime Monitor preview">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/uptime-monitor/#article", "headline": "Uptime Monitor: Case study by Mohammad Zarif", "description": "Checks services in detail for the operators, and shows everyone else only what they need.", "url": "https://ctrlaltdev.me/case-studies/uptime-monitor/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/uptime-monitor/", "image": "https://ctrlaltdev.me/assets/img/og/uptime-monitor.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "CreativeWork", "name": "Uptime Monitor", "description": "Checks services in detail for the operators, and shows everyone else only what they need.", "url": "https://ctrlaltdev.me/uptime-monitor/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Uptime Monitor", "item": "https://ctrlaltdev.me/case-studies/uptime-monitor/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / uptime-monitor</p>
+<h1>Uptime Monitor</h1>
+<p>Checks services in detail for the operators, and shows everyone else only what they need.</p>
+<img class="study__cover" src="/assets/img/covers/uptime-monitor.webp" width="960" height="600" fetchpriority="high" alt="Uptime Monitor preview">
+<h2>Problem</h2>
+<p>The people who run services need the exact error. The people walking past the office screen need to know whether things are up. One page for both either says too little or shows internal addresses to anyone who looks.</p>
+<h2>Approach</h2>
+<p>There are three separate parts. Operators describe services in the admin, a worker runs the checks, and a public page reads the results. There are eleven kinds of check, from a ping or a web page to certificate expiry, mail servers and databases.</p>
+<div class="study__shots"><figure style="--r:1.778"><a href="/assets/img/studies/uptime-monitor/public-dashboard.webp"><img src="/assets/img/studies/uptime-monitor/public-dashboard.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The public status page, with demo services"></a><figcaption>The public status page, with demo services</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>The public side never returns an address, a port or an error message. It is left out of the answer itself, not hidden on the page. A status page is often open to the internet, and a helpful error message is also helpful to an attacker.</p>
+<div class="study__shots"><figure style="--r:1.674"><a href="/assets/img/studies/uptime-monitor/admin-dashboard.webp"><img src="/assets/img/studies/uptime-monitor/admin-dashboard.webp" width="1440" height="860" loading="lazy" decoding="async" alt="The admin dashboard"></a><figcaption>The admin dashboard</figcaption></figure><figure style="--r:1.674"><a href="/assets/img/studies/uptime-monitor/admin-services.webp"><img src="/assets/img/studies/uptime-monitor/admin-services.webp" width="1440" height="860" loading="lazy" decoding="async" alt="The list of services"></a><figcaption>The list of services</figcaption></figure><figure style="--r:1.674"><a href="/assets/img/studies/uptime-monitor/admin-service-form.webp"><img src="/assets/img/studies/uptime-monitor/admin-service-form.webp" width="1440" height="860" loading="lazy" decoding="async" alt="Adding a service"></a><figcaption>Adding a service</figcaption></figure></div>
+<h2>Made for a wall</h2>
+<p>The public page fits its tiles to the screen, so a television shows every service without scrolling. Problems move to the front, and each tile carries a bar with thirty days of history.</p>
+<h2>Result</h2>
+<p>Outages are recorded and announced by webhook or email, and planned maintenance keeps them quiet. If the worker itself stops, the page says so, because old green tiles are worse than no page. The live demo is a snapshot of this page.</p>
+<h2>Limits</h2>
+<p>Checks run from one place, so a network problem near the monitor can look like an outage. It needs its worker running as well as the website. It is meant for a small team, not for thousands of services.</p>
+<p class="actions"><a class="key key--go" href="/uptime-monitor/">Live page</a></p>
+<p>More case studies: <a href="/case-studies/ai-platform-api/">ai-platform-api</a>, <a href="/case-studies/ledger-service/">ledger-service</a>, <a href="/case-studies/oauth-dpop-server/">oauth-dpop-server</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

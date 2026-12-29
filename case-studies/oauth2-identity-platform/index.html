@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oauth2-identity-platform: Case study by Mohammad Zarif</title>
+<meta name="description" content="A complete sign-in server, built to show how the parts of modern token security fit together.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/oauth2-identity-platform/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="oauth2-identity-platform: Case study by Mohammad Zarif">
+<meta property="og:description" content="A complete sign-in server, built to show how the parts of modern token security fit together.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/oauth2-identity-platform/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/oauth2-identity-platform.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="oauth2-identity-platform preview">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/oauth2-identity-platform/#article", "headline": "oauth2-identity-platform: Case study by Mohammad Zarif", "description": "A complete sign-in server, built to show how the parts of modern token security fit together.", "url": "https://ctrlaltdev.me/case-studies/oauth2-identity-platform/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/oauth2-identity-platform/", "image": "https://ctrlaltdev.me/assets/img/og/oauth2-identity-platform.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "CreativeWork", "name": "oauth2-identity-platform", "description": "A complete sign-in server, built to show how the parts of modern token security fit together.", "url": "https://ctrlaltdev.me/oauth2-identity-platform/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "oauth2-identity-platform", "item": "https://ctrlaltdev.me/case-studies/oauth2-identity-platform/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / oauth2-identity-platform</p>
+<h1>oauth2-identity-platform</h1>
+<p>A complete sign-in server, built to show how the parts of modern token security fit together.</p>
+<img class="study__cover" src="/assets/img/covers/oauth2-identity-platform.webp" width="960" height="600" fetchpriority="high" alt="oauth2-identity-platform preview">
+<h2>Problem</h2>
+<p>Sign-in, token renewal, consent and logout are usually explained one at a time. The difficult questions are between them: what should happen to every other session when one refresh token is used twice?</p>
+<h2>Approach</h2>
+<p>The project implements OAuth 2.0 and OpenID Connect as one working system. It comes with two sample APIs, demo apps and a shared library that checks tokens, so a whole session can be followed from the first screen to the last logout.</p>
+<div class="study__shots"><figure style="--r:1.055"><a href="/assets/img/studies/oauth2-identity-platform/login-password-dark.webp"><img src="/assets/img/studies/oauth2-identity-platform/login-password-dark.webp" width="1000" height="948" loading="lazy" decoding="async" alt="Sign in, with a password or a passkey"></a><figcaption>Sign in, with a password or a passkey</figcaption></figure><figure style="--r:1.055"><a href="/assets/img/studies/oauth2-identity-platform/consent-dark.webp"><img src="/assets/img/studies/oauth2-identity-platform/consent-dark.webp" width="1000" height="948" loading="lazy" decoding="async" alt="Consent for another company&#x27;s app"></a><figcaption>Consent for another company&#x27;s app</figcaption></figure><figure style="--r:1.055"><a href="/assets/img/studies/oauth2-identity-platform/register-dark.webp"><img src="/assets/img/studies/oauth2-identity-platform/register-dark.webp" width="1000" height="948" loading="lazy" decoding="async" alt="Create an account"></a><figcaption>Create an account</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>Refresh tokens work once. Each use replaces the token, and an old one that appears again is treated as stolen, so the tokens that came from it stop working too. This may sign out an honest user now and then. The alternative is a thief who stays signed in quietly.</p>
+<h2>Attacks included</h2>
+<p>The defences come with the attacks they are meant to stop. A demo steals a token and uses it with and without DPoP, so the difference can be seen and not only read about. Each scenario has a test.</p>
+<h2>Result</h2>
+<p>It covers PKCE, DPoP, passkeys, two-step verification, device sign-in, token exchange and single logout, with an admin area where sensitive changes need two people. There are about 300 tests in the default suite, and browser tests run in real Chrome and WebKit.</p>
+<h2>Limits</h2>
+<p>This is an educational project. It has not been audited or certified, and the official OpenID conformance tests have not been run. For production, use a maintained identity provider.</p>
+<p class="actions"><a class="key key--go" href="/oauth2-identity-platform/">Live page</a></p>
+<p>More case studies: <a href="/case-studies/uptime-monitor/">Uptime Monitor</a>, <a href="/case-studies/ai-platform-api/">ai-platform-api</a>, <a href="/case-studies/ledger-service/">ledger-service</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>

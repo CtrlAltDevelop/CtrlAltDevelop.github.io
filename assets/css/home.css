@@ -223,7 +223,6 @@ kbd { background: var(--cap); color: var(--cap-ink); border-radius: var(--r-s); 
 .study dd { color: var(--ink-2); margin-top: .15rem; }
 .study__more { margin: .9rem 0 .5rem; } .study__more a { font-weight: 600; padding: .5rem 0; display: inline-block; }
 .sheet__h { margin: 1.6rem 0 .8rem; }
-.other { max-width: 65ch; }
 .card__list, .awards { display: grid; gap: .55rem; padding-left: 1.1rem; list-style: square; color: var(--ink-2); }
 .card__list li::marker, .awards li::marker { color: var(--go); }
 .awards span { font-family: var(--mono); font-size: .85em; }

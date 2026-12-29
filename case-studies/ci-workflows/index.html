@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ci-workflows: Case study by Mohammad Zarif</title>
+<meta name="description" content="Keeps the checks for all my repositories in one place, so a fix is made once.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/case-studies/ci-workflows/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="ci-workflows: Case study by Mohammad Zarif">
+<meta property="og:description" content="Keeps the checks for all my repositories in one place, so a fix is made once.">
+<meta property="og:url" content="https://ctrlaltdev.me/case-studies/ci-workflows/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/ci-workflows.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="ci-workflows preview">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/ci-workflows/#article", "headline": "ci-workflows: Case study by Mohammad Zarif", "description": "Keeps the checks for all my repositories in one place, so a fix is made once.", "url": "https://ctrlaltdev.me/case-studies/ci-workflows/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/ci-workflows/", "image": "https://ctrlaltdev.me/assets/img/og/ci-workflows.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "SoftwareSourceCode", "name": "ci-workflows", "description": "Keeps the checks for all my repositories in one place, so a fix is made once.", "codeRepository": "https://github.com/CtrlAltDevelop/ci-workflows"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "ci-workflows", "item": "https://ctrlaltdev.me/case-studies/ci-workflows/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / ci-workflows</p>
+<h1>ci-workflows</h1>
+<p>Keeps the checks for all my repositories in one place, so a fix is made once.</p>
+<img class="study__cover" src="/assets/img/covers/ci-workflows.webp" width="960" height="600" fetchpriority="high" alt="ci-workflows preview">
+<h2>Problem</h2>
+<p>Every repository needs the same checks: format, analysis, tests, known vulnerabilities, leaked secrets. Copied into each one, they drift apart. A fix reaches three projects and is forgotten in ten.</p>
+<h2>Approach</h2>
+<p>The checks live in one public repository as reusable GitHub Actions workflows. A project keeps a short file that says which ones it wants and with which versions. There are workflows for Python services, Flutter apps and Dart packages, and for publishing to PyPI, pub.dev and GitHub Pages.</p>
+<div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/ci-workflows/runs.webp"><img src="/assets/img/studies/ci-workflows/runs.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Recent runs of the repository&#x27;s own checks"></a><figcaption>Recent runs of the repository&#x27;s own checks</figcaption></figure></div>
+<h2>A decision worth explaining</h2>
+<p>There was once a workflow that deployed to a server, and I removed it. It needed a runner inside the private network, which is a permanent open door for a small gain when one person deploys. The README keeps the reasons and says when the decision should be looked at again.</p>
+<h2>Publishing without stored passwords</h2>
+<p>Releases to PyPI and pub.dev use a short-lived identity that GitHub gives to that single run. There is no long-lived token to leak or to renew. Only the Android workflow can read a signing key, and only when a signed build is asked for.</p>
+<h2>Result</h2>
+<p>My packages and most of my apps are checked by the same rules. Each project pins an exact version, so a change here never surprises it, and Dependabot proposes the update.</p>
+<h2>Limits</h2>
+<p>It covers the tools I use, not every language. It checks and publishes, and leaves putting a service on a server to the project itself.</p>
+<p class="actions"><a class="key" href="https://github.com/CtrlAltDevelop/ci-workflows">Source on GitHub</a></p>
+<p>More case studies: <a href="/case-studies/power_cut/">power_cut</a>, <a href="/case-studies/app_bugsink/">app_bugsink</a></p>
+<p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
+</main>
+</body></html>
