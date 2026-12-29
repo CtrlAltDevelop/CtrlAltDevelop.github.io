@@ -2,6 +2,7 @@
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
 import fav, { youtubeId } from './favourites.js?v=20261227e';
+import { createOutside } from './outside.js?v=1';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -48,14 +49,17 @@ const FOLDERS = [
 ];
 /* who the visitor said they are: each has a page of that name on the main monitor */
 const ROLES = $$('.view--screen').map((v) => v.dataset.view);
-const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'music', 'guitars', 'games', 'films', 'books'];
+const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'music', 'guitars', 'games', 'films', 'books', 'city'];
 const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
 const runner = $('#runner'), stageEl = $('#runner-stage');
 const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // a phone, upright or on its side
 let full = false, liveRect = null, liveWait = 0;
-const state = { view: 'welcome', wall: 'home', role: null, straight: false, folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0, note: 0 };
+const state = { view: 'welcome', wall: 'home', role: null, straight: false, street: false, folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0, note: 0 };
 let world = null;
 const inFolder = (id) => all.filter((x) => x.folder === id);
+
+/* ---------- the city outside the window ---------- */
+const outside = createOutside({ all, folders: FOLDERS, fav, calm, go, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
 
 /* ---------- tabs (roles, about) ---------- */
 function tabs(name, onPick) {
@@ -98,12 +102,13 @@ const turnWall = (dir) => { const to = root.classList.contains('room3d') && stat
 /* every way out leads to the page the visitor started from, and from there to the question */
 const backTo = () => (state.view === 'home' || ROLES.includes(state.view) ? '#welcome' : '#' + (state.role || state.wall));
 /* a project opened from a visitor's page closes back to that page, not through the folders */
-const outOfItem = () => (state.straight && state.role ? '#' + state.role : state.folder ? '#work/' + state.folder : '#work');
+const outOfItem = () => (state.street && state.open ? '#city/' + state.open.slug : state.straight && state.role ? '#' + state.role : state.folder ? '#work/' + state.folder : '#work');
 function go(hash, { push = true, focus = true } = {}) {
-  const r = parse(hash);
+  let r = parse(hash);
+  if (r.view === 'city' && (root.classList.contains('flat') || world && !root.classList.contains('room3d'))) { hash = '#work'; r = parse(hash); }      // the city needs 3D
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
-  const changed = state.view !== r.view, fromPage = ROLES.includes(state.view);
+  const changed = state.view !== r.view, fromPage = ROLES.includes(state.view), fromStreet = state.view === 'city';
   state.view = r.view;
   if (ROLES.includes(r.view)) state.role = r.view; else if (r.view === 'home' || r.view === 'welcome') state.role = null;
   root.dataset.view = r.view;
@@ -114,12 +119,14 @@ function go(hash, { push = true, focus = true } = {}) {
   const it = r.view === 'work' && r.item ? all.find((x) => x.slug === r.item) : null;
   if (r.view === 'work') setFolder(it ? (state.folder === it.folder || state.folder === null && state.layout === 'list' ? state.folder : it.folder) : FOLDERS.some((f) => f.id === r.item) ? r.item : null);
   state.straight = !!it && (fromPage || state.straight);
+  state.street = !!it && (fromStreet || state.street);
   setOpen(it || null);
   $$('.panel__back').forEach((a) => { a.href = backTo(); });
   $('#back').href = it ? outOfItem() : r.view === 'work' && state.folder ? '#work' : backTo();   // one step out
   if (r.view === 'guitars') pickGuitar(r.item, false); else if (changed) hushGuitar();
   placeDeck();
   if (world) world.show(r.view, ROLES.includes(r.view) && $('h2', $('#' + r.view)).textContent, r.view === 'about' && state.note ? ABOUT[state.note] : r.item ? r.view + '/' + r.item : r.view);
+  if (r.view === 'city') { if (world) outside.show(r.item); } else outside.hide();
   if (changed && focus) { const h = $(`.view[data-view="${r.view}"] [tabindex="-1"]`); if (h) h.focus({ preventScroll: true }); }
 }
 addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); });
@@ -375,7 +382,7 @@ async function strum(id) {
 /* ---------- search palette ---------- */
 const palette = $('#palette'), q = $('#palette-q'), results = $('#palette-list');
 let found = [], at = 0;
-const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
+const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The rainy city outside', '#city'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
   .map(([name, href]) => ({ name, href, desc: 'Page', hay: name.toLowerCase() }));
 function search() {
   const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -423,6 +430,7 @@ function setTheme(t, save) {
   $('meta[name="theme-color"]').content = t === 'light' ? '#C6C2DC' : '#14122A';
   if (save) try { localStorage.setItem('theme', t); } catch (e) { /* private mode */ }
   if (world) world.theme(t);
+  outside.theme();
 }
 const flipTheme = () => setTheme(themeName() === 'light' ? 'dark' : 'light', true);
 themeBtn.addEventListener('click', flipTheme);
@@ -442,6 +450,7 @@ addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea, select, .chat')) return;
   if (e.key === 'Escape' && state.view !== 'welcome') { go($('#back').getAttribute('href')); return; }
   if (state.view === 'home' && /^Arrow(Left|Right)$/.test(e.key) && turnWall(e.key === 'ArrowRight' ? 1 : -1)) { e.preventDefault(); return; }
+  if (state.view === 'city') { if (!e.target.closest('summary') && outside.key(e)) e.preventDefault(); return; }
   if (state.view !== 'work' || state.layout === 'list' && !state.open || e.target.closest('[role="tab"]')) return;
   const cols = world && state.folder ? world.cols() : 1, by = { ArrowRight: 1, ArrowDown: cols, ArrowLeft: -1, ArrowUp: -cols }[e.key];
   if (by) {
@@ -453,6 +462,7 @@ addEventListener('keydown', (e) => {
 /* ---------- wheel and touch: only where there is something to turn ---------- */
 let acc = 0, lastWheel = 0, lockUntil = 0;
 const step = (dir) => {
+  if (state.view === 'city') return outside.step(dir);
   if (state.view === 'work' && !state.open && state.layout === 'room') { if (state.folder) { const i = world.scroll(dir); if (i !== null) setCur(i); } else setCur(state.cur + dir); return true; }
   if (state.view === 'experience' && state.job + dir >= 0 && state.job + dir < jobTabs.count) { jobTabs.pick(state.job + dir); return true; }
   return false;
@@ -508,6 +518,7 @@ function onHover(p) {
 }
 function onPick(p) {
   if (p.empty) { if (state.view === 'work' && state.folder && !state.open) go('#work'); return; }
+  if (p.screen) return go(p.screen.href);
   if (p.item) return openItem(all.find((x) => x.slug === p.item.slug));
   if (p.folder) return go('#work/' + p.folder);
   if (p.guitar) return strum(p.guitar);
@@ -516,7 +527,7 @@ function onPick(p) {
   if (p.spot === 'music') { if (!song) return playSong(fav.jazz); return go('#music'); }
   if (p.spot === 'deck') { world.deck(true); return go('#music'); }
   if (p.spot === 'games' && state.view === 'games') return runSite('DuoPlay', '/duoplay/');
-  if (p.spot) go(p.spot === 'code' ? '#work' : '#' + p.spot);
+  if (p.spot) go(p.spot === 'code' ? '#work' : '#' + p.spot);      // 'code' is the monitor of the flat room
 }
 
 /* ---------- start ---------- */
@@ -526,11 +537,20 @@ go(location.hash || '#welcome', { push: false, focus: false });
 
 const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
 
+/* what the monitor takes turns with, after the code; screens.js draws each kind */
+const FEATURED = ['btcb', 'ohlcv_chart', 'ledger-service'];
+const SCREENS = () => [
+  { kind: 'count', label: 'All projects', href: '#work', rows: FOLDERS.map((f) => ({ id: f.id, name: f.name, n: inFolder(f.id).length })) },
+  { kind: 'job', label: 'Experience', href: '#experience' },
+  ...FEATURED.map((s) => all.find((x) => x.slug === s)).filter(Boolean).map((x) => ({ kind: 'cover', label: x.name, href: '#work/' + x.slug, src: x.cover, name: x.name, note: `${x.lang} · ${FOLDERS.find((f) => f.id === x.folder).name}` })),
+  { kind: 'street', label: 'Go outside', href: '#city' }
+];
+
 /* The room is 3D (room.js) or flat (scene.js). Both take the same calls, so nothing else here knows which one it is. */
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
-  const opts = { calm, fav, folders: FOLDERS, jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=12')).createRoom : (await import('./scene.js?v=20261227b')).createScene;
+  const opts = { calm, fav, folders: FOLDERS, screens: SCREENS(), jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
+  const make = kind === '3d' ? (await import('./room.js?v=13')).createRoom : (await import('./scene.js?v=20261229a')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;
@@ -543,7 +563,7 @@ async function enter(kind) {
   try {
     try { await enter('3d'); } catch (e) { console.info('No 3D here, using the flat room.', e); await enter('flat'); }
   } catch (e) {
-    world = null; root.classList.add('flat');          // the list layout has everything
+    world = null; root.classList.add('flat'); if (state.view === 'city') go('#work');          // the list layout has everything
     console.warn('Scene unavailable, showing the list.', e);
   }
   // live-meta.js may append newly released repositories; put each one in a folder too

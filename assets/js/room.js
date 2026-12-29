@@ -3,15 +3,16 @@
    measured from whatever text that address shows. Same interface as scene.js, the flat room, which takes over
    when a device has no 3D or cannot keep up. A frame is drawn only while something moves. */
 import * as THREE from './vendor/three.module.min.js';
-import { ROOM, ROUTES, SPOTS, find } from './routes.js?v=7';
-import { createMe } from './me.js?v=8';
+import { ROOM, ROUTES, SPOTS, find } from './routes.js?v=8';
+import { createScreens, SCREEN_MS } from './screens.js?v=1';
+import { createMe } from './me.js?v=9';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
 const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
 
 /* ---------- the room itself, built for one theme ---------- */
-function build(gl, light, { fav, folders, wake }) {
+function build(gl, light, { fav, folders, screens, wake }) {
   const scene = new THREE.Scene(), parts = { guitars: {}, toys: {} };
   scene.background = new THREE.Color(light ? '#C6C2DC' : '#14122A');
   /* the text on the walls is read from the page, so nothing is written twice */
@@ -91,9 +92,9 @@ function build(gl, light, { fav, folders, wake }) {
   const win = frame(back, -1.78, 1.62, 0.82, 0.95, drawn(0.82, 0.95, (g, w, h) => {
     g.fillStyle = c('sky'); g.fillRect(0, 0, w, h); g.fillStyle = light ? c('honey') : c('yellow'); g.beginPath(); g.arc(w * 0.72, h * 0.24, w * 0.085, 0, 7); g.fill();
     for (let i = 0; i < 7; i++) { const x = i * w / 7, t = h * (0.52 + (i * 29 % 11) / 40); g.fillStyle = light ? c('furn-l') : c('screen'); g.fillRect(x, t, w / 7 + 1, h); for (let a = 0; a < 2; a++) for (let b = 0; b < 7; b++) if ((a * 3 + b * 5 + i) % 4 < 1) { g.fillStyle = light ? c('page-d') : c('peach'); g.fillRect(x + w * (0.03 + a * 0.055), t + h * (0.04 + b * 0.065), w * 0.022, h * 0.028); } }
+    g.strokeStyle = light ? 'rgba(255,255,255,.75)' : 'rgba(201,196,240,.4)'; g.lineWidth = w * 0.004; g.beginPath(); for (let i = 0; i < 70; i++) { const x = i * 137 % w, y = i * 211 % h; g.moveTo(x, y); g.lineTo(x - w * 0.012, y + h * 0.055); } g.stroke();      // it rains out there: city.js
   }), 0.045, c('furn')); put(box(0.03, 0.95, 0.02), plain(c('furn')), win, 0, 0, 0.02); put(box(0.82, 0.03, 0.02), plain(c('furn')), win, 0, 0, 0.02); put(box(0.98, 0.05, 0.12), c('furn-l'), win, 0, -0.54, 0.05);
-  const star = put(new THREE.PlaneGeometry(0.2, 0.012).translate(0.1, 0, 0), plain(light ? c('coral') : c('yellow')), win, 0, 0, 0.018); star.rotation.z = 0.55; star.visible = false;
-  toy('window', win, 'Window', 1.1, (t) => { const k = t / 1.1; star.visible = t < 1.1; star.position.set(0.2 - k * 0.55, 0.41 - k * 0.34, 0.018); star.scale.x = Math.max(0.01, Math.min(1, k * 4, (1 - k) * 4)); });
+  tag(win, { spot: 'city' });
   /* a clock with the time where he lives */
   const clock = group(back, 0.37, 1.84, 0.03), hands = [[0.075, 0.012, 'pale'], [0.11, 0.008, 'pale'], [0.115, 0.004, 'coral']].map(([l, w, n], i) => { const h = group(clock, 0, 0, 0.012 + i * 0.002); put(new THREE.PlaneGeometry(w, l).translate(0, l / 2 - 0.012, 0), plain(c(n)), h); return h; }); put(rod(0.15, 0.15, 0.02, 40).rotateX(Math.PI / 2), plain(c('furn-l')), clock, 0, 0, -0.008); put(new THREE.CircleGeometry(0.132, 40), plain(c('screen')), clock, 0, 0, 0.004); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; put(new THREE.CircleGeometry(i % 3 ? 0.004 : 0.008, 10), plain(c('lav')), clock, Math.sin(a) * 0.113, Math.cos(a) * 0.113, 0.006); }
   const zone = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }); let spin = 0, clockText = '';
@@ -113,9 +114,10 @@ function build(gl, light, { fav, folders, wake }) {
     [[0, 'coral', 0.14, 'cyan', 0.12], [1, 'lav', 0.09, 'yellow', 0.2], [2, 'cyan', 0.17, 'lav', 0.1], [3, 'cyan', 0.1, 'coral', 0.07], [3, 'yellow', 0.15, 'lav', 0.08], [2, 'lav', 0.08, 'cyan', 0.14], [1, 'coral', 0.12, 'yellow', 0.09], [0, 'cyan', 0.1, 'lav', 0.05]].forEach(([d, a, u, b, v], i) => { const x = w * (0.22 + d * 0.035), y = h * (0.12 + i * 0.1); bar(g, c(a), x, y, w * u, h * 0.026); bar(g, c(b), x + w * (u + 0.02), y, w * v, h * 0.026); });
     g.fillStyle = c('glass'); g.beginPath(); g.roundRect(w * 0.68, h * 0.1, w * 0.26, h * 0.76, 10); g.fill(); [0.5, 0.42, 0.46, 0.34, 0.28, 0.2].forEach((y, i) => bar(g, i % 3 ? c('cyan') : c('coral'), w * (0.715 + i * 0.034), h * y, w * 0.013, h * 0.17));
   }, 1024);
-  const glass = parts.glass = put(new THREE.PlaneGeometry(1, 0.625), code, desk, 0, 1.08, -0.163); glass.userData.tag = { spot: 'code' };
-  /* the desk's screen shows a project's picture, or code when nothing is open */
-  let covered = null; parts.cover = (url) => { if (covered) { covered.map.dispose(); covered.dispose(); covered = null; } if (!url) { glass.material = code; return; } const t = loader.load(url, wake); t.colorSpace = THREE.SRGBColorSpace; glass.material = covered = new THREE.MeshBasicMaterial({ map: t }); };
+  let covered = null; const glass = parts.glass = put(new THREE.PlaneGeometry(1, 0.625), code, desk, 0, 1.08, -0.163); const TINT = { flutter: c('cyan'), python: c('lav'), project: c('violet'), product: c('coral'), personal: c('peach') };
+  const show = parts.screens = createScreens({ code, drawn, bar, c, job: jobs[0], list: screens, tint: TINT, wake }); parts.turn = (n) => { if (n === undefined) show.next(); else show.to(n); glass.userData.tag = { screen: show.tag() }; if (!covered) glass.material = show.face(); };
+  /* the desk's screen shows a project's picture, or takes turns when nothing is open (screens.js) */
+  parts.cover = (url) => { if (covered) { covered.map.dispose(); covered.dispose(); covered = null; } if (!url) { glass.material = show.face(); return; } const t = loader.load(url, wake); t.colorSpace = THREE.SRGBColorSpace; glass.material = covered = new THREE.MeshBasicMaterial({ map: t }); };
   put(box(0.46, 0.014, 0.13), c('lav'), desk, -0.02, 0.65, 0.13); put(box(0.055, 0.016, 0.085), c('lav'), desk, 0.32, 0.65, 0.13);
   put(rod(0.033, 0.03, 0.075), c('coral'), desk, -0.46, 0.68, 0.13);
   const lamp = group(desk, -0.8, 0.642, -0.06); put(rod(0.07, 0.07, 0.014), c('black'), lamp, 0, 0.007, 0); put(rod(0.007, 0.007, 0.32, 8), c('black'), lamp, 0, 0.16, 0); put(rod(0.055, 0.1, 0.12), plain(c('yellow')), lamp, 0, 0.36, 0); tag(lamp, { spot: 'lamp' });
@@ -133,7 +135,6 @@ function build(gl, light, { fav, folders, wake }) {
 
   const shelf = group(back, 1.6, 0, 0.16);
   put(box(1.36, 1.6, 0.02), plain(c('furn-d')), shelf, 0, 0.8, -0.14); for (const x of [-0.68, 0.68]) put(box(0.03, 1.6, 0.28), c('furn'), shelf, x, 0.8, 0); for (const y of [0.05, 0.5, 0.95, 1.59]) put(box(1.36, 0.03, 0.28), c('furn-l'), shelf, 0, y, 0);
-  const TINT = { flutter: c('cyan'), python: c('lav'), project: c('violet'), product: c('coral'), personal: c('peach') };
   parts.folders = folders.map(({ id, short }, i) => { const g = group(shelf, -0.5 + i * 0.25, 1.135, 0.02); put(box(0.17, 0.34, 0.2), TINT[id] || c('lav'), g); put(new THREE.PlaneGeometry(0.1, 0.22), drawn(0.1, 0.22, (d, w, h) => { d.fillStyle = c('page'); d.fillRect(0, 0, w, h); d.translate(w * 0.62, h / 2); d.rotate(-Math.PI / 2); d.fillStyle = c('page-ink'); d.textAlign = 'center'; d.font = `700 ${w * 0.36}px "JetBrains Mono"`; d.fillText(short, 0, 0, h * 0.9); }, 128), g, 0, 0.03, 0.101); return tag(g, { folder: id }); });
   ['lav', 'coral', 'pale', 'violet', 'honey'].forEach((n, i) => { put(box(0.055, 0.25 + i % 3 * 0.03, 0.17), c(n), shelf, -0.56 + i * 0.066, 0.64 + i % 3 * 0.015, 0).userData.tag = { spot: 'books' }; });
   plant(shelf, 0.42, 0.515, 0, 0.62); plant(shelf, -0.42, 1.605, 0, 0.9); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, -0.3, 0.2, 0.01); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, 0.3, 0.2, 0.01);
@@ -176,7 +177,7 @@ function build(gl, light, { fav, folders, wake }) {
 }
 
 /* ---------- the camera, the dots and the pointer ---------- */
-export async function createRoom(svg, hooks, { fav, folders, calm }) {
+export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   if (navigator.deviceMemory && navigator.deviceMemory <= 1) throw new Error('Too little memory for 3D');
   const canvas = document.createElement('canvas'); canvas.id = 'room'; canvas.setAttribute('aria-hidden', 'true');
   const gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });      // throws when there is no WebGL
@@ -187,14 +188,14 @@ export async function createRoom(svg, hooks, { fav, folders, calm }) {
 
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 40), V = (a) => new THREE.Vector3(...a), rad = Math.PI / 180;
   const view = () => ({ t: V([0, 1.1, 0]), yaw: 0, pitch: 0, dist: 4, ox: 0, oy: 0 }), cam = view(), goal = view(), eye = V([0, 0, 0]), TURN = ['yaw', 'pitch', 'dist', 'ox', 'oy'];
-  let room = null, me = null, key = 'welcome', vw = 1, vh = 1, raf = 0, last = 0, slow = 0, frames = 0, cur = 0, list = [], fresh = true, open = null, shown = null, job = 0, ringing = null, dead = false, playing = false, brewing = 0, prev = 0, touched = 0, doze = 0;
+  let room = null, me = null, key = 'welcome', vw = 1, vh = 1, raf = 0, last = 0, slow = 0, frames = 0, cur = 0, list = [], fresh = true, open = null, shown = null, job = 0, ringing = null, dead = false, playing = false, resting = false, reading = false, brewing = 0, prev = 0, touched = 0, doze = 0;
   const running = new Map(), tip = document.createElement('div'); tip.className = 'room-tip'; tip.setAttribute('aria-hidden', 'true'); tip.hidden = true; svg.after(tip);
 
   function paint() {
     const light = document.documentElement.dataset.theme === 'light', old = room;
-    room = build(gl, light, { fav, folders, wake }); room.parts.cover(shown);
+    room = build(gl, light, { fav, folders, screens, wake }); room.parts.turn(old ? old.parts.screens.at() : 0); room.parts.cover(shown);
     const was = me; me = createMe({ calm, fav, small: phone, wake }); room.scene.add(me.root); if (was) { const p = was.state(); was.destroy(); me.at(p); } me.go(brewing ? SPOTS.coffee.me : find(key).me, key.split('/')[1], !was);
-    if (old) { old.scene.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.material) { if (n.material.map) n.material.map.dispose(); n.material.dispose(); } }); }
+    if (old) { old.parts.screens.destroy(); old.scene.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.material) { if (n.material.map) n.material.map.dispose(); n.material.dispose(); } }); }
     mark(); wake();
   }
   const mark = () => { const f = room.parts.logFace; f.material.map.dispose(); f.material.dispose(); f.material = room.parts.log(job); };
@@ -218,7 +219,7 @@ export async function createRoom(svg, hooks, { fav, folders, calm }) {
     if (jump || calm) { cam.t.copy(goal.t); for (const n of TURN) cam[n] = goal[n]; }
     wake();
   }
-  function wake() { if (!raf && !dead) { clearTimeout(doze); last = 0; raf = requestAnimationFrame(tick); } }
+  function wake() { if (!raf && !dead && !resting) { clearTimeout(doze); last = 0; raf = requestAnimationFrame(tick); } }
 
   const dot = V([0, 0, 0]);
   const place = (x, y, z) => { dot.set(x, y, z).project(camera); return [(dot.x + 1) / 2 * vw, (1 - dot.y) / 2 * vh, dot.z < 1]; };
@@ -256,7 +257,7 @@ export async function createRoom(svg, hooks, { fav, folders, calm }) {
   const alert = () => { touched = performance.now(); };
   /* the name of a thing beside the pointer, and his eyes follow it */
   function hint(t, x, y) {
-    const name = !t ? '' : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : ''; tip.hidden = !name; if (!name) return;
+    reading = !!(t && t.screen); const name = !t ? '' : t.screen ? t.screen.label : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : t.spot === 'city' ? 'Go outside' : ''; tip.hidden = !name; if (!name) return;
     tip.textContent = typeof name === 'function' ? name() : name; tip.style.transform = `translate(${Math.min(x + 14, vw - tip.offsetWidth - 8)}px,${y + 18}px)`;
   }
 
@@ -273,6 +274,8 @@ export async function createRoom(svg, hooks, { fav, folders, calm }) {
   const watch = new ResizeObserver(resize);
 
   paint(); resize(); watch.observe(svg);
+  /* the monitor takes turns while someone is here and nothing is open; it waits while it is being read */
+  const turns = setInterval(() => { if (calm || resting || reading || open || document.hidden || !['home', 'welcome'].includes(key) || performance.now() - touched > 40000) return; room.parts.turn(); wake(); }, SCREEN_MS);
   let ring = 0;
   return {
     flat: false, wake, add() {}, deck() {}, play(on) { playing = !!on; me.music(playing); alert(); wake(); },
@@ -284,9 +287,10 @@ export async function createRoom(svg, hooks, { fav, folders, calm }) {
     open(it) { open = it || null; const u = it && it.cover || null; if (u !== shown) { shown = u; room.parts.cover(u); wake(); } },
     job(i) { job = i; mark(); wake(); }, guitar() {}, theme: paint,
     strum(id, notes, from, ctx) { clearTimeout(ring); ringing = notes ? id : null; me.strum(notes && ctx ? { hits: notes, start: from, ctx, i: 0 } : null); alert(); if (notes) ring = setTimeout(() => { ringing = null; me.strum(null); wake(); }, (notes[notes.length - 1][0] + 1) * 1000); wake(); },
+    rest(on) { resting = on; if (on) { cancelAnimationFrame(raf); raf = 0; clearTimeout(doze); } else wake(); },      // nobody sees the room from the street
     pan() {},      // the camera is moved by addresses only
-    pointer(x, y) { const t = hit(x, y), [mx] = place(me.root.position.x, 1.2, me.root.position.z); alert(); me.gaze((x - mx) / (vw * 0.35)); hint(t, x, y); wake(); svg.style.cursor = t ? 'pointer' : ''; hooks.hover(spotOf(t)); }, leave() { tip.hidden = true; me.gaze(0); hooks.hover(null); },
+    pointer(x, y) { const t = hit(x, y), [mx] = place(me.root.position.x, 1.2, me.root.position.z); alert(); me.gaze((x - mx) / (vw * 0.35)); hint(t, x, y); wake(); svg.style.cursor = t ? 'pointer' : ''; hooks.hover(spotOf(t)); }, leave() { tip.hidden = true; reading = false; me.gaze(0); hooks.hover(null); },
     tap(x, y) { const t = hit(x, y); alert(); if (t && t.toy) start(t.toy); else hooks.pick(t || { empty: true }); },
-    destroy() { dead = true; cancelAnimationFrame(raf); clearTimeout(doze); tip.remove(); watch.disconnect(); me.destroy(); canvas.removeEventListener('webglcontextlost', lost); gl.dispose(); canvas.remove(); svg.style.cursor = ''; }
+    destroy() { dead = true; clearInterval(turns); room.parts.screens.destroy(); cancelAnimationFrame(raf); clearTimeout(doze); tip.remove(); watch.disconnect(); me.destroy(); canvas.removeEventListener('webglcontextlost', lost); gl.dispose(); canvas.remove(); svg.style.cursor = ''; }
   };
 }
