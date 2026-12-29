@@ -1,4 +1,4 @@
-/* Famous tunes for the four guitars, on strings that are computed here (Karplus-Strong), so there is no recording.
+/* A riff of our own and famous tunes for each of the four guitars, on strings that are computed here (Karplus-Strong), so there is no recording.
    The tunes are old enough to belong to everybody (composers who died before 1920, or traditional) and the settings for guitar are our
    own. Keep it so: a riff of a modern song is protected however short it is.
    A tune is written as notes, 'E4' or 'E4+B4', each one step long or 'E4:2' steps; '-' is a rest. */
@@ -17,6 +17,11 @@ const VOICE = {
 const KING = 'B2 C#3 D3 E3 F#3 D3 F#3:2 | F3 C#3 F3:2 E3 C3 E3:2 | B2 C#3 D3 E3 F#3 D3 F#3 B3 | A3 F#3 D3 F#3 A3:4';
 const up = (text, by) => text.replace(/([A-G]#?)(\d)/g, (_, n, o) => n + (+o + by));
 const TUNES = {
+  /* our own riffs, written for this site and taken from no song: one in the voice of each guitar */
+  heavy: { pos: 2, step: 0.105, tail: 2, notes: () => { const gallop = 'E2:2 E2 E2 E2:2 E2 E2'; return line(`${gallop} C3+G3:3 B2+F#3:3 E2:2 | ${gallop} F2+C3:3 A2+E3:3 F#2+C#3:2 | ${gallop} C3+G3:3 B2+F#3:3 E2:2 | G2+D3:4 F#2+C#3:4 F2+C3:4 D3+A3:4 | E2+B2+E3:8`, 0.95); } },
+  groove: { pos: 5, step: 0.15, tail: 1.8, notes: () => line('A2:2 - A2 C3:2 D3 D#3 E3:3 G3:2 E3 D3 C3 | A2:2 - A2 C3:2 D3 C3 A2:3 G2:2 A2+E3+A3:3 | A2:2 - A2 C3:2 D3 D#3 E3:3 G3:2 E3 D3 C3 | E4:2 D4 C4 A3:2 G3 E3 A2+E3+A3:8', 0.95) },
+  storm: { pos: 2, step: 0.19, tail: 2.2, notes: () => line('A2 E3 A3 C4 E4 C4 A3 E3 | F2 C3 A3 C4 E4 C4 A3 C3 | D3 A3 D4 F4 E4 D4 A3 D3 | E2 B2 G#3 B3 D4 B3 G#3 B2 | A2+E3+A3+C4+E4:6', 0.95) },
+  ember: { pos: 2, step: 0.17, tail: 2.2, notes: () => line('E2 B3 E4 F4 E4 B3 G#3 E3 | F2 C4 F4 G4 F4 C4 A3 F3 | G2 B3 D4 G4 F4 D4 B3 G3 | F2 A3 C4 F4 E4 C4 A3 F3 | E2+B2+E3+G#3+B3+E4:6', 0.95) },
   /* Grieg, In the Hall of the Mountain King (1875): low and muted, then an octave higher with the low strings under it */
   king: { pos: 4, step: 0.196, tail: 1.6, notes: () => [...line(KING, 0.8), ...line(up(KING, 1), 0.95, 32), ...line('B2:4 B2:4 F3:4 E3:4 B2:4 B2:4 A2:4 A2:4', 0.6, 32), ...line('B2+F#3+B3:4', 1, 64)] },
   /* Beethoven, Symphony No. 5 (1808) */

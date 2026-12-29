@@ -46,7 +46,7 @@ assets/js/rain.js           the city: the sound of rain, wind or crickets, synth
 assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
 assets/js/room-play.js      the guitars on the wall, the game screen and its shelf
-assets/js/sound.js          eight old, copyright-free tunes for the guitars, synthesised in the browser
+assets/js/sound.js          four riffs of our own and eight old, copyright-free tunes, synthesised in the browser
 assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI, GitHub
 assets/js/pkg-stats.js      pub.dev download totals
 assets/js/chat.js           AI chat

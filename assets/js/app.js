@@ -406,7 +406,7 @@ async function strum(id, riff) {
   if (song) stopSong();
   const all = fav.guitars.find((x) => x.id === id).riffs, b = riff && $(`[data-riff="${riff}"].key--go`, gCard); if (b) { hushGuitar(); return; }
   riff ||= all[(all.findIndex((r) => r.id === lastRiff) + 1) % all.length].id; lastRiff = riff;
-  sound ||= await import('./sound.js?v=20261229a');
+  sound ||= await import('./sound.js?v=20261229b');
   const s = sound.play(id, riff, () => paintRiff('')); if (!s) return; paintRiff(riff); if (world && !calm) world.strum(id, s.hits, s.start, s.ctx);
 }
 

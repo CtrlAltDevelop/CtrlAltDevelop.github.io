@@ -25,12 +25,12 @@ export default {
       { title: 'Du Hast', artist: 'Rammstein', youtube: 'https://www.youtube.com/watch?v=W3q8Od5qJio' },
       { title: 'Chop Suey!', artist: 'System of a Down', youtube: 'https://www.youtube.com/watch?v=CSvFpBOe8eY' },
       { title: 'Numb', artist: 'Linkin Park', youtube: 'https://www.youtube.com/watch?v=kXYiU_JCYtU' }
-    ], riffs: [{ id: 'king', title: 'In the Hall of the Mountain King', by: 'Edvard Grieg, 1875' }, { id: 'fifth', title: 'Symphony No. 5', by: 'Ludwig van Beethoven, 1808' }] },
-    { id: 'semi', name: 'Semi-hollow electric', look: 'Light brown', songs: [], riffs: [{ id: 'entertainer', title: 'The Entertainer', by: 'Scott Joplin, 1902' }, { id: 'saints', title: 'When the Saints Go Marching In', by: 'Traditional' }] },
-    { id: 'acoustic', name: 'Acoustic', look: 'White with black binding', songs: [], riffs: [{ id: 'greensleeves', title: 'Greensleeves', by: 'Traditional, 16th century' }, { id: 'grace', title: 'Amazing Grace', by: 'New Britain, 1829' }] },
+    ], riffs: [{ id: 'heavy', title: 'Heavy riff in E', by: 'Original, written for this site' }, { id: 'king', title: 'In the Hall of the Mountain King', by: 'Edvard Grieg, 1875' }, { id: 'fifth', title: 'Symphony No. 5', by: 'Ludwig van Beethoven, 1808' }] },
+    { id: 'semi', name: 'Semi-hollow electric', look: 'Light brown', songs: [], riffs: [{ id: 'groove', title: 'Rock groove in A', by: 'Original, written for this site' }, { id: 'entertainer', title: 'The Entertainer', by: 'Scott Joplin, 1902' }, { id: 'saints', title: 'When the Saints Go Marching In', by: 'Traditional' }] },
+    { id: 'acoustic', name: 'Acoustic', look: 'White with black binding', songs: [], riffs: [{ id: 'storm', title: 'Dark arpeggio in A minor', by: 'Original, written for this site' }, { id: 'greensleeves', title: 'Greensleeves', by: 'Traditional, 16th century' }, { id: 'grace', title: 'Amazing Grace', by: 'New Britain, 1829' }] },
     { id: 'classical', name: 'Classical', look: 'Black with white binding', songs: [
       { title: 'Nothing Else Matters', artist: 'Metallica', youtube: 'https://www.youtube.com/watch?v=tAGnKpE4NCI' }
-    ], riffs: [{ id: 'elise', title: 'Für Elise', by: 'Ludwig van Beethoven, 1810' }, { id: 'romance', title: 'Romance', by: 'Anonymous, 19th century' }] }
+    ], riffs: [{ id: 'ember', title: 'Spanish riff in E', by: 'Original, written for this site' }, { id: 'elise', title: 'Für Elise', by: 'Ludwig van Beethoven, 1810' }, { id: 'romance', title: 'Romance', by: 'Anonymous, 19th century' }] }
   ],
 
   console: 'PlayStation 5 Pro',
