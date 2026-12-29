@@ -16,7 +16,7 @@ export function furnishDesk(back, desk, { THREE, c, put, group, box, rod, plain,
   toy('lights', string, 'String lights', 1.4, (t) => { if (t < before) { set = (set + 1) % BULBS.length; paint(); } before = t >= 1.4 ? 9 : t; bulbs.forEach((b, i) => b.scale.setScalar(t < 1.4 ? 1 + 0.7 * Math.max(0, Math.sin(t * 9 - i * 0.45)) * (1 - t / 1.4) : 1)); });
 
   /* headphones over the corner of the monitor */
-  const phones = group(desk, 0.4, 1.365, -0.13); put(new THREE.TorusGeometry(0.085, 0.012, 8, 24, Math.PI), c('pale'), phones, 0, 0.0, 0); for (const x of [-0.085, 0.085]) put(rod(0.036, 0.036, 0.035).rotateZ(Math.PI / 2), c('coral'), phones, x, -0.02, 0.02);
+  const phones = group(desk, 0.4, 1.365, -0.13); put(new THREE.TorusGeometry(0.085, 0.012, 8, 24, Math.PI), c('black'), phones, 0, 0.0, 0); put(new THREE.TorusGeometry(0.0995, 0.0035, 8, 28, Math.PI), plain(c('neon')), phones, 0, 0, 0); for (const x of [-0.085, 0.085]) { put(rod(0.036, 0.036, 0.035).rotateZ(Math.PI / 2), c('black'), phones, x, -0.02, 0.02); put(rod(0.0385, 0.0385, 0.01).rotateZ(Math.PI / 2), plain(c('neon')), phones, x, -0.02, 0.02); }
   toy('headphones', phones, 'Headphones', 2, (t) => { const k = t < 2 ? Math.sin(t * 12) * (1 - t / 2) : 0; phones.rotation.z = k * 0.14; phones.position.y = 1.365 + Math.abs(k) * 0.03; });
 
   /* a cube with three layers that turn */

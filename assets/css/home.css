@@ -308,6 +308,7 @@ kbd { background: var(--cap); color: var(--cap-ink); border-radius: var(--r-s); 
 /* ---------- the scene: scene.js draws it with these colours ---------- */
 :root {
   --s-wall: #211E3C;  --s-floor: #18162E;  --s-furn: #37325F;  --s-furn-d: #2A264B;  --s-furn-l: #474174;
+  --s-neon: #44D62C;      /* his own gear is black and green */
   --s-black: #100E20; --s-screen: #14112B; --s-glass: #211D42; --s-dim: #5C558F;     --s-sky: #2C2A5E;
   --s-pale: #DDD8F3;  --s-lav: #A79FDB;    --s-violet: #6A5CB8; --s-coral: #F0697B;  --s-coral-d: #BF4A60;
   --s-yellow: #F2EDB4; --s-cyan: #6FCDEB;  --s-peach: #FFC2A1; --s-honey: #C08A58;   --s-maple: #D3AE80;   --s-cactus: #5E8F86;
