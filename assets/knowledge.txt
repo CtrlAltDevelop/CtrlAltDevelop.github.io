@@ -676,8 +676,6 @@ DPoP
 2FA
 Explore BTCB Exchange
 (https://ctrlaltdev.me/btcb/)
-View on Google Play
-(https://play.google.com/store/apps/details?id=com.btcb.app)
 Alpha Niro
 Analytics pipeline rebuild
 Senior Backend Developer · Remote, Berlin · Nov 2024–Aug 2025
