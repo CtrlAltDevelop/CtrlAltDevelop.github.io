@@ -44,7 +44,7 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261229a">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229g">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
 <script type="application/ld+json">
@@ -595,6 +595,12 @@
     <button type="button" class="key key--icon" id="find" aria-label="Search projects and pages" aria-keyshortcuts="Control+K">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     </button>
+    <button type="button" class="key key--icon" id="season-toggle" popovertarget="seasons" aria-label="Season">
+      <svg data-of="spring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-3-2-2.600-6.600 0-6.600s3 4.600 0 6.600zM14.300 11.300c1-3.500 5.500-4.600 6.300-2.100s-3.200 4.300-6.300 2.100zM13.400 14c3.600 0 6 3.900 3.900 5.400s-5-2-3.900-5.400zM10.600 14c1.100 3.400-1.800 6.900-3.900 5.400s.3-5.400 3.900-5.400zM9.700 11.300c-3.100 2.200-7.100.4-6.300-2.100s5.300-1.400 6.300 2.100z"/></svg>
+      <svg data-of="summer" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 3v18M12 21h3M12 3c-4 2-5 5-5 9M12 3c4 2 5 5 5 9"/></svg>
+      <svg data-of="autumn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM3 21l10-10M9 15h5M9 15V10"/></svg>
+      <svg data-of="winter" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9.500 3.500L12 6l2.500-2.500M9.500 20.500L12 18l2.500 2.500M3 10.500l3.400-.9-.9-3.400M21 13.500l-3.400.9.900 3.400M18.500 6.200l-.9 3.400 3.400.9M5.500 17.800l.9-3.400-3.400-.9"/></svg>
+    </button>
     <button type="button" class="key key--icon" id="theme-toggle" aria-label="Switch to light theme">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
@@ -628,11 +634,11 @@
     <h2 class="home__name" tabindex="-1">Mohammad <span>Zarif</span></h2>
     <p class="home__role">Tap a dot to see what is there</p>
     <div class="actions">
-      <a class="key key--go" href="#work">Browse the work</a>
+      <a class="key only-3d" href="#city">Go outside</a> <a class="key key--go" href="#work">Browse the work</a>
     </div>
   </div>
-  <a class="wall" data-dir="-1" data-left="Story" data-middle="Desk" href="#home/left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Story</span></a>
-  <a class="wall" data-dir="1" data-right="Free time" data-middle="Desk" href="#home/right"><span>Free time</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="wall" data-dir="-1" data-left="Story" data-middle="Desk" data-right="Free time" data-door="The door" href="#home/left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Story</span></a>
+  <a class="wall" data-dir="1" data-left="Story" data-middle="Desk" data-right="Free time" data-door="The door" href="#home/right"><span>Free time</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 </section>
 
 <!-- ─────────────  ONE PAGE PER VISITOR, shown on the main monitor  ─────────────
@@ -784,6 +790,7 @@
   <a class="spot" data-spot="work" href="#work"><span>Project folders</span></a>
   <a class="spot" data-spot="experience" href="#experience"><span>Career log</span></a>
   <a class="spot" data-spot="about" href="#about"><span>About me</span></a>
+  <a class="spot" data-spot="papers" href="#papers"><span>Papers</span></a>
   <a class="spot" data-spot="contact" href="#contact"><span>Phone</span></a>
   <a class="spot" data-spot="music" href="#music"><span>Gramophone</span></a>
   <a class="spot" data-spot="guitars" href="#guitars"><span>Guitars</span></a>
@@ -791,6 +798,7 @@
   <a class="spot" data-spot="films" href="#films"><span>Posters</span></a>
   <a class="spot" data-spot="books" href="#books"><span>Books</span></a>
   <a class="spot" data-spot="city" href="#city"><span>Go outside</span></a>
+  <a class="spot" data-spot="door" href="#city"><span>Go outside</span></a>
   <button class="spot is-off" type="button" data-spot="coffee"><span>Make a coffee</span></button>
 </nav>
 <!-- ─────────────  WORK  ───────────── -->
@@ -929,29 +937,6 @@
             <dd>Twenty-seven games with voice chat run from a static site, in English and Persian at the same time.</dd>
           </dl>
           <p class="study__more"><a href="/case-studies/duoplay/">Read the full case study<span class="sr-only"> of DuoPlay</span></a></p>
-        </details>
-      </article>
-      <article class="pkg pkg--mini" id="p-yalda-invitation" data-kind="product" data-slug="yalda-invitation" data-folder="personal">
-        <img class="pkg__cover" src="assets/img/covers/yalda-invitation.webp" width="960" height="600" loading="lazy" decoding="async" alt="">
-        <div class="pkg__top">
-          <h4 class="pkg__name">Yalda invitation</h4>
-        </div>
-        <p class="pkg__desc">A Persian invitation that opens like a sealed envelope on any phone.</p>
-        <ul class="tags"><li>Three.js</li><li>Canvas</li><li>Persian</li></ul>
-        <div class="pkg__links">
-          <a class="pkg__link" href="/yalda-invitation/" target="_blank" rel="noopener" aria-label="Open the Yalda invitation">Open the invitation ↗</a>
-        </div>
-        <details class="case study">
-          <summary>Case study<span class="sr-only"> for Yalda invitation</span></summary>
-          <dl>
-            <dt>Challenge</dt>
-            <dd>Some phone browsers recolour pages in dark mode, which spoils a card designed in exact colours.</dd>
-            <dt>Approach</dt>
-            <dd>I kept the page for touch and layout, and painted the same card on a canvas for those browsers. Phones without 3D get a flat envelope.</dd>
-            <dt>Outcome</dt>
-            <dd>Guests open one link and see the same card, with music and directions to the venue.</dd>
-          </dl>
-          <p class="study__more"><a href="/case-studies/yalda-invitation/">Read the full case study<span class="sr-only"> of Yalda invitation</span></a></p>
         </details>
       </article>
       </div>
@@ -2104,34 +2089,44 @@
           </ul>
       <h4>Publications</h4>
       <ol class="paper-list">
-          <li class="paper">
+          <li class="paper" data-id="alzheimer" data-name="Alzheimer’s">
             <span class="paper__date">03 / 2018</span>
             <h5 class="paper__title"><a href="/assets/papers/alzheimer-early-diagnosis.pdf" target="_blank" rel="noopener" data-paper>Early Diagnosis of Alzheimer’s Disease Using a Combination of Images Processing and Brain Signals</a></h5>
             <p class="paper__venue">International Journal of Medical, Medicine and Health Sciences · CC BY 4.0</p>
+            <p class="paper__about">Looks for early signs of the disease in two places: CT images, scored by medial temporal atrophy, and the brain’s response to a stimulus (ERP) on the Fz, Cz and Pz channels.</p>
+            <ul class="paper__how"><li>CT images: 81% accuracy for the healthy person, 88% for the severe patient</li><li>ERP, alpha band on Pz: 90% healthy, 92% severe</li><li>Checked with leave-one-out</li></ul>
             <a class="card__link" href="https://doi.org/10.5281/zenodo.1316574" target="_blank" rel="noopener" aria-label="Read on Zenodo: Early Diagnosis of Alzheimer’s Disease Using a Combination of Images Processing and Brain Signals (opens in a new tab)">Read on Zenodo <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="android-health" data-name="Android &amp; health">
             <span class="paper__date">2017–18</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/726301/" target="_blank" rel="noopener" data-paper>Research and Analysis on Android-Based Applications in the Health Sector</a></h5>
             <p class="paper__venue">12th Symposium on Advances in Science and Technology: National Conference on Sustainable Land, Novel Research in Electrical and Medical Engineering</p>
+            <p class="paper__about">Compares the tools for writing Android apps, Eclipse and Android Studio, and reviews a number of health apps.</p>
+            <ul class="paper__how"><li>Finds Android Studio clearly ahead</li><li>Sorts health apps into those that need an extra device and those that do not</li></ul>
             <a class="card__link" href="https://civilica.com/doc/726301/" target="_blank" rel="noopener" aria-label="Read on Civilica: Research and Analysis on Android-Based Applications in the Health Sector (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="epilepsy" data-name="Epilepsy">
             <span class="paper__date">2016–17</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/572097/" target="_blank" rel="noopener" data-paper>Epilepsy Detection Using Cross-Correlation and Support Vector Machines for Brain Signal Classification</a></h5>
             <p class="paper__venue">National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land</p>
+            <p class="paper__about">Proposes a way to sort brain signals into two classes with a support vector machine.</p>
+            <ul class="paper__how"><li>Cross-correlation with a support vector machine</li><li>Accuracy above 95%, compared with about 94.5% for recent methods at the time</li></ul>
             <a class="card__link" href="https://civilica.com/doc/572097/" target="_blank" rel="noopener" aria-label="Read on Civilica: Epilepsy Detection Using Cross-Correlation and Support Vector Machines for Brain Signal Classification (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="truth-in-speech" data-name="Truth in speech">
             <span class="paper__date">2016–17</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/572095/" target="_blank" rel="noopener" data-paper>Detecting Truthfulness in Speech Using Psychophysiological Signals Based on Nonlinear Methods</a></h5>
             <p class="paper__venue">National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land</p>
+            <p class="paper__about">Tests whether what a person says is true from two body signals of a polygraph: blood volume in the skin (PPG) and the skin’s electrical resistance.</p>
+            <ul class="paper__how"><li>20 polygraph recordings</li><li>Time, frequency and time-frequency features; a t-test kept 11, then PCA</li><li>MLP and Elman neural networks; Elman did better</li></ul>
             <a class="card__link" href="https://civilica.com/doc/572095/" target="_blank" rel="noopener" aria-label="Read on Civilica: Detecting Truthfulness in Speech Using Psychophysiological Signals Based on Nonlinear Methods (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="parkinson" data-name="Parkinson’s">
             <span class="paper__date">2016–17</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/572118/" target="_blank" rel="noopener" data-paper>Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing</a></h5>
             <p class="paper__venue">National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land</p>
+            <p class="paper__about">Uses brain signals to tell people with mild Parkinson’s disease from healthy people, so that it can be found early.</p>
+            <ul class="paper__how"><li>Statistical, time and frequency features of the signal</li><li>A neural network sorts healthy, mild and severe; the gamma band is the one reported</li></ul>
             <a class="card__link" href="https://civilica.com/doc/572118/" target="_blank" rel="noopener" aria-label="Read on Civilica: Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
         </ol>
@@ -2244,6 +2239,15 @@
     <div id="guitars-body"></div>
   </div>
 </section>
+<section class="view view--side view--spot" id="papers" data-view="papers">
+  <div class="panel">
+    <div id="papers-intro">
+      <h2 tabindex="-1">Papers</h2>
+      <p class="lede">Five papers on biomedical signals and health. Press one to open it.</p>
+    </div>
+    <div id="papers-body"><p class="nojs"><a href="#research">All five papers</a></p></div>
+  </div>
+</section>
 <section class="view view--side view--spot" id="games" data-view="games">
   <div class="panel">
     <h2 tabindex="-1">Games</h2>
@@ -2264,25 +2268,50 @@
     <div id="books-body"></div>
   </div>
 </section>
-<!-- ─────────────  THE CITY OUTSIDE THE WINDOW  ─────────────
-     city.js draws it from the project cards; outside.js fills the words. It needs 3D: without it this address opens Work -->
-<section class="view view--city" id="city" data-view="city">
-  <h2 class="sr-only" tabindex="-1">The rainy city outside</h2>
-  <div class="hud hud--top">
-    <div class="seg" id="city-streets" role="group" aria-label="Districts"></div>
-    <div class="seg"><button type="button" class="seg__b" id="city-rain" aria-pressed="false">Rain sound</button></div>
-  </div>
-  <div class="hud city__card">
-    <p class="now__n" id="city-n"></p>
-    <p class="now__name" id="city-name"></p>
-    <p class="now__desc" id="city-desc"></p>
-    <div class="actions">
-      <button type="button" class="key key--go" id="city-open">Go in</button>
-      <button type="button" class="key key--icon" id="city-prev" aria-label="Previous building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="key key--icon" id="city-next" aria-label="Next building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<!-- ─────────────  THE CITY OUTSIDE  ─────────────
+     city.js draws it; outside.js fills the words from the project cards. #city is the street, #city/<building> its lift,
+     #city/<project> the floor of that project. It needs 3D: without it this address opens Work -->
+<section class="view view--city" id="city" data-view="city" data-place="street">
+  <h2 class="sr-only" tabindex="-1">The city outside</h2>
+  <div class="on-street">
+    <div class="hud hud--top hud--end">
+      <div class="seg"><button type="button" class="seg__b" id="city-umbrella" aria-pressed="false">Umbrella</button><button type="button" class="seg__b" id="city-rain" aria-pressed="false">Rain sound</button></div>
     </div>
-    <p class="city__hint">Walk with the arrow keys, or drag. Tap a building to go to it.</p>
+    <div class="hud city__card">
+      <p class="now__n" id="city-n"></p>
+      <p class="now__name" id="city-name"></p>
+      <p class="now__desc" id="city-desc"></p>
+      <div class="actions">
+        <button type="button" class="key key--go" id="city-open">Go in</button>
+        <button type="button" class="key key--icon" id="city-prev" aria-label="Previous building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="key key--icon" id="city-next" aria-label="Next building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <nav class="hud map" aria-label="Map of the street">
+      <p class="map__t">Pick a building, he takes the scooter</p>
+      <div class="map__road" id="map-road"><i class="map__me" id="map-me" aria-hidden="true"></i></div>
+    </nav>
   </div>
+  <div class="hud lift">
+    <h3 class="lift__name" id="lift-name" tabindex="-1"></h3>
+    <p class="lift__desc" id="lift-desc"></p>
+    <ol class="lift__keys" id="lift-keys" reversed></ol>
+  </div>
+  <article class="floor" id="floor">
+    <header class="floor__head">
+      <p class="floor__n" id="floor-n" aria-hidden="true"></p>
+      <div class="floor__what"><h3 class="floor__name" tabindex="-1"></h3><p class="floor__desc"></p><ul class="tags"></ul></div>
+      <nav class="floor__nav" aria-label="Floors">
+        <a class="key key--icon" id="floor-up" href="#city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
+        <a class="key key--icon" id="floor-down" href="#city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <a class="key" id="floor-lift" href="#city">All floors</a>
+      </nav>
+    </header>
+    <div class="floor__side"></div>
+    <div class="floor__notes"></div>
+  </article>
+  <article class="booth" id="booth"></article>
+  <div class="doors" id="lift-doors" aria-hidden="true"><i></i><i></i><b id="lift-count"></b></div>
   <p class="sr-only" id="city-say" aria-live="polite"></p>
 </section>
 </main>
@@ -2306,6 +2335,24 @@
   <button type="button" class="runner__grow" id="runner-grow"><span>Tap to use it</span></button>
 </div>
 
+<!-- the season of the room and the city; season.js -->
+<div class="seasons" id="seasons" popover role="group" aria-label="Season">
+  <button type="button" class="seg__b" data-pick="" aria-pressed="true">By date: <span id="season-now"></span></button>
+  <button type="button" class="seg__b" data-pick="spring" aria-pressed="false">Spring</button>
+  <button type="button" class="seg__b" data-pick="summer" aria-pressed="false">Summer</button>
+  <button type="button" class="seg__b" data-pick="autumn" aria-pressed="false">Autumn</button>
+  <button type="button" class="seg__b" data-pick="winter" aria-pressed="false">Winter</button>
+</div>
+
+<!-- asked at the door; Escape stays at home -->
+<dialog class="umbrella" id="umbrella" aria-labelledby="umbrella-q">
+  <h2 id="umbrella-q">It is raining. Take the umbrella?</h2>
+  <div class="actions">
+    <button type="button" class="key key--go" data-umbrella="yes">Take it</button>
+    <button type="button" class="key" data-umbrella="no">I like the rain</button>
+  </div>
+</dialog>
+
 <dialog class="palette" id="palette" aria-label="Search">
   <button type="button" class="key palette__close" id="palette-close">Close</button>
   <input id="palette-q" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search projects and pages" placeholder="Search projects, topics, pages" autocomplete="off" spellcheck="false">
@@ -2313,7 +2360,7 @@
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261229a"></script>
+<script type="module" src="assets/js/app.js?v=20261229k"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>

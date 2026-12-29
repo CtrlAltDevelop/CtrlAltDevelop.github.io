@@ -265,12 +265,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ctrlaltdev.me/yalda-invitation/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://ctrlaltdev.me/uptime-monitor/demo/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -512,12 +506,6 @@
   </url>
   <url>
     <loc>https://ctrlaltdev.me/case-studies/verdict_bloc/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://ctrlaltdev.me/case-studies/yalda-invitation/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

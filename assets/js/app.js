@@ -1,8 +1,9 @@
 /* Home page behaviour. The HTML holds all the content and is the only source for it:
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
-import fav, { youtubeId } from './favourites.js?v=20261227e';
-import { createOutside } from './outside.js?v=1';
+import fav, { youtubeId } from './favourites.js?v=20261229c';
+import { createOutside } from './outside.js?v=5';
+import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -49,17 +50,17 @@ const FOLDERS = [
 ];
 /* who the visitor said they are: each has a page of that name on the main monitor */
 const ROLES = $$('.view--screen').map((v) => v.dataset.view);
-const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'music', 'guitars', 'games', 'films', 'books', 'city'];
+const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'papers', 'music', 'guitars', 'games', 'films', 'books', 'city'];
 const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
 const runner = $('#runner'), stageEl = $('#runner-stage');
 const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // a phone, upright or on its side
 let full = false, liveRect = null, liveWait = 0;
-const state = { view: 'welcome', wall: 'home', role: null, straight: false, street: false, folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0, note: 0 };
+const state = { view: 'welcome', wall: 'home', role: null, straight: false, folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0, note: 0 };
 let world = null;
 const inFolder = (id) => all.filter((x) => x.folder === id);
 
 /* ---------- the city outside the window ---------- */
-const outside = createOutside({ all, folders: FOLDERS, fav, calm, go, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
+const outside = createOutside({ all, fav, calm, go, run: runSite, room: { umbrella: (taken) => world && world.umbrella && world.umbrella(taken) }, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
 
 /* ---------- tabs (roles, about) ---------- */
 function tabs(name, onPick) {
@@ -94,18 +95,25 @@ function parse(hash) {
   if (VIEWS.includes(v)) return { view: v, item: b };
   return { view: 'welcome' };
 }
-/* in the 3D room the home page is three walls, side by side: #home/left, #home, #home/right. One is seen at a time */
-const WALLS = ['home/left', 'home', 'home/right'], wallKeys = $$('.wall');
-const beside = (dir) => WALLS[WALLS.indexOf(state.wall) + dir];
+/* in the 3D room the home page is four walls, all the way round: #home/left, #home, #home/right, #home/door. One is seen at a time */
+const WALLS = ['home/left', 'home', 'home/right', 'home/door'], wallKeys = $$('.wall');
+const beside = (dir) => WALLS[(WALLS.indexOf(state.wall) + dir + WALLS.length) % WALLS.length];
 const paintWalls = () => wallKeys.forEach((a) => { const to = beside(+a.dataset.dir); a.hidden = !to; if (to) { a.href = '#' + to; $('span', a).textContent = a.dataset[to.split('/')[1] || 'middle']; } });
 const turnWall = (dir) => { const to = root.classList.contains('room3d') && state.view === 'home' && beside(dir); if (to) go('#' + to, { focus: false }); return !!to; };
 /* every way out leads to the page the visitor started from, and from there to the question */
 const backTo = () => (state.view === 'home' || ROLES.includes(state.view) ? '#welcome' : '#' + (state.role || state.wall));
 /* a project opened from a visitor's page closes back to that page, not through the folders */
-const outOfItem = () => (state.street && state.open ? '#city/' + state.open.slug : state.straight && state.role ? '#' + state.role : state.folder ? '#work/' + state.folder : '#work');
+const outOfItem = () => (state.straight && state.role ? '#' + state.role : state.folder ? '#work/' + state.folder : '#work');
+/* on the way out the camera turns to the door, and he is asked about the umbrella; without an answer everything stays as it was */
+let leaving = false;
+function askUmbrella(hash) {
+  world.show('door', '', 'door'); root.classList.add('is-asking');
+  outside.question((yes) => { root.classList.remove('is-asking'); if (yes) { leaving = true; go(hash); leaving = false; } else go(location.hash || '#welcome', { push: false, focus: false }); });
+}
 function go(hash, { push = true, focus = true } = {}) {
   let r = parse(hash);
   if (r.view === 'city' && (root.classList.contains('flat') || world && !root.classList.contains('room3d'))) { hash = '#work'; r = parse(hash); }      // the city needs 3D
+  if (r.view === 'city' && !r.item && push && state.view !== 'city' && world && !leaving) { askUmbrella(hash); return; }
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
   const changed = state.view !== r.view, fromPage = ROLES.includes(state.view), fromStreet = state.view === 'city';
@@ -119,15 +127,17 @@ function go(hash, { push = true, focus = true } = {}) {
   const it = r.view === 'work' && r.item ? all.find((x) => x.slug === r.item) : null;
   if (r.view === 'work') setFolder(it ? (state.folder === it.folder || state.folder === null && state.layout === 'list' ? state.folder : it.folder) : FOLDERS.some((f) => f.id === r.item) ? r.item : null);
   state.straight = !!it && (fromPage || state.straight);
-  state.street = !!it && (fromStreet || state.street);
+  if (fromStreet && r.view !== 'city') outside.home();
   setOpen(it || null);
-  $$('.panel__back').forEach((a) => { a.href = backTo(); });
-  $('#back').href = it ? outOfItem() : r.view === 'work' && state.folder ? '#work' : backTo();   // one step out
+  const onePaper = r.view === 'papers' && PAPERS.some((p) => p.id === r.item), out = onePaper && !state.role ? '#papers' : backTo();      // a paper opened from the researcher's page closes back to it
+  $$('.panel__back').forEach((a) => { a.href = out; });
+  $('#back').href = r.view === 'city' && outside.back(r.item) || (it ? outOfItem() : r.view === 'work' && state.folder ? '#work' : out);   // one step out
+  if (r.view === 'papers') pickPaper(r.item);
   if (r.view === 'guitars') pickGuitar(r.item, false); else if (changed) hushGuitar();
   placeDeck();
   if (world) world.show(r.view, ROLES.includes(r.view) && $('h2', $('#' + r.view)).textContent, r.view === 'about' && state.note ? ABOUT[state.note] : r.item ? r.view + '/' + r.item : r.view);
   if (r.view === 'city') { if (world) outside.show(r.item); } else outside.hide();
-  if (changed && focus) { const h = $(`.view[data-view="${r.view}"] [tabindex="-1"]`); if (h) h.focus({ preventScroll: true }); }
+  if ((changed || r.view === 'papers') && focus) { const h = $$(`.view[data-view="${r.view}"] [tabindex="-1"]`).find((x) => !x.closest('[hidden]')); if (h) h.focus({ preventScroll: true }); }
 }
 addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); });
 // the browser also jumps to the anchor inside a panel; start panels from the top instead
@@ -308,6 +318,19 @@ runner.addEventListener('click', (e) => {
 /* ---------- a way back in every box ---------- */
 $$('.view--side:not(.view--welcome) .panel, .contact').forEach((p) => { const a = $('#back').cloneNode(true); a.id = ''; a.removeAttribute('id'); a.className = 'key key--back panel__back'; p.prepend(a); });
 
+/* ---------- papers: every title opens that paper alone, at #papers/<id>. All words come from the list under Education ---------- */
+const PAPERS = $$('.paper-list .paper').map((li) => ({ id: li.dataset.id, name: li.dataset.name, title: $('.paper__title', li).textContent, date: $('.paper__date', li).textContent, venue: $('.paper__venue', li).textContent, about: $('.paper__about', li).textContent, how: $('.paper__how', li), file: $('.paper__title a', li).getAttribute('href'), record: $('.card__link', li) }));
+$$('.paper-list .paper').forEach((li) => { const a = $('.paper__title a', li); a.href = '#papers/' + li.dataset.id; a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('data-paper'); });
+function pickPaper(id) {
+  const at = PAPERS.findIndex((p) => p.id === id), p = PAPERS[at], body = $('#papers-body'); $('#papers-intro').hidden = !!p; body.replaceChildren(); body.closest('.panel').scrollTop = 0;
+  const link = (q, cls, text) => { const a = el('a', cls, text); a.href = '#papers/' + q.id; return a; };
+  if (!p) { const ul = el('ul', 'papers-index'); PAPERS.forEach((q) => { const li = el('li'), a = link(q, ''); a.append(el('b', '', q.name), el('span', '', q.date)); li.append(a); ul.append(li); }); body.append(ul); return; }
+  const read = el('a', 'key key--go', p.file.endsWith('.pdf') ? 'Read the paper' : 'Read on Civilica'), acts = el('div', 'actions'), turn = el('div', 'actions papers-turn'), n = PAPERS.length, h = el('h2', 'papers-title', p.title);
+  read.href = p.file; read.target = '_blank'; read.rel = 'noopener'; if (p.file.endsWith('.pdf')) read.dataset.paper = p.title; acts.append(read); if (p.file !== p.record.getAttribute('href')) { const r = p.record.cloneNode(true); r.className = 'key'; acts.append(r); }
+  const before = link(PAPERS[(at + n - 1) % n], 'key', 'Previous'), next = link(PAPERS[(at + 1) % n], 'key', 'Next'); turn.append(before, el('span', '', `${at + 1} / ${n}`), next);
+  h.tabIndex = -1; body.append(el('p', 'paper__date', p.date), h, el('p', 'paper__venue', p.venue), el('p', 'papers-about', p.about), p.how.cloneNode(true), acts, turn);
+}
+
 /* ---------- the personal corners, filled from favourites.js ---------- */
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) { n.textContent = text; n.dir = 'auto'; } return n; };
 const button = (text, cls, fn) => { const b = el('button', 'key ' + (cls || ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; };
@@ -318,7 +341,7 @@ $('#academic-papers').append($('.paper-list').cloneNode(true)); $('#academic-pap
 $('#games-body').append(el('h3', '', fav.console), rows(fav.games.map((g) => [g.title])));
 
 /* One player for the jazz and for any song with a link. It sits on the top screen of the desk;
-   away from it, it docks in a corner and stays visible, as YouTube asks. The jazz is a file on this site. Nothing loads before a click. */
+   away from it, it docks in a corner and stays visible, as YouTube asks. A guitar's song plays in the guitar's own card. The jazz is a file on this site. Nothing loads before a click. */
 const deck = $('#deck'), deckScreen = $('#deck-screen'), deckHome = document.createComment('deck');
 deck.before(deckHome);
 let song = null, deckRect = null, deckWait = 0;
@@ -338,17 +361,17 @@ function youtubePlayer(s) {
 function playSong(s) {
   hushGuitar(); hushAudio(); const f = s.audio ? audioPlayer(s) : youtubePlayer(s); if (!f) return;
   song = s;
-  const inside = small.matches || !world; deck.classList.toggle('is-inside', inside);
-  if (inside) musicBody.prepend(deck); else deckHome.after(deck);
+  const card = !s.audio, inside = card || small.matches || !world; deck.classList.toggle('is-inside', inside);
+  if (card) gSeg.after(deck); else if (inside) musicBody.prepend(deck); else deckHome.after(deck);
   deckScreen.replaceChildren(f); $('#deck-title').textContent = s.title; playJazz.textContent = 'Stop'; deck.hidden = false;
   if (world) { world.play(true, s); if (state.view === 'music' && !inside) { clearTimeout(deckWait); deckWait = setTimeout(() => { if (song && world) { world.deck(true); placeDeck(); } }, calm ? 0 : 1300); } }
-  if (state.view !== 'music') go('#music'); else placeDeck();
+  paintSong(); if (card) deck.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); else if (state.view !== 'music') go('#music'); else placeDeck();
 }
-function stopSong() { clearTimeout(deckWait); hushAudio(); song = null; deckScreen.replaceChildren(); deck.hidden = true; playJazz.textContent = 'Play'; if (world) { world.play(false, fav.jazz); world.deck(false); } }
+function stopSong() { clearTimeout(deckWait); hushAudio(); song = null; paintSong(); deckScreen.replaceChildren(); deck.hidden = true; playJazz.textContent = 'Play'; if (world) { world.play(false, fav.jazz); world.deck(false); } }
 $('#deck-stop').addEventListener('click', stopSong);
 function placeDeck() {
   if (!song) return;
-  if (deck.classList.contains('is-inside')) { if (state.view !== 'music') stopSong(); return; }
+  if (deck.classList.contains('is-inside')) { if (state.view !== (song.audio ? 'music' : 'guitars')) stopSong(); return; }
   if (world && state.view !== 'music') world.deck(true);          // next time, straight to the screen
   const on = state.view === 'music' && world && deckRect;
   deck.classList.toggle('is-screen', !!on);
@@ -358,31 +381,39 @@ function placeDeck() {
 const onScreen = (r) => { const same = deckRect && Math.abs(deckRect.x - r.x) + Math.abs(deckRect.y - r.y) + Math.abs(deckRect.w - r.w) < 0.5; deckRect = r; if (song && (!same || !deck.classList.contains('is-screen'))) placeDeck(); };
 
 let sound = null, guitar = null;
+const songKey = (s) => { const b = button('Play', '', () => (song === s ? stopSong() : playSong(s))); b.dataset.song = s.title; b.setAttribute('aria-label', `Play ${s.title} by ${s.artist}`); return b; };
+const paintSong = () => $$('[data-song]', gCard).forEach((b) => { const on = !!song && b.dataset.song === song.title; b.textContent = on ? 'Stop' : 'Play'; b.classList.toggle('key--go', on); });
 const gBody = $('#guitars-body'), gSeg = el('div', 'seg seg--wrap'), gCard = el('div', 'gcard'); gSeg.setAttribute('role', 'group'); gSeg.setAttribute('aria-label', 'Choose a guitar');
 fav.guitars.forEach((g) => { const b = el('button', 'seg__b', g.name); b.type = 'button'; b.dataset.guitar = g.id; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => strum(g.id)); gSeg.append(b); });
 gBody.append(gSeg, gCard);
-function hushGuitar() { if (sound) sound.stop(); if (world) world.strum(null); }
+function hushGuitar() { if (sound) sound.stop(); paintRiff(''); if (world) world.strum(null); }
 function pickGuitar(id) {
   const g = fav.guitars.find((x) => x.id === id) || null; if (guitar && guitar !== g) hushGuitar(); guitar = g;
   $$('[data-guitar]', gSeg).forEach((b) => b.setAttribute('aria-pressed', String(!!g && b.dataset.guitar === g.id)));
   gCard.replaceChildren();
   if (g) {
-    const acts = el('div', 'actions'); acts.append(button('Play it', 'key--go', () => strum(g.id)));
-    gCard.append(el('h3', '', g.name), el('p', 'lede', g.look + '.'), acts, el('h4', '', 'Songs I love on this one'), g.songs.length ? rows(g.songs.map((s) => [s.title, s.artist, youtubeId(s.youtube) ? button('Play', '', () => playSong(s)) : null])) : el('p', 'lede', 'I am still choosing them. The list goes here soon.'));
+    if (song && !song.audio && !g.songs.includes(song)) stopSong();
+    const list = rows(g.riffs.map((r) => { const b = button('Play', '', () => strum(g.id, r.id)); b.dataset.riff = r.id; b.setAttribute('aria-label', 'Play ' + r.title); return [r.title, r.by, b]; }));
+    gCard.append(el('h3', '', g.name), el('p', 'lede', g.look + '.')); if (g.songs.length) gCard.append(el('h4', '', 'From bands I like'), rows(g.songs.map((s) => [s.title, s.artist, youtubeId(s.youtube) ? songKey(s) : null])), el('h4', '', 'Played by the site')); gCard.append(list); paintSong();
   }
   if (world) world.guitar(g ? g.id : null);
 }
-async function strum(id) {
+/* without a riff: the first one, and the next one with every press */
+let lastRiff = '';
+const paintRiff = (id) => $$('[data-riff]', gCard).forEach((b) => { const on = b.dataset.riff === id; b.textContent = on ? 'Stop' : 'Play'; b.classList.toggle('key--go', on); });
+async function strum(id, riff) {
   if (!guitar || guitar.id !== id || state.view !== 'guitars') go('#guitars/' + id, { focus: false });
   if (song) stopSong();
-  sound ||= await import('./sound.js?v=20261226u');
-  const s = sound.play(id, () => {}); if (s && world && !calm) world.strum(id, s.hits, s.start, s.ctx);
+  const all = fav.guitars.find((x) => x.id === id).riffs, b = riff && $(`[data-riff="${riff}"].key--go`, gCard); if (b) { hushGuitar(); return; }
+  riff ||= all[(all.findIndex((r) => r.id === lastRiff) + 1) % all.length].id; lastRiff = riff;
+  sound ||= await import('./sound.js?v=20261229b');
+  const s = sound.play(id, riff, () => paintRiff('')); if (!s) return; paintRiff(riff); if (world && !calm) world.strum(id, s.hits, s.start, s.ctx);
 }
 
 /* ---------- search palette ---------- */
 const palette = $('#palette'), q = $('#palette-q'), results = $('#palette-list');
 let found = [], at = 0;
-const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The rainy city outside', '#city'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
+const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Papers', '#papers'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The city outside', '#city'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
   .map(([name, href]) => ({ name, href, desc: 'Page', hay: name.toLowerCase() }));
 function search() {
   const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -435,6 +466,12 @@ function setTheme(t, save) {
 const flipTheme = () => setTheme(themeName() === 'light' ? 'dark' : 'light', true);
 themeBtn.addEventListener('click', flipTheme);
 setTheme(themeName());
+
+/* the season: the date decides until the visitor picks one (season.js) */
+const seasonBtn = $('#season-toggle'), seasonBox = $('#seasons'), seasonKeys = $$('[data-pick]', seasonBox);
+function paintSeason() { const own = picked(); $('#season-now').textContent = SEASONS[byDate()].name; seasonKeys.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === own))); seasonBtn.setAttribute('aria-label', `Season: ${season().name}`); }
+seasonKeys.forEach((b) => b.addEventListener('click', () => { const was = season().id; pick(b.dataset.pick); paintSeason(); seasonBox.hidePopover(); if (season().id === was) return; if (world) world.theme(themeName()); outside.season(); }));
+paintSeason();
 
 const calmBtn = $('#calm-toggle'), calmOn = root.classList.contains('calm');
 calmBtn.setAttribute('aria-pressed', String(calmOn));
@@ -522,7 +559,9 @@ function onPick(p) {
   if (p.item) return openItem(all.find((x) => x.slug === p.item.slug));
   if (p.folder) return go('#work/' + p.folder);
   if (p.guitar) return strum(p.guitar);
+  if (p.paper) return go('#papers/' + p.paper);
   if (p.spot === 'lamp') return flipTheme();
+  if (p.spot === 'door') return go('#city');
   if (p.spot === 'coffee') return world.brew();
   if (p.spot === 'music') { if (!song) return playSong(fav.jazz); return go('#music'); }
   if (p.spot === 'deck') { world.deck(true); return go('#music'); }
@@ -550,7 +589,7 @@ const SCREENS = () => [
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
   const opts = { calm, fav, folders: FOLDERS, screens: SCREENS(), jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=13')).createRoom : (await import('./scene.js?v=20261229a')).createScene;
+  const make = kind === '3d' ? (await import('./room.js?v=20')).createRoom : (await import('./scene.js?v=20261229d')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;

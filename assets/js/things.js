@@ -13,12 +13,23 @@ const mirror = (half) => `<g>${half}<g transform="scale(-1 1)">${half}</g></g>`;
 const neck = (c, top) => box(-5, top, 10, -top - 20, c, 2) + [0.18, 0.33, 0.46, 0.58, 0.69, 0.79].map((k) => `<path d="M-5 ${top + (-top - 40) * k}h10" stroke="var(--s-black)" stroke-width="1.2" opacity=".5"/>`).join('');
 const pegs = (y0) => mirror([0, 9, 18].map((d) => dot(11, y0 + d, 2.6, 'pale')).join(''));
 const strings = '<path class="strings" d="M-2.4 -158V40M0 -158V40M2.4 -158V40" stroke="var(--s-pale)" stroke-width=".7" fill="none"/>';
-const ROUND = 'M0 -58C22 -61 36 -50 34 -34C33 -20 25 -16 27 -4C29 9 45 13 45 34C45 55 25 65 0 65Z';
+/* the outlines; room-play.js cuts the guitars of the 3D wall from the same ones, so only M, C, L and Z are used */
+export const SHAPES = {
+  strat: 'M-8 -34C-10 -46 -20 -66 -30 -62C-41 -57 -32 -34 -34 -18C-36 0 -46 12 -44 34C-42 57 -20 65 2 64C28 63 45 52 42 28C40 10 31 2 31 -14C31 -28 37 -40 31 -47C23 -54 12 -44 8 -34Z',
+  guard: 'M-6 -30C-16 -44 -24 -52 -27 -48C-31 -42 -22 -28 -23 -12C-24 4 -14 12 -12 28L20 44C28 40 25 20 20 8C16 -4 25 -24 22 -32C16 -36 11 -32 8 -30Z',
+  stratHead: 'M-6 -144L-8 -160C-8 -178 2 -186 10 -178C16 -170 8 -160 7 -144Z',
+  semi: 'M0 -30L9 -30C12 -46 20 -62 32 -58C44 -52 31 -30 32 -14C33 2 48 8 48 32C48 55 26 65 0 65Z',
+  semiHead: 'M-7 -144L-10 -172L-4 -178L0 -173L4 -178L10 -172L7 -144Z',
+  round: 'M0 -58C22 -61 36 -50 34 -34C33 -20 25 -16 27 -4C29 9 45 13 45 34C45 55 25 65 0 65Z',
+  head: 'M-7 -144L-9 -176L9 -176L7 -144Z',
+  scratch: 'M8 -18C26 -14 28 6 14 16C10 8 6 2 14 -6Z'
+};
+const ROUND = SHAPES.round;
 const GUITARS = {
-  strat: () => path('M-8 -34C-10 -46 -20 -66 -30 -62C-41 -57 -32 -34 -34 -18C-36 0 -46 12 -44 34C-42 57 -20 65 2 64C28 63 45 52 42 28C40 10 31 2 31 -14C31 -28 37 -40 31 -47C23 -54 12 -44 8 -34Z', 'black') + path('M-6 -30C-16 -44 -24 -52 -27 -48C-31 -42 -22 -28 -23 -12C-24 4 -14 12 -12 28L20 44C28 40 25 20 20 8C16 -4 25 -24 22 -32C16 -36 11 -32 8 -30Z', 'pale') + neck('maple', -146) + path('M-6 -144L-8 -160C-8 -178 2 -186 10 -178C16 -170 8 -160 7 -144Z', 'maple') + [-168, -161, -154].map((y) => dot(-10, y, 2.4, 'pale')).join('') + [-14, 4, 22].map((y) => box(-10, y, 20, 5, 'black', 2.5)).join('') + box(-10, 34, 20, 7, 'dim', 2),
-  semi: () => mirror(path('M0 -30L9 -30C12 -46 20 -62 32 -58C44 -52 31 -30 32 -14C33 2 48 8 48 32C48 55 26 65 0 65Z', 'honey') + line('M31 6C25 10 33 24 27 32', 'black', 2.4)) + neck('dim', -146) + path('M-7 -144L-10 -172L-4 -178L0 -173L4 -178L10 -172L7 -144Z', 'dim') + pegs(-168) + [-10, 14].map((y) => box(-11, y, 22, 9, 'black', 2)).join('') + box(-12, 34, 24, 4, 'pale', 2) + dot(28, 46, 3, 'black') + dot(36, 36, 3, 'black'),
-  acoustic: () => mirror(path(ROUND, 'pale')) + mirror(line(ROUND.replace('Z', ''), 'black', 3)) + path('M8 -18C26 -14 28 6 14 16C10 8 6 2 14 -6Z', 'black') + dot(0, -12, 13, 'black') + neck('dim', -146) + path('M-7 -144L-9 -176H9L7 -144Z', 'dim') + pegs(-170) + box(-17, 34, 34, 6, 'black', 3),
-  classical: () => mirror(path(ROUND, 'black')) + mirror(line(ROUND.replace('Z', ''), 'pale', 2)) + dot(0, -12, 15, 'pale') + dot(0, -12, 12, 'black') + neck('dim', -146) + path('M-7 -144L-9 -176H9L7 -144Z', 'dim') + box(-5, -172, 3, 24, 'black', 1.5) + box(2, -172, 3, 24, 'black', 1.5) + pegs(-170) + box(-17, 34, 34, 6, 'pale', 3)
+  strat: () => path(SHAPES.strat, 'black') + path(SHAPES.guard, 'pale') + neck('maple', -146) + path(SHAPES.stratHead, 'maple') + [-168, -161, -154].map((y) => dot(-10, y, 2.4, 'pale')).join('') + [-14, 4, 22].map((y) => box(-10, y, 20, 5, 'black', 2.5)).join('') + box(-10, 34, 20, 7, 'dim', 2),
+  semi: () => mirror(path(SHAPES.semi, 'honey') + line('M31 6C25 10 33 24 27 32', 'black', 2.4)) + neck('dim', -146) + path(SHAPES.semiHead, 'dim') + pegs(-168) + [-10, 14].map((y) => box(-11, y, 22, 9, 'black', 2)).join('') + box(-12, 34, 24, 4, 'pale', 2) + dot(28, 46, 3, 'black') + dot(36, 36, 3, 'black'),
+  acoustic: () => mirror(path(ROUND, 'pale')) + mirror(line(ROUND.replace('Z', ''), 'black', 3)) + path(SHAPES.scratch, 'black') + dot(0, -12, 13, 'black') + neck('dim', -146) + path(SHAPES.head, 'dim') + pegs(-170) + box(-17, 34, 34, 6, 'black', 3),
+  classical: () => mirror(path(ROUND, 'black')) + mirror(line(ROUND.replace('Z', ''), 'pale', 2)) + dot(0, -12, 15, 'pale') + dot(0, -12, 12, 'black') + neck('dim', -146) + path(SHAPES.head, 'dim') + box(-5, -172, 3, 24, 'black', 1.5) + box(2, -172, 3, 24, 'black', 1.5) + pegs(-170) + box(-17, 34, 34, 6, 'pale', 3)
 };
 export const guitar = (g) => `<g class="guitar" data-p="guitar:${g.id}"><rect x="-50" y="-185" width="100" height="255" fill="transparent"/>${(GUITARS[g.id] || GUITARS.acoustic)()}${strings}</g>`;
 
@@ -117,7 +128,7 @@ const win = () => { const x = W.x + 8, y = W.y + 8, w = W.w - 16, h = W.h - 16, 
   <g clip-path="url(#pane)"><g class="drape drape--l">${box(x, y, half, h, 'drape', 0)}<path d="${[0, 1, 2, 3, 4, 5].map((i) => `M${x + 14 + i * 22} ${y}V${b}`).join('')}" stroke="var(--s-drape-d)" stroke-width="7" opacity=".7"/></g><g class="drape drape--r">${box(x + w - half, y, half, h, 'drape', 0)}<path d="${[0, 1, 2, 3, 4, 5].map((i) => `M${x + w - half + 10 + i * 22} ${y}V${b}`).join('')}" stroke="var(--s-drape-d)" stroke-width="7" opacity=".7"/></g><g class="sun"><circle cx="370" cy="140" r="120" fill="url(#w-day)"/></g></g>
   ${box(W.x - 10, W.y - 9, W.w + 20, 6, 'furn-l', 3)}${dot(W.x - 10, W.y - 6, 5, 'coral')}${dot(W.x + W.w + 10, W.y - 6, 5, 'coral')}${box(W.x - 8, W.y + W.h - 2, W.w + 16, 10, 'furn-l', 3)}</g>`; };
 
-export const chair = `<g id="chair">${box(745, 606, 10, 82, 'black', 2)}${line('M750 688L706 712M750 688L794 712M750 688V712', 'black', 8)}${[704, 750, 796].map((x) => dot(x, 714, 6, 'black')).join('')}${box(690, 598, 120, 16, 'furn-d', 8)}${box(702, 528, 96, 74, 'furn-l', 16)}${box(716, 542, 68, 46, 'furn', 10)}</g>`;
+export const chair = `<g id="chair">${box(745, 606, 10, 82, 'black', 2)}${line('M750 688L706 712M750 688L794 712M750 688V712', 'black', 8)}${[704, 750, 796].map((x) => dot(x, 714, 6, 'black')).join('')}${box(690, 598, 120, 16, 'black', 8)}${box(700, 526, 100, 78, 'neon', 17)}${box(703, 529, 94, 72, 'black', 15)}${box(724, 538, 5, 54, 'neon', 2)}${box(771, 538, 5, 54, 'neon', 2)}</g>`;
 
 export const wall = (opts) => `<defs>
   <radialGradient id="glow"><stop offset="0" stop-color="var(--s-peach)" stop-opacity=".5"/><stop offset=".5" stop-color="var(--s-coral)" stop-opacity=".16"/><stop offset="1" stop-color="var(--s-coral)" stop-opacity="0"/></radialGradient>
@@ -166,5 +177,5 @@ export const me = `<ellipse id="me-shade" cy="${FLOOR + 6}" rx="70" ry="8" fill=
 <g id="me-prop">
   <g data-prop="phone">${box(-10, -34, 20, 38, 'black', 4)}${box(-7.5, -30, 15, 29, 'cyan', 2)}</g>
   <g data-prop="mug">${box(-11, -22, 22, 25, 'pale', 4)}</g>
-  <g data-prop="pad"><path d="M-26 -10Q-30 -14 -20 -16H20Q30 -14 26 -10L32 8Q28 16 18 4H-18Q-28 16 -32 8Z" fill="var(--s-pale)"/>${dot(-9, -4, 4, 'black')}${dot(9, -4, 4, 'black')}</g>
+  <g data-prop="pad"><path d="M-30 -26H30Q42 -26 44 -14L50 14Q50 28 41 27Q34 26 27 10H-27Q-34 26 -41 27Q-50 28 -50 14L-44 -14Q-42 -26 -30 -26Z" transform="scale(.88)" fill="var(--s-black)" stroke="var(--s-neon)" stroke-width="3"/><rect x="-14" y="-20" width="28" height="14" rx="3" fill="var(--s-neon)"/>${dot(-14, 2, 5.5, 'furn-l')}${dot(14, 2, 5.5, 'furn-l')}<path d="M-29 -18v12M-35 -12h12" stroke="var(--s-pale)" stroke-width="4.5"/>${dot(29, -18, 3, 'neon')}${dot(29, -6, 3, 'neon')}${dot(23, -12, 3, 'neon')}${dot(35, -12, 3, 'neon')}</g>
   <g data-prop="book"><path d="M-40 -34Q-20 -42 0 -32Q20 -42 40 -34V18Q20 10 0 20Q-20 10 -40 18Z" fill="${'#D98A5A'}"/><path d="M0 -32V20" stroke="var(--s-black)" stroke-width="2" opacity=".4"/></g></g>`;

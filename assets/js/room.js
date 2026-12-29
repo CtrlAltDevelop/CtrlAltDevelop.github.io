@@ -3,9 +3,15 @@
    measured from whatever text that address shows. Same interface as scene.js, the flat room, which takes over
    when a device has no 3D or cannot keep up. A frame is drawn only while something moves. */
 import * as THREE from './vendor/three.module.min.js';
-import { ROOM, ROUTES, SPOTS, find } from './routes.js?v=8';
+import { ROOM, ROUTES, SPOTS, GLASS, find } from './routes.js?v=11';
 import { createScreens, SCREEN_MS } from './screens.js?v=1';
-import { createMe } from './me.js?v=9';
+import { createMe } from './me.js?v=13';
+import { furnishDoor, furnishDesk } from './room-door.js?v=4';
+import { furnishSill } from './room-season.js?v=1';
+import { season, drawFall } from './season.js?v=1';
+import { furnishGuitars, furnishGames } from './room-play.js?v=1';
+import { furnishPapers } from './room-papers.js?v=1';
+import { furnishScreens } from './room-desk.js?v=2';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
@@ -20,7 +26,7 @@ function build(gl, light, { fav, folders, screens, wake }) {
     const d = $('div', li), org = txt($('b', d)), text = txt($('p', d));
     return { when: txt($('span', li)), org, role: txt(d).replace(org, '').replace(text, '').trim(), text };
   });
-  const papers = $$('li', $('.paper-list')).map((li) => ({ title: txt($('.paper__title', li)) }));
+  const papers = $$('li', $('.paper-list')).map((li) => ({ id: li.dataset.id, name: li.dataset.name, title: txt($('.paper__title', li)) }));
 
   /* the flat room's own colours, from home.css. No lights and no shadows: every face has one plain tone */
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim();
@@ -56,8 +62,8 @@ function build(gl, light, { fav, folders, screens, wake }) {
   const shade = new THREE.Color(c('wall')).lerp(new THREE.Color(c('black')), light ? 0.09 : 0.36);
   put(new THREE.PlaneGeometry(W, D).rotateX(Math.PI / 2), plain(shade), scene, 0, H, mid);
   /* each wall is a group: x runs to the viewer's right along it, y up, z out into the room */
-  const back = wall(W, c('wall'), 0, BACK, 0), left = wall(D, shade, -W / 2, mid, Math.PI / 2), right = wall(D, shade, W / 2, mid, -Math.PI / 2); wall(W, c('wall'), 0, front, Math.PI);
-  parts.walls = [[0, back], [-90, left], [90, right]];      // what stands at a wall, and the way the camera looks at it
+  const back = wall(W, c('wall'), 0, BACK, 0), left = wall(D, shade, -W / 2, mid, Math.PI / 2), right = wall(D, shade, W / 2, mid, -Math.PI / 2); const exit = wall(W, c('wall'), 0, front, Math.PI);
+  parts.walls = [[0, back], [-90, left], [90, right], [180, exit]];      // what stands at a wall, and the way the camera looks at it
 
   /* ---------- left wall: résumé, career log, papers ---------- */
   own = 'left';
@@ -72,9 +78,6 @@ function build(gl, light, { fav, folders, screens, wake }) {
     jobs.forEach((j, i) => { const y = h * (0.14 + i * 0.148); g.fillStyle = i === job ? c('coral') : c('lav'); g.beginPath(); g.arc(w * 0.121, y, w * 0.026, 0, 7); g.fill(); g.fillStyle = i === job ? '#FFFFFF' : c('pale'); g.font = `700 ${w * 0.066}px "JetBrains Mono"`; g.fillText(j.org, w * 0.2, y + h * 0.01); g.fillStyle = c('lav'); g.font = `500 ${w * 0.042}px "JetBrains Mono"`; g.fillText(j.when, w * 0.2, y + h * 0.066); });
   });
   const log = tag(frame(left, 1.35, 1.5, LOG_W, LOG_H, parts.log(0)), { spot: 'experience' }); parts.logFace = log.children[1];
-  papers.slice(0, 5).forEach((p, i) => { const top = i < 3; tag(frame(left, -1.3 + (top ? i - 1 : i - 3.5) * 0.46, top ? 1.78 : 1.18, 0.33, 0.45, drawn(0.33, 0.45, (g, w, h) => {
-    g.fillStyle = c('page'); g.fillRect(0, 0, w, h); bar(g, i ? c('violet') : c('coral'), w * 0.12, h * 0.12, w * 0.6, h * 0.04); bar(g, i ? c('violet') : c('coral'), w * 0.12, h * 0.19, w * 0.4, h * 0.04); for (let k = 0; k < 8; k++) bar(g, c('page-d'), w * 0.12, h * (0.32 + k * 0.072), w * (0.76 - k * 5 % 4 * 0.07), h * 0.022);
-  }, 256), 0.018, c('furn-l')), { spot: 'academic' }); });
   let pots = 0; const plant = (parent, x, y, z, s) => { const g = group(parent, x, y, z, s), top = group(g, 0, 0.15, 0); put(rod(0.1, 0.075, 0.17), c('coral'), g, 0, 0.085, 0); const leaf = new THREE.SphereGeometry(1, 12, 8); for (const [a, b, r] of [[0, 0.33, 0], [-0.06, 0.28, 0.45], [0.06, 0.28, -0.45]]) { const n = put(leaf, c('cactus'), top, a, b - 0.15, 0); n.scale.set(0.045, 0.17, 0.045); n.rotation.z = r; } return toy('plant' + pots++, g, 'Plant', 1.8, (t) => { top.rotation.z = t < 1.8 ? Math.sin(t * 13) * 0.24 * Math.exp(-t * 2.2) : 0; }); };
   for (const [x, w] of [[-1.3, 1.25], [1.35, 1.1]]) { put(box(w, 0.4, 0.3), c('furn'), left, x, 0.24, 0.17); put(box(w + 0.06, 0.03, 0.34), c('furn-l'), left, x, 0.455, 0.17); for (const k of [-1, 1]) { put(box(w / 2 - 0.05, 0.32, 0.01), c('furn-l'), left, x + k * w / 4, 0.24, 0.325); put(box(0.1, 0.014, 0.012), plain(c('black')), left, x + k * w / 4, 0.33, 0.336); } }
   plant(left, -1.72, 0.47, 0.17, 0.8); plant(left, 1.7, 0.47, 0.17, 0.8); ['coral', 'lav', 'honey'].forEach((n, i) => put(box(0.26 - i * 0.03, 0.035, 0.18), c(n), left, -0.95, 0.488 + i * 0.035, 0.17)); ['violet', 'pale'].forEach((n, i) => put(box(0.26 - i * 0.04, 0.035, 0.18), c(n), left, 1.02, 0.488 + i * 0.035, 0.17));
@@ -90,9 +93,9 @@ function build(gl, light, { fav, folders, screens, wake }) {
   /* ---------- back wall: window, desk, shelf ---------- */
   own = 'back';
   const win = frame(back, -1.78, 1.62, 0.82, 0.95, drawn(0.82, 0.95, (g, w, h) => {
-    g.fillStyle = c('sky'); g.fillRect(0, 0, w, h); g.fillStyle = light ? c('honey') : c('yellow'); g.beginPath(); g.arc(w * 0.72, h * 0.24, w * 0.085, 0, 7); g.fill();
+    const air = g.createLinearGradient(0, 0, 0, h); season().sky[light ? 'light' : 'dark'].forEach((n, i) => air.addColorStop(i / 2, n)); g.fillStyle = air; g.fillRect(0, 0, w, h); g.fillStyle = light ? c('honey') : c('yellow'); g.beginPath(); g.arc(w * 0.72, h * 0.24, w * 0.085, 0, 7); g.fill();
     for (let i = 0; i < 7; i++) { const x = i * w / 7, t = h * (0.52 + (i * 29 % 11) / 40); g.fillStyle = light ? c('furn-l') : c('screen'); g.fillRect(x, t, w / 7 + 1, h); for (let a = 0; a < 2; a++) for (let b = 0; b < 7; b++) if ((a * 3 + b * 5 + i) % 4 < 1) { g.fillStyle = light ? c('page-d') : c('peach'); g.fillRect(x + w * (0.03 + a * 0.055), t + h * (0.04 + b * 0.065), w * 0.022, h * 0.028); } }
-    g.strokeStyle = light ? 'rgba(255,255,255,.75)' : 'rgba(201,196,240,.4)'; g.lineWidth = w * 0.004; g.beginPath(); for (let i = 0; i < 70; i++) { const x = i * 137 % w, y = i * 211 % h; g.moveTo(x, y); g.lineTo(x - w * 0.012, y + h * 0.055); } g.stroke();      // it rains out there: city.js
+    drawFall(g, w, h, light);      // the weather out there: season.js
   }), 0.045, c('furn')); put(box(0.03, 0.95, 0.02), plain(c('furn')), win, 0, 0, 0.02); put(box(0.82, 0.03, 0.02), plain(c('furn')), win, 0, 0, 0.02); put(box(0.98, 0.05, 0.12), c('furn-l'), win, 0, -0.54, 0.05);
   tag(win, { spot: 'city' });
   /* a clock with the time where he lives */
@@ -107,22 +110,20 @@ function build(gl, light, { fav, folders, screens, wake }) {
   const drawer = group(cab, 0, 0.09, 0.24); put(box(0.36, 0.17, 0.014), c('furn-l'), drawer, 0, 0, 0.004); put(box(0.12, 0.014, 0.012), plain(c('black')), drawer, 0, 0, 0.015); put(box(0.32, 0.1, 0.3), c('furn-d'), drawer, 0, -0.03, -0.15);
   const duck = group(drawer, -0.03, 0, -0.09, 0.9, 0.5); put(new THREE.SphereGeometry(0.055, 16, 12), c('yellow'), duck, 0, 0.04, 0).scale.set(1, 0.8, 1.25); put(new THREE.SphereGeometry(0.036, 16, 12), c('yellow'), duck, 0, 0.105, 0.03); put(new THREE.ConeGeometry(0.015, 0.035, 8).rotateX(Math.PI / 2), c('coral'), duck, 0, 0.1, 0.075); for (const x of [-0.016, 0.016]) put(new THREE.SphereGeometry(0.006, 8, 6), c('black'), duck, x, 0.117, 0.06);
   toy('drawer', cab, 'Drawer', 4.2, (t) => { const o = soft(t / 0.5) * (1 - soft((t - 3.6) / 0.5)); drawer.position.z = 0.24 + o * 0.2; duck.position.y = -0.03 + 0.09 * soft((t - 0.35) / 0.3) * (1 - soft((t - 3.2) / 0.3)); duck.rotation.z = Math.sin(t * 9) * 0.14 * o; });
-  put(box(0.05, 0.16, 0.03), c('black'), desk, 0, 0.72, -0.18); put(box(0.3, 0.014, 0.16), c('black'), desk, 0, 0.65, -0.16);
-  put(box(1.06, 0.68, 0.03), plain(c('black')), desk, 0, 1.08, -0.18);
   const code = drawn(1, 0.625, (g, w, h) => {
     g.fillStyle = c('screen'); g.fillRect(0, 0, w, h); g.fillStyle = c('glass'); g.fillRect(0, 0, w * 0.17, h); for (let i = 0; i < 6; i++) bar(g, i === 1 ? c('coral') : c('dim'), w * 0.04, h * (0.12 + i * 0.09), w * 0.08, h * 0.022);
     [[0, 'coral', 0.14, 'cyan', 0.12], [1, 'lav', 0.09, 'yellow', 0.2], [2, 'cyan', 0.17, 'lav', 0.1], [3, 'cyan', 0.1, 'coral', 0.07], [3, 'yellow', 0.15, 'lav', 0.08], [2, 'lav', 0.08, 'cyan', 0.14], [1, 'coral', 0.12, 'yellow', 0.09], [0, 'cyan', 0.1, 'lav', 0.05]].forEach(([d, a, u, b, v], i) => { const x = w * (0.22 + d * 0.035), y = h * (0.12 + i * 0.1); bar(g, c(a), x, y, w * u, h * 0.026); bar(g, c(b), x + w * (u + 0.02), y, w * v, h * 0.026); });
     g.fillStyle = c('glass'); g.beginPath(); g.roundRect(w * 0.68, h * 0.1, w * 0.26, h * 0.76, 10); g.fill(); [0.5, 0.42, 0.46, 0.34, 0.28, 0.2].forEach((y, i) => bar(g, i % 3 ? c('cyan') : c('coral'), w * (0.715 + i * 0.034), h * y, w * 0.013, h * 0.17));
   }, 1024);
-  let covered = null; const glass = parts.glass = put(new THREE.PlaneGeometry(1, 0.625), code, desk, 0, 1.08, -0.163); const TINT = { flutter: c('cyan'), python: c('lav'), project: c('violet'), product: c('coral'), personal: c('peach') };
-  const show = parts.screens = createScreens({ code, drawn, bar, c, job: jobs[0], list: screens, tint: TINT, wake }); parts.turn = (n) => { if (n === undefined) show.next(); else show.to(n); glass.userData.tag = { screen: show.tag() }; if (!covered) glass.material = show.face(); };
-  /* the desk's screen shows a project's picture, or takes turns when nothing is open (screens.js) */
-  parts.cover = (url) => { if (covered) { covered.map.dispose(); covered.dispose(); covered = null; } if (!url) { glass.material = show.face(); return; } const t = loader.load(url, wake); t.colorSpace = THREE.SRGBColorSpace; glass.material = covered = new THREE.MeshBasicMaterial({ map: t }); };
-  put(box(0.46, 0.014, 0.13), c('lav'), desk, -0.02, 0.65, 0.13); put(box(0.055, 0.016, 0.085), c('lav'), desk, 0.32, 0.65, 0.13);
-  put(rod(0.033, 0.03, 0.075), c('coral'), desk, -0.46, 0.68, 0.13);
-  const lamp = group(desk, -0.8, 0.642, -0.06); put(rod(0.07, 0.07, 0.014), c('black'), lamp, 0, 0.007, 0); put(rod(0.007, 0.007, 0.32, 8), c('black'), lamp, 0, 0.16, 0); put(rod(0.055, 0.1, 0.12), plain(c('yellow')), lamp, 0, 0.36, 0); tag(lamp, { spot: 'lamp' });
+  const TINT = { flutter: c('cyan'), python: c('lav'), project: c('violet'), product: c('coral'), personal: c('peach') };
+  /* his gear is black and green: a mat, a lit keyboard, a mouse and a mug */
+  const neon = plain(c('neon')); put(box(0.72, 0.003, 0.185), neon, desk, 0.09, 0.6435, 0.175); put(box(0.71, 0.005, 0.175), c('black'), desk, 0.09, 0.644, 0.175); put(box(0.466, 0.006, 0.136), neon, desk, 0.0, 0.65, 0.175); put(box(0.46, 0.014, 0.13), c('black'), desk, 0.0, 0.657, 0.175);
+  put(new THREE.PlaneGeometry(0.45, 0.12).rotateX(-Math.PI / 2), drawn(0.45, 0.12, (g, w, h) => { g.fillStyle = c('neon'); g.fillRect(0, 0, w, h); for (let r = 0; r < 5; r++) { let x = 0; const keys = r === 4 ? [1.4, 1.4, 6, 1.4, 1.4, 1, 1, 1] : [1 + r * 0.3, ...Array(12).fill(1), 1.6 - r * 0.3], k = w / keys.reduce((a, b) => a + b); for (const n of keys) { g.fillStyle = c('black'); g.beginPath(); g.roundRect(x + 2, r * h / 5 + 2, n * k - 4, h / 5 - 4, 5); g.fill(); x += n * k; } } }, 768), desk, 0.0, 0.6645, 0.175);
+  const mouse = group(desk, 0.34, 0.648, 0.18), shell = put(new THREE.SphereGeometry(0.032, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), c('black'), mouse); shell.scale.set(0.9, 0.85, 1.4); put(box(0.007, 0.012, 0.02), neon, mouse, 0, 0.025, -0.018); put(new THREE.TorusGeometry(0.032, 0.0025, 6, 28).rotateX(Math.PI / 2), neon, mouse, 0, 0.002, 0).scale.set(0.92, 1, 1.42);
+  put(rod(0.033, 0.03, 0.075), c('black'), desk, -0.31, 0.68, 0.2); put(rod(0.0335, 0.0325, 0.012), neon, desk, -0.31, 0.69, 0.2);
+  const lamp = group(desk, -0.88, 0.642, -0.06); put(rod(0.07, 0.07, 0.014), c('black'), lamp, 0, 0.007, 0); put(rod(0.007, 0.007, 0.32, 8), c('black'), lamp, 0, 0.16, 0); put(rod(0.055, 0.1, 0.12), plain(c('yellow')), lamp, 0, 0.36, 0); tag(lamp, { spot: 'lamp' });
   const cell = group(desk, 0.48, 0.65, 0.14, 1, -0.2); put(box(0.08, 0.012, 0.15), c('black'), cell); put(new THREE.PlaneGeometry(0.068, 0.136).rotateX(-Math.PI / 2), plain(c('coral')), cell, 0, 0.0065, 0); tag(cell, { spot: 'contact' }); parts.cell = cell;
-  const chair = parts.chair = group(back, 0, 0, 0, 0.8); let whirl = 0; parts.sit = (on) => { chair.position.set(on ? -0.55 : -1.8, 0, on ? 0.82 : 0.6); chair.rotation.y = on ? 0 : 0.6 + whirl; }; parts.sit(false); put(pad(0.46, 0.5, 0.06, 0.09), c('violet'), chair, 0, 0.86, 0.22); put(box(0.46, 0.07, 0.44), c('violet'), chair, 0, 0.47, 0); put(rod(0.022, 0.022, 0.4, 10), c('black'), chair, 0, 0.24, 0); put(rod(0.22, 0.24, 0.03), c('black'), chair, 0, 0.03, 0); toy('chair', chair, 'Chair', 2.6, (t) => { const k = 1 - Math.min(1, t / 2.6); whirl = t < 2.6 ? Math.PI * 6 * (1 - k * k * k) : 0; });
+  const chair = parts.chair = group(back, 0, 0, 0, 0.8); let whirl = 0; parts.sit = (on) => { chair.position.set(on ? -0.55 : -1.8, 0, on ? 0.82 : 0.6); chair.rotation.y = on ? 0 : 0.6 + whirl; }; parts.sit(false); put(pad(0.49, 0.53, 0.045, 0.1), neon, chair, 0, 0.86, 0.22); put(pad(0.46, 0.5, 0.066, 0.09), c('black'), chair, 0, 0.86, 0.22); for (const x of [-0.12, 0.12]) put(box(0.022, 0.36, 0.076), neon, chair, x, 0.86, 0.22); put(box(0.46, 0.07, 0.44), c('black'), chair, 0, 0.47, 0); put(box(0.468, 0.014, 0.448), neon, chair, 0, 0.45, 0); put(rod(0.022, 0.022, 0.4, 10), c('black'), chair, 0, 0.24, 0); put(rod(0.22, 0.24, 0.03), c('black'), chair, 0, 0.03, 0); toy('chair', chair, 'Chair', 2.6, (t) => { const k = 1 - Math.min(1, t / 2.6); whirl = t < 2.6 ? Math.PI * 6 * (1 - k * k * k) : 0; });
   /* the coffee machine: the water runs, the cup fills and steams, and he takes it */
   const maker = group(desk, 0.8, 0.6425, -0.04); put(box(0.2, 0.03, 0.24), c('black'), maker, 0, 0.015, 0); put(box(0.2, 0.3, 0.1), c('coral'), maker, 0, 0.15, -0.07); put(box(0.2, 0.1, 0.23), c('coral'), maker, 0, 0.27, -0.005); put(box(0.15, 0.012, 0.18), c('coral-d'), maker, 0, 0.326, -0.01); put(box(0.13, 0.012, 0.1), c('furn-l'), maker, 0, 0.034, 0.05); put(rod(0.032, 0.026, 0.04), c('black'), maker, 0, 0.2, 0.05); put(box(0.022, 0.016, 0.09), c('black'), maker, 0, 0.2, 0.11);
   const led = put(new THREE.CircleGeometry(0.011, 16), plain(c('coral-d')), maker, 0.065, 0.275, 0.1115), dim = new THREE.Color(c('coral-d')), lit = new THREE.Color(c('yellow')); put(new THREE.CircleGeometry(0.02, 20), plain(c('pale')), maker, -0.055, 0.275, 0.1115);
@@ -139,13 +140,17 @@ function build(gl, light, { fav, folders, screens, wake }) {
   ['lav', 'coral', 'pale', 'violet', 'honey'].forEach((n, i) => { put(box(0.055, 0.25 + i % 3 * 0.03, 0.17), c(n), shelf, -0.56 + i * 0.066, 0.64 + i % 3 * 0.015, 0).userData.tag = { spot: 'books' }; });
   plant(shelf, 0.42, 0.515, 0, 0.62); plant(shelf, -0.42, 1.605, 0, 0.9); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, -0.3, 0.2, 0.01); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, 0.3, 0.2, 0.01);
 
+  const kit = { THREE, c, light, put, group, box, rod, pad, mat, plain, drawn, bar, frame, tag, toy, soft, loose, plant, parts };
+  furnishScreens(desk, kit, { code, jobs, song: fav.jazz, wake, createShow: (first) => createScreens({ code: first, drawn, bar, c, job: jobs[0], list: screens, tint: TINT, wake }) }); furnishDesk(back, desk, kit); furnishSill(win, kit);
+  { const was = own; own = 'left'; furnishPapers(left, kit, papers); own = was; }
+
   /* ---------- right wall: a place to rest ---------- */
   own = 'right';
   put(new THREE.CircleGeometry(0.8, 48).rotateX(-Math.PI / 2), plain(c('drape')), right, 0.5, 0.004, 1.25);
-  const sofa = group(right, 0.5, 0, 0.42, 0.78); put(box(2.1, 0.2, 0.8), c('coral-d'), sofa, 0, 0.22, 0); put(pad(2.1, 0.62, 0.2, 0.1), c('coral-d'), sofa, 0, 0.55, -0.3); for (const x of [-0.98, 0.98]) put(pad(0.2, 0.46, 0.8, 0.08), c('coral-d'), sofa, x, 0.36, 0.01); for (const x of [-0.44, 0.44]) put(box(0.85, 0.13, 0.62), c('coral'), sofa, x, 0.385, 0.08); const pillow = put(pad(0.34, 0.34, 0.1, 0.07), c('yellow'), sofa, -0.62, 0.62, -0.08); pillow.rotation.z = 0.2; toy('pillow', pillow, 'Pillow', 0.9, (t) => { const k = Math.min(1, t / 0.9); pillow.position.y = 0.62 + Math.sin(k * Math.PI) * 0.42; pillow.rotation.z = 0.2 + (k < 1 ? k * Math.PI * 2 : 0); }); for (const x of [-0.9, 0.9]) for (const z of [-0.3, 0.3]) put(rod(0.02, 0.02, 0.12, 8), c('black'), sofa, x, 0.06, z);
-  const table = group(right, 0.5, 0, 1.3, 0.72); put(rod(0.38, 0.38, 0.035, 40), c('furn-l'), table, 0, 0.36, 0); put(rod(0.03, 0.03, 0.34, 10), c('black'), table, 0, 0.17, 0); put(rod(0.18, 0.18, 0.02), c('black'), table, 0, 0.01, 0);
+  const sofa = group(right, 0.5, 0, 0.42, 0.78); put(box(2.1, 0.2, 0.8), c('coral-d'), sofa, 0, 0.22, 0); put(pad(2.1, 0.62, 0.2, 0.1), c('coral-d'), sofa, 0, 0.55, -0.3); for (const x of [-0.98, 0.98]) put(pad(0.2, 0.46, 0.8, 0.08), c('coral-d'), sofa, x, 0.36, 0.01); for (const x of [-0.44, 0.44]) put(box(0.85, 0.13, 0.62), c('coral'), sofa, x, 0.385, 0.08); const pillow = put(pad(0.34, 0.34, 0.1, 0.07), c(season().pillow), sofa, -0.62, 0.62, -0.08); pillow.rotation.z = 0.2; toy('pillow', pillow, 'Pillow', 0.9, (t) => { const k = Math.min(1, t / 0.9); pillow.position.y = 0.62 + Math.sin(k * Math.PI) * 0.42; pillow.rotation.z = 0.2 + (k < 1 ? k * Math.PI * 2 : 0); }); for (const x of [-0.9, 0.9]) for (const z of [-0.3, 0.3]) put(rod(0.02, 0.02, 0.12, 8), c('black'), sofa, x, 0.06, z);
+  const table = group(right, 0.02, 0, 1.24, 0.72); put(rod(0.38, 0.38, 0.035, 40), c('furn-l'), table, 0, 0.36, 0); put(rod(0.03, 0.03, 0.34, 10), c('black'), table, 0, 0.17, 0); put(rod(0.18, 0.18, 0.02), c('black'), table, 0, 0.01, 0);
   ['coral', 'violet', 'cyan'].forEach((n, i) => { put(box(0.17, 0.018, 0.22), c(n), table, -0.13, 0.388 + i * 0.019, 0).rotation.y = 0.15 + i * 0.2; });
-  const stick = group(table, 0.15, 0.4, 0.03, 1, -0.4); put(box(0.13, 0.03, 0.065), c('pale'), stick); for (const x of [-0.055, 0.055]) put(box(0.036, 0.03, 0.07), c('pale'), stick, x, 0, 0.045); tag(table, { spot: 'games' });
+  const glow = plain(c('neon')), stick = group(table, 0.15, 0.4, 0.03, 1, -0.4); put(box(0.13, 0.03, 0.065), c('black'), stick); put(box(0.05, 0.032, 0.03), glow, stick, 0, 0, -0.008); for (const x of [-0.055, 0.055]) { put(box(0.036, 0.03, 0.07), c('black'), stick, x, 0, 0.045); put(box(0.038, 0.007, 0.072), glow, stick, x, 0, 0.045); } parts.pad = stick; tag(table, { spot: 'games' });
   fav.posters.slice(0, 3).forEach((p, i) => tag(frame(right, 0.5 + (i - 1) * 0.58, 1.75, 0.42, 0.6, drawn(0.42, 0.6, (g, w, h) => {
     const [a, b, d] = [[c('sky'), c('peach'), c('coral')], [c('coral-d'), c('black'), c('pale')], [c('yellow'), c('page-ink'), c('page-ink')]][i]; g.fillStyle = a; g.fillRect(0, 0, w, h);
     if (i === 0) { bar(g, d, w * 0.2, h * 0.32, w * 0.6, h * 0.16); bar(g, b, w * 0.12, h * 0.42, w * 0.76, h * 0.14); }
@@ -153,20 +158,15 @@ function build(gl, light, { fav, folders, screens, wake }) {
     if (i === 2) { g.fillStyle = b; g.beginPath(); g.arc(w / 2, h * 0.37, w * 0.24, 0, 7); g.fill(); bar(g, a, w * 0.34, h * 0.4, w * 0.32, h * 0.035); }
     g.fillStyle = d; g.textAlign = 'center'; g.font = `700 ${w * 0.115}px "JetBrains Mono"`; g.fillText(p.title, w / 2, h * 0.8, w * 0.86);
   }, 384), 0.022), { spot: 'films' }));
-  function guitar(body, trim, electric) {
-    const g = new THREE.Group(), s = new THREE.Shape(); s.moveTo(0, -0.24); s.bezierCurveTo(0.24, -0.25, 0.22, 0, 0.115, 0.03); s.bezierCurveTo(0.09, 0.05, 0.17, 0.1, 0.14, 0.18);
-    if (electric) { s.bezierCurveTo(0.12, 0.22, 0.07, 0.19, 0.045, 0.13); s.lineTo(-0.045, 0.13); s.bezierCurveTo(-0.06, 0.2, -0.11, 0.24, -0.14, 0.18); } else { s.bezierCurveTo(0.12, 0.23, 0.04, 0.24, 0, 0.235); s.bezierCurveTo(-0.04, 0.24, -0.12, 0.23, -0.14, 0.18); }
-    s.bezierCurveTo(-0.17, 0.1, -0.09, 0.05, -0.115, 0.03); s.bezierCurveTo(-0.22, 0, -0.24, -0.25, 0, -0.24);
-    put(new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: false, curveSegments: 14 }), plain(body), g); if (electric) for (const y of [-0.06, 0.05]) put(box(0.09, 0.024, 0.008), plain(trim), g, 0, y, 0.044); else put(new THREE.CircleGeometry(0.045, 24), plain(trim), g, 0, 0.05, 0.042);
-    put(box(0.11, 0.018, 0.008), plain(trim), g, 0, -0.13, 0.044); put(box(0.045, 0.6, 0.016), plain(c('honey')), g, 0, 0.44, 0.045); put(box(0.07, 0.13, 0.016), plain(body), g, 0, 0.79, 0.045); return g;
-  }
-  [[c('black'), c('pale'), true], [c('honey'), c('black'), true], [c('pale'), c('black'), false], [c('black'), c('honey'), false]].forEach(([a, b, e], i) => { const { id } = fav.guitars[i], up = i < 2, g = parts.guitars[id] = guitar(a, b, e); right.add(g); g.position.set(-1.82 + i % 2 * 0.44, up ? 1.52 : 0.5, 0.02); g.scale.setScalar(0.85); tag(g, { guitar: id }); });
+  furnishGuitars(right, kit, fav.guitars); furnishGames(right, kit, fav);
   const gram = group(right, -0.72, 0, 0.34, 0.8); put(box(0.42, 0.5, 0.38), c('furn'), gram, 0, 0.25, 0); put(box(0.32, 0.1, 0.3), c('honey'), gram, 0, 0.55, 0); put(rod(0.13, 0.13, 0.012, 36), plain(c('black')), gram, 0, 0.606, 0); put(rod(0.04, 0.04, 0.014), plain(c('coral')), gram, 0, 0.607, 0);
   put(new THREE.LatheGeometry([[0.012, 0], [0.018, 0.14], [0.06, 0.27], [0.19, 0.36]].map((p) => new THREE.Vector2(...p)), 28), mat(c('maple'), true), gram, 0, 0.64, -0.11).rotation.set(0.7, 0, 0.12); tag(gram, { spot: 'music' });
   const mark = put(new THREE.CircleGeometry(0.009, 10).rotateX(-Math.PI / 2), plain(c('pale')), gram, 0.024, 0.6145, 0), shine = put(new THREE.PlaneGeometry(0.075, 0.006).rotateX(-Math.PI / 2), plain(c('dim')), gram, 0, 0.6125, 0);
   const notes = [0, 1, 2].map((i) => { const s = new THREE.Shape(); s.absellipse(0, 0, 0.024, 0.017, 0, 7, false, 0.4); const n = loose(new THREE.ShapeGeometry(s), [c('coral'), c('yellow'), c('cyan')][i], gram, 0, 0, 0), stem = loose(new THREE.PlaneGeometry(0.006, 0.09), [c('coral'), c('yellow'), c('cyan')][i], n, 0.02, 0.045, 0), flag = loose(new THREE.PlaneGeometry(0.035, 0.012), [c('coral'), c('yellow'), c('cyan')][i], n, 0.035, 0.08, 0); flag.rotation.z = -0.5; return [n, stem, flag]; });
   parts.record = (t, on) => { const a = t * 3.4; mark.position.set(Math.cos(a) * 0.024, 0.6145, -Math.sin(a) * 0.024); shine.position.set(Math.cos(a) * 0.085, 0.6135, -Math.sin(a) * 0.085); shine.rotation.y = a; notes.forEach((set, i) => { const k = (t / 3 + i / 3) % 1; set[0].position.set(0.12 + k * 0.28 + Math.sin(k * 7 + i) * 0.05, 1.02 + k * 0.62, 0.12); set[0].rotation.z = Math.sin(k * 6 + i) * 0.25; for (const n of set) { n.visible = on; n.material.opacity = Math.min(1, k * 6, (1 - k) * 3); } }); }; parts.record(0, false);
   const tall = group(right, 1.68, 0, 0.35); put(rod(0.11, 0.11, 0.015), c('black'), tall, 0, 0.008, 0); put(rod(0.009, 0.009, 1.2, 8), c('black'), tall, 0, 0.6, 0); put(rod(0.09, 0.15, 0.19, 28), plain(c('yellow')), tall, 0, 1.24, 0); tag(tall, { spot: 'lamp' });
+
+  own = 'exit'; furnishDoor(exit, kit);
 
   parts.fade = (g, a) => {
     if (g.userData.a === a) return; g.userData.a = a; g.visible = a > 0;
@@ -191,9 +191,10 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   let room = null, me = null, key = 'welcome', vw = 1, vh = 1, raf = 0, last = 0, slow = 0, frames = 0, cur = 0, list = [], fresh = true, open = null, shown = null, job = 0, ringing = null, dead = false, playing = false, resting = false, reading = false, brewing = 0, prev = 0, touched = 0, doze = 0;
   const running = new Map(), tip = document.createElement('div'); tip.className = 'room-tip'; tip.setAttribute('aria-hidden', 'true'); tip.hidden = true; svg.after(tip);
 
+  const paperOf = (k) => (k.startsWith('papers/') ? k.slice(7) : '');
   function paint() {
     const light = document.documentElement.dataset.theme === 'light', old = room;
-    room = build(gl, light, { fav, folders, screens, wake }); room.parts.turn(old ? old.parts.screens.at() : 0); room.parts.cover(shown);
+    room = build(gl, light, { fav, folders, screens, wake }); room.parts.turn(old ? old.parts.screens.at() : 0); room.parts.cover(shown); room.parts.paper(paperOf(key));
     const was = me; me = createMe({ calm, fav, small: phone, wake }); room.scene.add(me.root); if (was) { const p = was.state(); was.destroy(); me.at(p); } me.go(brewing ? SPOTS.coffee.me : find(key).me, key.split('/')[1], !was);
     if (old) { old.parts.screens.destroy(); old.scene.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.material) { if (n.material.map) n.material.map.dispose(); n.material.dispose(); } }); }
     mark(); wake();
@@ -214,13 +215,14 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   function aim(jump) {
     const row = find(key), s = upright() && row.phone ? { ...row, ...row.phone } : row, f = free(), k = Math.tan(camera.fov * rad / 2);
     const fw = Math.max(120, f.r - f.l) / vw, fh = Math.max(110, f.b - f.t) / vh;
-    goal.t.set(...s.at); goal.yaw = s.yaw * rad; goal.pitch = s.pitch * rad; goal.dist = Math.max(s.see[1] / (2 * k * fh), s.see[0] / (2 * k * camera.aspect * fw));
+    goal.t.set(...s.at); goal.yaw = s.yaw * rad; goal.yaw += Math.round((cam.yaw - goal.yaw) / (2 * Math.PI)) * 2 * Math.PI; goal.pitch = s.pitch * rad; goal.dist = Math.max(s.see[1] / (2 * k * fh), s.see[0] / (2 * k * camera.aspect * fw));
     goal.ox = vw / 2 - (f.l + f.r) / 2; goal.oy = vh / 2 - (f.t + f.b) / 2;
     if (jump || calm) { cam.t.copy(goal.t); for (const n of TURN) cam[n] = goal[n]; }
     wake();
   }
   function wake() { if (!raf && !dead && !resting) { clearTimeout(doze); last = 0; raf = requestAnimationFrame(tick); } }
 
+  const apart = (a, b) => Math.abs(((a - b + 180) % 360 + 360) % 360 - 180);      // the angle between two directions, the short way round
   const dot = V([0, 0, 0]);
   const place = (x, y, z) => { dot.set(x, y, z).project(camera); return [(dot.x + 1) / 2 * vw, (1 - dot.y) / 2 * vh, dot.z < 1]; };
   function tick(now) {
@@ -230,20 +232,21 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     let busy = cam.t.distanceTo(goal.t) > 0.002; if (busy) cam.t.lerp(goal.t, e); else cam.t.copy(goal.t);
     for (const n of TURN) { const d = goal[n] - cam[n]; if (Math.abs(d) > (n[0] === 'o' ? 0.4 : 0.001)) { cam[n] += d * e; busy = true; } else cam[n] = goal[n]; }
     eye.set(-Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)).multiplyScalar(cam.dist).add(cam.t); camera.position.copy(eye); camera.lookAt(cam.t);
-    for (const [deg, g] of room.parts.walls) { const x = Math.min(1, Math.max(0, (Math.abs(cam.yaw / rad - deg) - 45) / 35)); room.parts.fade(g, 1 - x * x * (3 - 2 * x)); }      // only the wall in front keeps its things
+    for (const [deg, g] of room.parts.walls) { const x = Math.min(1, Math.max(0, (apart(cam.yaw / rad, deg) - 45) / 35)); room.parts.fade(g, 1 - x * x * (3 - 2 * x)); }      // only the wall in front keeps its things
     const alive = me.tick(now, dt, cam.yaw); if (alive === 2) busy = true;
     for (const [id, from] of running) { const q = room.parts.toys[id], t = (now - from) / 1000; q.step(Math.min(t, q.secs)); if (t >= q.secs) running.delete(id); busy = true; }
     const pour = brewing ? (now - brewing) / 1000 : -1; room.parts.brew(calm && brewing ? 5 : pour); if (brewing) { if (pour < 5) busy = true; else if (pour > 24) endBrew(); if (pour > 4.4 && !brewed) { brewed = true; me.go(SPOTS.coffee.then); busy = true; } }
-    room.parts.time(); if (playing || played) { room.parts.record(calm ? 0 : now / 1000, playing && !calm); played = playing; }
-    room.parts.sit(me.seated()); const holds = me.holds(); room.parts.cell.visible = holds !== 'phone'; for (const id in room.parts.guitars) room.parts.guitars[id].visible = holds !== id;
+    { const to = key === 'city' ? 1 : 0, d = to - ajar; if (Math.abs(d) > 0.002) { ajar += d * (calm ? 1 : Math.min(1, dt * 4)); busy = true; } else ajar = to; room.parts.door(ajar); } if (find(key).yaw === 180) room.parts.swim(calm ? 0 : now / 1000); if (find(key).yaw === 90) room.parts.match(calm ? 0 : now / 1000);
+    room.parts.time(); if (playing || played) { room.parts.record(calm ? 0 : now / 1000, playing && !calm); room.parts.beat(now / 1000, playing && !calm); played = playing; }
+    room.parts.sit(me.seated()); const holds = me.holds(); room.parts.cell.visible = holds !== 'phone'; room.parts.pad.visible = holds !== 'pad'; for (const id in room.parts.guitars) room.parts.guitars[id].visible = holds !== id;
     camera.setViewOffset(vw, vh, cam.ox, cam.oy, vw, vh); camera.updateMatrixWorld();
 
     room.parts.folders.forEach((g, i) => { const to = key === 'work/' + folders[i].id || key === 'work' && i === cur ? 0.09 : 0.02, d = to - g.position.z; g.position.z += d * (calm ? 1 : Math.min(1, dt * 12)); if (Math.abs(d) > 0.001) busy = true; });
     for (const id in room.parts.guitars) { const to = ringing === id && !calm ? Math.sin(now / 26) * 0.012 : 0, g = room.parts.guitars[id]; if (g.rotation.z !== to) g.rotation.z = to; if (ringing === id) busy = true; }
 
     gl.render(room.scene, camera);
-    if (key.split('/')[0] === 'home') hooks.pins([...Object.entries(ROUTES), ...Object.entries(SPOTS)].filter(([, r]) => r.pin).map(([id, r]) => { const [x, y, ahead] = place(...r.pin); return [id, ahead && r.yaw === s.yaw ? x : -99, y]; }));
-    if (s.glass && open) { const [x, y] = place(s.at[0] - 0.5, s.at[1] + 0.3125, s.at[2]), [x2, y2] = place(s.at[0] + 0.5, s.at[1] - 0.3125, s.at[2]); hooks.live({ x, y, w: x2 - x, h: y2 - y }); }
+    if (key.split('/')[0] === 'home') hooks.pins([...Object.entries(ROUTES), ...Object.entries(SPOTS)].filter(([, r]) => r.pin).map(([id, r]) => { const [x, y, ahead] = place(...r.pin); return [id, ahead && (r.pinYaw ?? r.yaw) === s.yaw ? x : -99, y]; }));
+    if (s.glass && open) { const [X, Y, Z] = s.at, [x] = place(X - GLASS.half, Y, Z + GLASS.bow), [x2] = place(X + GLASS.half, Y, Z + GLASS.bow), [, y] = place(X, Y + GLASS.h / 2, Z), [, y2] = place(X, Y - GLASS.h / 2, Z); hooks.live({ x, y, w: x2 - x, h: y2 - y }); }
 
     /* a device that cannot keep up gets fewer pixels, then the flat room. Gaps of a background tab do not count */
     if (++frames > 20 && frames < 260 && gap > 66 && gap < 400 && ++slow === 25) { slow = 0; if (ratio > 1) { ratio = 1; gl.setPixelRatio(1); gl.setSize(vw, vh, false); } else { hooks.slow(); return; } }
@@ -251,13 +254,13 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     else if (!raf && !document.hidden && (playing && !calm || (alive || brewing) && now - touched < 40000)) doze = setTimeout(wake, calm ? 500 : 45);      // breathing, blinking, a turning record: about 20 pictures a second, while someone is here
   }
 
-  let brewed = false, played = false;
+  let brewed = false, played = false, ajar = 0;
   function endBrew() { if (!brewing) return; brewing = 0; brewed = false; room.parts.brew(-1); me.go(find(key).me, key.split('/')[1]); wake(); }
   function start(id) { if (calm || running.has(id) || id === 'chair' && me.seated()) return; running.set(id, performance.now()); wake(); }
   const alert = () => { touched = performance.now(); };
   /* the name of a thing beside the pointer, and his eyes follow it */
   function hint(t, x, y) {
-    reading = !!(t && t.screen); const name = !t ? '' : t.screen ? t.screen.label : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : t.spot === 'city' ? 'Go outside' : ''; tip.hidden = !name; if (!name) return;
+    reading = !!(t && t.screen); const name = !t ? '' : t.paper ? t.name : t.screen ? t.screen.label : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : t.spot === 'city' || t.spot === 'door' ? 'Go outside' : ''; tip.hidden = !name; if (!name) return;
     tip.textContent = typeof name === 'function' ? name() : name; tip.style.transform = `translate(${Math.min(x + 14, vw - tip.offsetWidth - 8)}px,${y + 18}px)`;
   }
 
@@ -268,7 +271,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     at.set(x / vw * 2 - 1, 1 - y / vh * 2); ray.setFromCamera(at, camera);
     const h = ray.intersectObjects([me.root, ...room.parts.walls.filter(([d]) => d === find(key).yaw).map(([, g]) => g)], true)[0]; return h && h.object.userData.tag || null;
   }
-  const spotOf = (t) => (!t || t.toy ? null : t.folder ? { spot: 'work', folder: t.folder } : t.guitar ? { spot: 'guitars' } : t.item ? { spot: 'work' } : t);
+  const spotOf = (t) => (!t || t.toy ? null : t.folder ? { spot: 'work', folder: t.folder } : t.guitar ? { spot: 'guitars' } : t.paper ? { spot: 'papers' } : t.item ? { spot: 'work' } : t);
   const lost = () => hooks.slow(); canvas.addEventListener('webglcontextlost', lost);
   function resize() { vw = innerWidth; vh = innerHeight; camera.aspect = vw / vh; camera.updateProjectionMatrix(); gl.setSize(vw, vh, false); aim(true); }
   const watch = new ResizeObserver(resize);
@@ -279,8 +282,9 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   let ring = 0;
   return {
     flat: false, wake, add() {}, deck() {}, play(on) { playing = !!on; me.music(playing); alert(); wake(); },
+    umbrella(taken) { room.parts.umbrella.visible = !taken; wake(); },
     brew() { if (brewing || find(key).yaw !== SPOTS.coffee.yaw) return; alert(); brewing = performance.now(); brewed = calm; me.go(calm ? SPOTS.coffee.then : SPOTS.coffee.me); wake(); }, cols: () => 1, scroll: () => null, hit, start,
-    show(view, title, address) { const was = key; key = address || view; alert(); if (key !== was) { if (brewing) { brewing = 0; brewed = false; } tip.hidden = true; svg.style.cursor = ''; me.go(find(key).me, key.split('/')[1]); } aim(); },
+    show(view, title, address) { const was = key; key = address || view; alert(); if (key !== was) { if (brewing) { brewing = 0; brewed = false; } tip.hidden = true; svg.style.cursor = ''; me.go(find(key).me, key.split('/')[1]); const p = paperOf(key); room.parts.paper(p); if (room.parts.toys['signal-' + p]) start('signal-' + p); } aim(); },
     note(i, address) { if (key !== address && document.documentElement.dataset.view === 'about') { key = address; me.go(find(key).me); aim(); } },
     folder(id, items) { list = items; fresh = true; $$('.pkg.is-cur').forEach((c) => c.classList.remove('is-cur')); wake(); },
     cursor(i) { cur = i; if (!fresh && list[i] && key.startsWith('work/')) { $$('.pkg.is-cur').forEach((c) => c.classList.remove('is-cur')); list[i].card.classList.add('is-cur'); list[i].card.scrollIntoView({ block: 'nearest' }); } fresh = false; wake(); },
