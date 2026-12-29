@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE = ("storefront-demo|duoplay|summa|taskforge|ledger-service|secure-letter-signing|oauth-dpop-server|"
-           "oauth2-identity-platform|phonedock|uptime-monitor|yalda-invitation|power_cut|app_bugsink|ai-platform-api|cheshmak|btcb|business-os")
+           "oauth2-identity-platform|phonedock|uptime-monitor|power_cut|app_bugsink|ai-platform-api|cheshmak|btcb|business-os")
 # Served by the GitHub Pages of the public package repositories, not from here.
 PACKAGES = set("""anchored_popover capsule_nav_bar diamond_percent_slider indicator_tab_bar ohlcv_chart queued_toast toast_overlay
 ruler_scrubber sliding_segmented_control dpop_client offline_mutations safe_json_cast socket_hub sse_connect verdict verdict_bloc

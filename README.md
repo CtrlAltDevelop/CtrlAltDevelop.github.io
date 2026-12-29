@@ -141,7 +141,7 @@ The role buttons in Experience are the log on the vertical monitor.
 
 ## Project pages
 
-Each project with a private repository has its public page in a folder here: `storefront-demo/`, `duoplay/`, `summa/`, `taskforge/`, `ledger-service/`, `secure-letter-signing/`, `oauth-dpop-server/`, `oauth2-identity-platform/`, `phonedock/`, `uptime-monitor/`, `yalda-invitation/`, `btcb/`, `business-os/`. Merging into `main` publishes them.
+Each project with a private repository has its public page in a folder here: `storefront-demo/`, `duoplay/`, `summa/`, `taskforge/`, `ledger-service/`, `secure-letter-signing/`, `oauth-dpop-server/`, `oauth2-identity-platform/`, `phonedock/`, `uptime-monitor/`, `btcb/`, `business-os/`. Merging into `main` publishes them.
 
 - Static pages are edited here.
 - `storefront-demo/` and `summa/` are build output of the Flutter app and the Vite site in their own repositories; rebuild there and copy the result here.
