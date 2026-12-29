@@ -1,7 +1,7 @@
 /* Home page behaviour. The HTML holds all the content and is the only source for it:
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
-import fav, { youtubeId } from './favourites.js?v=20261227e';
+import fav, { youtubeId } from './favourites.js?v=20261229a';
 import { createOutside } from './outside.js?v=5';
 import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
 const root = document.documentElement;
@@ -384,22 +384,27 @@ let sound = null, guitar = null;
 const gBody = $('#guitars-body'), gSeg = el('div', 'seg seg--wrap'), gCard = el('div', 'gcard'); gSeg.setAttribute('role', 'group'); gSeg.setAttribute('aria-label', 'Choose a guitar');
 fav.guitars.forEach((g) => { const b = el('button', 'seg__b', g.name); b.type = 'button'; b.dataset.guitar = g.id; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => strum(g.id)); gSeg.append(b); });
 gBody.append(gSeg, gCard);
-function hushGuitar() { if (sound) sound.stop(); if (world) world.strum(null); }
+function hushGuitar() { if (sound) sound.stop(); paintRiff(''); if (world) world.strum(null); }
 function pickGuitar(id) {
   const g = fav.guitars.find((x) => x.id === id) || null; if (guitar && guitar !== g) hushGuitar(); guitar = g;
   $$('[data-guitar]', gSeg).forEach((b) => b.setAttribute('aria-pressed', String(!!g && b.dataset.guitar === g.id)));
   gCard.replaceChildren();
   if (g) {
-    const acts = el('div', 'actions'); acts.append(button('Play it', 'key--go', () => strum(g.id)));
-    gCard.append(el('h3', '', g.name), el('p', 'lede', g.look + '.'), acts, el('h4', '', 'Songs I love on this one'), g.songs.length ? rows(g.songs.map((s) => [s.title, s.artist, youtubeId(s.youtube) ? button('Play', '', () => playSong(s)) : null])) : el('p', 'lede', 'I am still choosing them. The list goes here soon.'));
+    const list = rows(g.riffs.map((r) => { const b = button('Play', '', () => strum(g.id, r.id)); b.dataset.riff = r.id; b.setAttribute('aria-label', 'Play ' + r.title); return [r.title, r.by, b]; }));
+    gCard.append(el('h3', '', g.name), el('p', 'lede', g.look + '.'), list); if (g.songs.length) gCard.append(el('h4', '', 'Songs I love on this one'), rows(g.songs.map((s) => [s.title, s.artist, youtubeId(s.youtube) ? button('Play', '', () => playSong(s)) : null])));
   }
   if (world) world.guitar(g ? g.id : null);
 }
-async function strum(id) {
+/* without a riff: the first one, and the next one with every press */
+let lastRiff = '';
+const paintRiff = (id) => $$('[data-riff]', gCard).forEach((b) => { const on = b.dataset.riff === id; b.textContent = on ? 'Stop' : 'Play'; b.classList.toggle('key--go', on); });
+async function strum(id, riff) {
   if (!guitar || guitar.id !== id || state.view !== 'guitars') go('#guitars/' + id, { focus: false });
   if (song) stopSong();
-  sound ||= await import('./sound.js?v=20261226u');
-  const s = sound.play(id, () => {}); if (s && world && !calm) world.strum(id, s.hits, s.start, s.ctx);
+  const all = fav.guitars.find((x) => x.id === id).riffs, b = riff && $(`[data-riff="${riff}"].key--go`, gCard); if (b) { hushGuitar(); return; }
+  riff ||= all[(all.findIndex((r) => r.id === lastRiff) + 1) % all.length].id; lastRiff = riff;
+  sound ||= await import('./sound.js?v=20261229a');
+  const s = sound.play(id, riff, () => paintRiff('')); if (!s) return; paintRiff(riff); if (world && !calm) world.strum(id, s.hits, s.start, s.ctx);
 }
 
 /* ---------- search palette ---------- */

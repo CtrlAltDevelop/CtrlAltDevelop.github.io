@@ -15,12 +15,13 @@ export default {
     source: 'https://archive.org/details/09-fa-noose-bi-man-maro'   // CC0
   },
 
-  // Order on the wall, left to right. The id picks the drawing and the melody.
+  // Order on the wall, left to right. The id picks the drawing and the sound.
+  // riffs are played by the site itself; their notes are in sound.js, and all of them are free of copyright.
   guitars: [
-    { id: 'strat', name: 'Stratocaster', look: 'Black with a white pickguard', songs: [] },
-    { id: 'semi', name: 'Semi-hollow electric', look: 'Light brown', songs: [] },
-    { id: 'acoustic', name: 'Acoustic', look: 'White with black binding', songs: [] },
-    { id: 'classical', name: 'Classical', look: 'Black with white binding', songs: [] }
+    { id: 'strat', name: 'Stratocaster', look: 'Black with a white pickguard', songs: [], riffs: [{ id: 'king', title: 'In the Hall of the Mountain King', by: 'Edvard Grieg, 1875' }, { id: 'fifth', title: 'Symphony No. 5', by: 'Ludwig van Beethoven, 1808' }] },
+    { id: 'semi', name: 'Semi-hollow electric', look: 'Light brown', songs: [], riffs: [{ id: 'entertainer', title: 'The Entertainer', by: 'Scott Joplin, 1902' }, { id: 'saints', title: 'When the Saints Go Marching In', by: 'Traditional' }] },
+    { id: 'acoustic', name: 'Acoustic', look: 'White with black binding', songs: [], riffs: [{ id: 'greensleeves', title: 'Greensleeves', by: 'Traditional, 16th century' }, { id: 'grace', title: 'Amazing Grace', by: 'New Britain, 1829' }] },
+    { id: 'classical', name: 'Classical', look: 'Black with white binding', songs: [], riffs: [{ id: 'elise', title: 'Für Elise', by: 'Ludwig van Beethoven, 1810' }, { id: 'romance', title: 'Romance', by: 'Anonymous, 19th century' }] }
   ],
 
   console: 'PlayStation 5 Pro',
