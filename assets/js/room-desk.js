@@ -1,13 +1,13 @@
-/* What stands on the desk to work with: a wide curved screen, a small one above it, a tall one beside it, the dock below them and the
-   MacBook they all hang on. room.js calls it with its own tools (kit). x, y and z are those of the desk. */
+/* What stands on the desk to work with: a wide curved screen, a small one above it, a tall one beside it, and the MacBook
+   they all hang on. room.js calls it with its own tools (kit). x, y and z are those of the desk. */
 import { GLASS } from './routes.js?v=10';
 
 const BOW = 1.1;                                   // the radius of the curved screen, in metres
 const WIDE = { x: -0.08, y: 1.07, z: -0.2 };       // the middle of it; its size is GLASS in routes.js
 const TOP = { x: -0.08, y: 1.565, w: 0.56, h: 0.315 }, TALL = { x: 0.8, y: 1.31, w: 0.33, h: 0.6 };
-const DOCK = { x: -0.08, y: 0.668, z: -0.02 }, MAC = { x: -0.56, z: 0.12, w: 0.31, d: 0.21, open: -0.3, turn: 0.22 };
+const MAC = { x: -0.56, z: 0.12, w: 0.31, d: 0.21, open: -0.3, turn: 0.22 };
 
-export function furnishScreens(desk, { THREE, c, put, group, box, rod, plain, drawn, bar, tag, toy, soft, loose, parts }, { code, jobs, song, createShow, wake }) {
+export function furnishScreens(desk, { THREE, c, put, group, box, rod, plain, drawn, bar, tag, toy, soft, parts }, { code, jobs, song, createShow, wake }) {
   const { w: W, h: H } = GLASS, dark = () => plain(c('black'));
   /* bends a flat shape round the visitor: its sides come forward */
   const bend = (g) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i) / BOW, r = BOW - p.getZ(i); p.setX(i, Math.sin(a) * r); p.setZ(i, BOW - Math.cos(a) * r); } g.computeVertexNormals(); return g; };
@@ -55,11 +55,8 @@ export function furnishScreens(desk, { THREE, c, put, group, box, rod, plain, dr
   }, 640), lid, 0, 0.1, 0.0042);
   lid.rotation.x = MAC.open; toy('mac', mac, 'MacBook', 2.6, (t) => { const k = soft(t / 0.6) * (1 - soft((t - 1.7) / 0.7)); lid.rotation.x = MAC.open + (Math.PI / 2 - 0.02 - MAC.open) * k; });
 
-  /* ---------- the dock and its cables. Pressing it sends a light from the MacBook to every screen ---------- */
-  const dock = group(desk, DOCK.x, DOCK.y, DOCK.z); put(box(0.3, 0.046, 0.1), c('pale'), dock); [[-0.11, 0.022], [-0.07, 0.022], [-0.025, 0.03], [0.025, 0.03]].forEach(([x, w]) => put(box(w, 0.011, 0.002), dark(), dock, x, 0, 0.0505)); const led = put(new THREE.CircleGeometry(0.006, 12), plain(c('cactus')), dock, 0.12, 0, 0.0515);
-  const cable = (color, ...at) => { const line = new THREE.CatmullRomCurve3(at.map((p) => new THREE.Vector3(...p))); tag(put(new THREE.TubeGeometry(line, 40, 0.0055, 6), plain(c(color)), desk), { toy: 'dock' }); return line; };
-  const { x: X, z: Z } = DOCK, first = cable('coral', [MAC.x + 0.145, 0.652, MAC.z - 0.07], [MAC.x + 0.22, 0.65, MAC.z - 0.05], [X - 0.2, 0.65, Z + 0.04], [X - 0.14, 0.664, Z]);
-  const lines = [cable('lav', [X + 0.02, 0.68, Z - 0.05], [X + 0.03, 0.72, Z - 0.1], [X + 0.02, 0.84, WIDE.z + 0.01]), cable('cyan', [X - 0.05, 0.68, Z - 0.05], [X - 0.07, 0.74, Z - 0.11], [X - 0.04, 0.9, WIDE.z - 0.05], [X - 0.03, 1.42, WIDE.z - 0.05]), cable('yellow', [X + 0.14, 0.664, Z], [X + 0.3, 0.65, Z - 0.02], [0.55, 0.65, -0.13], [0.72, 0.68, -0.2], [TALL.x, 0.86, WIDE.z - 0.02], [TALL.x, 1.04, WIDE.z])];
-  const spark = [first, ...lines].map(() => loose(new THREE.SphereGeometry(0.013, 10, 8), c('yellow'), desk, 0, 0, 0));
-  toy('dock', dock, 'Dock: one cable to the MacBook', 2.4, (t) => { [first, ...lines].forEach((l, i) => { const k = i ? (t - 0.75) / 1.3 : t / 0.75; spark[i].visible = t < 2.4 && k > 0 && k < 1; if (spark[i].visible) l.getPointAt(k, spark[i].position); }); led.material.color.set(c(t < 2.4 && Math.sin(t * 16) > 0 ? 'yellow' : 'cactus')); });
+  /* ---------- the cables: from the MacBook to the foot of the wide screen, and behind it to the tall one ---------- */
+  const cable = (color, ...at) => put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(at.map((p) => new THREE.Vector3(...p))), 40, 0.005, 6), plain(c(color)), desk);
+  cable('lav', [MAC.x + 0.145, 0.65, MAC.z - 0.07], [MAC.x + 0.23, 0.648, MAC.z - 0.1], [WIDE.x - 0.2, 0.648, -0.13], [WIDE.x - 0.03, 0.668, WIDE.z - 0.02]);
+  cable('dim', [WIDE.x + 0.03, 0.668, WIDE.z - 0.02], [WIDE.x + 0.3, 0.648, WIDE.z - 0.03], [0.6, 0.648, WIDE.z - 0.03], [TALL.x, 0.8, WIDE.z - 0.03], [TALL.x, 1.04, WIDE.z - 0.02]);
 }

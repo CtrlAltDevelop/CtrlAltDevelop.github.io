@@ -28,7 +28,7 @@ assets/js/routes.js         3D room: where the camera looks and where the owner 
 assets/js/room.js           3D room: the furniture, the camera and pressing things
 assets/js/room-door.js      3D room: the wall with the door, and the small things on the desk
 assets/js/me.js             3D room: the owner, a small skeleton with his poses and walk
-assets/js/room-desk.js      3D room: the three monitors, the dock and the MacBook they hang on
+assets/js/room-desk.js      3D room: the three monitors and the MacBook they hang on
 assets/js/room-season.js    3D room: what a season leaves on the window sill and on the door
 assets/js/screens.js        3D room: what the desk's monitor takes turns with
 assets/js/season.js         the four seasons: picked by the date or the visitor, their colours, weather and words

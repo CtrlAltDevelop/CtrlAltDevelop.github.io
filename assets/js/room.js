@@ -9,7 +9,7 @@ import { createMe } from './me.js?v=12';
 import { furnishDoor, furnishDesk } from './room-door.js?v=3';
 import { furnishSill } from './room-season.js?v=1';
 import { season, drawFall } from './season.js?v=1';
-import { furnishScreens } from './room-desk.js?v=1';
+import { furnishScreens } from './room-desk.js?v=2';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
