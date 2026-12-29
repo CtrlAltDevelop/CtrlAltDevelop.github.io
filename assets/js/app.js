@@ -2,7 +2,8 @@
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
 import fav, { youtubeId } from './favourites.js?v=20261227e';
-import { createOutside } from './outside.js?v=2';
+import { createOutside } from './outside.js?v=4';
+import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -389,7 +390,7 @@ async function strum(id) {
 /* ---------- search palette ---------- */
 const palette = $('#palette'), q = $('#palette-q'), results = $('#palette-list');
 let found = [], at = 0;
-const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The rainy city outside', '#city'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
+const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The city outside', '#city'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
   .map(([name, href]) => ({ name, href, desc: 'Page', hay: name.toLowerCase() }));
 function search() {
   const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -442,6 +443,12 @@ function setTheme(t, save) {
 const flipTheme = () => setTheme(themeName() === 'light' ? 'dark' : 'light', true);
 themeBtn.addEventListener('click', flipTheme);
 setTheme(themeName());
+
+/* the season: the date decides until the visitor picks one (season.js) */
+const seasonBtn = $('#season-toggle'), seasonBox = $('#seasons'), seasonKeys = $$('[data-pick]', seasonBox);
+function paintSeason() { const own = picked(); $('#season-now').textContent = SEASONS[byDate()].name; seasonKeys.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === own))); seasonBtn.setAttribute('aria-label', `Season: ${season().name}`); }
+seasonKeys.forEach((b) => b.addEventListener('click', () => { const was = season().id; pick(b.dataset.pick); paintSeason(); seasonBox.hidePopover(); if (season().id === was) return; if (world) world.theme(themeName()); outside.season(); }));
+paintSeason();
 
 const calmBtn = $('#calm-toggle'), calmOn = root.classList.contains('calm');
 calmBtn.setAttribute('aria-pressed', String(calmOn));
@@ -558,7 +565,7 @@ const SCREENS = () => [
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
   const opts = { calm, fav, folders: FOLDERS, screens: SCREENS(), jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=14')).createRoom : (await import('./scene.js?v=20261229a')).createScene;
+  const make = kind === '3d' ? (await import('./room.js?v=16')).createRoom : (await import('./scene.js?v=20261229b')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;

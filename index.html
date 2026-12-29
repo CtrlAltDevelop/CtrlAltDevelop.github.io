@@ -44,7 +44,7 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261229b">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229d">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
 <script type="application/ld+json">
@@ -594,6 +594,12 @@
   <div class="bar__tools">
     <button type="button" class="key key--icon" id="find" aria-label="Search projects and pages" aria-keyshortcuts="Control+K">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
+    <button type="button" class="key key--icon" id="season-toggle" popovertarget="seasons" aria-label="Season">
+      <svg data-of="spring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-3-2-2.600-6.600 0-6.600s3 4.600 0 6.600zM14.300 11.300c1-3.500 5.500-4.600 6.300-2.100s-3.200 4.300-6.300 2.100zM13.400 14c3.600 0 6 3.900 3.900 5.400s-5-2-3.900-5.400zM10.600 14c1.100 3.400-1.800 6.900-3.900 5.400s.3-5.400 3.900-5.400zM9.700 11.300c-3.100 2.200-7.100.4-6.300-2.100s5.300-1.400 6.300 2.100z"/></svg>
+      <svg data-of="summer" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 3v18M12 21h3M12 3c-4 2-5 5-5 9M12 3c4 2 5 5 5 9"/></svg>
+      <svg data-of="autumn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C3 9 10 4 20 4c0 10-5 17-15 15zM3 21l10-10M9 15h5M9 15V10"/></svg>
+      <svg data-of="winter" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9.500 3.500L12 6l2.500-2.500M9.500 20.500L12 18l2.500 2.500M3 10.500l3.400-.9-.9-3.400M21 13.500l-3.400.9.900 3.400M18.500 6.200l-.9 3.400 3.400.9M5.500 17.800l.9-3.400-3.400-.9"/></svg>
     </button>
     <button type="button" class="key key--icon" id="theme-toggle" aria-label="Switch to light theme">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
@@ -2246,7 +2252,7 @@
      city.js draws it; outside.js fills the words from the project cards. #city is the street, #city/<building> its lift,
      #city/<project> the floor of that project. It needs 3D: without it this address opens Work -->
 <section class="view view--city" id="city" data-view="city" data-place="street">
-  <h2 class="sr-only" tabindex="-1">The rainy city outside</h2>
+  <h2 class="sr-only" tabindex="-1">The city outside</h2>
   <div class="on-street">
     <div class="hud hud--top hud--end">
       <div class="seg"><button type="button" class="seg__b" id="city-umbrella" aria-pressed="false">Umbrella</button><button type="button" class="seg__b" id="city-rain" aria-pressed="false">Rain sound</button></div>
@@ -2284,6 +2290,7 @@
     <div class="floor__side"></div>
     <div class="floor__notes"></div>
   </article>
+  <article class="booth" id="booth"></article>
   <div class="doors" id="lift-doors" aria-hidden="true"><i></i><i></i><b id="lift-count"></b></div>
   <p class="sr-only" id="city-say" aria-live="polite"></p>
 </section>
@@ -2308,6 +2315,15 @@
   <button type="button" class="runner__grow" id="runner-grow"><span>Tap to use it</span></button>
 </div>
 
+<!-- the season of the room and the city; season.js -->
+<div class="seasons" id="seasons" popover role="group" aria-label="Season">
+  <button type="button" class="seg__b" data-pick="" aria-pressed="true">By date: <span id="season-now"></span></button>
+  <button type="button" class="seg__b" data-pick="spring" aria-pressed="false">Spring</button>
+  <button type="button" class="seg__b" data-pick="summer" aria-pressed="false">Summer</button>
+  <button type="button" class="seg__b" data-pick="autumn" aria-pressed="false">Autumn</button>
+  <button type="button" class="seg__b" data-pick="winter" aria-pressed="false">Winter</button>
+</div>
+
 <!-- asked at the door; Escape stays at home -->
 <dialog class="umbrella" id="umbrella" aria-labelledby="umbrella-q">
   <h2 id="umbrella-q">It is raining. Take the umbrella?</h2>
@@ -2324,7 +2340,7 @@
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261229b"></script>
+<script type="module" src="assets/js/app.js?v=20261229d"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>

@@ -95,6 +95,9 @@ svg:not(#world, #world svg) { fill: none; stroke: currentColor; stroke-width: 2;
 .bar__name { font: 700 1rem/1 var(--mono); text-decoration: none; margin-right: auto; padding: .8rem 0; }
 .bar__nav, .bar__tools { display: flex; gap: .55rem; }
 :root:not([data-theme="light"]) .i-sun, :root[data-theme="light"] .i-moon { display: none; }
+#season-toggle svg { display: none; } [data-season="spring"] #season-toggle [data-of="spring"], [data-season="summer"] #season-toggle [data-of="summer"], [data-season="autumn"] #season-toggle [data-of="autumn"], [data-season="winter"] #season-toggle [data-of="winter"] { display: block; }
+.seasons { position: fixed; inset: calc(var(--bar) + .2rem) var(--gap) auto auto; margin: 0; padding: .4rem; width: 13rem; background: var(--panel); color: var(--ink); border: 1px solid var(--edge); border-radius: var(--r); box-shadow: 0 18px 40px rgb(0 0 0 / .35); }
+.seasons .seg__b { display: block; width: 100%; min-height: 2.6rem; text-align: left; }
 html:not(.js) .bar__tools button { display: none; }
 
 /* ---------- plain document (no JavaScript) ---------- */
@@ -628,7 +631,7 @@ html:not(.stage) .view--city { display: none; }
 .stage .view--city.is-on:not(.is-ready) { visibility: hidden; opacity: 0; }
 .stage .view--city.is-on.is-ready { transition: opacity .7s .75s, visibility 0s; }      /* he goes through the door of the room first */
 .still .stage .view--city, .still .view--city.is-on.is-ready { transition: none !important; }
-.view--city[data-place="street"] :is(.lift, .floor), .view--city[data-place="lift"] :is(.on-street, .floor), .view--city[data-place="floor"] :is(.on-street, .lift) { display: none; }
+.view--city[data-place="street"] :is(.lift, .floor, .booth), .view--city[data-place="lift"] :is(.on-street, .floor, .booth), .view--city[data-place="floor"] :is(.on-street, .lift, .booth), .view--city[data-place="phone"] :is(.on-street, .lift, .floor) { display: none; }
 .view--city::before { content: ''; position: absolute; inset: 0 0 auto; height: 8rem; background: linear-gradient(var(--bg), transparent); opacity: .85; pointer-events: none; z-index: 0; } .view--city > :not(.city__canvas) { z-index: 1; }
 .stage[data-view="city"] .bar__name { background: var(--panel); border-radius: var(--r-s, 8px); padding: .35rem .7rem; }
 .hud--end { justify-content: flex-end; pointer-events: none; }
@@ -655,6 +658,10 @@ html:not(.stage) .view--city { display: none; }
 .lift__key { display: flex; align-items: center; gap: .8rem; min-height: 2.75rem; padding: .2rem .5rem .2rem .25rem; border-radius: 99px var(--r) var(--r) 99px; text-decoration: none; font: 600 .9rem/1.2 var(--mono); }
 .lift__key b { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--panel-2); border: 2px solid var(--edge); font-size: .85rem; transition: background .12s, color .12s; } .lift__key span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lift__key:hover { background: var(--panel-2); } .lift__key:is(:hover, :focus-visible, .is-lit) b { background: var(--tint); border-color: var(--tint); color: #1C1A34; }
+
+/* the phone box: the words of the contact page beside it */
+.booth { position: absolute; right: clamp(var(--gap), 6vw, 6rem); top: calc(var(--bar) + 1rem); bottom: var(--gap); display: grid; align-items: center; pointer-events: none; }
+.booth .contact { max-height: 100%; overflow-y: auto; scrollbar-width: thin; border-top: 6px solid var(--tint); padding-bottom: 1.7rem; pointer-events: auto; } .booth h3 { font-size: clamp(1.8rem, 3vw, 2.7rem); letter-spacing: -.05em; line-height: 1.02; }
 
 /* its doors close over everything, and open on another floor */
 .doors { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
@@ -689,6 +696,7 @@ html:not(.stage) .view--city { display: none; }
   .map { left: var(--gap); right: var(--gap); bottom: calc(var(--foot) + 10.6rem + env(safe-area-inset-bottom)); padding: .3rem .5rem .2rem; } .map__t { display: none; } .map__road { height: 5rem; margin: 0 1.5rem; } .map__road::before { left: -1.4rem; right: -1.4rem; }
   .map__b { width: 3.2rem; font-size: .62rem; white-space: normal; line-height: 1.1; } .map__b span { height: 1.5rem; max-width: 2.9rem; display: grid; place-items: center; } .map__b[data-stop="phone"] span { max-width: 2rem; } .map__pic { width: 1.5rem; height: calc(var(--tall) * 3.4rem); }
   .lift { left: var(--gap); right: var(--gap); width: auto; top: 32%; bottom: calc(var(--foot) + .6rem + env(safe-area-inset-bottom)); height: auto; max-height: none; margin: 0; padding: 1rem; } .lift__keys { grid-template-columns: 1fr; }
+  .booth { left: var(--gap); right: var(--gap); top: 40%; bottom: calc(var(--foot) + .6rem + env(safe-area-inset-bottom)); align-items: end; } .booth .contact { padding: 1.1rem 1.2rem 1.2rem; } .booth h3 { font-size: 1.5rem; }
   .floor { left: 0; right: 0; top: 30%; bottom: calc(var(--foot) + env(safe-area-inset-bottom)); display: block; padding: 0 var(--gap) 1rem; } .floor > * { margin-bottom: 1rem; } .floor__head { flex-wrap: wrap; gap: .6rem 1rem; padding: .9rem 1rem 1.1rem; } .floor__n { font-size: 2.4rem; } .floor__what { flex: 1 1 60%; } .floor__notes { columns: 1; }
   .umbrella { margin: auto auto calc(var(--foot, 0px) + 1.2rem); }
 }
