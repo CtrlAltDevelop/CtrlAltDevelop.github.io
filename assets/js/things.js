@@ -166,5 +166,5 @@ export const me = `<ellipse id="me-shade" cy="${FLOOR + 6}" rx="70" ry="8" fill=
 <g id="me-prop">
   <g data-prop="phone">${box(-10, -34, 20, 38, 'black', 4)}${box(-7.5, -30, 15, 29, 'cyan', 2)}</g>
   <g data-prop="mug">${box(-11, -22, 22, 25, 'pale', 4)}</g>
-  <g data-prop="pad"><path d="M-26 -10Q-30 -14 -20 -16H20Q30 -14 26 -10L32 8Q28 16 18 4H-18Q-28 16 -32 8Z" fill="var(--s-pale)"/>${dot(-9, -4, 4, 'black')}${dot(9, -4, 4, 'black')}</g>
+  <g data-prop="pad"><path d="M-30 -26H30Q42 -26 44 -14L50 14Q50 28 41 27Q34 26 27 10H-27Q-34 26 -41 27Q-50 28 -50 14L-44 -14Q-42 -26 -30 -26Z" transform="scale(.88)" fill="var(--s-violet)" stroke="var(--s-black)" stroke-width="3"/><rect x="-14" y="-20" width="28" height="14" rx="3" fill="var(--s-cyan)"/>${dot(-14, 2, 5.5, 'black')}${dot(14, 2, 5.5, 'black')}<path d="M-29 -18v12M-35 -12h12" stroke="var(--s-pale)" stroke-width="4.5"/>${dot(29, -18, 3, 'yellow')}${dot(29, -6, 3, 'coral')}${dot(23, -12, 3, 'cyan')}${dot(35, -12, 3, 'pale')}</g>
   <g data-prop="book"><path d="M-40 -34Q-20 -42 0 -32Q20 -42 40 -34V18Q20 10 0 20Q-20 10 -40 18Z" fill="${'#D98A5A'}"/><path d="M0 -32V20" stroke="var(--s-black)" stroke-width="2" opacity=".4"/></g></g>`;

@@ -2,7 +2,7 @@
    Head, body and props are painted once; arms and legs are strokes. They are put together on a canvas for every
    frame he moves in, and shown on a sheet that always faces the camera. Everything is measured from the hips. */
 import * as THREE from './vendor/three.module.min.js';
-import { me, guitar, FLOOR } from './things.js?v=20261229a';
+import { me, guitar, FLOOR } from './things.js?v=20261229b';
 
 const UNIT = 0.0031, ROOMY = { x: -190, y: 235, w: 380, h: 490 }, TALL = { x: -190, y: 130, w: 380, h: 595 };      // metres per drawing unit, and the part of the drawing that is shown
 const STAND = 500, SIT = 568, SOFA = 608, REST = { l: [-53, 29], r: [53, 29] };      // height of the hips, and arms that just hang
@@ -15,10 +15,11 @@ const POSES = {
   mug: { l: REST.l, r: [30, -88], prop: ['mug', 'r'], look: -0.2, free: true, sip: true },
   brew: { l: [-120, -54], r: REST.r, look: -0.8, down: 3 },
   phone: { l: REST.l, r: [30, -72], prop: ['phone', 'r'], look: 0.45, down: 3 },
+  call: { l: REST.l, r: [40, -172], prop: ['receiver', 'r'], look: -0.15, free: true },
   book: { l: [-38, -66], r: [38, -66], prop: ['book', 'm'], down: 7 },
   hold: { l: [-34, -20], r: [66, -72], hold: true, look: 0.25, down: 3 },
-  sofa: { hip: SOFA, l: [-13, -30], r: [13, -34], look: -0.2, free: true },
-  pad: { hip: SOFA, l: [-18, -48], r: [22, -48], prop: ['pad', 'm'], down: 4 },
+  sofa: { hip: SOFA, l: [-128, -128], r: [46, 4], look: -0.2, free: true },
+  pad: { hip: SOFA, l: [-35, -30], r: [35, -30], prop: ['pad', 'm'], down: 6 },
   type: { hip: SIT, back: true, l: [-64, -72], r: [64, -72] }
 };
 
@@ -33,8 +34,8 @@ class Spring {
 const mix = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 
 /* pace: how much quicker than a stroll in the room he goes; the street is longer than a room. wheels: the same on the scooter.
-   tall: leaves space above him for the umbrella */
-export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = false }) {
+   tall: leaves space above him for the umbrella. warm: a woollen hat and a scarf */
+export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = false, warm = false }) {
   const BOX = tall ? TALL : ROOMY;
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim(), K = small ? 1.1 : 1.6;
   /* the canvas goes to the graphics card for every frame he moves in, so it is sent just as it is stored and shown just as it is painted:
@@ -61,6 +62,7 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
   part('head', pick('#me-head', ['.on-back', '#me-face']), HEAD); part('nape', pick('#me-head', ['.on-front']), HEAD); part('face', pick('#me-face', ['#me-eyes', '#me-shades']), HEAD); part('eyes', pick('#me-eyes'), HEAD);
   const sunny = document.documentElement.dataset.theme === 'light'; if (sunny) part('shades', pick('#me-shades'), HEAD);      // sunglasses by day
   doc.querySelectorAll('#me-prop > g').forEach((n) => part(n.dataset.prop, new XMLSerializer().serializeToString(n), [-46, -48, 92, 80]));
+  part('receiver', `<path d="M-3 -34Q-17 -34 -17 -22Q-17 -14 -7 -14Q4 0 -7 14Q-17 14 -17 22Q-17 32 -3 32Q15 26 15 0Q15 -28 -3 -34Z" fill="${c('black')}" stroke="${c('edge')}" stroke-width="2"/>`, [-46, -48, 92, 80]);
   fav.guitars.forEach((x) => part('guitar-' + x.id, guitar(x), [-60, -190, 120, 270]));
   const SHOE = new Path2D('M-17 0Q-17 -15 0 -15Q17 -15 17 0Z'), TINT = { leg: c('jeans'), far: '#' + new THREE.Color(c('jeans')).lerp(new THREE.Color(c('black')), 0.28).getHexString(), edge: c('edge'), arm: c('jacket-m'), shine: c('shine'), hand: c('skin'), shoe: c('pale') };
   function stamp(name, x, y, turn = 0, sx = 1, sy = 1) { const p = parts[name]; if (!p) return; g.save(); g.translate(x, y); g.rotate(turn); g.scale(sx, sy); g.drawImage(p.n, p.x, p.y, p.w, p.h); g.restore(); }
@@ -110,6 +112,10 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
     const leg = (k) => {
       if (away && sit > 0.35) return;      // under the desk, behind the chair
       const [f, up, roll] = foot(k), hx = sway + k * mix(25, 13, turn), hy = hip + 8, fx = mix(k * mix(26, 35, sit), k * 7, turn) + side * f * stride, fy = FLOOR - 6 - w * up * mix(14, 15, turn) + w * (1 - turn) * f * 4 * (away ? -1 : 1);
+      if (sit > 0.3 && !away) {      // seen from the front the thighs come towards us: short and wide, over the hem of the jacket, with the shins below
+        const at = [k * mix(26, 45, sit), mix((hy + fy) / 2, hip + 24, sit)]; stroke([at, [k * mix(26, 40, sit), fy - 8]], TINT.far, 35); g.save(); g.translate(k * mix(26, 41, sit), fy + 6); g.rotate(k * 0.12); g.fillStyle = TINT.shoe; g.fill(SHOE); g.restore();
+        stroke([[k * 27, hip + 2], at], TINT.leg, mix(37, 47, sit)); g.save(); g.globalAlpha = 0.35 * sit; g.strokeStyle = TINT.shine; g.lineWidth = 3; g.beginPath(); g.arc(...at, 17, k > 0 ? 0.2 : 1.6, k > 0 ? 1.5 : 2.9); g.stroke(); g.restore(); return;
+      }
       const bent = bones([hx, hy], [fx, fy - 8], 99.5, side > 0 ? -1 : 1), front = [mix(hx, fx, 0.5) + k * 5 * sit, mix((hy + fy) / 2, hy + 14, sit) - w * up * 8], knee = [mix(front[0], bent[1][0], turn), mix(front[1], bent[1][1], turn)], end = turn > 0.5 ? bent[2] : [fx, fy - 8];
       stroke([[hx, hy], knee, end], k === far ? TINT.far : TINT.leg, 37); g.save(); g.translate(end[0] + side * 6, end[1] + 14); g.rotate(side * roll * 0.6); g.scale(1 + turn * 0.18, 1); g.fillStyle = TINT.shoe; g.fill(SHOE); g.restore();
     };
@@ -123,15 +129,24 @@ export function createMe({ calm, fav, small, wake, pace = 1, wheels = 8, tall = 
       stroke(line, TINT.edge, 37); stroke(line, TINT.arm, 32); g.save(); g.translate(k * 7, -4); g.setLineDash([len * 0.3, len * 0.55]); g.lineDashOffset = -len * 0.3; stroke(line, TINT.shine, 3.4); g.restore();
       g.fillStyle = TINT.hand; g.beginPath(); g.arc(...line[2], 11.5, 0, 7); g.fill(); ends[n] = line[2];
     };
-    const legs = far < 0 ? [-1, 1] : [1, -1]; legs.forEach(leg);
+    const legs = far < 0 ? [-1, 1] : [1, -1], sitting = sit > 0.3 && !away; if (!sitting) legs.forEach(leg);
     if (away) { arm('l'); arm('r'); } else if (far) arm(far > 0 ? 'r' : 'l');      // the arm on the far side goes behind him
     stamp(away ? 'back' : 'front', sway, hip, lean, 1 - 0.13 * turn, 1 + breath * 0.004);
+    if (sitting) legs.forEach(leg);
+    if (warm) {
+      const x = sway + lean * 120, y = hip - 109, wind = still * (Math.sin(t * 2.3) * 3 + w * 8) * (side < 0 ? 1 : -1); g.lineCap = 'butt'; stroke([[x + 17, y], [x + 21 + wind * 0.4, y + 34], [x + 19 + wind, y + 66]], c('coral-d'), 21); stroke([[x + 20 + wind * 0.8, y + 48], [x + 19.5 + wind * 0.95, y + 55]], c('pale'), 21); g.lineCap = 'round';
+      g.strokeStyle = c('coral'); g.lineWidth = 23; g.beginPath(); g.moveTo(x - 30, y - 7); g.quadraticCurveTo(x, y + 13, x + 30, y - 7); g.stroke();
+    }
     const nod = music && !away && w < 0.1 ? Math.sin(t * 5.2) * 0.04 : 0, hx = sway + lean * 185 + side * 4, hy = hip - 185 + s.down.v - breath * 1.4 + Math.abs(nod) * 14, tilt = s.tilt.v + nod + lean * 0.4;
     stamp(away ? 'nape' : 'head', hx, hy, tilt);
     if (!away) { const x = hx + s.look.v * 5; stamp('face', x, hy, tilt); stamp('eyes', x + s.look.v, hy, tilt, 1, still && t % 4.3 < 0.13 ? 0.12 : 1); if (sunny) stamp('shades', x + s.look.v * 0.6, hy, tilt); }
+    if (warm) {
+      g.save(); g.translate(hx, hy); g.rotate(tilt); g.fillStyle = c('coral'); g.beginPath(); g.moveTo(-43, -26); g.bezierCurveTo(-46, -88, 46, -88, 43, -26); g.closePath(); g.fill(); g.strokeStyle = c('coral-d'); g.lineWidth = 3; for (const k of [-0.5, 0, 0.5]) { g.beginPath(); g.moveTo(k * 50, -34); g.quadraticCurveTo(k * 48, -60, k * 22, -70); g.stroke(); }
+      g.fillStyle = c('coral-d'); g.beginPath(); g.roundRect(-47, -40, 94, 20, 9); g.fill(); g.fillStyle = c('pale'); g.beginPath(); g.arc(0, -77, 12, 0, 7); g.fill(); g.restore();
+    }
     if (P.hold && s.prop.v > 0.02) stamp('guitar-' + item, -30, hip - 22, 62 * Math.PI / 180, s.prop.v, s.prop.v);
     if (!away) { if (far) arm(far > 0 ? 'l' : 'r'); else { arm('l'); arm('r'); } }
-    if (P.prop && s.prop.v > 0.02) { const q = P.prop[1], a = q === 'm' ? [(ends.l[0] + ends.r[0]) / 2, (ends.l[1] + ends.r[1]) / 2] : ends[q]; stamp(P.prop[0], ...a, s.tilt.v * (P.sip ? 3 : 1), s.prop.v, s.prop.v); }
+    if (P.prop && s.prop.v > 0.02) { const q = P.prop[1], a = q === 'm' ? [(ends.l[0] + ends.r[0]) / 2, (ends.l[1] + ends.r[1]) / 2] : ends[q]; stamp(P.prop[0], ...a, s.tilt.v * (P.sip ? 3 : 1), s.prop.v, s.prop.v); if (P.prop[0] === 'pad') for (const [n, k] of [['l', 1], ['r', -1]]) { g.save(); g.translate(...ends[n]); g.rotate(k * 0.35); g.fillStyle = TINT.hand; g.beginPath(); g.roundRect(-6 + k * 5, -20, 12, 22, 6); g.fill(); g.restore(); } }      // the thumbs lie on the sticks
     g.restore();
     map.needsUpdate = true;
   }
