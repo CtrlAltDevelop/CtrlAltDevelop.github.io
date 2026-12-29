@@ -7,5 +7,7 @@ export const TOWERS = [
   { id: 'python', name: 'Python', folders: ['python'], tint: 'lav', look: 'works', w: 4.4, desc: 'Packages published on PyPI.' },
   { id: 'personal', name: 'Personal', folders: ['personal'], tint: 'peach', look: 'house', w: 3.9, desc: 'Things I made for myself and for fun.' }
 ];
+/* the phone box at the end of the street: no lift and no floors, only the box itself (cabins.js) */
+export const BOOTH = { id: 'phone', name: 'Phone box', tint: 'coral', look: 'booth', floors: [] };
 /* the buildings with their floors: floors[0] is the first one */
 export const towersOf = (items) => TOWERS.map((t) => ({ ...t, floors: t.folders.flatMap((f) => items.filter((it) => it.folder === f)) })).filter((t) => t.floors.length);

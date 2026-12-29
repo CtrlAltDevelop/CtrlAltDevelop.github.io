@@ -1,8 +1,9 @@
 /* The words and keys around the city (city.js): the question about the umbrella, the card and the map of the street, the buttons of
    a lift and the wall of a floor. The city is loaded the first time someone goes out, and rests while nobody is there.
-   Addresses: #city the street, #city/<building> its lift, #city/<project> the floor of that project. */
-import { towersOf } from './towers.js?v=1';
+   Addresses: #city the street, #city/phone the phone box, #city/<building> its lift, #city/<project> the floor of that project. */
+import { towersOf, BOOTH } from './towers.js?v=2';
 import { hang } from './floor.js?v=1';
+import { season } from './season.js?v=1';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const OUT_MS = 1700;                                             // the room is still seen this long, while he goes through the door
 const LIFT = { doors: 420, least: 260, floor: 55, most: 900 };      // ms: the doors, and the way between floors
@@ -13,7 +14,7 @@ export function createOutside({ all, fav, calm, go, run, rest, fail, room }) {
   const places = [{ id: 'home', name: 'Home' }, ...towers, { id: 'phone', name: 'Phone box' }], floorsOf = (t) => `${t.floors.length} floors`;
 
   /* where an address is: { tower, floor }, floor -1 for the lift; null for the street */
-  function find(id) { towers = towersOf(all); for (const tower of towers) { if (tower.id === id) return { tower, floor: -1 }; const floor = tower.floors.findIndex((f) => f.slug === id); if (floor >= 0) return { tower, floor }; } return null; }
+  function find(id) { towers = towersOf(all); if (id === BOOTH.id) return { tower: BOOTH, floor: -1 }; for (const tower of towers) { if (tower.id === id) return { tower, floor: -1 }; const floor = tower.floors.findIndex((f) => f.slug === id); if (floor >= 0) return { tower, floor }; } return null; }
 
   const hooks = {
     near(stop, i, n) {
@@ -26,7 +27,7 @@ export function createOutside({ all, fav, calm, go, run, rest, fail, room }) {
     lost() { drop(); fail(); }
   };
   function drop() { city = loading = null; $$('.city__canvas', host).forEach((n) => n.remove()); host.classList.remove('is-ready'); }
-  async function load() { const { createCity } = await import('./city.js?v=2'); return createCity(host, hooks, { calm, fav, towers }); }
+  async function load() { const { createCity } = await import('./city.js?v=4'); return createCity(host, hooks, { calm, fav, towers }); }
 
   /* ---------- the map: every building at its place on the road; pressing one sends him there ---------- */
   places.forEach((p, i) => {
@@ -49,10 +50,16 @@ export function createOutside({ all, fav, calm, go, run, rest, fail, room }) {
     change(); while (performance.now() - began < ms) { show(Math.round(from + (to - from) * Math.min(1, (performance.now() - began) / ms))); await wait(40); if (mine !== trip) return; }
     show(to); doors.classList.remove('is-moving', 'is-shut');
   }
+  /* the phone box: the words of the contact page, so that they are written only once */
+  function call() {
+    host.dataset.look = BOOTH.look; host.style.setProperty('--tint', `var(--s-${BOOTH.tint})`); const box = $('#booth'); if (box.children.length) return;
+    const n = $('#contact .contact').cloneNode(true), old = $('h2', n), h = document.createElement('h3'); $$('.footer, .panel__back', n).forEach((q) => q.remove()); h.tabIndex = -1; h.id = 'booth-name'; h.textContent = old.textContent; old.replaceWith(h); box.append(n);
+  }
   const still = () => { trip++; doors.classList.remove('is-moving', 'is-shut'); };
 
   function place(p) {
-    host.dataset.place = !p ? 'street' : p.floor < 0 ? 'lift' : 'floor'; at = p; if (!p) { city.show(); lay(); return; }
+    host.dataset.place = !p ? 'street' : p.tower === BOOTH ? 'phone' : p.floor < 0 ? 'lift' : 'floor'; at = p; if (!p) { city.show(); lay(); return; }
+    if (p.tower === BOOTH) { call(); city.inside(BOOTH.id, -1); return; }
     panel(p); $$('.lift__key', keys).forEach((a) => a.classList.remove('is-lit')); if (p.floor >= 0) {
       const { tower, floor } = p, f = (i) => tower.floors[i]; $('#floor-n').textContent = String(floor + 1).padStart(2, '0'); hang(wall, f(floor), run); $('#floor-lift').href = '#city/' + tower.id;
       for (const [id, i, word] of [['#floor-up', floor + 1, 'Floor above'], ['#floor-down', floor - 1, 'Floor below']]) { const a = $(id); a.hidden = !f(i); if (f(i)) { a.href = '#city/' + f(i).slug; a.setAttribute('aria-label', `${word}: ${f(i).name}`); a.title = f(i).name; } }
@@ -64,11 +71,13 @@ export function createOutside({ all, fav, calm, go, run, rest, fail, room }) {
     if (!city) { try { city = await (loading ||= load()); } catch (e) { console.warn('The city is unavailable, showing the list.', e); drop(); if (on) fail(); return; } if (!on) return; }
     city.umbrella(taken); const p = find(want), was = at; host.classList.add('is-ready');
     if (!fresh && p && was && p.tower.id === was.tower.id && p.floor !== was.floor) { const a = $(`.lift__key[href="#city/${want}"]`, keys); if (a) a.classList.add('is-lit'); await travel(was.floor, p.floor, () => { if (on && want === id) { place(p); if (p.floor >= 0) $('.floor__name', wall).focus({ preventScroll: true }); } }); }
-    else { still(); place(p); if (p && !fresh) $(p.floor < 0 ? '#lift-name' : '.floor__name').focus({ preventScroll: true }); }
+    else { still(); place(p); if (p && !fresh) $(p.tower === BOOTH ? '#booth-name' : p.floor < 0 ? '#lift-name' : '.floor__name').focus({ preventScroll: true }); }
     clearTimeout(resting); resting = setTimeout(() => rest(true), calm ? 0 : OUT_MS);
   }
   function hide() { if (!on) return; on = false; at = null; still(); clearTimeout(resting); rest(false); hush(); if (city) city.hide(); host.classList.remove('is-ready'); }
   function hush() { raining = false; hear.setAttribute('aria-pressed', 'false'); if (sound) sound.stop(); }
+
+  function words() { const s = season(); $('#umbrella-q').textContent = s.ask; $('[data-umbrella="no"]', ask).textContent = s.no; hear.textContent = s.hear; } words();
 
   /* ---------- the question at the door ---------- */
   let answer = null; const carry = (yes) => { taken = yes; brolly.setAttribute('aria-pressed', String(yes)); room.umbrella(yes); if (city) city.umbrella(yes); };
@@ -78,10 +87,10 @@ export function createOutside({ all, fav, calm, go, run, rest, fail, room }) {
   brolly.addEventListener('click', () => carry(!taken));
 
   prev.addEventListener('click', () => city && city.step(-1)); next.addEventListener('click', () => city && city.step(1)); open.addEventListener('click', () => city && city.enter());
-  hear.addEventListener('click', async () => { if (raining) return hush(); raining = true; hear.setAttribute('aria-pressed', 'true'); sound ||= await import('./rain.js?v=1'); if (raining) sound.start(); });
+  hear.addEventListener('click', async () => { if (raining) return hush(); raining = true; hear.setAttribute('aria-pressed', 'true'); sound ||= await import('./rain.js?v=2'); if (raining) sound.start(season().sound); });
   addEventListener('keyup', (e) => { if (city) city.key(e.key, false); });
   return {
-    show, hide, theme() { if (city) city.theme(); }, step(dir) { if (city && !at) { city.step(dir); return true; } return false; },
+    show, hide, theme() { if (city) city.theme(); }, season() { hush(); words(); if (city) city.theme(); }, step(dir) { if (city && !at) { city.step(dir); return true; } return false; },
     /* asks about the umbrella; done(true) when he goes, done(false) when he stays */
     question(done) { answer = done; ask.showModal(); }, home() { carry(false); },
     /* one step out: from a floor to its lift, from the lift to the street */

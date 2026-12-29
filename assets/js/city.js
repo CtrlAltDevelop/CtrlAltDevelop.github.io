@@ -1,9 +1,11 @@
 /* The city: the camera, the owner on foot or on his scooter, the keys and the drawing. It has two places: the street
    (city-build.js) and the inside of a building (inside.js). outside.js holds the words around it and says which one is open. */
 import * as THREE from './vendor/three.module.min.js';
-import { plan, buildCity } from './city-build.js?v=2';
-import { buildInside } from './inside.js?v=1';
-import { createMe } from './me.js?v=10';
+import { plan, buildCity } from './city-build.js?v=4';
+import { buildInside } from './inside.js?v=3';
+import { createMe } from './me.js?v=12';
+import { BOOTH } from './towers.js?v=2';
+import { season } from './season.js?v=1';
 
 const PACE = 2.2, WHEELS = 15, RIDE = 2.6, REACH = 4;      // his speed on foot and on the scooter against the room's, from what distance he rides, how far ahead a held key sends him
 const HELD_MS = 220;                                       // a key held longer than this is a ride
@@ -28,7 +30,7 @@ export async function createCity(host, hooks, { calm, fav, towers }) {
   function paint() {
     const at = me ? me.state() : { x: stand(0), z: 0 }; if (city) city.destroy(); if (me) me.destroy();
     city = buildCity({ light: light(), stops, end, small: phone, wake }); city.street.uniforms.mirror.value = mirror.texture;
-    me = createMe({ calm, fav, small: phone, wake, pace: PACE, wheels: WHEELS, tall: true }); me.at({ ...at, leave: null, music: false, tune: null }); me.go({ at: [at.x, at.z], pose: 'fold' }, '', true);
+    me = createMe({ calm, fav, small: phone, wake, pace: PACE, wheels: WHEELS, tall: true, warm: season().id === 'winter' }); me.at({ ...at, leave: null, music: false, tune: null }); me.go({ at: [at.x, at.z], pose: 'fold' }, '', true);
     if (inside) { const { tower, floor } = inside; inside = null; within(tower, floor, true); } else { city.root.add(me.root); me.carry(umbrella); } if (size.x) city.street.uniforms.size.value.copy(size); wake();
   }
 
@@ -36,7 +38,7 @@ export async function createCity(host, hooks, { calm, fav, towers }) {
   function aim(jump) {
     const k = Math.tan(camera.fov * Math.PI / 360), top = 64, seen = (s) => { const n = host.querySelector(s), r = n && n.getBoundingClientRect(); return r && r.width ? r : null; };
     if (inside) {
-      const box = seen(inside.floor < 0 ? '.lift' : '.floor'), wide = !box || box.width < vw * 0.86, b = wide ? vh - 8 : Math.max(top + 90, box.top); goal.dist = SEE.inside / (2 * k * (b - top + (wide ? 40 : 0)) / vh); goal.y = 1.2; goal.ox = 0; goal.oy = (vh - b - top) / 2; goal.x = 0;
+      const box = seen(inside.tower === BOOTH.id ? '.booth .contact' : inside.floor < 0 ? '.lift' : '.floor'), wide = !box || box.width < vw * 0.86, b = wide ? vh - 8 : Math.max(top + 90, box.top); goal.dist = SEE.inside / (2 * k * (b - top + (wide ? 40 : 0)) / vh); goal.y = 1.2; goal.ox = 0; goal.oy = (vh - b - top) / 2; goal.x = 0;
       const across = 2 * k * goal.dist * camera.aspect, l = wide && box ? box.left : vw; inside.x = -across / 2 + across * (l / vw) * (wide ? 0.5 : 0.28);
     } else {
       const card = seen('.city__card'), map = seen('.map'), wide = !card || card.width < vw * 0.7, l = wide && card ? card.right : 0, b = Math.min(wide || !card ? vh : card.top, map ? map.top + 14 : vh);
@@ -58,11 +60,12 @@ export async function createCity(host, hooks, { calm, fav, towers }) {
   }
 
   /* ---------- the inside: floor -1 is the lift, then the floors from 0 ---------- */
+  const pose = () => (inside.tower === BOOTH.id ? 'call' : inside.floor < 0 ? 'fold' : 'right');
   function within(tower, floor, instant) {
     const same = inside && inside.tower === tower, first = !inside; clearTimeout(entering); if (first) { const i = stops.findIndex((s) => s.id === tower); outAt = i < 0 ? null : stand(i); cur = i; }
-    if (!same) { if (room) room.destroy(); const t = towers.find((q) => q.id === tower); room = buildInside({ light: light(), look: t.look, tint: t.tint }); room.scene.add(me.root); }
+    if (!same) { if (room) room.destroy(); const t = tower === BOOTH.id ? BOOTH : towers.find((q) => q.id === tower); room = buildInside({ light: light(), look: t.look, tint: t.tint, small: phone }); room.scene.add(me.root); }
     inside = { tower, floor, x: inside ? inside.x : -1.5 }; me.carry(false); me.ride(false); room.show(floor < 0 ? 'lift' : 'floor', String(floor + 1).padStart(2, '0')); aim(true);
-    const x = inside.x; me.at({ ...me.state(), x: calm || instant || floor < 0 ? x : x - 0.18, z: calm || instant || floor < 0 ? 0 : -0.45, leave: null }); me.go({ at: [x, 0], pose: floor < 0 ? 'fold' : 'right' }, '', instant); alert();
+    const x = inside.x; me.at({ ...me.state(), x: calm || instant || floor < 0 ? x : x - 0.18, z: calm || instant || floor < 0 ? 0 : -0.45, leave: null }); me.go({ at: [x, 0], pose: pose() }, '', instant); alert();
   }
   function street(x) {
     inside = null; if (room) { room.destroy(); room = null; } city.root.add(me.root); stops.forEach((s) => { s.open = 0; s.opening = false; }); me.carry(umbrella); me.ride(false); me.at({ ...me.state(), x, z: 0, leave: null }); cam.x = x; cur = said = -1;
@@ -93,7 +96,7 @@ export async function createCity(host, hooks, { calm, fav, towers }) {
   }
   function resize() {
     vw = innerWidth; vh = innerHeight; camera.aspect = vw / vh; camera.updateProjectionMatrix(); gl.setSize(vw, vh, false); gl.getDrawingBufferSize(size); mirror.setSize(Math.ceil(size.x / 2), Math.ceil(size.y / 2)); city.street.uniforms.size.value.copy(size); aim(true);
-    if (inside) me.go({ at: [inside.x, 0], pose: inside.floor < 0 ? 'fold' : 'right' }, '', true);
+    if (inside) me.go({ at: [inside.x, 0], pose: pose() }, '', true);
   }
 
   /* ---------- pressing and steering ---------- */

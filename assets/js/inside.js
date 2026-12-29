@@ -1,11 +1,12 @@
-/* Inside a building: the cabin of its lift, and the wall of a floor. Both are one flat wall seen straight on, like the walls of the
+/* Inside a building: the cabin of its lift (cabins.js), and the wall of a floor. Both are one flat wall seen straight on, like the walls of the
    room; the words and pictures hang on it as ordinary HTML (floor.js). Each building has its own wall (look in towers.js).
    city.js moves the camera and the owner. */
 import * as THREE from './vendor/three.module.min.js';
+import { furnishCabin } from './cabins.js?v=2';
 
 export const WALL = -0.7;      // where the wall stands; he walks in front of it
 
-export function buildInside({ light, look, tint }) {
+export function buildInside({ light, look, tint, small }) {
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim(), mixed = (a, b, k) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
   const scene = new THREE.Scene(), lift = new THREE.Group(), floor = new THREE.Group(), bay = new THREE.Group(), moving = []; scene.add(lift, floor); floor.add(bay);
   const tones = new THREE.DataTexture(new Uint8Array([176, 176, 212, 255]), 4, 1, THREE.RedFormat); tones.minFilter = tones.magFilter = THREE.NearestFilter; tones.needsUpdate = true;
@@ -17,7 +18,7 @@ export function buildInside({ light, look, tint }) {
   const T = c(tint), W = 16, H = 3.6, Z = WALL, dark = c('black');
 
   /* ---------- the four walls: [the wall, the floor under it] ---------- */
-  const tiled = (w, h, draw) => { const map = drawn(w, h, draw); map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(W / w, H / h); return plain('#FFFFFF', { map }); };
+  const tiled = (w, h, draw, px) => { const map = drawn(w, h, draw, px); map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(W / w, H / h); return plain('#FFFFFF', { map }); };
   const WALLS = {
     glass() {      // a studio high up: the city behind large panes
       const m = tiled(8, H, (g, w, h) => {
@@ -44,16 +45,16 @@ export function buildInside({ light, look, tint }) {
       const bulbs = []; for (let i = 0; i < 40; i++) bulbs.push(put(ball(0.03), plain(c(['yellow', 'coral', 'cyan', 'peach'][i % 4])), floor, -8 + i * 0.41, 2.86 - Math.abs(Math.sin(i * Math.PI / 5)) * 0.14, Z + 0.1)); moving.push((t) => bulbs.forEach((n, i) => n.scale.setScalar(0.85 + 0.35 * Math.sin(t * 2.2 + i * 1.7)))); return [m, mixed(c('honey'), dark, light ? 0.25 : 0.6)];
     }
   };
-  const [wall, ground] = WALLS[look]();
-  put(new THREE.PlaneGeometry(W, H), wall, floor, 0, H / 2, Z); put(new THREE.PlaneGeometry(W, 24).rotateX(-Math.PI / 2), plain(ground), floor, 0, 0, Z + 12); put(box(W, 0.09, 0.03), plain(mixed(ground, dark, 0.35)), floor, 0, 0.045, Z + 0.02);
+  if (WALLS[look]) { const [wall, ground] = WALLS[look](); put(new THREE.PlaneGeometry(W, H), wall, floor, 0, H / 2, Z); put(new THREE.PlaneGeometry(W, 24).rotateX(-Math.PI / 2), plain(ground), floor, 0, 0, Z + 12); put(box(W, 0.09, 0.03), plain(mixed(ground, dark, 0.35)), floor, 0, 0.045, Z + 0.02); }
 
   /* the doors of the lift he came with, and a mat */
   put(box(1.14, 2.14, 0.06), dark, bay, 0, 1.07, Z + 0.03); for (const x of [-0.25, 0.25]) put(box(0.485, 2, 0.02), mixed(c('furn-l'), T, 0.3), bay, x, 1, Z + 0.07); put(box(0.54, 0.19, 0.05), dark, bay, 0, 2.3, Z + 0.03); const sign = plain('#FFFFFF'), plate = put(new THREE.PlaneGeometry(0.48, 0.14), sign, bay, 0, 2.3, Z + 0.06);
   put(new THREE.PlaneGeometry(1.1, 0.6).rotateX(-Math.PI / 2), plain(mixed(T, dark, 0.45)), bay, 0, 0.008, Z + 0.55);
 
-  /* ---------- the cabin ---------- */
-  const metal = mixed(c(light ? 'furn-l' : 'furn'), T, 0.16); put(new THREE.PlaneGeometry(W, H), plain('#FFFFFF', { map: tiled(1.1, H, (g, w, h) => { const r = g.createLinearGradient(0, 0, w, 0); r.addColorStop(0, mixed(metal, dark, 0.2)); r.addColorStop(0.5, mixed(metal, '#FFFFFF', 0.08)); r.addColorStop(1, mixed(metal, dark, 0.2)); g.fillStyle = r; g.fillRect(0, 0, w, h); g.fillStyle = mixed(metal, dark, 0.45); g.fillRect(0, 0, 8, h); g.fillRect(0, h * 0.7, w, 8); }).map }), lift, 0, H / 2, Z);
-  put(new THREE.PlaneGeometry(W, 24).rotateX(-Math.PI / 2), plain(mixed(metal, dark, 0.55)), lift, 0, 0, Z + 12); put(rod(0.03, 0.03, W, 10).rotateZ(Math.PI / 2), c('pale'), lift, 0, 0.98, Z + 0.12); put(box(W, 0.14, 0.05), T, lift, 0, 0.07, Z + 0.03); put(box(W, 0.06, 0.1), plain(light ? '#FFFFFF' : c('yellow')), lift, 0, 2.78, Z + 0.1);
+  /* ---------- the cabin, or the phone box (cabins.js) ---------- */
+  const near = new THREE.Group(), live = []; lift.add(near);
+  const ground2 = furnishCabin(look, { THREE, c, light, put, box, rod, ball, plain, mixed, drawn: (w, h, draw, px) => plain('#FFFFFF', { map: drawn(w, h, draw, px) }), tiled, T, W, H, Z, dark, lift, near, moving: live, small });
+  put(new THREE.PlaneGeometry(40, 24).rotateX(-Math.PI / 2), plain(ground2), lift, 0, 0, look === 'booth' ? 8.6 : Z + 12);
 
   return {
     scene,
@@ -62,7 +63,7 @@ export function buildInside({ light, look, tint }) {
       lift.visible = kind === 'lift'; floor.visible = kind === 'floor'; if (sign.map) sign.map.dispose();
       sign.map = drawn(0.48, 0.14, (g, w, h) => { g.fillStyle = dark; g.fillRect(0, 0, w, h); g.fillStyle = T; g.font = `700 ${h * 0.7}px "JetBrains Mono"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label || '', w / 2, h * 0.54); }, 256); sign.needsUpdate = true;
     },
-    step(t, x) { bay.position.x = x; if (floor.visible) for (const f of moving) f(t, x); },
+    step(t, x) { bay.position.x = near.position.x = x; for (const f of floor.visible ? moving : live) f(t, x); },
     destroy() { scene.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.material) { if (n.material.map) n.material.map.dispose(); n.material.dispose(); } }); tones.dispose(); }
   };
 }

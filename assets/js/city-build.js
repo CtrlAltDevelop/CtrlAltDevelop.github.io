@@ -2,7 +2,9 @@
    name between the windows (towers.js). Nothing is written here twice: names and pictures come from the cards of the page.
    city.js moves through it; city-weather.js makes it wet; inside.js is what waits behind the doors. */
 import * as THREE from './vendor/three.module.min.js';
-import { createRain, createStreet, createGlow } from './city-weather.js?v=1';
+import { createWeather, createStreet, createGlow } from './city-weather.js?v=2';
+import { dressStreet } from './city-season.js?v=1';
+import { season } from './season.js?v=1';
 
 const FRONT = -1.3, DEPTH = 2.6, ALLEY = 2.4, SEEN = 17;      // where the walls stand, the gap between two buildings, and how far to each side things are drawn
 const BASE = 3.75, STOREY = 0.44;                                // the entrance with its screen, and one floor above it
@@ -16,13 +18,13 @@ function dice(name) { let h = 2166136261; for (const ch of name) h = Math.imul(h
 export function plan(towers) {
   const stops = [{ id: 'home', kind: 'home', name: 'Home', desc: 'The warm room, one floor up.', href: '#home', tint: 'coral-d', x: 0, w: 3.4, h: 5.6 }]; let x = 1.7;
   for (const t of towers) { x += ALLEY; stops.push({ ...t, kind: 'tower', href: '#city/' + t.id, x: x + t.w / 2, h: BASE + t.floors.length * STOREY + 0.2 }); x += t.w; }
-  stops.push({ id: 'phone', kind: 'phone', name: 'Phone box', desc: 'It is dry in there, and it calls me directly.', href: '#contact', tint: 'coral', x: x + 2.4, w: 1.3, h: 2.4 });
+  stops.push({ id: 'phone', kind: 'phone', name: 'Phone box', desc: 'It is dry in there, and it calls me directly.', href: '#city/phone', tint: 'coral', x: x + 2.4, w: 1.3, h: 2.4 });
   return { stops, end: x + 2.4 };
 }
 
 export function buildCity({ light, stops, end, small, wake }) {
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim();
-  const AIR = light ? '#DAD4E6' : '#25224A', scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);      // root is what the street mirrors
+  const now = season(), AIR = now.air[light ? 'light' : 'dark'], scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);      // root is what the street mirrors
   scene.fog = new THREE.Fog(AIR, 11, 34); scene.background = new THREE.Color(AIR);
   const tones = new THREE.DataTexture(new Uint8Array([150, 176, 212, 255]), 4, 1, THREE.RedFormat); tones.minFilter = tones.magFilter = THREE.NearestFilter; tones.needsUpdate = true;
   scene.add(new THREE.AmbientLight('#FFFFFF', light ? 0.9 : 0.45)); const sun = new THREE.DirectionalLight('#FFFFFF', light ? 2.4 : 2.1); sun.position.set(-0.5, 0.9, 1); scene.add(sun);
@@ -66,6 +68,7 @@ export function buildCity({ light, stops, end, small, wake }) {
 
   /* ---------- a building: the same entrance, then a floor for every project, then its own shape ---------- */
   const moving = [];      // (time) => ... : lights, smoke and dishes
+  const dress = dressStreet(now.id, { THREE, c, light, put, group, local, root, box, rod, ball, plain, mixed, shine, stops, end, small, moving, FRONT, DEPTH });
   const LOOK = {
     /* a slim phone of glass; a paper plane turns on the roof */
     glass: { wall: () => mixed(c(light ? 'furn-l' : 'furn'), c('cyan'), 0.22), lit: ['cyan', 'pale', 'sky'],
@@ -95,8 +98,8 @@ export function buildCity({ light, stops, end, small, wake }) {
     house: { wall: () => mixed(c('peach'), c('furn'), light ? 0.25 : 0.6), lit: ['yellow', 'peach', 'honey'],
       top(g, { w, h }, z) {
         const s = new THREE.Shape(); s.moveTo(-w / 2 - 0.3, 0); s.lineTo(0, 1.7); s.lineTo(w / 2 + 0.3, 0); s.lineTo(-w / 2 - 0.3, 0); put(new THREE.ExtrudeGeometry(s, { depth: DEPTH + 0.3, bevelEnabled: false }), c('coral-d'), g, 0, h, z - DEPTH - 0.12); put(new THREE.CircleGeometry(0.36, 28), plain(c('furn')), g, 0, h + 0.62, z + 0.2); put(new THREE.CircleGeometry(0.29, 28), warm, g, 0, h + 0.62, z + 0.21); put(box(0.4, 0.9, 0.4), c('coral'), g, 1.1, h + 1.1, z - 0.9);
-        const tree = group(g, w / 2 + 0.75, 0, z + 0.5); put(rod(0.08, 0.13, 2, 10), c('honey'), tree, 0, 1, 0); for (const [a, b, r] of [[0, 2.7, 0.75], [-0.45, 2.3, 0.5], [0.45, 2.35, 0.52]]) put(ball(r), c('cactus'), tree, a, b, 0); const lamps = [[-0.5, 2.1, 'yellow'], [-0.1, 2.5, 'coral'], [0.35, 2.2, 'cyan'], [0.1, 3, 'yellow'], [0.5, 2.7, 'peach'], [-0.4, 2.8, 'violet']].map(([a, b, n]) => put(ball(0.05), plain(c(n)), tree, a, b, 0.62)); moving.push((t) => lamps.forEach((n, i) => { n.scale.setScalar(0.8 + 0.4 * Math.sin(t * 2 + i * 1.7)); }));
-        for (const x of [-1.15, 1.15]) { put(box(0.9, 0.16, 0.2), c('honey'), g, x, 0.42, z + 0.14); ['coral', 'yellow', 'violet', 'coral'].forEach((n, i) => put(ball(0.075), c(n), g, x - 0.3 + i * 0.2, 0.55, z + 0.15)); }
+        const tree = group(g, w / 2 + 0.75, 0, z + 0.5); put(rod(0.08, 0.13, 2, 10), c('honey'), tree, 0, 1, 0); dress.big(tree); const lamps = [[-0.5, 2.1, 'yellow'], [-0.1, 2.5, 'coral'], [0.35, 2.2, 'cyan'], [0.1, 3, 'yellow'], [0.5, 2.7, 'peach'], [-0.4, 2.8, 'violet']].map(([a, b, n]) => put(ball(0.05), plain(c(n)), tree, a, b, now.id === 'winter' ? (3.5 - b) * 0.42 : 0.62)); moving.push((t) => lamps.forEach((n, i) => { n.scale.setScalar(0.8 + 0.4 * Math.sin(t * 2 + i * 1.7)); }));
+        for (const x of [-1.15, 1.15]) { put(box(0.9, 0.16, 0.2), c('honey'), g, x, 0.42, z + 0.14); dress.snow(g, 0.9, 0.2, x, 0.52, z + 0.14); ['coral', 'yellow', 'violet', 'coral'].forEach((n, i) => put(ball(0.075), c(n), g, x - 0.3 + i * 0.2, 0.55, z + 0.15)); }
       } }
   };
   function tower(stop) {
@@ -123,7 +126,7 @@ export function buildCity({ light, stops, end, small, wake }) {
   }
   for (const s of stops) ({ phone: phoneBox, tower, home })[s.kind](s);
 
-  /* ---------- the pavement: lamps, trees, benches, and a cat that will not go out in this ---------- */
+  /* ---------- the pavement: lamps, trees, benches, and a cat that will not go out in this. The season dresses it ---------- */
   const gaps = stops.slice(1).map((s) => s.x - s.w / 2 - ALLEY / 2), between = gaps.map((x) => x + 0.75);
   for (const x of [-4.6, ...between, end + 2.4]) {
     const g = local(group(root, x, 0, 1.02), x); put(rod(0.03, 0.045, 3.1, 8), c('black'), g, 0, 1.55, 0); put(box(0.05, 0.05, 0.6), c('black'), g, 0, 3.1, -0.26); put(rod(0.05, 0.15, 0.14), c('black'), g, 0, 3.05, -0.55); put(ball(0.09), plain(c('yellow')), g, 0, 2.97, -0.55); shine(g, c('yellow'), 2.6, 0, 2.95, -0.5, 0.75);
@@ -131,33 +134,38 @@ export function buildCity({ light, stops, end, small, wake }) {
   }
   gaps.forEach((x, i) => {
     const g = local(group(root, x - 0.35, 0, -0.95), x, 2);
-    if (i % 2 === 0) { put(box(0.5, 0.34, 0.46), c('furn-d'), g, 0, 0.17, 0); put(rod(0.05, 0.07, 1.1, 8), c('honey'), g, 0, 0.8, 0); for (const [a, b, r] of [[0, 1.75, 0.55], [-0.32, 1.45, 0.36], [0.32, 1.5, 0.4]]) put(ball(r), c('cactus'), g, a, b, 0); }
-    else { for (const y of [0.42, 0.62, 0.78]) put(box(1.3, 0.09, 0.05), c('honey'), g, 0, y, -0.12); put(box(1.3, 0.05, 0.36), c('honey'), g, 0, 0.36, 0.05); for (const a of [-0.55, 0.55]) put(box(0.05, 0.36, 0.34), c('black'), g, a, 0.18, 0.04); }
+    if (i % 2 === 0) { put(box(0.5, 0.34, 0.46), c('furn-d'), g, 0, 0.17, 0); put(rod(0.05, 0.07, 1.1, 8), c('honey'), g, 0, 0.8, 0); dress.tree(g, i); }
+    else { for (const y of [0.42, 0.62, 0.78]) put(box(1.3, 0.09, 0.05), c('honey'), g, 0, y, -0.12); put(box(1.3, 0.05, 0.36), c('honey'), g, 0, 0.36, 0.05); for (const a of [-0.55, 0.55]) put(box(0.05, 0.36, 0.34), c('black'), g, a, 0.18, 0.04); dress.snow(g, 1.28, 0.34, 0, 0.41, 0.05); dress.snow(g, 1.3, 0.09, 0, 0.85, -0.12); }
     if (i === 1) { put(rod(0.13, 0.15, 0.5, 14), c('coral'), g, 1.02, 0.25, 0.5); put(ball(0.14), c('coral'), g, 1.02, 0.5, 0.5); }
-    if (i === 3) { put(box(0.34, 0.5, 0.3), c('cyan'), g, 1.05, 0.72, 0.2); put(rod(0.17, 0.17, 0.3, 16).rotateX(Math.PI / 2), c('cyan'), g, 1.05, 0.97, 0.2); put(box(0.05, 0.5, 0.05), c('black'), g, 1.05, 0.25, 0.2); }
+    if (i === 3) { put(box(0.34, 0.5, 0.3), c('cyan'), g, 1.05, 0.72, 0.2); put(rod(0.17, 0.17, 0.3, 16).rotateX(Math.PI / 2), c('cyan'), g, 1.05, 0.97, 0.2); put(box(0.05, 0.5, 0.05), c('black'), g, 1.05, 0.25, 0.2); dress.snow(g, 0.34, 0.3, 1.05, 1.15, 0.2); }
   });
+  dress.place(-2.75, -0.72); dress.place(end + 1.75, -0.8);
   const cat = local(group(root, 1.18, 0.05, FRONT + 0.36), 1.18); { const body = put(ball(0.12), c('black'), cat, 0, 0.1, 0); body.scale.set(0.85, 1.1, 1); put(ball(0.085), c('black'), cat, 0, 0.27, 0.05); for (const x of [-0.045, 0.045]) { put(new THREE.ConeGeometry(0.03, 0.07, 6), c('black'), cat, x, 0.36, 0.05); put(ball(0.014), plain(c('yellow')), cat, x * 0.8, 0.28, 0.128); } }
   const tail = group(cat, 0.08, 0.04, 0); put(rod(0.02, 0.025, 0.26, 6), c('black'), tail, 0.1, 0.02, 0).rotation.z = Math.PI / 2; cat.traverse((n) => { n.raycast = () => {}; });
 
   /* ---------- far away ---------- */
   const far = group(scene, 0, 0, 0); root.add(far);
-  const heaven = put(new THREE.PlaneGeometry(90, 40), new THREE.MeshBasicMaterial({ fog: false, map: drawn(1, 1, (g, W, H) => { const r = g.createLinearGradient(0, 0, 0, H); (light ? [[0, '#A9B8DE'], [0.6, '#D9D3E8'], [1, '#F6E6D2']] : [[0, '#0D0B1F'], [0.55, '#1E1B40'], [1, '#3A3163']]).forEach(([k, v]) => r.addColorStop(k, v)); g.fillStyle = r; g.fillRect(0, 0, W, H); }, 128) }), far, 0, 14, -34);
+  const heaven = put(new THREE.PlaneGeometry(90, 40), new THREE.MeshBasicMaterial({ fog: false, map: drawn(1, 1, (g, W, H) => { const r = g.createLinearGradient(0, 0, 0, H); now.sky[light ? 'light' : 'dark'].forEach((v, i) => r.addColorStop(i * 0.5, v)); g.fillStyle = r; g.fillRect(0, 0, W, H); }, 128) }), far, 0, 14, -34);
   heaven.raycast = () => {};
   put(new THREE.CircleGeometry(1.5, 40), new THREE.MeshBasicMaterial({ color: light ? c('honey') : c('yellow'), fog: false }), far, 7, 13, -32); { const halo = glow(light ? '#FFD9A0' : c('yellow'), 11, light ? 0.5 : 0.35); halo.position.set(7, 13, -31.5); far.add(halo); }
-  if (light) ['coral', 'peach', 'yellow', 'cactus', 'cyan', 'violet'].forEach((n, i) => { const m = new THREE.MeshBasicMaterial({ color: c(n), transparent: true, opacity: 0.3, depthWrite: false, fog: false }); put(new THREE.RingGeometry(13.4 - i * 0.42, 13.82 - i * 0.42, 64, 1, 0, Math.PI), m, far, -5, 0, -30); });      // sun and rain at once
+  if (light && now.id === 'spring') ['coral', 'peach', 'yellow', 'cactus', 'cyan', 'violet'].forEach((n, i) => { const m = new THREE.MeshBasicMaterial({ color: c(n), transparent: true, opacity: 0.3, depthWrite: false, fog: false }); put(new THREE.RingGeometry(13.4 - i * 0.42, 13.82 - i * 0.42, 64, 1, 0, Math.PI), m, far, -5, 0, -30); });      // sun and rain at once
   const skyline = (z, tall, color, lit) => { const w = 24, map = drawn(w, 9, (g, W, H) => { const roll = dice('sky' + z); for (let x = 0; x < W;) { const bw = W * (0.035 + roll() * 0.055), bh = H * (0.3 + roll() * 0.6) * tall; g.fillStyle = color; g.fillRect(x, H - bh, Math.min(bw, W - x), bh); for (let a = x + 7; a < Math.min(x + bw, W) - 8; a += 13) for (let y = H - bh + 9; y < H; y += 16) if (roll() < 0.22) { g.fillStyle = lit; g.fillRect(a, y, 5, 7); } x += bw; } }, 1024); map.wrapS = THREE.RepeatWrapping; const wide = end + 100; map.repeat.x = wide / w; put(new THREE.PlaneGeometry(wide, 9), new THREE.MeshBasicMaterial({ map, transparent: true, fog: false }), root, end / 2, 4.5, z).raycast = () => {}; };
   skyline(-20, 1, light ? '#BDB5D6' : '#2A2650', light ? '#D9D2EA' : '#8A6E78'); skyline(-12, 0.72, light ? '#A29ABF' : '#1C1938', light ? '#CFC7E4' : '#E0B08C');
 
-  /* ---------- everyone else brought an umbrella; they pass behind him, so he is never hidden ---------- */
+  if (!light && !now.rain) { const spots = new Float32Array(260 * 3).map((_, i) => [((i / 3 | 0) * 0.618 % 1 - 0.5) * 80, 5 + ((i / 3 | 0) * 0.7549 % 1) * 24, -33][i % 3]), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(spots, 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ color: c('pale'), size: 2.2, sizeAttenuation: false, transparent: true, opacity: now.id === 'summer' ? 0.8 : 0.35, fog: false })); m.raycast = () => {}; far.add(m); }      // a dry night has stars
+
+  /* ---------- everyone else brought what the weather asks for: an umbrella, a sun hat, or a woollen hat and a scarf; they pass behind him, so he is never hidden ---------- */
   const people = UMBRELLAS.map((n, i) => {
     const g = group(root, 0, 0, i % 2 ? -0.75 : -0.4), coat = c(['furn-l', 'violet', 'coral-d', 'jeans'][i % 4]), legs = [-0.06, 0.06].map((x) => { const l = group(g, x, 0.5, 0); put(rod(0.04, 0.035, 0.48, 8), c('black'), l, 0, -0.24, 0); return l; });
-    put(rod(0.1, 0.2, 0.62, 12), coat, g, 0, 0.78, 0); put(ball(0.11), c('skin'), g, 0, 1.2, 0); put(new THREE.SphereGeometry(0.118, 14, 8, 0, 7, 0, 1.5), c('hair'), g, 0, 1.21, -0.01); put(rod(0.01, 0.01, 0.8, 6), c('pale'), g, 0.14, 1.2, 0.08); const top = put(new THREE.SphereGeometry(0.46, 10, 6, 0, Math.PI * 2, 0, 1.15), new THREE.MeshToonMaterial({ color: c(n), gradientMap: tones, side: THREE.DoubleSide }), g, 0.1, 1.2, 0.05); top.scale.y = 0.85;
+    put(rod(0.1, 0.2, 0.62, 12), coat, g, 0, 0.78, 0); put(ball(0.11), c('skin'), g, 0, 1.2, 0); put(new THREE.SphereGeometry(0.118, 14, 8, 0, 7, 0, 1.5), c('hair'), g, 0, 1.21, -0.01); if (dress.people === 'hat') { put(rod(0.2, 0.2, 0.02, 20), c('honey'), g, 0, 1.28, 0); put(rod(0.1, 0.12, 0.1, 16), c('honey'), g, 0, 1.33, 0); put(rod(0.122, 0.122, 0.03, 16), c(n), g, 0, 1.3, 0); }
+    else if (dress.people === 'warm') { put(new THREE.SphereGeometry(0.13, 14, 8, 0, 7, 0, 1.6), c(n), g, 0, 1.22, 0); put(ball(0.045), c('pale'), g, 0, 1.37, 0); put(new THREE.TorusGeometry(0.1, 0.035, 8, 18).rotateX(Math.PI / 2), c(n), g, 0, 1.09, 0); }
+    else { const top = put(new THREE.SphereGeometry(0.46, 10, 6, 0, Math.PI * 2, 0, 1.15), new THREE.MeshToonMaterial({ color: c(n), gradientMap: tones, side: THREE.DoubleSide }), g, 0.1, 1.2, 0.05); top.scale.y = 0.85; put(rod(0.01, 0.01, 0.8, 6), c('pale'), g, 0.14, 1.2, 0.08); }
     g.traverse((m) => { m.raycast = () => {}; }); g.scale.setScalar(0.92 + (i * 5 % 4) * 0.05); return { g, legs, from: i * 3.7 + 1, way: i % 3 ? 1 : -1, pace: 0.55 + (i * 3 % 5) * 0.09 };
   });
   const cars = ['coral', 'cyan'].map((n, i) => { const g = group(root, -99, 0, 1.95 + i * 1.1), way = i ? -1 : 1; put(box(1.9, 0.36, 0.8), c(n), g, 0, 0.36, 0); put(box(1.05, 0.32, 0.7), c('screen'), g, -0.1 * way, 0.68, 0); put(box(0.95, 0.04, 0.68), c(n), g, -0.1 * way, 0.85, 0); for (const x of [-0.6, 0.6]) put(rod(0.17, 0.17, 0.84, 16), c('black'), g, x, 0.17, 0).rotation.x = Math.PI / 2; put(box(0.04, 0.1, 0.6), plain(c('yellow')), g, 0.95 * way, 0.4, 0); shine(g, c('yellow'), 2.2, 1.15 * way, 0.4, 0.2, 0.7); shine(g, c('coral'), 1.2, -1 * way, 0.4, 0.2, 0.7); g.traverse((m) => { m.raycast = () => {}; }); return { g, way, every: 13 + i * 6 }; });
 
-  const rain = createRain({ color: light ? '#FFFFFF' : '#C9C4F0', alpha: light ? 0.55 : 0.42, small });
-  const street = createStreet({ width: end + 60, road: light ? '#8F89AE' : '#17142C', walk: light ? '#B7B1CD' : '#2A2649', line: c('pale'), fog: AIR, near: 11, far: 34, shine: light ? 0.62 : 0.95 }); scene.add(street.mesh, rain.mesh);
+  const rain = createWeather(now, { light, small }), dry = now.id === 'summer';
+  const street = createStreet({ width: end + 60, road: light ? '#8F89AE' : '#17142C', walk: light ? '#B7B1CD' : '#2A2649', line: c('pale'), fog: AIR, near: 11, far: 34, shine: (light ? 0.62 : 0.95) * (dry ? 0.12 : 1), drops: now.rain ? 1 : 0, cover: light ? '#F7F8FF' : '#9AA2CC', covered: now.id === 'winter' ? 1 : 0 }); scene.add(street.mesh, rain.mesh);
 
   /* ---------- the screen over a door shows the projects of its floors, one after another ---------- */
   const loader = new THREE.ImageLoader(); let gone = false;
