@@ -32,6 +32,9 @@ export const ROUTES = {
   'home/left': { at: [L, 1.05, 0], yaw: -90, pitch: 2, see: [4.3, 2.2], phone: { at: [L, 1.1, -0.5], see: [3.1, 2.1] }, me: story('wave') },
   'home/right': { at: [R, 1.02, 0], yaw: 90, pitch: 2, see: [4.3, 2.3], phone: { at: [R, 1.1, -0.35], see: [3.4, 2.1] }, me: sofa('sofa') },
 
+  // through the window; from there city.js takes over
+  city: { at: [-1.78, 1.62, B], yaw: 0, pitch: 0, see: [0.62, 0.7], me: by('wave'), pin: [-1.58, 1.42, -2.02] },
+
   // left wall
   hiring: { at: [L, 1.4, -0.3], yaw: -90, pitch: 1, see: [1.75, 1.5], me: story('left') },
   manager: board,
