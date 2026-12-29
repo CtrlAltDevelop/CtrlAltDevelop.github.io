@@ -1,11 +1,13 @@
 /* The wall with the door, and the small things on and around the desk. room.js calls both with its own tools (kit), so the
    colours, the toys and the fading work as everywhere else in the room. On a wall x runs to the viewer's right, y up, z into the room. */
 
-const BULBS = [['yellow'], ['coral', 'yellow', 'cyan', 'violet'], ['cyan', 'lav'], ['coral', 'peach']];      // what the string lights change between
+import { season, drawFall } from './season.js?v=1';
+import { furnishWreath } from './room-season.js?v=1';
+const BULBS = [['yellow'], ['coral', 'yellow', 'cyan', 'violet'], ['cyan', 'lav'], ['coral', 'peach'], ['coral', 'pale', 'cactus']];      // what the string lights change between
 
 export function furnishDesk(back, desk, { THREE, c, put, group, box, rod, plain, tag, toy, soft, drawn, parts }) {
   /* string lights over the desk: each press is another set of colours */
-  const string = group(back, 0, 0, 0.05), from = [-1.28, 2.24], to = [2.22, 2.24], bulbs = []; let set = 0, before = 9;
+  const string = group(back, 0, 0, 0.05), from = [-1.28, 2.24], to = [2.22, 2.24], bulbs = []; let set = season().bulbs, before = 9;
   const hang = (k) => [from[0] + (to[0] - from[0]) * k, 2.24 - 0.13 * Math.abs(Math.sin(k * Math.PI * 4))];
   const wire = new THREE.CatmullRomCurve3(Array.from({ length: 65 }, (_, i) => new THREE.Vector3(...hang(i / 64), 0))); put(new THREE.TubeGeometry(wire, 128, 0.004, 5), plain(c('black')), string);
   for (let i = 0; i < 25; i++) { const [x, y] = hang((i + 0.5) / 25); bulbs.push(put(new THREE.SphereGeometry(0.02, 12, 10), plain(c('yellow')), string, x, y - 0.026, 0)); }
@@ -14,8 +16,8 @@ export function furnishDesk(back, desk, { THREE, c, put, group, box, rod, plain,
   toy('lights', string, 'String lights', 1.4, (t) => { if (t < before) { set = (set + 1) % BULBS.length; paint(); } before = t >= 1.4 ? 9 : t; bulbs.forEach((b, i) => b.scale.setScalar(t < 1.4 ? 1 + 0.7 * Math.max(0, Math.sin(t * 9 - i * 0.45)) * (1 - t / 1.4) : 1)); });
 
   /* headphones over the corner of the monitor */
-  const phones = group(desk, 0.4, 1.4, -0.18); put(new THREE.TorusGeometry(0.085, 0.012, 8, 24, Math.PI), c('pale'), phones, 0, 0.0, 0); for (const x of [-0.085, 0.085]) put(rod(0.036, 0.036, 0.035).rotateZ(Math.PI / 2), c('coral'), phones, x, -0.02, 0.02);
-  toy('headphones', phones, 'Headphones', 2, (t) => { const k = t < 2 ? Math.sin(t * 12) * (1 - t / 2) : 0; phones.rotation.z = k * 0.14; phones.position.y = 1.4 + Math.abs(k) * 0.03; });
+  const phones = group(desk, 0.4, 1.365, -0.13); put(new THREE.TorusGeometry(0.085, 0.012, 8, 24, Math.PI), c('pale'), phones, 0, 0.0, 0); for (const x of [-0.085, 0.085]) put(rod(0.036, 0.036, 0.035).rotateZ(Math.PI / 2), c('coral'), phones, x, -0.02, 0.02);
+  toy('headphones', phones, 'Headphones', 2, (t) => { const k = t < 2 ? Math.sin(t * 12) * (1 - t / 2) : 0; phones.rotation.z = k * 0.14; phones.position.y = 1.365 + Math.abs(k) * 0.03; });
 
   /* a cube with three layers that turn */
   const cube = group(desk, 0.6, 0.675, 0.16, 1, 0.5), layers = [0, 1, 2].map((i) => group(cube, 0, (i - 1) * 0.022, 0)), side = ['coral', 'yellow', 'cyan', 'pale', 'cactus', 'violet'];
@@ -24,7 +26,7 @@ export function furnishDesk(back, desk, { THREE, c, put, group, box, rod, plain,
 
   /* notes on the wall beside the monitor: one of them is the way out */
   const note = (x, y, turn, paper, lines) => { const g = group(back, x, y, 0.012); g.rotation.z = turn; put(new THREE.PlaneGeometry(0.19, 0.19), drawn(0.19, 0.19, (q, w, h) => { q.fillStyle = c(paper); q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(20,18,42,.13)'; q.fillRect(0, 0, w, h * 0.17); q.fillStyle = '#1C1A34'; q.font = `700 ${w * 0.135}px "JetBrains Mono"`; lines.forEach((l, i) => q.fillText(l, w * 0.09, h * (0.4 + i * 0.19))); }, 256), g); return g; };
-  tag(note(0.26, 1.42, 0.05, 'yellow', ['It rains.', 'Go out', 'anyway →']), { spot: 'city' }); const loosely = note(0.5, 1.36, -0.07, 'cyan', ['Tests', 'first.']); toy('note', loosely, 'Note', 1.6, (t) => { loosely.rotation.z = -0.07 + (t < 1.6 ? Math.sin(t * 11) * 0.3 * Math.exp(-t * 2.4) : 0); });
+  tag(note(-0.235, 1.71, 0.05, 'yellow', season().note), { spot: 'city' }); const loosely = note(-0.03, 1.73, -0.07, 'cyan', ['Tests', 'first.']); toy('note', loosely, 'Note', 1.6, (t) => { loosely.rotation.z = -0.07 + (t < 1.6 ? Math.sin(t * 11) * 0.3 * Math.exp(-t * 2.4) : 0); });
 
   /* the robot leaves its dock under the desk, goes round the floor and finds its way back */
   put(box(0.24, 0.1, 0.05), c('black'), back, -0.2, 0.05, 0.12);
@@ -36,18 +38,18 @@ export function furnishDesk(back, desk, { THREE, c, put, group, box, rod, plain,
 export function furnishDoor(wall, { THREE, c, light, put, group, box, rod, pad, mat, plain, drawn, bar, frame, tag, toy, soft, plant, parts }) {
   /* ---------- the door ---------- */
   const out = (g, w, h) => {      // the street seen through an opening
-    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, light ? '#A9B8DE' : '#0D0B1F'); sky.addColorStop(1, light ? '#F6E6D2' : '#3A3163'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    const sky = g.createLinearGradient(0, 0, 0, h); season().sky[light ? 'light' : 'dark'].forEach((n, i) => sky.addColorStop(i / 2, n)); g.fillStyle = sky; g.fillRect(0, 0, w, h);
     [[0, 0.5, 'coral'], [0.24, 0.34, 'cyan'], [0.5, 0.56, 'lav'], [0.74, 0.42, 'peach']].forEach(([x, y, n], i) => { g.fillStyle = light ? c('furn-l') : c('screen'); g.fillRect(x * w, y * h, w * 0.25, h); g.fillStyle = c(n); g.fillRect((x + 0.03) * w, (y + 0.05) * h, w * 0.19, h * 0.022); for (let k = 0; k < 12; k++) if ((k * 5 + i) % 3) { g.fillStyle = light ? c('page') : c('yellow'); g.fillRect((x + 0.04 + k % 3 * 0.065) * w, (y + 0.11 + Math.floor(k / 3) * 0.07) * h, w * 0.035, h * 0.03); } });
-    g.fillStyle = light ? '#8F89AE' : '#17142C'; g.fillRect(0, h * 0.88, w, h); g.strokeStyle = light ? 'rgba(255,255,255,.8)' : 'rgba(221,216,243,.4)'; g.lineWidth = Math.max(1.5, w * 0.005); g.beginPath(); for (let i = 0; i < 80; i++) { const x = i * 137 % w, y = i * 211 % h; g.moveTo(x, y); g.lineTo(x - w * 0.015, y + h * 0.045); } g.stroke();
+    g.fillStyle = light ? '#8F89AE' : '#17142C'; g.fillRect(0, h * 0.88, w, h); drawFall(g, w, h, light, 80);
   };
   const door = group(wall, 0, 0, 0); put(new THREE.PlaneGeometry(0.92, 1.9), drawn(0.92, 1.9, out), door, 0, 0.95, 0.004);
   for (const x of [-0.5, 0.5]) put(box(0.08, 1.98, 0.08), c('furn-l'), door, x, 0.99, 0.04); put(box(1.08, 0.08, 0.08), c('furn-l'), door, 0, 1.94, 0.04);
   const leaf = group(door, -0.46, 0, 0.03); put(box(0.92, 1.9, 0.045), c('coral-d'), leaf, 0.46, 0.95, 0); for (const y of [0.32, 0.72]) put(box(0.7, 0.3, 0.012), c('coral'), leaf, 0.46, y, 0.026);
   put(box(0.7, 0.72, 0.014), c('furn-l'), leaf, 0.46, 1.4, 0.026); put(new THREE.PlaneGeometry(0.62, 0.64), drawn(0.62, 0.64, out, 384), leaf, 0.46, 1.4, 0.036); put(box(0.02, 0.64, 0.01), c('furn-l'), leaf, 0.46, 1.4, 0.04);
   put(new THREE.SphereGeometry(0.032, 16, 12), c('yellow'), leaf, 0.84, 0.92, 0.06); put(rod(0.012, 0.012, 0.05, 8).rotateX(Math.PI / 2), c('yellow'), leaf, 0.84, 0.92, 0.035);
-  parts.door = (k) => { leaf.rotation.y = -soft(k) * 1.45; }; tag(door, { spot: 'door' });
+  parts.door = (k) => { leaf.rotation.y = -soft(k) * 1.45; }; furnishWreath(leaf, { c, put, group, THREE }); tag(door, { spot: 'door' });
   const sign = frame(wall, 0, 2.13, 0.86, 0.19, drawn(0.86, 0.19, (g, w, h) => { g.fillStyle = c('black'); g.fillRect(0, 0, w, h); g.fillStyle = c('yellow'); g.font = `700 ${h * 0.5}px "JetBrains Mono"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Go outside', w / 2, h * 0.54); }), 0.015, c('yellow')); tag(sign, { spot: 'door' });
-  put(new THREE.PlaneGeometry(0.95, 0.5).rotateX(-Math.PI / 2), drawn(0.95, 0.5, (g, w, h) => { g.fillStyle = c('drape'); g.fillRect(0, 0, w, h); g.strokeStyle = c('lav'); g.lineWidth = h * 0.035; g.strokeRect(h * 0.08, h * 0.08, w - h * 0.16, h * 0.84); g.fillStyle = c('pale'); g.font = `700 ${h * 0.22}px "JetBrains Mono"`; g.textAlign = 'center'; g.fillText('mind the rain', w / 2, h * 0.58); }), wall, 0, 0.006, 0.36);
+  put(new THREE.PlaneGeometry(0.95, 0.5).rotateX(-Math.PI / 2), drawn(0.95, 0.5, (g, w, h) => { g.fillStyle = c('drape'); g.fillRect(0, 0, w, h); g.strokeStyle = c('lav'); g.lineWidth = h * 0.035; g.strokeRect(h * 0.08, h * 0.08, w - h * 0.16, h * 0.84); g.fillStyle = c('pale'); g.font = `700 ${h * 0.22}px "JetBrains Mono"`; g.textAlign = 'center'; g.fillText(season().mat, w / 2, h * 0.58); }), wall, 0, 0.006, 0.36);
 
   /* ---------- umbrellas, coats and shoes ---------- */
   const stand = group(wall, 0.78, 0, 0.2); put(new THREE.CylinderGeometry(0.11, 0.09, 0.42, 24, 1, true), mat(c('furn-l'), true), stand, 0, 0.21, 0); put(rod(0.09, 0.09, 0.02), c('black'), stand, 0, 0.01, 0);

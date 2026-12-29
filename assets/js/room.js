@@ -3,10 +3,13 @@
    measured from whatever text that address shows. Same interface as scene.js, the flat room, which takes over
    when a device has no 3D or cannot keep up. A frame is drawn only while something moves. */
 import * as THREE from './vendor/three.module.min.js';
-import { ROOM, ROUTES, SPOTS, find } from './routes.js?v=9';
+import { ROOM, ROUTES, SPOTS, GLASS, find } from './routes.js?v=10';
 import { createScreens, SCREEN_MS } from './screens.js?v=1';
-import { createMe } from './me.js?v=10';
-import { furnishDoor, furnishDesk } from './room-door.js?v=1';
+import { createMe } from './me.js?v=12';
+import { furnishDoor, furnishDesk } from './room-door.js?v=3';
+import { furnishSill } from './room-season.js?v=1';
+import { season, drawFall } from './season.js?v=1';
+import { furnishScreens } from './room-desk.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
@@ -91,9 +94,9 @@ function build(gl, light, { fav, folders, screens, wake }) {
   /* ---------- back wall: window, desk, shelf ---------- */
   own = 'back';
   const win = frame(back, -1.78, 1.62, 0.82, 0.95, drawn(0.82, 0.95, (g, w, h) => {
-    g.fillStyle = c('sky'); g.fillRect(0, 0, w, h); g.fillStyle = light ? c('honey') : c('yellow'); g.beginPath(); g.arc(w * 0.72, h * 0.24, w * 0.085, 0, 7); g.fill();
+    const air = g.createLinearGradient(0, 0, 0, h); season().sky[light ? 'light' : 'dark'].forEach((n, i) => air.addColorStop(i / 2, n)); g.fillStyle = air; g.fillRect(0, 0, w, h); g.fillStyle = light ? c('honey') : c('yellow'); g.beginPath(); g.arc(w * 0.72, h * 0.24, w * 0.085, 0, 7); g.fill();
     for (let i = 0; i < 7; i++) { const x = i * w / 7, t = h * (0.52 + (i * 29 % 11) / 40); g.fillStyle = light ? c('furn-l') : c('screen'); g.fillRect(x, t, w / 7 + 1, h); for (let a = 0; a < 2; a++) for (let b = 0; b < 7; b++) if ((a * 3 + b * 5 + i) % 4 < 1) { g.fillStyle = light ? c('page-d') : c('peach'); g.fillRect(x + w * (0.03 + a * 0.055), t + h * (0.04 + b * 0.065), w * 0.022, h * 0.028); } }
-    g.strokeStyle = light ? 'rgba(255,255,255,.75)' : 'rgba(201,196,240,.4)'; g.lineWidth = w * 0.004; g.beginPath(); for (let i = 0; i < 70; i++) { const x = i * 137 % w, y = i * 211 % h; g.moveTo(x, y); g.lineTo(x - w * 0.012, y + h * 0.055); } g.stroke();      // it rains out there: city.js
+    drawFall(g, w, h, light);      // the weather out there: season.js
   }), 0.045, c('furn')); put(box(0.03, 0.95, 0.02), plain(c('furn')), win, 0, 0, 0.02); put(box(0.82, 0.03, 0.02), plain(c('furn')), win, 0, 0, 0.02); put(box(0.98, 0.05, 0.12), c('furn-l'), win, 0, -0.54, 0.05);
   tag(win, { spot: 'city' });
   /* a clock with the time where he lives */
@@ -108,20 +111,15 @@ function build(gl, light, { fav, folders, screens, wake }) {
   const drawer = group(cab, 0, 0.09, 0.24); put(box(0.36, 0.17, 0.014), c('furn-l'), drawer, 0, 0, 0.004); put(box(0.12, 0.014, 0.012), plain(c('black')), drawer, 0, 0, 0.015); put(box(0.32, 0.1, 0.3), c('furn-d'), drawer, 0, -0.03, -0.15);
   const duck = group(drawer, -0.03, 0, -0.09, 0.9, 0.5); put(new THREE.SphereGeometry(0.055, 16, 12), c('yellow'), duck, 0, 0.04, 0).scale.set(1, 0.8, 1.25); put(new THREE.SphereGeometry(0.036, 16, 12), c('yellow'), duck, 0, 0.105, 0.03); put(new THREE.ConeGeometry(0.015, 0.035, 8).rotateX(Math.PI / 2), c('coral'), duck, 0, 0.1, 0.075); for (const x of [-0.016, 0.016]) put(new THREE.SphereGeometry(0.006, 8, 6), c('black'), duck, x, 0.117, 0.06);
   toy('drawer', cab, 'Drawer', 4.2, (t) => { const o = soft(t / 0.5) * (1 - soft((t - 3.6) / 0.5)); drawer.position.z = 0.24 + o * 0.2; duck.position.y = -0.03 + 0.09 * soft((t - 0.35) / 0.3) * (1 - soft((t - 3.2) / 0.3)); duck.rotation.z = Math.sin(t * 9) * 0.14 * o; });
-  put(box(0.05, 0.16, 0.03), c('black'), desk, 0, 0.72, -0.18); put(box(0.3, 0.014, 0.16), c('black'), desk, 0, 0.65, -0.16);
-  put(box(1.06, 0.68, 0.03), plain(c('black')), desk, 0, 1.08, -0.18);
   const code = drawn(1, 0.625, (g, w, h) => {
     g.fillStyle = c('screen'); g.fillRect(0, 0, w, h); g.fillStyle = c('glass'); g.fillRect(0, 0, w * 0.17, h); for (let i = 0; i < 6; i++) bar(g, i === 1 ? c('coral') : c('dim'), w * 0.04, h * (0.12 + i * 0.09), w * 0.08, h * 0.022);
     [[0, 'coral', 0.14, 'cyan', 0.12], [1, 'lav', 0.09, 'yellow', 0.2], [2, 'cyan', 0.17, 'lav', 0.1], [3, 'cyan', 0.1, 'coral', 0.07], [3, 'yellow', 0.15, 'lav', 0.08], [2, 'lav', 0.08, 'cyan', 0.14], [1, 'coral', 0.12, 'yellow', 0.09], [0, 'cyan', 0.1, 'lav', 0.05]].forEach(([d, a, u, b, v], i) => { const x = w * (0.22 + d * 0.035), y = h * (0.12 + i * 0.1); bar(g, c(a), x, y, w * u, h * 0.026); bar(g, c(b), x + w * (u + 0.02), y, w * v, h * 0.026); });
     g.fillStyle = c('glass'); g.beginPath(); g.roundRect(w * 0.68, h * 0.1, w * 0.26, h * 0.76, 10); g.fill(); [0.5, 0.42, 0.46, 0.34, 0.28, 0.2].forEach((y, i) => bar(g, i % 3 ? c('cyan') : c('coral'), w * (0.715 + i * 0.034), h * y, w * 0.013, h * 0.17));
   }, 1024);
-  let covered = null; const glass = parts.glass = put(new THREE.PlaneGeometry(1, 0.625), code, desk, 0, 1.08, -0.163); const TINT = { flutter: c('cyan'), python: c('lav'), project: c('violet'), product: c('coral'), personal: c('peach') };
-  const show = parts.screens = createScreens({ code, drawn, bar, c, job: jobs[0], list: screens, tint: TINT, wake }); parts.turn = (n) => { if (n === undefined) show.next(); else show.to(n); glass.userData.tag = { screen: show.tag() }; if (!covered) glass.material = show.face(); };
-  /* the desk's screen shows a project's picture, or takes turns when nothing is open (screens.js) */
-  parts.cover = (url) => { if (covered) { covered.map.dispose(); covered.dispose(); covered = null; } if (!url) { glass.material = show.face(); return; } const t = loader.load(url, wake); t.colorSpace = THREE.SRGBColorSpace; glass.material = covered = new THREE.MeshBasicMaterial({ map: t }); };
-  put(box(0.46, 0.014, 0.13), c('lav'), desk, -0.02, 0.65, 0.13); put(box(0.055, 0.016, 0.085), c('lav'), desk, 0.32, 0.65, 0.13);
-  put(rod(0.033, 0.03, 0.075), c('coral'), desk, -0.46, 0.68, 0.13);
-  const lamp = group(desk, -0.8, 0.642, -0.06); put(rod(0.07, 0.07, 0.014), c('black'), lamp, 0, 0.007, 0); put(rod(0.007, 0.007, 0.32, 8), c('black'), lamp, 0, 0.16, 0); put(rod(0.055, 0.1, 0.12), plain(c('yellow')), lamp, 0, 0.36, 0); tag(lamp, { spot: 'lamp' });
+  const TINT = { flutter: c('cyan'), python: c('lav'), project: c('violet'), product: c('coral'), personal: c('peach') };
+  put(box(0.46, 0.014, 0.13), c('lav'), desk, 0.03, 0.65, 0.18); put(box(0.055, 0.016, 0.085), c('lav'), desk, 0.34, 0.65, 0.18);
+  put(rod(0.033, 0.03, 0.075), c('coral'), desk, -0.29, 0.68, 0.2);
+  const lamp = group(desk, -0.88, 0.642, -0.06); put(rod(0.07, 0.07, 0.014), c('black'), lamp, 0, 0.007, 0); put(rod(0.007, 0.007, 0.32, 8), c('black'), lamp, 0, 0.16, 0); put(rod(0.055, 0.1, 0.12), plain(c('yellow')), lamp, 0, 0.36, 0); tag(lamp, { spot: 'lamp' });
   const cell = group(desk, 0.48, 0.65, 0.14, 1, -0.2); put(box(0.08, 0.012, 0.15), c('black'), cell); put(new THREE.PlaneGeometry(0.068, 0.136).rotateX(-Math.PI / 2), plain(c('coral')), cell, 0, 0.0065, 0); tag(cell, { spot: 'contact' }); parts.cell = cell;
   const chair = parts.chair = group(back, 0, 0, 0, 0.8); let whirl = 0; parts.sit = (on) => { chair.position.set(on ? -0.55 : -1.8, 0, on ? 0.82 : 0.6); chair.rotation.y = on ? 0 : 0.6 + whirl; }; parts.sit(false); put(pad(0.46, 0.5, 0.06, 0.09), c('violet'), chair, 0, 0.86, 0.22); put(box(0.46, 0.07, 0.44), c('violet'), chair, 0, 0.47, 0); put(rod(0.022, 0.022, 0.4, 10), c('black'), chair, 0, 0.24, 0); put(rod(0.22, 0.24, 0.03), c('black'), chair, 0, 0.03, 0); toy('chair', chair, 'Chair', 2.6, (t) => { const k = 1 - Math.min(1, t / 2.6); whirl = t < 2.6 ? Math.PI * 6 * (1 - k * k * k) : 0; });
   /* the coffee machine: the water runs, the cup fills and steams, and he takes it */
@@ -141,15 +139,15 @@ function build(gl, light, { fav, folders, screens, wake }) {
   plant(shelf, 0.42, 0.515, 0, 0.62); plant(shelf, -0.42, 1.605, 0, 0.9); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, -0.3, 0.2, 0.01); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, 0.3, 0.2, 0.01);
 
   const kit = { THREE, c, light, put, group, box, rod, pad, mat, plain, drawn, bar, frame, tag, toy, soft, loose, plant, parts };
-  furnishDesk(back, desk, kit);
+  furnishScreens(desk, kit, { code, jobs, song: fav.jazz, wake, createShow: (first) => createScreens({ code: first, drawn, bar, c, job: jobs[0], list: screens, tint: TINT, wake }) }); furnishDesk(back, desk, kit); furnishSill(win, kit);
 
   /* ---------- right wall: a place to rest ---------- */
   own = 'right';
   put(new THREE.CircleGeometry(0.8, 48).rotateX(-Math.PI / 2), plain(c('drape')), right, 0.5, 0.004, 1.25);
-  const sofa = group(right, 0.5, 0, 0.42, 0.78); put(box(2.1, 0.2, 0.8), c('coral-d'), sofa, 0, 0.22, 0); put(pad(2.1, 0.62, 0.2, 0.1), c('coral-d'), sofa, 0, 0.55, -0.3); for (const x of [-0.98, 0.98]) put(pad(0.2, 0.46, 0.8, 0.08), c('coral-d'), sofa, x, 0.36, 0.01); for (const x of [-0.44, 0.44]) put(box(0.85, 0.13, 0.62), c('coral'), sofa, x, 0.385, 0.08); const pillow = put(pad(0.34, 0.34, 0.1, 0.07), c('yellow'), sofa, -0.62, 0.62, -0.08); pillow.rotation.z = 0.2; toy('pillow', pillow, 'Pillow', 0.9, (t) => { const k = Math.min(1, t / 0.9); pillow.position.y = 0.62 + Math.sin(k * Math.PI) * 0.42; pillow.rotation.z = 0.2 + (k < 1 ? k * Math.PI * 2 : 0); }); for (const x of [-0.9, 0.9]) for (const z of [-0.3, 0.3]) put(rod(0.02, 0.02, 0.12, 8), c('black'), sofa, x, 0.06, z);
-  const table = group(right, 0.5, 0, 1.3, 0.72); put(rod(0.38, 0.38, 0.035, 40), c('furn-l'), table, 0, 0.36, 0); put(rod(0.03, 0.03, 0.34, 10), c('black'), table, 0, 0.17, 0); put(rod(0.18, 0.18, 0.02), c('black'), table, 0, 0.01, 0);
+  const sofa = group(right, 0.5, 0, 0.42, 0.78); put(box(2.1, 0.2, 0.8), c('coral-d'), sofa, 0, 0.22, 0); put(pad(2.1, 0.62, 0.2, 0.1), c('coral-d'), sofa, 0, 0.55, -0.3); for (const x of [-0.98, 0.98]) put(pad(0.2, 0.46, 0.8, 0.08), c('coral-d'), sofa, x, 0.36, 0.01); for (const x of [-0.44, 0.44]) put(box(0.85, 0.13, 0.62), c('coral'), sofa, x, 0.385, 0.08); const pillow = put(pad(0.34, 0.34, 0.1, 0.07), c(season().pillow), sofa, -0.62, 0.62, -0.08); pillow.rotation.z = 0.2; toy('pillow', pillow, 'Pillow', 0.9, (t) => { const k = Math.min(1, t / 0.9); pillow.position.y = 0.62 + Math.sin(k * Math.PI) * 0.42; pillow.rotation.z = 0.2 + (k < 1 ? k * Math.PI * 2 : 0); }); for (const x of [-0.9, 0.9]) for (const z of [-0.3, 0.3]) put(rod(0.02, 0.02, 0.12, 8), c('black'), sofa, x, 0.06, z);
+  const table = group(right, 0.02, 0, 1.24, 0.72); put(rod(0.38, 0.38, 0.035, 40), c('furn-l'), table, 0, 0.36, 0); put(rod(0.03, 0.03, 0.34, 10), c('black'), table, 0, 0.17, 0); put(rod(0.18, 0.18, 0.02), c('black'), table, 0, 0.01, 0);
   ['coral', 'violet', 'cyan'].forEach((n, i) => { put(box(0.17, 0.018, 0.22), c(n), table, -0.13, 0.388 + i * 0.019, 0).rotation.y = 0.15 + i * 0.2; });
-  const stick = group(table, 0.15, 0.4, 0.03, 1, -0.4); put(box(0.13, 0.03, 0.065), c('pale'), stick); for (const x of [-0.055, 0.055]) put(box(0.036, 0.03, 0.07), c('pale'), stick, x, 0, 0.045); tag(table, { spot: 'games' });
+  const stick = group(table, 0.15, 0.4, 0.03, 1, -0.4); put(box(0.13, 0.03, 0.065), c('pale'), stick); for (const x of [-0.055, 0.055]) put(box(0.036, 0.03, 0.07), c('pale'), stick, x, 0, 0.045); parts.pad = stick; tag(table, { spot: 'games' });
   fav.posters.slice(0, 3).forEach((p, i) => tag(frame(right, 0.5 + (i - 1) * 0.58, 1.75, 0.42, 0.6, drawn(0.42, 0.6, (g, w, h) => {
     const [a, b, d] = [[c('sky'), c('peach'), c('coral')], [c('coral-d'), c('black'), c('pale')], [c('yellow'), c('page-ink'), c('page-ink')]][i]; g.fillStyle = a; g.fillRect(0, 0, w, h);
     if (i === 0) { bar(g, d, w * 0.2, h * 0.32, w * 0.6, h * 0.16); bar(g, b, w * 0.12, h * 0.42, w * 0.76, h * 0.14); }
@@ -242,8 +240,8 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     for (const [id, from] of running) { const q = room.parts.toys[id], t = (now - from) / 1000; q.step(Math.min(t, q.secs)); if (t >= q.secs) running.delete(id); busy = true; }
     const pour = brewing ? (now - brewing) / 1000 : -1; room.parts.brew(calm && brewing ? 5 : pour); if (brewing) { if (pour < 5) busy = true; else if (pour > 24) endBrew(); if (pour > 4.4 && !brewed) { brewed = true; me.go(SPOTS.coffee.then); busy = true; } }
     { const to = key === 'city' ? 1 : 0, d = to - ajar; if (Math.abs(d) > 0.002) { ajar += d * (calm ? 1 : Math.min(1, dt * 4)); busy = true; } else ajar = to; room.parts.door(ajar); } if (find(key).yaw === 180) room.parts.swim(calm ? 0 : now / 1000);
-    room.parts.time(); if (playing || played) { room.parts.record(calm ? 0 : now / 1000, playing && !calm); played = playing; }
-    room.parts.sit(me.seated()); const holds = me.holds(); room.parts.cell.visible = holds !== 'phone'; for (const id in room.parts.guitars) room.parts.guitars[id].visible = holds !== id;
+    room.parts.time(); if (playing || played) { room.parts.record(calm ? 0 : now / 1000, playing && !calm); room.parts.beat(now / 1000, playing && !calm); played = playing; }
+    room.parts.sit(me.seated()); const holds = me.holds(); room.parts.cell.visible = holds !== 'phone'; room.parts.pad.visible = holds !== 'pad'; for (const id in room.parts.guitars) room.parts.guitars[id].visible = holds !== id;
     camera.setViewOffset(vw, vh, cam.ox, cam.oy, vw, vh); camera.updateMatrixWorld();
 
     room.parts.folders.forEach((g, i) => { const to = key === 'work/' + folders[i].id || key === 'work' && i === cur ? 0.09 : 0.02, d = to - g.position.z; g.position.z += d * (calm ? 1 : Math.min(1, dt * 12)); if (Math.abs(d) > 0.001) busy = true; });
@@ -251,7 +249,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
 
     gl.render(room.scene, camera);
     if (key.split('/')[0] === 'home') hooks.pins([...Object.entries(ROUTES), ...Object.entries(SPOTS)].filter(([, r]) => r.pin).map(([id, r]) => { const [x, y, ahead] = place(...r.pin); return [id, ahead && (r.pinYaw ?? r.yaw) === s.yaw ? x : -99, y]; }));
-    if (s.glass && open) { const [x, y] = place(s.at[0] - 0.5, s.at[1] + 0.3125, s.at[2]), [x2, y2] = place(s.at[0] + 0.5, s.at[1] - 0.3125, s.at[2]); hooks.live({ x, y, w: x2 - x, h: y2 - y }); }
+    if (s.glass && open) { const [X, Y, Z] = s.at, [x] = place(X - GLASS.half, Y, Z + GLASS.bow), [x2] = place(X + GLASS.half, Y, Z + GLASS.bow), [, y] = place(X, Y + GLASS.h / 2, Z), [, y2] = place(X, Y - GLASS.h / 2, Z); hooks.live({ x, y, w: x2 - x, h: y2 - y }); }
 
     /* a device that cannot keep up gets fewer pixels, then the flat room. Gaps of a background tab do not count */
     if (++frames > 20 && frames < 260 && gap > 66 && gap < 400 && ++slow === 25) { slow = 0; if (ratio > 1) { ratio = 1; gl.setPixelRatio(1); gl.setSize(vw, vh, false); } else { hooks.slow(); return; } }

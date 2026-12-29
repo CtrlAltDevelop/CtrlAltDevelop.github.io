@@ -14,6 +14,8 @@
    glass  the point is the desk's screen, and the project's own site is laid over it.
 
    An address is looked up as written (work/python), then as its group (work/*), then as its view (work). */
+/* the curved screen of the desk: along the glass, up, half its width seen from the front, and how far its sides come forward */
+export const GLASS = { w: 1.2, h: 0.52, half: 0.571, bow: 0.16 };
 export const ROOM = { w: 4.6, h: 2.35, back: -2.1, front: 2.1 };
 
 const L = -2.3, R = 2.3, B = -2.1, F = 2.1;      // the four walls
@@ -60,7 +62,7 @@ export const ROUTES = {
   'work/project': folder(2),
   'work/product': folder(3),
   'work/personal': folder(4),
-  'work/*': { at: [-0.55, 1.08, -1.843], yaw: 0, pitch: 0, see: [1.1, 0.72], glass: true, me: by('mug') },
+  'work/*': { at: [-0.63, 1.07, -1.863], yaw: 0, pitch: 0, see: [1.34, 0.66], phone: { see: [0.86, 0.56] }, glass: true, me: by('mug') },
   books: { at: [1.05, 0.95, -1.9], yaw: 0, pitch: 3, see: [2.1, 1.75], me: by('book'), pin: [1.17, 0.66, -1.75] },
 
   // right wall
@@ -68,7 +70,7 @@ export const ROUTES = {
   'guitars/*': { at: [1.6, 0.9, -1.15], yaw: 90, pitch: 2, see: [1.5, 1.4], me: { at: [1.6, -1.05], pose: 'hold' } },
   music: { at: [1.9, 0.9, -0.95], yaw: 90, pitch: 3, see: [1.9, 1.85], me: { at: [1.6, -1.12], pose: 'fold' }, pin: [1.95, 0.72, -0.72] },
   films: { at: [R, 1.12, 0.5], yaw: 90, pitch: 2, see: [2.1, 2.15], me: sofa('sofa'), pin: [R, 1.75, 0.5] },
-  games: { at: [1.4, 0.65, 0.5], yaw: 90, pitch: 10, see: [1.8, 1.2], me: sofa('pad'), pin: [1, 0.32, 0.5] }
+  games: { at: [1.4, 0.65, 0.5], yaw: 90, pitch: 10, see: [1.8, 1.2], me: sofa('pad'), pin: [1.06, 0.32, 0.02] }
 };
 
 /* a dot that opens no address: pressing it does something in the room */
