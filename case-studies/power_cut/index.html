@@ -8,13 +8,17 @@
 <meta name="author" content="Mohammad Zarif">
 <meta name="theme-color" content="#14122A">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdev.me/case-studies/power_cut/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="power_cut: Case study by Mohammad Zarif">
 <meta property="og:description" content="Warns a few minutes before a scheduled power cut, so the work is saved in time.">
 <meta property="og:url" content="https://ctrlaltdev.me/case-studies/power_cut/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/power_cut.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="power_cut preview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/power_cut/#article", "headline": "power_cut: Case study by Mohammad Zarif", "description": "Warns a few minutes before a scheduled power cut, so the work is saved in time.", "url": "https://ctrlaltdev.me/case-studies/power_cut/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/power_cut/", "image": "https://ctrlaltdev.me/assets/img/og/power_cut.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "CreativeWork", "name": "power_cut", "description": "Warns a few minutes before a scheduled power cut, so the work is saved in time."}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "power_cut", "item": "https://ctrlaltdev.me/case-studies/power_cut/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +44,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / power_cut</p>
 <h1>power_cut</h1>
 <p>Warns a few minutes before a scheduled power cut, so the work is saved in time.</p>
-<img class="study__cover" src="/assets/img/covers/power_cut.webp" width="960" height="600" alt="">
+<img class="study__cover" src="/assets/img/covers/power_cut.webp" width="960" height="600" fetchpriority="high" alt="power_cut preview">
 <h2>Problem</h2>
 <p>When power cuts follow a timetable, everybody knows the time and still forgets it. The computer goes off in the middle of a sentence. A calendar reminder is easy to miss, and it does not help to shut down.</p>
 <h2>Approach</h2>
@@ -53,6 +58,7 @@
 <p>It is set up once and survives restarts and power cuts. It can run on chosen days only, or skip just today. Removing it leaves nothing behind.</p>
 <h2>Limits</h2>
 <p>It follows the times it is given and does not read the electricity company&#x27;s timetable. The computer has to be awake for the warning to appear.</p>
+<p>More case studies: <a href="/case-studies/app_bugsink/">app_bugsink</a>, <a href="/case-studies/ci-workflows/">ci-workflows</a></p>
 <p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
 </main>
 </body></html>

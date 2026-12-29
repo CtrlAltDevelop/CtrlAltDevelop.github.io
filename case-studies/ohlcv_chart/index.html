@@ -8,13 +8,17 @@
 <meta name="author" content="Mohammad Zarif">
 <meta name="theme-color" content="#14122A">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdev.me/case-studies/ohlcv_chart/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="ohlcv_chart: Case study by Mohammad Zarif">
 <meta property="og:description" content="A full trading chart drawn by Flutter itself, with no web page hidden inside the app.">
 <meta property="og:url" content="https://ctrlaltdev.me/case-studies/ohlcv_chart/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/ohlcv_chart.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="ohlcv_chart preview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/ohlcv_chart/#article", "headline": "ohlcv_chart: Case study by Mohammad Zarif", "description": "A full trading chart drawn by Flutter itself, with no web page hidden inside the app.", "url": "https://ctrlaltdev.me/case-studies/ohlcv_chart/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/ohlcv_chart/", "image": "https://ctrlaltdev.me/assets/img/og/ohlcv_chart.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "SoftwareSourceCode", "name": "ohlcv_chart", "description": "A full trading chart drawn by Flutter itself, with no web page hidden inside the app.", "codeRepository": "https://github.com/CtrlAltDevelop/ohlcv_chart", "url": "https://ctrlaltdev.me/ohlcv_chart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "ohlcv_chart", "item": "https://ctrlaltdev.me/case-studies/ohlcv_chart/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +44,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / ohlcv_chart</p>
 <h1>ohlcv_chart</h1>
 <p>A full trading chart drawn by Flutter itself, with no web page hidden inside the app.</p>
-<img class="study__cover" src="/assets/img/covers/ohlcv_chart.webp" width="960" height="600" alt="">
+<img class="study__cover" src="/assets/img/covers/ohlcv_chart.webp" width="960" height="600" fetchpriority="high" alt="ohlcv_chart preview">
 <h2>Problem</h2>
 <p>Most mobile trading apps show their chart inside an embedded browser. It loads separately, ignores the app&#x27;s theme and gestures, and every tap has to cross between two worlds. Simple Flutter chart libraries avoid that, but stop long before what a trader expects.</p>
 <h2>Approach</h2>
@@ -54,6 +59,7 @@
 <h2>Limits</h2>
 <p>It needs Flutter 3.44 or newer, because it is built on the separate <code>material_ui</code> package. It is a large library; for one small line chart a lighter package is enough.</p>
 <p class="actions"><a class="key key--go" href="/ohlcv_chart/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/ohlcv_chart">Source on GitHub</a></p>
+<p>More case studies: <a href="/case-studies/openapi_enum_patch/">openapi_enum_patch</a>, <a href="/case-studies/queued_toast/">queued_toast</a>, <a href="/case-studies/ruler_scrubber/">ruler_scrubber</a></p>
 <p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
 </main>
 </body></html>

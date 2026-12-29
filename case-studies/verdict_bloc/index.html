@@ -8,13 +8,17 @@
 <meta name="author" content="Mohammad Zarif">
 <meta name="theme-color" content="#14122A">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdev.me/case-studies/verdict_bloc/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="verdict_bloc: Case study by Mohammad Zarif">
 <meta property="og:description" content="Shows an error without wiping the screen behind it.">
 <meta property="og:url" content="https://ctrlaltdev.me/case-studies/verdict_bloc/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/verdict_bloc.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="verdict_bloc preview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/verdict_bloc/#article", "headline": "verdict_bloc: Case study by Mohammad Zarif", "description": "Shows an error without wiping the screen behind it.", "url": "https://ctrlaltdev.me/case-studies/verdict_bloc/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/verdict_bloc/", "image": "https://ctrlaltdev.me/assets/img/og/verdict_bloc.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "SoftwareSourceCode", "name": "verdict_bloc", "description": "Shows an error without wiping the screen behind it.", "codeRepository": "https://github.com/CtrlAltDevelop/verdict_bloc", "url": "https://ctrlaltdev.me/verdict_bloc/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "verdict_bloc", "item": "https://ctrlaltdev.me/case-studies/verdict_bloc/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +44,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / verdict_bloc</p>
 <h1>verdict_bloc</h1>
 <p>Shows an error without wiping the screen behind it.</p>
-<img class="study__cover" src="/assets/img/covers/verdict_bloc.webp" width="960" height="600" alt="">
+<img class="study__cover" src="/assets/img/covers/verdict_bloc.webp" width="960" height="600" fetchpriority="high" alt="verdict_bloc preview">
 <h2>Problem</h2>
 <p>A common pattern has three states: loading, loaded and error. When a refresh fails, the state becomes &quot;error&quot; and the list the user was reading is gone, although the data was still perfectly good.</p>
 <h2>Approach</h2>
@@ -52,6 +57,7 @@
 <h2>Limits</h2>
 <p>The package decides when to report something, not how it looks. The app must connect its own toast or dialog, and without one, messages are dropped silently. It assumes the BLoC pattern and the <code>verdict</code> package.</p>
 <p class="actions"><a class="key key--go" href="/verdict_bloc/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/verdict_bloc">Source on GitHub</a></p>
+<p>More case studies: <a href="/case-studies/anchored_popover/">anchored_popover</a>, <a href="/case-studies/capsule_nav_bar/">capsule_nav_bar</a>, <a href="/case-studies/diamond_percent_slider/">diamond_percent_slider</a></p>
 <p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
 </main>
 </body></html>

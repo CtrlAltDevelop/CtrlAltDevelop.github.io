@@ -8,13 +8,17 @@
 <meta name="author" content="Mohammad Zarif">
 <meta name="theme-color" content="#14122A">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdev.me/case-studies/dpop_client/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="dpop_client: Case study by Mohammad Zarif">
 <meta property="og:description" content="Makes a stolen access token useless, by signing every request with a key that never leaves the device.">
 <meta property="og:url" content="https://ctrlaltdev.me/case-studies/dpop_client/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/dpop_client.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="dpop_client preview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/dpop_client/#article", "headline": "dpop_client: Case study by Mohammad Zarif", "description": "Makes a stolen access token useless, by signing every request with a key that never leaves the device.", "url": "https://ctrlaltdev.me/case-studies/dpop_client/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/dpop_client/", "image": "https://ctrlaltdev.me/assets/img/og/dpop_client.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "SoftwareSourceCode", "name": "dpop_client", "description": "Makes a stolen access token useless, by signing every request with a key that never leaves the device.", "codeRepository": "https://github.com/CtrlAltDevelop/dpop_client", "url": "https://ctrlaltdev.me/dpop_client/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "dpop_client", "item": "https://ctrlaltdev.me/case-studies/dpop_client/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +44,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / dpop_client</p>
 <h1>dpop_client</h1>
 <p>Makes a stolen access token useless, by signing every request with a key that never leaves the device.</p>
-<img class="study__cover" src="/assets/img/covers/dpop_client.webp" width="960" height="600" alt="">
+<img class="study__cover" src="/assets/img/covers/dpop_client.webp" width="960" height="600" fetchpriority="high" alt="dpop_client preview">
 <h2>Problem</h2>
 <p>A normal access token works for whoever holds it. The DPoP standard (RFC 9449) fixes this with a small signature on each request, but the rules are strict and servers rarely say which one was broken.</p>
 <h2>Approach</h2>
@@ -52,6 +57,7 @@
 <h2>Limits</h2>
 <p>Arithmetic in Dart is not constant-time. Where an attacker may be on the device itself, the key belongs in the platform&#x27;s secure storage, and the package accepts such an external signer. The speed-up covers the common curve only.</p>
 <p class="actions"><a class="key key--go" href="/dpop_client/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/dpop_client">Source on GitHub</a></p>
+<p>More case studies: <a href="/case-studies/figma_tokens_gen/">figma_tokens_gen</a>, <a href="/case-studies/indicator_tab_bar/">indicator_tab_bar</a>, <a href="/case-studies/offline_mutations/">offline_mutations</a></p>
 <p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
 </main>
 </body></html>

@@ -8,13 +8,17 @@
 <meta name="author" content="Mohammad Zarif">
 <meta name="theme-color" content="#14122A">
 <meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://ctrlaltdev.me/case-studies/sse_connect/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohammad Zarif">
 <meta property="og:title" content="sse_connect: Case study by Mohammad Zarif">
 <meta property="og:description" content="Server-sent events as a plain Dart stream, which comes back for what it missed.">
 <meta property="og:url" content="https://ctrlaltdev.me/case-studies/sse_connect/">
-<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og-cover.png?v=5">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/sse_connect.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="sse_connect preview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
 <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ctrlaltdev.me/case-studies/sse_connect/#article", "headline": "sse_connect: Case study by Mohammad Zarif", "description": "Server-sent events as a plain Dart stream, which comes back for what it missed.", "url": "https://ctrlaltdev.me/case-studies/sse_connect/", "mainEntityOfPage": "https://ctrlaltdev.me/case-studies/sse_connect/", "image": "https://ctrlaltdev.me/assets/img/og/sse_connect.jpg", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ctrlaltdev.me/#person", "name": "Mohammad Zarif", "url": "https://ctrlaltdev.me/"}, "isPartOf": {"@id": "https://ctrlaltdev.me/#website"}, "about": {"@type": "SoftwareSourceCode", "name": "sse_connect", "description": "Server-sent events as a plain Dart stream, which comes back for what it missed.", "codeRepository": "https://github.com/CtrlAltDevelop/sse_connect", "url": "https://ctrlaltdev.me/sse_connect/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ctrlaltdev.me/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "sse_connect", "item": "https://ctrlaltdev.me/case-studies/sse_connect/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +44,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a> / sse_connect</p>
 <h1>sse_connect</h1>
 <p>Server-sent events as a plain Dart stream, which comes back for what it missed.</p>
-<img class="study__cover" src="/assets/img/covers/sse_connect.webp" width="960" height="600" alt="">
+<img class="study__cover" src="/assets/img/covers/sse_connect.webp" width="960" height="600" fetchpriority="high" alt="sse_connect preview">
 <h2>Problem</h2>
 <p>A server can push prices, progress or a language model&#x27;s reply over one open HTTP response. The connection drops often, on phones above all. The app then has to notice, wait, connect again and ask for the part it missed. In a browser, the built-in client cannot send headers or a POST.</p>
 <h2>Approach</h2>
@@ -53,6 +58,7 @@
 <h2>Limits</h2>
 <p>Missed events come back only if the server numbers them and keeps a history. In a browser, a server on another address has to allow the request headers. It is a first version.</p>
 <p class="actions"><a class="key key--go" href="/sse_connect/">Live page</a> <a class="key" href="https://github.com/CtrlAltDevelop/sse_connect">Source on GitHub</a></p>
+<p>More case studies: <a href="/case-studies/toast_overlay/">toast_overlay</a>, <a href="/case-studies/verdict/">verdict</a>, <a href="/case-studies/verdict_bloc/">verdict_bloc</a></p>
 <p class="more"><a href="/case-studies/">Case studies</a> · <a href="/packages/">Packages</a> · <a href="/">Back to the portfolio</a></p>
 </main>
 </body></html>
