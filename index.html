@@ -44,7 +44,7 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261229a">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229b">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
 <script type="application/ld+json">
@@ -628,11 +628,11 @@
     <h2 class="home__name" tabindex="-1">Mohammad <span>Zarif</span></h2>
     <p class="home__role">Tap a dot to see what is there</p>
     <div class="actions">
-      <a class="key key--go" href="#work">Browse the work</a>
+      <a class="key only-3d" href="#city">Go outside</a> <a class="key key--go" href="#work">Browse the work</a>
     </div>
   </div>
-  <a class="wall" data-dir="-1" data-left="Story" data-middle="Desk" href="#home/left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Story</span></a>
-  <a class="wall" data-dir="1" data-right="Free time" data-middle="Desk" href="#home/right"><span>Free time</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="wall" data-dir="-1" data-left="Story" data-middle="Desk" data-right="Free time" data-door="The door" href="#home/left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Story</span></a>
+  <a class="wall" data-dir="1" data-left="Story" data-middle="Desk" data-right="Free time" data-door="The door" href="#home/right"><span>Free time</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 </section>
 
 <!-- ─────────────  ONE PAGE PER VISITOR, shown on the main monitor  ─────────────
@@ -791,6 +791,7 @@
   <a class="spot" data-spot="films" href="#films"><span>Posters</span></a>
   <a class="spot" data-spot="books" href="#books"><span>Books</span></a>
   <a class="spot" data-spot="city" href="#city"><span>Go outside</span></a>
+  <a class="spot" data-spot="door" href="#city"><span>Go outside</span></a>
   <button class="spot is-off" type="button" data-spot="coffee"><span>Make a coffee</span></button>
 </nav>
 <!-- ─────────────  WORK  ───────────── -->
@@ -2264,25 +2265,49 @@
     <div id="books-body"></div>
   </div>
 </section>
-<!-- ─────────────  THE CITY OUTSIDE THE WINDOW  ─────────────
-     city.js draws it from the project cards; outside.js fills the words. It needs 3D: without it this address opens Work -->
-<section class="view view--city" id="city" data-view="city">
+<!-- ─────────────  THE CITY OUTSIDE  ─────────────
+     city.js draws it; outside.js fills the words from the project cards. #city is the street, #city/<building> its lift,
+     #city/<project> the floor of that project. It needs 3D: without it this address opens Work -->
+<section class="view view--city" id="city" data-view="city" data-place="street">
   <h2 class="sr-only" tabindex="-1">The rainy city outside</h2>
-  <div class="hud hud--top">
-    <div class="seg" id="city-streets" role="group" aria-label="Districts"></div>
-    <div class="seg"><button type="button" class="seg__b" id="city-rain" aria-pressed="false">Rain sound</button></div>
-  </div>
-  <div class="hud city__card">
-    <p class="now__n" id="city-n"></p>
-    <p class="now__name" id="city-name"></p>
-    <p class="now__desc" id="city-desc"></p>
-    <div class="actions">
-      <button type="button" class="key key--go" id="city-open">Go in</button>
-      <button type="button" class="key key--icon" id="city-prev" aria-label="Previous building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="key key--icon" id="city-next" aria-label="Next building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="on-street">
+    <div class="hud hud--top hud--end">
+      <div class="seg"><button type="button" class="seg__b" id="city-umbrella" aria-pressed="false">Umbrella</button><button type="button" class="seg__b" id="city-rain" aria-pressed="false">Rain sound</button></div>
     </div>
-    <p class="city__hint">Walk with the arrow keys, or drag. Tap a building to go to it.</p>
+    <div class="hud city__card">
+      <p class="now__n" id="city-n"></p>
+      <p class="now__name" id="city-name"></p>
+      <p class="now__desc" id="city-desc"></p>
+      <div class="actions">
+        <button type="button" class="key key--go" id="city-open">Go in</button>
+        <button type="button" class="key key--icon" id="city-prev" aria-label="Previous building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="key key--icon" id="city-next" aria-label="Next building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <nav class="hud map" aria-label="Map of the street">
+      <p class="map__t">Pick a building, he takes the scooter</p>
+      <div class="map__road" id="map-road"><i class="map__me" id="map-me" aria-hidden="true"></i></div>
+    </nav>
   </div>
+  <div class="hud lift">
+    <h3 class="lift__name" id="lift-name" tabindex="-1"></h3>
+    <p class="lift__desc" id="lift-desc"></p>
+    <ol class="lift__keys" id="lift-keys" reversed></ol>
+  </div>
+  <article class="floor" id="floor">
+    <header class="floor__head">
+      <p class="floor__n" id="floor-n" aria-hidden="true"></p>
+      <div class="floor__what"><h3 class="floor__name" tabindex="-1"></h3><p class="floor__desc"></p><ul class="tags"></ul></div>
+      <nav class="floor__nav" aria-label="Floors">
+        <a class="key key--icon" id="floor-up" href="#city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
+        <a class="key key--icon" id="floor-down" href="#city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <a class="key" id="floor-lift" href="#city">All floors</a>
+      </nav>
+    </header>
+    <div class="floor__side"></div>
+    <div class="floor__notes"></div>
+  </article>
+  <div class="doors" id="lift-doors" aria-hidden="true"><i></i><i></i><b id="lift-count"></b></div>
   <p class="sr-only" id="city-say" aria-live="polite"></p>
 </section>
 </main>
@@ -2306,6 +2331,15 @@
   <button type="button" class="runner__grow" id="runner-grow"><span>Tap to use it</span></button>
 </div>
 
+<!-- asked at the door; Escape stays at home -->
+<dialog class="umbrella" id="umbrella" aria-labelledby="umbrella-q">
+  <h2 id="umbrella-q">It is raining. Take the umbrella?</h2>
+  <div class="actions">
+    <button type="button" class="key key--go" data-umbrella="yes">Take it</button>
+    <button type="button" class="key" data-umbrella="no">I like the rain</button>
+  </div>
+</dialog>
+
 <dialog class="palette" id="palette" aria-label="Search">
   <button type="button" class="key palette__close" id="palette-close">Close</button>
   <input id="palette-q" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search projects and pages" placeholder="Search projects, topics, pages" autocomplete="off" spellcheck="false">
@@ -2313,7 +2347,7 @@
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261229a"></script>
+<script type="module" src="assets/js/app.js?v=20261229b"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>

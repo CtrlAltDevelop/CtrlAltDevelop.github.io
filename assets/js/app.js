@@ -2,7 +2,7 @@
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
 import fav, { youtubeId } from './favourites.js?v=20261227e';
-import { createOutside } from './outside.js?v=1';
+import { createOutside } from './outside.js?v=2';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -54,12 +54,12 @@ const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
 const runner = $('#runner'), stageEl = $('#runner-stage');
 const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // a phone, upright or on its side
 let full = false, liveRect = null, liveWait = 0;
-const state = { view: 'welcome', wall: 'home', role: null, straight: false, street: false, folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0, note: 0 };
+const state = { view: 'welcome', wall: 'home', role: null, straight: false, folder: null, list: all.slice(), cur: 0, layout: 'list', open: null, job: 0, note: 0 };
 let world = null;
 const inFolder = (id) => all.filter((x) => x.folder === id);
 
 /* ---------- the city outside the window ---------- */
-const outside = createOutside({ all, folders: FOLDERS, fav, calm, go, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
+const outside = createOutside({ all, fav, calm, go, run: runSite, room: { umbrella: (taken) => world && world.umbrella && world.umbrella(taken) }, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
 
 /* ---------- tabs (roles, about) ---------- */
 function tabs(name, onPick) {
@@ -94,18 +94,25 @@ function parse(hash) {
   if (VIEWS.includes(v)) return { view: v, item: b };
   return { view: 'welcome' };
 }
-/* in the 3D room the home page is three walls, side by side: #home/left, #home, #home/right. One is seen at a time */
-const WALLS = ['home/left', 'home', 'home/right'], wallKeys = $$('.wall');
-const beside = (dir) => WALLS[WALLS.indexOf(state.wall) + dir];
+/* in the 3D room the home page is four walls, all the way round: #home/left, #home, #home/right, #home/door. One is seen at a time */
+const WALLS = ['home/left', 'home', 'home/right', 'home/door'], wallKeys = $$('.wall');
+const beside = (dir) => WALLS[(WALLS.indexOf(state.wall) + dir + WALLS.length) % WALLS.length];
 const paintWalls = () => wallKeys.forEach((a) => { const to = beside(+a.dataset.dir); a.hidden = !to; if (to) { a.href = '#' + to; $('span', a).textContent = a.dataset[to.split('/')[1] || 'middle']; } });
 const turnWall = (dir) => { const to = root.classList.contains('room3d') && state.view === 'home' && beside(dir); if (to) go('#' + to, { focus: false }); return !!to; };
 /* every way out leads to the page the visitor started from, and from there to the question */
 const backTo = () => (state.view === 'home' || ROLES.includes(state.view) ? '#welcome' : '#' + (state.role || state.wall));
 /* a project opened from a visitor's page closes back to that page, not through the folders */
-const outOfItem = () => (state.street && state.open ? '#city/' + state.open.slug : state.straight && state.role ? '#' + state.role : state.folder ? '#work/' + state.folder : '#work');
+const outOfItem = () => (state.straight && state.role ? '#' + state.role : state.folder ? '#work/' + state.folder : '#work');
+/* on the way out the camera turns to the door, and he is asked about the umbrella; without an answer everything stays as it was */
+let leaving = false;
+function askUmbrella(hash) {
+  world.show('door', '', 'door'); root.classList.add('is-asking');
+  outside.question((yes) => { root.classList.remove('is-asking'); if (yes) { leaving = true; go(hash); leaving = false; } else go(location.hash || '#welcome', { push: false, focus: false }); });
+}
 function go(hash, { push = true, focus = true } = {}) {
   let r = parse(hash);
   if (r.view === 'city' && (root.classList.contains('flat') || world && !root.classList.contains('room3d'))) { hash = '#work'; r = parse(hash); }      // the city needs 3D
+  if (r.view === 'city' && !r.item && push && state.view !== 'city' && world && !leaving) { askUmbrella(hash); return; }
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
   const changed = state.view !== r.view, fromPage = ROLES.includes(state.view), fromStreet = state.view === 'city';
@@ -119,10 +126,10 @@ function go(hash, { push = true, focus = true } = {}) {
   const it = r.view === 'work' && r.item ? all.find((x) => x.slug === r.item) : null;
   if (r.view === 'work') setFolder(it ? (state.folder === it.folder || state.folder === null && state.layout === 'list' ? state.folder : it.folder) : FOLDERS.some((f) => f.id === r.item) ? r.item : null);
   state.straight = !!it && (fromPage || state.straight);
-  state.street = !!it && (fromStreet || state.street);
+  if (fromStreet && r.view !== 'city') outside.home();
   setOpen(it || null);
   $$('.panel__back').forEach((a) => { a.href = backTo(); });
-  $('#back').href = it ? outOfItem() : r.view === 'work' && state.folder ? '#work' : backTo();   // one step out
+  $('#back').href = r.view === 'city' && outside.back(r.item) || (it ? outOfItem() : r.view === 'work' && state.folder ? '#work' : backTo());   // one step out
   if (r.view === 'guitars') pickGuitar(r.item, false); else if (changed) hushGuitar();
   placeDeck();
   if (world) world.show(r.view, ROLES.includes(r.view) && $('h2', $('#' + r.view)).textContent, r.view === 'about' && state.note ? ABOUT[state.note] : r.item ? r.view + '/' + r.item : r.view);
@@ -523,6 +530,7 @@ function onPick(p) {
   if (p.folder) return go('#work/' + p.folder);
   if (p.guitar) return strum(p.guitar);
   if (p.spot === 'lamp') return flipTheme();
+  if (p.spot === 'door') return go('#city');
   if (p.spot === 'coffee') return world.brew();
   if (p.spot === 'music') { if (!song) return playSong(fav.jazz); return go('#music'); }
   if (p.spot === 'deck') { world.deck(true); return go('#music'); }
@@ -550,7 +558,7 @@ const SCREENS = () => [
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
   const opts = { calm, fav, folders: FOLDERS, screens: SCREENS(), jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=13')).createRoom : (await import('./scene.js?v=20261229a')).createScene;
+  const make = kind === '3d' ? (await import('./room.js?v=14')).createRoom : (await import('./scene.js?v=20261229a')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;
