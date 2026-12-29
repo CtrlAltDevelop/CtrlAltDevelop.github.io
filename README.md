@@ -29,10 +29,11 @@ assets/js/room.js           3D room: the furniture, the camera and pressing thin
 assets/js/room-door.js      3D room: the wall with the door, and the small things on the desk
 assets/js/me.js             3D room: the owner, a small skeleton with his poses and walk
 assets/js/room-desk.js      3D room: the three monitors and the MacBook they hang on
-assets/js/room-season.js    3D room: what a season leaves on the window sill and on the door
+assets/js/room-papers.js    3D room: the wall of the papers, a head wired to one instrument for each paper
+assets/js/room-season.js    3D room: what a season leaves on the window sill, on the door and on the bench
 assets/js/screens.js        3D room: what the desk's monitor takes turns with
 assets/js/season.js         the four seasons: picked by the date or the visitor, their colours, weather and words
-assets/js/outside.js        the city: the umbrella question, the card, the map, the lift's buttons, loading it on the first visit
+assets/js/outside.js        the city: the question at the door, the card, the map, the lift's buttons, loading it on the first visit
 assets/js/towers.js         the city: which project cards belong to which building
 assets/js/floor.js          the city: the wall of one project, filled from its card and case study
 assets/js/city.js           the city: the camera, walking and riding, pressing, drawing
@@ -44,7 +45,8 @@ assets/js/city-weather.js   the city: rain, snow, leaves, petals, fireflies, wet
 assets/js/rain.js           the city: the sound of rain, wind or crickets, synthesised in the browser
 assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
-assets/js/sound.js          the four guitar melodies, synthesised in the browser
+assets/js/room-play.js      the guitars on the wall, the game screen and its shelf
+assets/js/sound.js          eight old, copyright-free tunes for the guitars, synthesised in the browser
 assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI, GitHub
 assets/js/pkg-stats.js      pub.dev download totals
 assets/js/chat.js           AI chat
@@ -73,7 +75,7 @@ id; `app.js` picks it up. On phones the monitor shows the title and the page is 
 The room has four walls: `#home/left` (story), `#home`, `#home/right` (free time) and `#home/door`. Things to press are
 `toy(id, group, name, seconds, step)` calls; those by the door and on the desk are in `room-door.js`.
 
-"Go outside" leads to `#city`. He goes to the door first and a question asks whether he takes the umbrella; the answer is what he
+"Go outside" leads to `#city`. He goes to the door first and a question asks whether he takes the thing of the season (flowers, ice cream, umbrella, hot tea); the answer is what he
 carries in the street. The street has four buildings (`towers.js`), one for each kind of work, with one floor for each project card, so
 a new card is a new floor. The map at the bottom, the number keys, the arrow keys, a drag or a tap move him; anything far away he does on
 his scooter. Going in opens the lift (`#city/<building>`), and a floor (`#city/<slug>`) is one wall with everything about the project:
@@ -121,13 +123,14 @@ Then open <http://localhost:4321>.
 ## Changing the songs, games, posters and books
 
 Edit `assets/js/favourites.js`; the scene, the panels and the drawings all read it. Songs go in each
-guitar's `songs` list, and an optional `youtube` link makes a song playable. Posters and games take
+guitar's `songs` list (its `riffs` are the tunes the site plays itself, with their notes in `sound.js`), and an optional `youtube` link makes a song playable. Posters and games take
 an optional `image`; without one they are drawn from the title. The gramophone plays `jazz.audio`, a file
 in `assets/audio/`, on the small monitor, and links to `jazz.source`. Use only music that is free to share:
 the current track is "Bi Man Maro" by Fa-Noose Virtual Band, CC0, from archive.org. A guitar song plays in
 YouTube's own player. Nothing is loaded before a click.
 
-The papers on the shelf are a copy of the list under Education in `index.html`; edit them there.
+The papers on the shelf, on the wall (`#papers`) and alone (`#papers/<id>`) all come from the list under Education in `index.html`; edit them
+there. A new paper also needs its `data-id` in `PAPERS` (`room-papers.js`) and a line in `routes.js`.
 
 ## Adding a project
 
