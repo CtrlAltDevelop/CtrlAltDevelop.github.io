@@ -28,15 +28,20 @@ assets/js/routes.js         3D room: where the camera looks and where the owner 
 assets/js/room.js           3D room: the furniture, the camera and pressing things
 assets/js/room-door.js      3D room: the wall with the door, and the small things on the desk
 assets/js/me.js             3D room: the owner, a small skeleton with his poses and walk
+assets/js/room-desk.js      3D room: the three monitors, the dock and the MacBook they hang on
+assets/js/room-season.js    3D room: what a season leaves on the window sill and on the door
 assets/js/screens.js        3D room: what the desk's monitor takes turns with
+assets/js/season.js         the four seasons: picked by the date or the visitor, their colours, weather and words
 assets/js/outside.js        the city: the umbrella question, the card, the map, the lift's buttons, loading it on the first visit
 assets/js/towers.js         the city: which project cards belong to which building
 assets/js/floor.js          the city: the wall of one project, filled from its card and case study
 assets/js/city.js           the city: the camera, walking and riding, pressing, drawing
 assets/js/city-build.js     the city: the street and its buildings
+assets/js/city-season.js    the city: the trees, the ground, the roofs and the carts of each season
 assets/js/inside.js         the city: the lift and the wall of a floor, one look per building
-assets/js/city-weather.js   the city: rain, wet street, light
-assets/js/rain.js           the city: the sound of the rain, synthesised in the browser
+assets/js/cabins.js         the city: the cabins of the four lifts, and the phone box
+assets/js/city-weather.js   the city: rain, snow, leaves, petals, fireflies, wet street, light
+assets/js/rain.js           the city: the sound of rain, wind or crickets, synthesised in the browser
 assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
 assets/js/sound.js          the four guitar melodies, synthesised in the browser
@@ -77,6 +82,12 @@ for projects opened from inside the room (`#work/<slug>`).
 
 The city is loaded on the first visit and needs 3D; without it `#city` opens Work. By day the sun shines through the rain and the owner
 wears sunglasses, in the room too. With reduced motion nothing rides or slides: he is simply there.
+
+The phone box at the end of the street is `#city/phone`: he makes a call there, beside the words of the contact page, which are copied
+from `#contact` so that they are written once.
+
+The season follows the date (`season.js`), and the flower, parasol, leaf or snowflake key in the top bar picks another. It changes the
+weather, trees, roofs, people and sounds of the city, the view from the window, the string lights and small things in the room.
 
 While nothing is open, the monitor on the desk takes turns: code, the projects in numbers, the current job, a few projects and the
 street. Pressing it opens what it shows. The list is `SCREENS` and `FEATURED` in `app.js`. It stands still while the pointer is on it,
