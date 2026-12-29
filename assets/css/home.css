@@ -321,6 +321,7 @@ kbd { background: var(--cap); color: var(--cap-ink); border-radius: var(--r-s); 
 #world :is(.night, .moon, .sun) { transition: opacity .8s; }
 #world .sun, [data-theme="light"] #world :is(.night, .moon) { opacity: 0; }
 [data-theme="light"] #world .sun { opacity: 1; }
+:root:not([data-theme="light"]) #me-shades { display: none; }      /* sunglasses by day */
 #world .drape { transform-box: fill-box; transition: transform .9s cubic-bezier(.5, 0, .2, 1); transform: scaleX(.24); }
 #world .drape--l { transform-origin: 0 50%; } #world .drape--r { transform-origin: 100% 50%; }
 [data-theme="light"] #world .drape { transform: none; }

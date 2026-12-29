@@ -2,7 +2,7 @@
    Head, body and props are painted once; arms and legs are strokes. They are put together on a canvas for every
    frame he moves in, and shown on a sheet that always faces the camera. Everything is measured from the hips. */
 import * as THREE from './vendor/three.module.min.js';
-import { me, guitar, FLOOR } from './things.js?v=20261226u';
+import { me, guitar, FLOOR } from './things.js?v=20261229a';
 
 const UNIT = 0.0031, BOX = { x: -190, y: 235, w: 380, h: 490 };      // metres per drawing unit, and the part of the drawing that is shown
 const STAND = 500, SIT = 568, SOFA = 608, REST = { l: [-53, 29], r: [53, 29] };      // height of the hips, and arms that just hang
@@ -31,7 +31,8 @@ class Spring {
 }
 const mix = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 
-export function createMe({ calm, fav, small, wake }) {
+/* pace: how much quicker than a stroll in the room he goes; the street is longer than a room */
+export function createMe({ calm, fav, small, wake, pace = 1 }) {
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim(), K = small ? 1.1 : 1.6;
   /* the canvas goes to the graphics card for every frame he moves in, so it is sent just as it is stored and shown just as it is painted:
      asking for a change of colour space on the way took three frames out of four on a busy computer */
@@ -54,7 +55,8 @@ export function createMe({ calm, fav, small, wake }) {
   const doc = document.createElementNS(NS, 'svg'); doc.innerHTML = me; const pick = (id, off = []) => { const n = doc.querySelector(id).cloneNode(true); off.forEach((s) => n.querySelectorAll(s).forEach((m) => m.remove())); n.removeAttribute('transform'); return new XMLSerializer().serializeToString(n); };
   const TORSO = [-72, -152, 144, 176], HEAD = [-54, -66, 108, 158];
   part('front', pick('#me-torso', ['.on-back']), TORSO); part('back', pick('#me-torso', ['.on-front']), TORSO);
-  part('head', pick('#me-head', ['.on-back', '#me-face']), HEAD); part('nape', pick('#me-head', ['.on-front']), HEAD); part('face', pick('#me-face', ['#me-eyes']), HEAD); part('eyes', pick('#me-eyes'), HEAD);
+  part('head', pick('#me-head', ['.on-back', '#me-face']), HEAD); part('nape', pick('#me-head', ['.on-front']), HEAD); part('face', pick('#me-face', ['#me-eyes', '#me-shades']), HEAD); part('eyes', pick('#me-eyes'), HEAD);
+  const sunny = document.documentElement.dataset.theme === 'light'; if (sunny) part('shades', pick('#me-shades'), HEAD);      // sunglasses by day
   doc.querySelectorAll('#me-prop > g').forEach((n) => part(n.dataset.prop, new XMLSerializer().serializeToString(n), [-46, -48, 92, 80]));
   fav.guitars.forEach((x) => part('guitar-' + x.id, guitar(x), [-60, -190, 120, 270]));
   const SHOE = new Path2D('M-17 0Q-17 -15 0 -15Q17 -15 17 0Z'), TINT = { leg: c('jeans'), far: '#' + new THREE.Color(c('jeans')).lerp(new THREE.Color(c('black')), 0.28).getHexString(), edge: c('edge'), arm: c('jacket-m'), shine: c('shine'), hand: c('skin'), shoe: c('pale') };
@@ -101,7 +103,7 @@ export function createMe({ calm, fav, small, wake }) {
     stamp(away ? 'back' : 'front', sway, hip, lean, 1 - 0.13 * turn, 1 + breath * 0.004);
     const nod = music && !away && w < 0.1 ? Math.sin(t * 5.2) * 0.04 : 0, hx = sway + lean * 185 + side * 4, hy = hip - 185 + s.down.v - breath * 1.4 + Math.abs(nod) * 14, tilt = s.tilt.v + nod + lean * 0.4;
     stamp(away ? 'nape' : 'head', hx, hy, tilt);
-    if (!away) { const x = hx + s.look.v * 5; stamp('face', x, hy, tilt); stamp('eyes', x + s.look.v, hy, tilt, 1, still && t % 4.3 < 0.13 ? 0.12 : 1); }
+    if (!away) { const x = hx + s.look.v * 5; stamp('face', x, hy, tilt); stamp('eyes', x + s.look.v, hy, tilt, 1, still && t % 4.3 < 0.13 ? 0.12 : 1); if (sunny) stamp('shades', x + s.look.v * 0.6, hy, tilt); }
     if (P.hold && s.prop.v > 0.02) stamp('guitar-' + item, -30, hip - 22, 62 * Math.PI / 180, s.prop.v, s.prop.v);
     if (!away) { if (far) arm(far > 0 ? 'l' : 'r'); else { arm('l'); arm('r'); } }
     if (P.prop && s.prop.v > 0.02) { const q = P.prop[1], a = q === 'm' ? [(ends.l[0] + ends.r[0]) / 2, (ends.l[1] + ends.r[1]) / 2] : ends[q]; stamp(P.prop[0], ...a, s.tilt.v * (P.sip ? 3 : 1), s.prop.v, s.prop.v); }
@@ -118,7 +120,7 @@ export function createMe({ calm, fav, small, wake }) {
       const { x, z } = root.position, far = Math.hypot(to.at[0] - x, to.at[1] - z) > 0.02; item = to.pose === 'hold' ? what : '';
       const next = item !== '' && !fav.guitars.some((q) => q.id === item) ? 'left' : to.pose; set(next);
       path = !far ? [] : leave && to.via && leave.join() === to.via.join() ? [to.at] : [leave, to.via, to.at].filter(Boolean); leave = to.via || null;
-      let long = 0, a = [x, z]; for (const q of path) { long += Math.hypot(q[0] - a[0], q[1] - a[1]); a = q; } top = clamp(long / 3, 0.5, 0.7);      // a stroll; a little quicker across the room
+      let long = 0, a = [x, z]; for (const q of path) { long += Math.hypot(q[0] - a[0], q[1] - a[1]); a = q; } top = clamp(long / 3, 0.5, 0.7) * pace;      // a stroll; a little quicker across the room
       if (jump || calm) { path = []; root.position.set(to.at[0], 0, to.at[1]); if (calm && POSES[pose].then) set(POSES[pose].then); fresh = true; }
     },
     /* one step in time. 2: he is on the move, 1: he only breathes and blinks, 0: at rest */
@@ -126,7 +128,7 @@ export function createMe({ calm, fav, small, wake }) {
       const t = now / 1000, up = s.hip.v < STAND + 22, p = root.position; root.rotation.y = -yaw;
       let left = 0, vx = 0, vz = 0; { let a = [p.x, p.z]; for (const q of path) { left += Math.hypot(q[0] - a[0], q[1] - a[1]); a = q; } }
       if (path.length && up) {      // he stands up first, starts slowly and slows down before he stops
-        speed += clamp(Math.min(top, Math.sqrt(1.1 * left) + 0.05) - speed, -4 * dt, 1.3 * dt); let go = speed * dt; phase = (phase + go / (stepOf(speed))) % 1;
+        speed += clamp(Math.min(top, Math.sqrt(1.1 * pace * left) + 0.05) - speed, -4 * pace * dt, 1.3 * pace * dt); let go = speed * dt; phase = (phase + go / (stepOf(speed))) % 1;
         while (go > 0 && path.length) { const dx = path[0][0] - p.x, dz = path[0][1] - p.z, d = Math.hypot(dx, dz); if (d > 0) { vx = dx / d; vz = dz / d; } if (d <= go) { p.x = path[0][0]; p.z = path[0][1]; go -= d; path.shift(); } else { p.x += vx * go; p.z += vz * go; go = 0; } }
       } else if (!path.length) speed = 0;
       const walking = path.length > 0, P = POSES[pose], on = !walking && s.walk.v < 0.35; if (on) since ||= now; const age = on ? (now - since) / 1000 : 0;
@@ -154,4 +156,4 @@ export function createMe({ calm, fav, small, wake }) {
     destroy() { gone = true; map.dispose(); }
   };
 }
-const strideOf = (v) => 26 + 20 * clamp(v / 0.7), stepOf = (v) => 2 * strideOf(v) / 0.6 * UNIT;      // metres in one full cycle of both legs, so that the feet do not slide
+const strideOf = (v) => 26 + 20 * clamp(v / 0.7, 0, 2), stepOf = (v) => 2 * strideOf(v) / 0.6 * UNIT;      // metres in one full cycle of both legs, so that the feet do not slide
