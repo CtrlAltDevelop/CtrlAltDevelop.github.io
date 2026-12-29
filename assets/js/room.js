@@ -3,9 +3,10 @@
    measured from whatever text that address shows. Same interface as scene.js, the flat room, which takes over
    when a device has no 3D or cannot keep up. A frame is drawn only while something moves. */
 import * as THREE from './vendor/three.module.min.js';
-import { ROOM, ROUTES, SPOTS, find } from './routes.js?v=8';
+import { ROOM, ROUTES, SPOTS, find } from './routes.js?v=9';
 import { createScreens, SCREEN_MS } from './screens.js?v=1';
-import { createMe } from './me.js?v=9';
+import { createMe } from './me.js?v=10';
+import { furnishDoor, furnishDesk } from './room-door.js?v=1';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
@@ -56,8 +57,8 @@ function build(gl, light, { fav, folders, screens, wake }) {
   const shade = new THREE.Color(c('wall')).lerp(new THREE.Color(c('black')), light ? 0.09 : 0.36);
   put(new THREE.PlaneGeometry(W, D).rotateX(Math.PI / 2), plain(shade), scene, 0, H, mid);
   /* each wall is a group: x runs to the viewer's right along it, y up, z out into the room */
-  const back = wall(W, c('wall'), 0, BACK, 0), left = wall(D, shade, -W / 2, mid, Math.PI / 2), right = wall(D, shade, W / 2, mid, -Math.PI / 2); wall(W, c('wall'), 0, front, Math.PI);
-  parts.walls = [[0, back], [-90, left], [90, right]];      // what stands at a wall, and the way the camera looks at it
+  const back = wall(W, c('wall'), 0, BACK, 0), left = wall(D, shade, -W / 2, mid, Math.PI / 2), right = wall(D, shade, W / 2, mid, -Math.PI / 2); const exit = wall(W, c('wall'), 0, front, Math.PI);
+  parts.walls = [[0, back], [-90, left], [90, right], [180, exit]];      // what stands at a wall, and the way the camera looks at it
 
   /* ---------- left wall: résumé, career log, papers ---------- */
   own = 'left';
@@ -139,6 +140,9 @@ function build(gl, light, { fav, folders, screens, wake }) {
   ['lav', 'coral', 'pale', 'violet', 'honey'].forEach((n, i) => { put(box(0.055, 0.25 + i % 3 * 0.03, 0.17), c(n), shelf, -0.56 + i * 0.066, 0.64 + i % 3 * 0.015, 0).userData.tag = { spot: 'books' }; });
   plant(shelf, 0.42, 0.515, 0, 0.62); plant(shelf, -0.42, 1.605, 0, 0.9); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, -0.3, 0.2, 0.01); put(box(0.52, 0.27, 0.2), c('furn-l'), shelf, 0.3, 0.2, 0.01);
 
+  const kit = { THREE, c, light, put, group, box, rod, pad, mat, plain, drawn, bar, frame, tag, toy, soft, loose, plant, parts };
+  furnishDesk(back, desk, kit);
+
   /* ---------- right wall: a place to rest ---------- */
   own = 'right';
   put(new THREE.CircleGeometry(0.8, 48).rotateX(-Math.PI / 2), plain(c('drape')), right, 0.5, 0.004, 1.25);
@@ -167,6 +171,8 @@ function build(gl, light, { fav, folders, screens, wake }) {
   const notes = [0, 1, 2].map((i) => { const s = new THREE.Shape(); s.absellipse(0, 0, 0.024, 0.017, 0, 7, false, 0.4); const n = loose(new THREE.ShapeGeometry(s), [c('coral'), c('yellow'), c('cyan')][i], gram, 0, 0, 0), stem = loose(new THREE.PlaneGeometry(0.006, 0.09), [c('coral'), c('yellow'), c('cyan')][i], n, 0.02, 0.045, 0), flag = loose(new THREE.PlaneGeometry(0.035, 0.012), [c('coral'), c('yellow'), c('cyan')][i], n, 0.035, 0.08, 0); flag.rotation.z = -0.5; return [n, stem, flag]; });
   parts.record = (t, on) => { const a = t * 3.4; mark.position.set(Math.cos(a) * 0.024, 0.6145, -Math.sin(a) * 0.024); shine.position.set(Math.cos(a) * 0.085, 0.6135, -Math.sin(a) * 0.085); shine.rotation.y = a; notes.forEach((set, i) => { const k = (t / 3 + i / 3) % 1; set[0].position.set(0.12 + k * 0.28 + Math.sin(k * 7 + i) * 0.05, 1.02 + k * 0.62, 0.12); set[0].rotation.z = Math.sin(k * 6 + i) * 0.25; for (const n of set) { n.visible = on; n.material.opacity = Math.min(1, k * 6, (1 - k) * 3); } }); }; parts.record(0, false);
   const tall = group(right, 1.68, 0, 0.35); put(rod(0.11, 0.11, 0.015), c('black'), tall, 0, 0.008, 0); put(rod(0.009, 0.009, 1.2, 8), c('black'), tall, 0, 0.6, 0); put(rod(0.09, 0.15, 0.19, 28), plain(c('yellow')), tall, 0, 1.24, 0); tag(tall, { spot: 'lamp' });
+
+  own = 'exit'; furnishDoor(exit, kit);
 
   parts.fade = (g, a) => {
     if (g.userData.a === a) return; g.userData.a = a; g.visible = a > 0;
@@ -214,13 +220,14 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   function aim(jump) {
     const row = find(key), s = upright() && row.phone ? { ...row, ...row.phone } : row, f = free(), k = Math.tan(camera.fov * rad / 2);
     const fw = Math.max(120, f.r - f.l) / vw, fh = Math.max(110, f.b - f.t) / vh;
-    goal.t.set(...s.at); goal.yaw = s.yaw * rad; goal.pitch = s.pitch * rad; goal.dist = Math.max(s.see[1] / (2 * k * fh), s.see[0] / (2 * k * camera.aspect * fw));
+    goal.t.set(...s.at); goal.yaw = s.yaw * rad; goal.yaw += Math.round((cam.yaw - goal.yaw) / (2 * Math.PI)) * 2 * Math.PI; goal.pitch = s.pitch * rad; goal.dist = Math.max(s.see[1] / (2 * k * fh), s.see[0] / (2 * k * camera.aspect * fw));
     goal.ox = vw / 2 - (f.l + f.r) / 2; goal.oy = vh / 2 - (f.t + f.b) / 2;
     if (jump || calm) { cam.t.copy(goal.t); for (const n of TURN) cam[n] = goal[n]; }
     wake();
   }
   function wake() { if (!raf && !dead && !resting) { clearTimeout(doze); last = 0; raf = requestAnimationFrame(tick); } }
 
+  const apart = (a, b) => Math.abs(((a - b + 180) % 360 + 360) % 360 - 180);      // the angle between two directions, the short way round
   const dot = V([0, 0, 0]);
   const place = (x, y, z) => { dot.set(x, y, z).project(camera); return [(dot.x + 1) / 2 * vw, (1 - dot.y) / 2 * vh, dot.z < 1]; };
   function tick(now) {
@@ -230,10 +237,11 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     let busy = cam.t.distanceTo(goal.t) > 0.002; if (busy) cam.t.lerp(goal.t, e); else cam.t.copy(goal.t);
     for (const n of TURN) { const d = goal[n] - cam[n]; if (Math.abs(d) > (n[0] === 'o' ? 0.4 : 0.001)) { cam[n] += d * e; busy = true; } else cam[n] = goal[n]; }
     eye.set(-Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)).multiplyScalar(cam.dist).add(cam.t); camera.position.copy(eye); camera.lookAt(cam.t);
-    for (const [deg, g] of room.parts.walls) { const x = Math.min(1, Math.max(0, (Math.abs(cam.yaw / rad - deg) - 45) / 35)); room.parts.fade(g, 1 - x * x * (3 - 2 * x)); }      // only the wall in front keeps its things
+    for (const [deg, g] of room.parts.walls) { const x = Math.min(1, Math.max(0, (apart(cam.yaw / rad, deg) - 45) / 35)); room.parts.fade(g, 1 - x * x * (3 - 2 * x)); }      // only the wall in front keeps its things
     const alive = me.tick(now, dt, cam.yaw); if (alive === 2) busy = true;
     for (const [id, from] of running) { const q = room.parts.toys[id], t = (now - from) / 1000; q.step(Math.min(t, q.secs)); if (t >= q.secs) running.delete(id); busy = true; }
     const pour = brewing ? (now - brewing) / 1000 : -1; room.parts.brew(calm && brewing ? 5 : pour); if (brewing) { if (pour < 5) busy = true; else if (pour > 24) endBrew(); if (pour > 4.4 && !brewed) { brewed = true; me.go(SPOTS.coffee.then); busy = true; } }
+    { const to = key === 'city' ? 1 : 0, d = to - ajar; if (Math.abs(d) > 0.002) { ajar += d * (calm ? 1 : Math.min(1, dt * 4)); busy = true; } else ajar = to; room.parts.door(ajar); } if (find(key).yaw === 180) room.parts.swim(calm ? 0 : now / 1000);
     room.parts.time(); if (playing || played) { room.parts.record(calm ? 0 : now / 1000, playing && !calm); played = playing; }
     room.parts.sit(me.seated()); const holds = me.holds(); room.parts.cell.visible = holds !== 'phone'; for (const id in room.parts.guitars) room.parts.guitars[id].visible = holds !== id;
     camera.setViewOffset(vw, vh, cam.ox, cam.oy, vw, vh); camera.updateMatrixWorld();
@@ -242,7 +250,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     for (const id in room.parts.guitars) { const to = ringing === id && !calm ? Math.sin(now / 26) * 0.012 : 0, g = room.parts.guitars[id]; if (g.rotation.z !== to) g.rotation.z = to; if (ringing === id) busy = true; }
 
     gl.render(room.scene, camera);
-    if (key.split('/')[0] === 'home') hooks.pins([...Object.entries(ROUTES), ...Object.entries(SPOTS)].filter(([, r]) => r.pin).map(([id, r]) => { const [x, y, ahead] = place(...r.pin); return [id, ahead && r.yaw === s.yaw ? x : -99, y]; }));
+    if (key.split('/')[0] === 'home') hooks.pins([...Object.entries(ROUTES), ...Object.entries(SPOTS)].filter(([, r]) => r.pin).map(([id, r]) => { const [x, y, ahead] = place(...r.pin); return [id, ahead && (r.pinYaw ?? r.yaw) === s.yaw ? x : -99, y]; }));
     if (s.glass && open) { const [x, y] = place(s.at[0] - 0.5, s.at[1] + 0.3125, s.at[2]), [x2, y2] = place(s.at[0] + 0.5, s.at[1] - 0.3125, s.at[2]); hooks.live({ x, y, w: x2 - x, h: y2 - y }); }
 
     /* a device that cannot keep up gets fewer pixels, then the flat room. Gaps of a background tab do not count */
@@ -251,13 +259,13 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     else if (!raf && !document.hidden && (playing && !calm || (alive || brewing) && now - touched < 40000)) doze = setTimeout(wake, calm ? 500 : 45);      // breathing, blinking, a turning record: about 20 pictures a second, while someone is here
   }
 
-  let brewed = false, played = false;
+  let brewed = false, played = false, ajar = 0;
   function endBrew() { if (!brewing) return; brewing = 0; brewed = false; room.parts.brew(-1); me.go(find(key).me, key.split('/')[1]); wake(); }
   function start(id) { if (calm || running.has(id) || id === 'chair' && me.seated()) return; running.set(id, performance.now()); wake(); }
   const alert = () => { touched = performance.now(); };
   /* the name of a thing beside the pointer, and his eyes follow it */
   function hint(t, x, y) {
-    reading = !!(t && t.screen); const name = !t ? '' : t.screen ? t.screen.label : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : t.spot === 'city' ? 'Go outside' : ''; tip.hidden = !name; if (!name) return;
+    reading = !!(t && t.screen); const name = !t ? '' : t.screen ? t.screen.label : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : t.spot === 'city' || t.spot === 'door' ? 'Go outside' : ''; tip.hidden = !name; if (!name) return;
     tip.textContent = typeof name === 'function' ? name() : name; tip.style.transform = `translate(${Math.min(x + 14, vw - tip.offsetWidth - 8)}px,${y + 18}px)`;
   }
 
@@ -279,6 +287,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   let ring = 0;
   return {
     flat: false, wake, add() {}, deck() {}, play(on) { playing = !!on; me.music(playing); alert(); wake(); },
+    umbrella(taken) { room.parts.umbrella.visible = !taken; wake(); },
     brew() { if (brewing || find(key).yaw !== SPOTS.coffee.yaw) return; alert(); brewing = performance.now(); brewed = calm; me.go(calm ? SPOTS.coffee.then : SPOTS.coffee.me); wake(); }, cols: () => 1, scroll: () => null, hit, start,
     show(view, title, address) { const was = key; key = address || view; alert(); if (key !== was) { if (brewing) { brewing = 0; brewed = false; } tip.hidden = true; svg.style.cursor = ''; me.go(find(key).me, key.split('/')[1]); } aim(); },
     note(i, address) { if (key !== address && document.documentElement.dataset.view === 'about') { key = address; me.go(find(key).me); aim(); } },

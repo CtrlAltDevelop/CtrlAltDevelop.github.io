@@ -3,19 +3,20 @@
 
    at     the point to look at, in metres: x to the right, y up, z towards the visitor.
           ROOM below is its size; the side walls are at half its width.
-   yaw    which wall the camera faces: 0 the back one, -90 the left one, 90 the right one. Always square to a wall:
+   yaw    which wall the camera faces: 0 the back one, -90 the left one, 90 the right one, 180 the one with the door. Always square to a wall:
           one view is one wall, and the things of the other walls fade away while the camera turns.
    pitch  how far it looks down, in degrees.
    see    width and height that must fit in the part of the window the text leaves free. The distance follows from it.
    phone  replaces any of these on an upright screen.
    me     where the owner stands: [x, z], what he does (the poses are in me.js) and, if furniture is in the way, a point to walk through.
    pin    where the dot of this address sits on its wall. The dots are the .spot links in index.html.
+          pinYaw is the wall of the dot, when it is not the one the camera turns to.
    glass  the point is the desk's screen, and the project's own site is laid over it.
 
    An address is looked up as written (work/python), then as its group (work/*), then as its view (work). */
 export const ROOM = { w: 4.6, h: 2.35, back: -2.1, front: 2.1 };
 
-const L = -2.3, R = 2.3, B = -2.1;      // the three walls
+const L = -2.3, R = 2.3, B = -2.1, F = 2.1;      // the four walls
 const by = (pose) => ({ at: [0.68, -1.5], pose, via: [0.68, -1] });      // between the desk and the shelf
 const story = (pose) => ({ at: [-1.75, -0.6], pose });                    // between the résumé and the career log
 const sofa = (pose) => ({ at: [1.5, 0.72], pose, via: [1.42, -0.6] });
@@ -26,14 +27,17 @@ const shelf = { at: [1.35, 0.9, -1.94], yaw: 0, pitch: 3, see: [2.1, 1.85], me: 
 const folder = (i) => ({ at: [1.1 + i * 0.25, 1.13, -1.9], yaw: 0, pitch: 3, see: [1, 0.8], me: by('fold') });
 
 export const ROUTES = {
-  // the three walls
+  // the four walls
   welcome: { at: [0.35, 0.95, -1.7], yaw: 0, pitch: 2, see: [2, 1.6], me: by('wave') },
   home: { at: [0, 1.02, B], yaw: 0, pitch: 2, see: [4.7, 2.25], phone: { at: [0.55, 1.1, B], see: [3.4, 2.1] }, me: by('wave') },
   'home/left': { at: [L, 1.05, 0], yaw: -90, pitch: 2, see: [4.3, 2.2], phone: { at: [L, 1.1, -0.5], see: [3.1, 2.1] }, me: story('wave') },
   'home/right': { at: [R, 1.02, 0], yaw: 90, pitch: 2, see: [4.3, 2.3], phone: { at: [R, 1.1, -0.35], see: [3.4, 2.1] }, me: sofa('sofa') },
 
-  // through the window; from there city.js takes over
-  city: { at: [-1.78, 1.62, B], yaw: 0, pitch: 0, see: [0.62, 0.7], me: by('wave'), pin: [-1.58, 1.42, -2.02] },
+  'home/door': { at: [0, 1.05, F], yaw: 180, pitch: 2, see: [4.4, 2.3], phone: { at: [-0.62, 1.1, F], see: [2.9, 2.1] }, me: { at: [-1.66, 1.3], pose: 'wave' } },
+
+  // out: the question at the door, then through it; from there city.js takes over. The window is another way to the door
+  door: { at: [0, 1.1, F], yaw: 180, pitch: 1, see: [2.6, 2.1], me: { at: [0.62, 1.4], pose: 'left' }, pin: [0.34, 1.2, 2.02] },
+  city: { at: [0, 1.15, F], yaw: 180, pitch: 0, see: [0.7, 0.8], me: { at: [0, 1.75], pose: 'fold' }, pin: [-1.58, 1.42, -2.02], pinYaw: 0 },
 
   // left wall
   hiring: { at: [L, 1.4, -0.3], yaw: -90, pitch: 1, see: [1.75, 1.5], me: story('left') },
