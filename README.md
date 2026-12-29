@@ -129,6 +129,12 @@ Markdown, then run `python3 scripts/build-case-studies.py`; it also rewrites the
 - `kind` is `dart` or `python` for a public package, and `product`, `service` or `tool` for a project. A project gets a source link only with a `source: public` line.
 - Pictures are `![caption](name.webp)` lines in `assets/img/studies/<slug>/`; lines without a blank line between them share
   a row. Save them with `cwebp -noalpha`, and use sample data only.
+- The picture shown when a page is shared is `assets/img/og/<slug>.jpg`, a JPEG copy of the cover:
+  `sips -s format jpeg -s formatOptions 82 assets/img/covers/<slug>.webp --out assets/img/og/<slug>.jpg`.
+- The script also writes each page's structured data and the sitemap dates of every page in this repository, taken from
+  the last commit that touched it. Run it before committing any page.
+
+`python3 scripts/check-pages.py` checks local links, preview images and that structured data parses.
 
 ### Landing pages and live demos
 
