@@ -44,7 +44,7 @@
      origins, and keeps the page correct where Google Fonts is unreachable. -->
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=20261229d">
+<link rel="stylesheet" href="assets/css/home.css?v=20261229g">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(localStorage.getItem('calm')==='1')h.classList.add('calm');if(localStorage.getItem('theme')==='light')h.setAttribute('data-theme','light')}catch(e){}})()</script>
 
 <script type="application/ld+json">
@@ -790,6 +790,7 @@
   <a class="spot" data-spot="work" href="#work"><span>Project folders</span></a>
   <a class="spot" data-spot="experience" href="#experience"><span>Career log</span></a>
   <a class="spot" data-spot="about" href="#about"><span>About me</span></a>
+  <a class="spot" data-spot="papers" href="#papers"><span>Papers</span></a>
   <a class="spot" data-spot="contact" href="#contact"><span>Phone</span></a>
   <a class="spot" data-spot="music" href="#music"><span>Gramophone</span></a>
   <a class="spot" data-spot="guitars" href="#guitars"><span>Guitars</span></a>
@@ -2088,34 +2089,44 @@
           </ul>
       <h4>Publications</h4>
       <ol class="paper-list">
-          <li class="paper">
+          <li class="paper" data-id="alzheimer" data-name="Alzheimer’s">
             <span class="paper__date">03 / 2018</span>
             <h5 class="paper__title"><a href="/assets/papers/alzheimer-early-diagnosis.pdf" target="_blank" rel="noopener" data-paper>Early Diagnosis of Alzheimer’s Disease Using a Combination of Images Processing and Brain Signals</a></h5>
             <p class="paper__venue">International Journal of Medical, Medicine and Health Sciences · CC BY 4.0</p>
+            <p class="paper__about">Looks for early signs of the disease in two places: CT images, scored by medial temporal atrophy, and the brain’s response to a stimulus (ERP) on the Fz, Cz and Pz channels.</p>
+            <ul class="paper__how"><li>CT images: 81% accuracy for the healthy person, 88% for the severe patient</li><li>ERP, alpha band on Pz: 90% healthy, 92% severe</li><li>Checked with leave-one-out</li></ul>
             <a class="card__link" href="https://doi.org/10.5281/zenodo.1316574" target="_blank" rel="noopener" aria-label="Read on Zenodo: Early Diagnosis of Alzheimer’s Disease Using a Combination of Images Processing and Brain Signals (opens in a new tab)">Read on Zenodo <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="android-health" data-name="Android &amp; health">
             <span class="paper__date">2017–18</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/726301/" target="_blank" rel="noopener" data-paper>Research and Analysis on Android-Based Applications in the Health Sector</a></h5>
             <p class="paper__venue">12th Symposium on Advances in Science and Technology: National Conference on Sustainable Land, Novel Research in Electrical and Medical Engineering</p>
+            <p class="paper__about">Compares the tools for writing Android apps, Eclipse and Android Studio, and reviews a number of health apps.</p>
+            <ul class="paper__how"><li>Finds Android Studio clearly ahead</li><li>Sorts health apps into those that need an extra device and those that do not</li></ul>
             <a class="card__link" href="https://civilica.com/doc/726301/" target="_blank" rel="noopener" aria-label="Read on Civilica: Research and Analysis on Android-Based Applications in the Health Sector (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="epilepsy" data-name="Epilepsy">
             <span class="paper__date">2016–17</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/572097/" target="_blank" rel="noopener" data-paper>Epilepsy Detection Using Cross-Correlation and Support Vector Machines for Brain Signal Classification</a></h5>
             <p class="paper__venue">National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land</p>
+            <p class="paper__about">Proposes a way to sort brain signals into two classes with a support vector machine.</p>
+            <ul class="paper__how"><li>Cross-correlation with a support vector machine</li><li>Accuracy above 95%, compared with about 94.5% for recent methods at the time</li></ul>
             <a class="card__link" href="https://civilica.com/doc/572097/" target="_blank" rel="noopener" aria-label="Read on Civilica: Epilepsy Detection Using Cross-Correlation and Support Vector Machines for Brain Signal Classification (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="truth-in-speech" data-name="Truth in speech">
             <span class="paper__date">2016–17</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/572095/" target="_blank" rel="noopener" data-paper>Detecting Truthfulness in Speech Using Psychophysiological Signals Based on Nonlinear Methods</a></h5>
             <p class="paper__venue">National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land</p>
+            <p class="paper__about">Tests whether what a person says is true from two body signals of a polygraph: blood volume in the skin (PPG) and the skin’s electrical resistance.</p>
+            <ul class="paper__how"><li>20 polygraph recordings</li><li>Time, frequency and time-frequency features; a t-test kept 11, then PCA</li><li>MLP and Elman neural networks; Elman did better</li></ul>
             <a class="card__link" href="https://civilica.com/doc/572095/" target="_blank" rel="noopener" aria-label="Read on Civilica: Detecting Truthfulness in Speech Using Psychophysiological Signals Based on Nonlinear Methods (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
-          <li class="paper">
+          <li class="paper" data-id="parkinson" data-name="Parkinson’s">
             <span class="paper__date">2016–17</span>
             <h5 class="paper__title"><a href="https://civilica.com/doc/572118/" target="_blank" rel="noopener" data-paper>Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing</a></h5>
             <p class="paper__venue">National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land</p>
+            <p class="paper__about">Uses brain signals to tell people with mild Parkinson’s disease from healthy people, so that it can be found early.</p>
+            <ul class="paper__how"><li>Statistical, time and frequency features of the signal</li><li>A neural network sorts healthy, mild and severe; the gamma band is the one reported</li></ul>
             <a class="card__link" href="https://civilica.com/doc/572118/" target="_blank" rel="noopener" aria-label="Read on Civilica: Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing (opens in a new tab)">Read on Civilica <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </li>
         </ol>
@@ -2226,6 +2237,15 @@
     <h2 tabindex="-1">Guitars</h2>
     <p class="lede">Four of them: a Stratocaster, a semi-hollow electric, an acoustic and a classical. Pick one to hear it.</p>
     <div id="guitars-body"></div>
+  </div>
+</section>
+<section class="view view--side view--spot" id="papers" data-view="papers">
+  <div class="panel">
+    <div id="papers-intro">
+      <h2 tabindex="-1">Papers</h2>
+      <p class="lede">Five papers on biomedical signals and health. Press one to open it.</p>
+    </div>
+    <div id="papers-body"><p class="nojs"><a href="#research">All five papers</a></p></div>
   </div>
 </section>
 <section class="view view--side view--spot" id="games" data-view="games">
@@ -2340,7 +2360,7 @@
 </dialog>
 
 <script src="assets/js/chat.js?v=20261130a" defer></script>
-<script type="module" src="assets/js/app.js?v=20261229e"></script>
+<script type="module" src="assets/js/app.js?v=20261229h"></script>
 <script src="assets/js/pkg-stats.js?v=20261130a" defer></script>
 <script src="assets/js/live-meta.js?v=20261225a" defer></script>
 </body>

@@ -837,22 +837,39 @@ Publications
 03 / 2018
 Early Diagnosis of Alzheimer’s Disease Using a Combination of Images Processing and Brain Signals (https://ctrlaltdev.me/assets/papers/alzheimer-early-diagnosis.pdf)
 International Journal of Medical, Medicine and Health Sciences · CC BY 4.0
+Looks for early signs of the disease in two places: CT images, scored by medial temporal atrophy, and the brain’s response to a stimulus (ERP) on the Fz, Cz and Pz channels.
+CT images: 81% accuracy for the healthy person, 88% for the severe patient
+ERP, alpha band on Pz: 90% healthy, 92% severe
+Checked with leave-one-out
 Read on Zenodo (https://doi.org/10.5281/zenodo.1316574)
 2017–18
 Research and Analysis on Android-Based Applications in the Health Sector (https://civilica.com/doc/726301/)
 12th Symposium on Advances in Science and Technology: National Conference on Sustainable Land, Novel Research in Electrical and Medical Engineering
+Compares the tools for writing Android apps, Eclipse and Android Studio, and reviews a number of health apps.
+Finds Android Studio clearly ahead
+Sorts health apps into those that need an extra device and those that do not
 Read on Civilica (https://civilica.com/doc/726301/)
 2016–17
 Epilepsy Detection Using Cross-Correlation and Support Vector Machines for Brain Signal Classification (https://civilica.com/doc/572097/)
 National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land
+Proposes a way to sort brain signals into two classes with a support vector machine.
+Cross-correlation with a support vector machine
+Accuracy above 95%, compared with about 94.5% for recent methods at the time
 Read on Civilica (https://civilica.com/doc/572097/)
 2016–17
 Detecting Truthfulness in Speech Using Psychophysiological Signals Based on Nonlinear Methods (https://civilica.com/doc/572095/)
 National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land
+Tests whether what a person says is true from two body signals of a polygraph: blood volume in the skin (PPG) and the skin’s electrical resistance.
+20 polygraph recordings
+Time, frequency and time-frequency features; a t-test kept 11, then PCA
+MLP and Elman neural networks; Elman did better
 Read on Civilica (https://civilica.com/doc/572095/)
 2016–17
 Identification of Parkinson’s Disease Stages through Brain Signal Analysis and Processing (https://civilica.com/doc/572118/)
 National Conference on Electrical, Electronic and Medical Engineering and Sustainable Land
+Uses brain signals to tell people with mild Parkinson’s disease from healthy people, so that it can be found early.
+Statistical, time and frequency features of the signal
+A neural network sorts healthy, mild and severe; the gamma band is the one reported
 Read on Civilica (https://civilica.com/doc/572118/)
 Open source
 22packages published
@@ -901,6 +918,9 @@ Gramophone
 The record that is usually on while I work.
 Guitars
 Four of them: a Stratocaster, a semi-hollow electric, an acoustic and a classical. Pick one to hear it.
+Papers
+Five papers on biomedical signals and health. Press one to open it.
+All five papers
 Games
 For a quick match in the browser there is DuoPlay, my own set of two-player games.
 Play DuoPlay (https://ctrlaltdev.me/duoplay/)

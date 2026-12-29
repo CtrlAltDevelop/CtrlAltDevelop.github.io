@@ -3,12 +3,13 @@
    measured from whatever text that address shows. Same interface as scene.js, the flat room, which takes over
    when a device has no 3D or cannot keep up. A frame is drawn only while something moves. */
 import * as THREE from './vendor/three.module.min.js';
-import { ROOM, ROUTES, SPOTS, GLASS, find } from './routes.js?v=10';
+import { ROOM, ROUTES, SPOTS, GLASS, find } from './routes.js?v=11';
 import { createScreens, SCREEN_MS } from './screens.js?v=1';
 import { createMe } from './me.js?v=13';
 import { furnishDoor, furnishDesk } from './room-door.js?v=4';
 import { furnishSill } from './room-season.js?v=1';
 import { season, drawFall } from './season.js?v=1';
+import { furnishPapers } from './room-papers.js?v=1';
 import { furnishScreens } from './room-desk.js?v=2';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -24,7 +25,7 @@ function build(gl, light, { fav, folders, screens, wake }) {
     const d = $('div', li), org = txt($('b', d)), text = txt($('p', d));
     return { when: txt($('span', li)), org, role: txt(d).replace(org, '').replace(text, '').trim(), text };
   });
-  const papers = $$('li', $('.paper-list')).map((li) => ({ title: txt($('.paper__title', li)) }));
+  const papers = $$('li', $('.paper-list')).map((li) => ({ id: li.dataset.id, name: li.dataset.name, title: txt($('.paper__title', li)) }));
 
   /* the flat room's own colours, from home.css. No lights and no shadows: every face has one plain tone */
   const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue('--s-' + n).trim();
@@ -76,9 +77,6 @@ function build(gl, light, { fav, folders, screens, wake }) {
     jobs.forEach((j, i) => { const y = h * (0.14 + i * 0.148); g.fillStyle = i === job ? c('coral') : c('lav'); g.beginPath(); g.arc(w * 0.121, y, w * 0.026, 0, 7); g.fill(); g.fillStyle = i === job ? '#FFFFFF' : c('pale'); g.font = `700 ${w * 0.066}px "JetBrains Mono"`; g.fillText(j.org, w * 0.2, y + h * 0.01); g.fillStyle = c('lav'); g.font = `500 ${w * 0.042}px "JetBrains Mono"`; g.fillText(j.when, w * 0.2, y + h * 0.066); });
   });
   const log = tag(frame(left, 1.35, 1.5, LOG_W, LOG_H, parts.log(0)), { spot: 'experience' }); parts.logFace = log.children[1];
-  papers.slice(0, 5).forEach((p, i) => { const top = i < 3; tag(frame(left, -1.3 + (top ? i - 1 : i - 3.5) * 0.46, top ? 1.78 : 1.18, 0.33, 0.45, drawn(0.33, 0.45, (g, w, h) => {
-    g.fillStyle = c('page'); g.fillRect(0, 0, w, h); bar(g, i ? c('violet') : c('coral'), w * 0.12, h * 0.12, w * 0.6, h * 0.04); bar(g, i ? c('violet') : c('coral'), w * 0.12, h * 0.19, w * 0.4, h * 0.04); for (let k = 0; k < 8; k++) bar(g, c('page-d'), w * 0.12, h * (0.32 + k * 0.072), w * (0.76 - k * 5 % 4 * 0.07), h * 0.022);
-  }, 256), 0.018, c('furn-l')), { spot: 'academic' }); });
   let pots = 0; const plant = (parent, x, y, z, s) => { const g = group(parent, x, y, z, s), top = group(g, 0, 0.15, 0); put(rod(0.1, 0.075, 0.17), c('coral'), g, 0, 0.085, 0); const leaf = new THREE.SphereGeometry(1, 12, 8); for (const [a, b, r] of [[0, 0.33, 0], [-0.06, 0.28, 0.45], [0.06, 0.28, -0.45]]) { const n = put(leaf, c('cactus'), top, a, b - 0.15, 0); n.scale.set(0.045, 0.17, 0.045); n.rotation.z = r; } return toy('plant' + pots++, g, 'Plant', 1.8, (t) => { top.rotation.z = t < 1.8 ? Math.sin(t * 13) * 0.24 * Math.exp(-t * 2.2) : 0; }); };
   for (const [x, w] of [[-1.3, 1.25], [1.35, 1.1]]) { put(box(w, 0.4, 0.3), c('furn'), left, x, 0.24, 0.17); put(box(w + 0.06, 0.03, 0.34), c('furn-l'), left, x, 0.455, 0.17); for (const k of [-1, 1]) { put(box(w / 2 - 0.05, 0.32, 0.01), c('furn-l'), left, x + k * w / 4, 0.24, 0.325); put(box(0.1, 0.014, 0.012), plain(c('black')), left, x + k * w / 4, 0.33, 0.336); } }
   plant(left, -1.72, 0.47, 0.17, 0.8); plant(left, 1.7, 0.47, 0.17, 0.8); ['coral', 'lav', 'honey'].forEach((n, i) => put(box(0.26 - i * 0.03, 0.035, 0.18), c(n), left, -0.95, 0.488 + i * 0.035, 0.17)); ['violet', 'pale'].forEach((n, i) => put(box(0.26 - i * 0.04, 0.035, 0.18), c(n), left, 1.02, 0.488 + i * 0.035, 0.17));
@@ -143,6 +141,7 @@ function build(gl, light, { fav, folders, screens, wake }) {
 
   const kit = { THREE, c, light, put, group, box, rod, pad, mat, plain, drawn, bar, frame, tag, toy, soft, loose, plant, parts };
   furnishScreens(desk, kit, { code, jobs, song: fav.jazz, wake, createShow: (first) => createScreens({ code: first, drawn, bar, c, job: jobs[0], list: screens, tint: TINT, wake }) }); furnishDesk(back, desk, kit); furnishSill(win, kit);
+  { const was = own; own = 'left'; furnishPapers(left, kit, papers); own = was; }
 
   /* ---------- right wall: a place to rest ---------- */
   own = 'right';
@@ -198,9 +197,10 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   let room = null, me = null, key = 'welcome', vw = 1, vh = 1, raf = 0, last = 0, slow = 0, frames = 0, cur = 0, list = [], fresh = true, open = null, shown = null, job = 0, ringing = null, dead = false, playing = false, resting = false, reading = false, brewing = 0, prev = 0, touched = 0, doze = 0;
   const running = new Map(), tip = document.createElement('div'); tip.className = 'room-tip'; tip.setAttribute('aria-hidden', 'true'); tip.hidden = true; svg.after(tip);
 
+  const paperOf = (k) => (k.startsWith('papers/') ? k.slice(7) : '');
   function paint() {
     const light = document.documentElement.dataset.theme === 'light', old = room;
-    room = build(gl, light, { fav, folders, screens, wake }); room.parts.turn(old ? old.parts.screens.at() : 0); room.parts.cover(shown);
+    room = build(gl, light, { fav, folders, screens, wake }); room.parts.turn(old ? old.parts.screens.at() : 0); room.parts.cover(shown); room.parts.paper(paperOf(key));
     const was = me; me = createMe({ calm, fav, small: phone, wake }); room.scene.add(me.root); if (was) { const p = was.state(); was.destroy(); me.at(p); } me.go(brewing ? SPOTS.coffee.me : find(key).me, key.split('/')[1], !was);
     if (old) { old.parts.screens.destroy(); old.scene.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.material) { if (n.material.map) n.material.map.dispose(); n.material.dispose(); } }); }
     mark(); wake();
@@ -266,7 +266,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
   const alert = () => { touched = performance.now(); };
   /* the name of a thing beside the pointer, and his eyes follow it */
   function hint(t, x, y) {
-    reading = !!(t && t.screen); const name = !t ? '' : t.screen ? t.screen.label : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : t.spot === 'city' || t.spot === 'door' ? 'Go outside' : ''; tip.hidden = !name; if (!name) return;
+    reading = !!(t && t.screen); const name = !t ? '' : t.paper ? t.name : t.screen ? t.screen.label : t.toy ? room.parts.toys[t.toy].name : t.spot === 'coffee' ? 'Make a coffee' : t.spot === 'lamp' ? 'Lamp' : t.spot === 'city' || t.spot === 'door' ? 'Go outside' : ''; tip.hidden = !name; if (!name) return;
     tip.textContent = typeof name === 'function' ? name() : name; tip.style.transform = `translate(${Math.min(x + 14, vw - tip.offsetWidth - 8)}px,${y + 18}px)`;
   }
 
@@ -277,7 +277,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     at.set(x / vw * 2 - 1, 1 - y / vh * 2); ray.setFromCamera(at, camera);
     const h = ray.intersectObjects([me.root, ...room.parts.walls.filter(([d]) => d === find(key).yaw).map(([, g]) => g)], true)[0]; return h && h.object.userData.tag || null;
   }
-  const spotOf = (t) => (!t || t.toy ? null : t.folder ? { spot: 'work', folder: t.folder } : t.guitar ? { spot: 'guitars' } : t.item ? { spot: 'work' } : t);
+  const spotOf = (t) => (!t || t.toy ? null : t.folder ? { spot: 'work', folder: t.folder } : t.guitar ? { spot: 'guitars' } : t.paper ? { spot: 'papers' } : t.item ? { spot: 'work' } : t);
   const lost = () => hooks.slow(); canvas.addEventListener('webglcontextlost', lost);
   function resize() { vw = innerWidth; vh = innerHeight; camera.aspect = vw / vh; camera.updateProjectionMatrix(); gl.setSize(vw, vh, false); aim(true); }
   const watch = new ResizeObserver(resize);
@@ -290,7 +290,7 @@ export async function createRoom(svg, hooks, { fav, folders, screens, calm }) {
     flat: false, wake, add() {}, deck() {}, play(on) { playing = !!on; me.music(playing); alert(); wake(); },
     umbrella(taken) { room.parts.umbrella.visible = !taken; wake(); },
     brew() { if (brewing || find(key).yaw !== SPOTS.coffee.yaw) return; alert(); brewing = performance.now(); brewed = calm; me.go(calm ? SPOTS.coffee.then : SPOTS.coffee.me); wake(); }, cols: () => 1, scroll: () => null, hit, start,
-    show(view, title, address) { const was = key; key = address || view; alert(); if (key !== was) { if (brewing) { brewing = 0; brewed = false; } tip.hidden = true; svg.style.cursor = ''; me.go(find(key).me, key.split('/')[1]); } aim(); },
+    show(view, title, address) { const was = key; key = address || view; alert(); if (key !== was) { if (brewing) { brewing = 0; brewed = false; } tip.hidden = true; svg.style.cursor = ''; me.go(find(key).me, key.split('/')[1]); const p = paperOf(key); room.parts.paper(p); if (room.parts.toys['signal-' + p]) start('signal-' + p); } aim(); },
     note(i, address) { if (key !== address && document.documentElement.dataset.view === 'about') { key = address; me.go(find(key).me); aim(); } },
     folder(id, items) { list = items; fresh = true; $$('.pkg.is-cur').forEach((c) => c.classList.remove('is-cur')); wake(); },
     cursor(i) { cur = i; if (!fresh && list[i] && key.startsWith('work/')) { $$('.pkg.is-cur').forEach((c) => c.classList.remove('is-cur')); list[i].card.classList.add('is-cur'); list[i].card.scrollIntoView({ block: 'nearest' }); } fresh = false; wake(); },

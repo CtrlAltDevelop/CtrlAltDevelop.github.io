@@ -24,7 +24,9 @@ const story = (pose) => ({ at: [-1.75, -0.6], pose });                    // bet
 const sofa = (pose) => ({ at: [1.5, 0.72], pose, via: [1.42, -0.6] });
 
 const board = { at: [L, 1.35, -1.1], yaw: -90, pitch: 1, see: [2, 1.6], me: story('right') };
-const papers = { at: [L, 1.4, 0.8], yaw: -90, pitch: 1, see: [2.3, 1.5], me: { at: [-1.75, -0.08], pose: 'left' } };
+const papers = { at: [L, 1.45, 1.1], yaw: -90, pitch: 1, see: [2.25, 1.6], phone: { at: [L, 1.5, 1.27], see: [1.75, 1.5] }, me: { at: [-1.75, 0.06], pose: 'left' } };
+/* one paper: x along the wall, y; he stands on its right */
+const paper = (x, y, w = 1) => ({ at: [L, y - 0.03, -x - 0.12 * w], yaw: -90, pitch: 1, see: [1.05 * w, 0.74], phone: { at: [L, y - 0.03, -x], see: [0.72 * w, 0.62] }, me: { at: [-1.75, -x - 0.74 * w], pose: 'left' } });
 const shelf = { at: [1.35, 0.9, -1.94], yaw: 0, pitch: 3, see: [2.1, 1.85], me: by('right') };
 const folder = (i) => ({ at: [1.1 + i * 0.25, 1.13, -1.9], yaw: 0, pitch: 3, see: [1, 0.8], me: by('fold') });
 
@@ -47,6 +49,12 @@ export const ROUTES = {
   experience: { ...board, pin: [L, 2.0, -1.35] },
   academic: papers,
   research: papers,
+  papers: { ...papers, pin: [L, 1.86, 1.27] },
+  'papers/alzheimer': paper(-1.85, 1.9),
+  'papers/epilepsy': paper(-0.7, 1.9),
+  'papers/android-health': paper(-1.85, 1.24),
+  'papers/parkinson': paper(-0.7, 1.24),
+  'papers/truth-in-speech': paper(-1.27, 1.09, 1.12),
   about: { at: [L, 1.1, -0.45], yaw: -90, pitch: 2, see: [2.1, 1.8], me: story('fold'), pin: [L, 1.5, 0] },
 
   // back wall

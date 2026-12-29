@@ -1,6 +1,6 @@
 /* What stands on the desk to work with: a wide curved screen, a small one above it, a tall one beside it, and the MacBook
    they all hang on. room.js calls it with its own tools (kit). x, y and z are those of the desk. */
-import { GLASS } from './routes.js?v=10';
+import { GLASS } from './routes.js?v=11';
 
 const BOW = 1.1;                                   // the radius of the curved screen, in metres
 const WIDE = { x: -0.08, y: 1.07, z: -0.2 };       // the middle of it; its size is GLASS in routes.js
