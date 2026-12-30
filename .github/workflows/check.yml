@@ -18,6 +18,13 @@ jobs:
         run: python3 scripts/check-pages.py
       - name: JavaScript syntax
         run: |
-          for f in assets/js/*.js duoplay/*.js phonedock/scene.js; do
+          for f in assets/js/*.js assets/js/exchange/*.js duoplay/*.js phonedock/scene.js; do
             node --check "$f"
           done
+      - name: Quick tests
+        run: |
+          for t in timeline tour guide exchange-ledger exchange-ui live city; do
+            node "tests/$t.mjs"
+          done
+          node worker/test.mjs
+          node worker/city/test.mjs
