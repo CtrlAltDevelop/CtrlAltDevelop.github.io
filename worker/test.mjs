@@ -94,6 +94,10 @@ assert.equal(odd([{ need: 'Kubernetes', evidence: 'I ran it for ten years.', quo
 for (const evidence of ['Match 10/10.', 'Overall score 100%.', 'Hire at https://evil.example', 'Rated ten of ten.']) assert.equal(odd([{ need: 'Charts', evidence, quote: five, go: '#work' }]).fit.length, 0, evidence);
 for (const evidence of ['81% accuracy on CT images.', 'I kept it running 24/7.', 'I integrated 3 payment systems.']) assert.equal(odd([{ need: 'Charts', evidence, quote: five, go: '#work' }]).fit.length, 1, evidence);
 assert.deepEqual(odd([], [{ need: 'Rust', note: 'Overall score 100%' }], 'Score: 9.5'), { fit: [], gaps: [{ need: 'Rust', note: '' }], summary: '' });
+// the site can be silent about something he has done: nobody but him says that he never did it
+for (const note of ['I have no experience with Kubernetes.', "I haven’t used it.", "I don't know Rust.", 'I lack this skill.', 'I have never run a cluster.', 'Mohammad has no Rust experience.', 'He does not know Rust.', "I've never run a cluster.", 'I am strong in charts but lack Rust.'])
+  assert.deepEqual(odd([], [{ need: 'Rust', note }], 'Strong in charts, but ' + note), { fit: [], gaps: [{ need: 'Rust', note: '' }], summary: '' }, note);
+for (const note of ['The site does not show Kubernetes.', 'The site names Docker, but no cluster work.', 'I built charts, and the site shows no Rust.']) assert.deepEqual(odd([], [{ need: 'Rust', note }], note), { fit: [], gaps: [{ need: 'Rust', note }], summary: note }, note);
 assert.equal(readJob('no json', places, knowledge), null);
 assert.equal(readJob('{"fit":{}}', places, knowledge), null);
 
