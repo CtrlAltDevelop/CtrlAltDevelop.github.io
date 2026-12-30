@@ -13,8 +13,10 @@
 .ex-card h2 { font-size: clamp(1.35rem, 2.2vw, 1.9rem); letter-spacing: -.04em; } .ex-lead { font-size: 1rem; line-height: 1.55; margin: .7rem 0 1rem; } .ex-card .actions { position: sticky; bottom: calc(var(--pad) * -1); padding: .9rem 0 calc(var(--pad) + 4px); margin-block-end: calc(var(--pad) * -1); background: var(--panel); }
 .ex-bar { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; margin-bottom: .7rem; } .ex-bar i { display: block; height: 100%; border-radius: inherit; background: var(--go); transition: inline-size .25s; }
 
+.ex-story .actions { margin-block-start: 1.4rem; } .ex-story .actions::before { content: ''; position: absolute; inset: auto 0 100%; height: 1.4rem; background: linear-gradient(transparent, var(--panel)); pointer-events: none; }      /* there is more above it */
+
 /* ---------- the floor: a wide chart, the book beside it, the ticket and the red button at the end ---------- */
-.ex-deck { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding-inline-end: .3rem; }
+.ex-deck { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: 0 0 4.5rem; padding-inline-end: .3rem; }      /* the end can be scrolled above what the owner says */
 .ex:not(.is-open) .ex-deck { visibility: hidden; }
 .ex-grid { display: grid; gap: var(--ex-gap); min-block-size: calc(100% - 3.6rem); grid-template: "head head head" auto "chart book ticket" minmax(21rem, 1fr) "lists lists ticket" auto "lists lists red" auto / minmax(0, 1fr) 13rem 17.5rem; }
 .ex-head { grid-area: head; } .chart { grid-area: chart; } .book { grid-area: book; } .ticket { grid-area: ticket; } .lists { grid-area: lists; } .red { grid-area: red; } .ex-nav { display: none; }
@@ -70,6 +72,7 @@
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1180px) { .ex-grid { grid-template-columns: minmax(0, 1fr) 10.5rem 17rem; grid-template-rows: auto minmax(20rem, 1fr) auto auto; } .ex .lists { min-block-size: max(100%, 8rem); } .ex-mine { gap: 1rem; } .ex-head { gap: .4rem 1.1rem; } .ex-name .ex-fine { display: none; } .ex .red { gap: 0 .8rem; padding-inline: .8rem; } .ex-ring { width: 5.8rem; height: 5.8rem; } .ex-dome { font-size: .86rem; } }
+@media (max-width: 760px) and (max-height: 560px) and (min-aspect-ratio: 9/10) { .ex .ex-head { flex-wrap: wrap; } .ex .ex-mine { flex: 1 1 100%; } .ex .lists .seg { flex-wrap: wrap; } }      /* also a page at 200% */
 /* a phone, upright or on its side: one part at a time, and the red one always in sight */
 @media (max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px) {
   .ex { inset-inline: var(--gap); } .ex-entries ul { grid-template-columns: 1fr; }

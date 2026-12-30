@@ -73,7 +73,7 @@
     });
     add('bot', T('Hi! Ask about my work, projects and packages. An AI writes the answers from the text of this site.'));
     log.appendChild(chips);      // inside the log, so that a low window can scroll to all of them
-    [head, log, form, el('p', 'chat__note', T('AI answers from this portfolio; it can make mistakes.'))].forEach(function (n) { panel.appendChild(n); });
+    [head, log, form, el('p', 'chat__note', T('Your question goes to an AI model (Google Gemini). Answers can be wrong.'))].forEach(function (n) { panel.appendChild(n); });
     document.body.appendChild(panel);
   }
 
@@ -106,6 +106,7 @@
     question = question.trim();
     if (!question || busy) return;
     busy = true;
+    if (chips.contains(document.activeElement) || document.activeElement === send) (matchMedia('(pointer: coarse)').matches ? log : input).focus({ preventScroll: true });      // both go dark now
     chips.hidden = true;
     add('user', question);
     history.push({ role: 'user', text: question });

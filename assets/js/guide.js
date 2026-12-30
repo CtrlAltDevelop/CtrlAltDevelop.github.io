@@ -64,7 +64,11 @@ export function create(api) {
 
   /* ---------- going there ---------- */
   const unfold = key('', 'guide__unfold', () => fold(false)); unfold.setAttribute('aria-label', t('Show the whole chat')); ask.prepend(unfold);
-  function fold(on) { chat.classList.toggle('is-folded', on); root.classList.toggle('chat-folded', on); if (on) unfold.focus({ preventScroll: true }); else if (document.activeElement === unfold) log.focus(); }
+  function fold(on) { chat.classList.toggle('is-folded', on); root.classList.toggle('chat-folded', on); if (on && chat.contains(document.activeElement)) unfold.focus({ preventScroll: true }); else if (document.activeElement === unfold) log.focus(); }
+  /* the exchange fills the window: who touches it wants to use it, and elsewhere there is room again */
+  const HALL = '#city/exchange', low = matchMedia('(max-height: 560px)');
+  addEventListener('pointerdown', (e) => { if (!chat.hidden && !chat.classList.contains('is-folded') && e.target.closest('.hall')) fold(true); });
+  api.onGo((view, item) => { if (!small.matches && chat.classList.contains('is-folded') && '#' + view + '/' + item !== HALL) fold(false); });
   log.tabIndex = 0;      // so that the arrow keys can scroll it
   /* what is being read stays in sight, from its first line, also when the chat gets lower */
   let shown = null; const look = (n = shown) => { shown = n; if (n) log.scrollTop = n.offsetTop - log.offsetTop - 8; }; new ResizeObserver(() => look()).observe(log);
@@ -81,10 +85,10 @@ export function create(api) {
   /* pressed: the visitor asked for it. On a phone the chat then folds to one line, because it covers the page */
   function visit({ hash, line }, pressed) {
     const to = resolve(hash); if (!to) return;
-    if (pressed && small.matches) fold(true);
+    if (pressed && (small.matches || to.hash === HALL)) fold(true);
     hold();
     if (location.hash === to.hash) gesture('wave'); else api.go(to.hash, { focus: false });
-    if (to.hash !== '#city' && (pressed || !small.matches)) say(line || t('Here it is: {name}.', { name: to.name }), { ms: SAY_MS });      // on the way to the street a question is asked first
+    if (to.hash !== '#city' && (pressed || !small.matches) && !(to.hash === HALL && low.matches)) say(line || t('Here it is: {name}.', { name: to.name }), { ms: SAY_MS, quiet: !!line });      // on the way to the street a question is asked first
   }
   function link(place) {
     const a = el('a', 'guide__go', t('Go to {name}', { name: place.name })); a.href = place.hash;

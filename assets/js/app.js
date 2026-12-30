@@ -77,7 +77,8 @@ function feature(name) {
     const file = await import(`./${name}.js?v=${v}`); await ready; return file.create(api);
   })().catch((e) => { console.warn(`${name} did not load.`, e); made[name] = null; return null; }));
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-tour]'); if (b) feature('tour').then((f) => f && f.start()); });
+const startTour = () => feature('tour').then((f) => f && f.start());
+document.addEventListener('click', (e) => { if (e.target.closest('[data-tour]')) startTour(); });
 
 /* ---------- the city outside the window ---------- */
 const outside = createOutside({ api, all, fav, calm, go, run: runSite, room: { umbrella: (taken) => world && world.umbrella && world.umbrella(taken) }, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
@@ -108,7 +109,8 @@ const aboutTabs = tabs('about', (i) => { state.note = i; if (world) world.note(i
    #work, #work/<folder>, #work/<project>, #guitars/<id>, #about, #stack ... every old anchor still lands. */
 const ALIAS = { top: 'welcome', hero: 'welcome', main: 'welcome', 'open-source': 'work', story: 'experience' };
 function parse(hash) {
-  const [a, b] = decodeURIComponent(hash.replace(/^#/, '')).split('/');
+  let to; try { to = decodeURIComponent(hash.replace(/^#/, '')); } catch (e) { return { view: 'welcome' }; }      // '#100%' is no address
+  const [a, b] = to.split('/');
   if (a === 'products') return { view: 'work', item: 'product' };
   const v = ALIAS[a] || a;
   if (ABOUT.includes(v)) return { view: 'about', tab: ABOUT.indexOf(v) };
@@ -132,7 +134,7 @@ function askUmbrella(hash) {
 }
 function go(hash, { push = true, focus = true } = {}) {
   let r = parse(hash);
-  if (r.view === 'city' && (root.classList.contains('flat') || world && !root.classList.contains('room3d'))) { hash = '#work'; r = parse(hash); }      // the city needs 3D
+  if (r.view === 'city' && (root.classList.contains('flat') || world && !root.classList.contains('room3d'))) { hash = '#work'; r = parse(hash); if (!push) history.replaceState(null, '', hash); }      // the city needs 3D
   if (r.view === 'city' && !r.item && push && state.view !== 'city' && world && !leaving) { askUmbrella(hash); return; }
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
@@ -163,7 +165,7 @@ function go(hash, { push = true, focus = true } = {}) {
   watchers.forEach((f) => f(r.view, r.item || ''));
   if ((changed || r.view === 'papers') && focus) { const h = $$(`.view[data-view="${r.view}"] [tabindex="-1"]`).find((x) => !x.closest('[hidden]')); if (h) h.focus({ preventScroll: true }); }
 }
-addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); });
+addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); if (location.hash === '#tour') startTour(); });
 // the browser also jumps to the anchor inside a panel; start panels from the top instead
 const toTop = () => $$('.panel').forEach((p) => { p.scrollTop = 0; });
 addEventListener('hashchange', toTop);
@@ -507,8 +509,8 @@ addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); openPalette(); return; }
   if (e.ctrlKey && e.altKey && e.code === 'KeyD') { e.preventDefault(); go('#work'); return; }
   if (full && e.key === 'Escape') { closeSite(); return; }
-  if (palette.open || full || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.target.closest('input, textarea, select, .chat')) return;
+  if ($('dialog[open]') || full || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest('input, textarea, select, .chat') && !(e.key === 'Escape' && e.target.type === 'range')) return;
   if (e.key === 'Escape' && state.view !== 'welcome') { go($('#back').getAttribute('href')); return; }
   if (state.view === 'home' && /^Arrow(Left|Right)$/.test(e.key) && turnWall(e.key === 'ArrowRight' ? 1 : -1)) { e.preventDefault(); return; }
   if (state.view === 'city') { if (!e.target.closest('summary') && outside.key(e)) e.preventDefault(); return; }
@@ -598,8 +600,8 @@ jobTabs.pick(0); aboutTabs.pick(0); paintNow(); setLayout('list');
 history.scrollRestoration = 'manual';
 go(location.hash || '#welcome', { push: false, focus: false });
 
-if (location.hash === '#tour') feature('tour').then((f) => f && f.start());
-const fab = $('.chat-fab'); if (fab) { $('.bar__tools').prepend(fab); fab.addEventListener('click', () => feature('guide'), { once: true }); }
+if (location.hash === '#tour') startTour();
+const fab = $('.chat-fab'); if (fab) { $('.bar__tools').prepend(fab); fab.addEventListener('click', () => feature('guide')); }
 
 /* what the monitor takes turns with, after the code; screens.js draws each kind */
 const FEATURED = ['btcb', 'ohlcv_chart', 'ledger-service'];

@@ -44,6 +44,6 @@
 @media (max-height: 560px) and (min-aspect-ratio: 9/10) {
   .stage .view--time { padding: 0 0 env(safe-area-inset-bottom); } .time { width: 100%; padding: .5rem var(--gap) .3rem; column-gap: 1rem; border-radius: 0; border-inline: 0; border-bottom: 0; }
   .time__year { min-width: 6rem; } .time__year b { font-size: 1.8rem; } .time__year span { margin-top: 0; font-size: .75rem; }
-  .panel .time__words h2 { font-size: .95rem; } .panel .time__text { min-height: 2.7em; margin-top: .15rem; font-size: .78rem; line-height: 1.35; max-width: none; }
+  .panel .time__words h2 { font-size: .95rem; } .panel .time__text { min-height: 4.05em; margin-top: .15rem; font-size: .78rem; line-height: 1.35; max-width: none; }
   .time__line { margin-top: 0; } .time__ticks, .time__note { display: none; }
 }

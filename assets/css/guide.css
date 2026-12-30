@@ -1,5 +1,5 @@
 /* The guide (guide.js): the choice and the job match inside the chat, and room for the chat beside the page.
-   html.has-chat: the chat is open. html.chat-folded: on a phone, only its line for the next question is left.
+   html.has-chat: the chat is open. html.chat-folded: on a phone, and over the exchange, only its line for the next question is left.
    html.chat-tall: the job match, which takes all the height. */
 .guide__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem 1rem; border-block-end: 1px solid var(--line); }
 .guide__hint { flex: 1 0 100%; font-size: .85rem; line-height: 1.4; color: var(--ink-2); }
@@ -37,6 +37,8 @@
   .has-chat:not(.touring, .chat-tall) .view--side .panel, .room3d.has-chat:not(.touring, .chat-tall) .sheet { max-height: calc(100% - var(--chat-h) - .8rem); }
   .has-chat:not(.touring, .chat-tall) .detail { bottom: var(--chat-top); } .has-chat .detail > .key--go { position: static; margin-block-start: 1rem; }
   .has-chat[data-view="city"]:has([data-place="street"]) .chat { max-height: calc(100dvh - var(--bar) - 11.6rem); }      /* above the map */
+  .has-chat:has(.view--time.is-on) .chat { max-height: calc(100dvh - var(--bar) - 18rem); }      /* above the years */
+  .has-chat:not(.chat-folded) .view--city :is(.hud--top, .crowd) { right: calc(var(--chat-w) + 2 * var(--gap)); }
   .has-chat .say { left: calc(50% - var(--chat-w) / 2 - var(--gap) / 2); max-width: min(40rem, calc(100vw - var(--chat-w) - 4 * var(--gap))); }
   .has-chat[dir="rtl"] .say { left: calc(50% + var(--chat-w) / 2 + var(--gap) / 2); }
 }
@@ -51,13 +53,13 @@
   .has-chat :is(.floor, .lift, .booth) { bottom: var(--chat-top); } .has-chat .lift { max-height: calc(100% - var(--bar) - 1rem - var(--chat-top)); margin-block: 0; }
 }
 
-/* ---------- phones: the chat covers the page, so after "Show me" it folds to one line ---------- */
-@media (max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px) {
-  .chat.is-folded { top: auto; bottom: .5rem; } .chat.is-folded > :not(.chat__form) { display: none; } .chat.is-folded .guide__unfold { display: block; } .chat.is-folded .chat__form { border: 0; padding: .5rem; }
-  .chat-folded .say { bottom: 5rem; }
-}
+/* ---------- phones: the chat covers the page, so after "Show me" it folds to one line. The exchange needs the whole window on every screen ---------- */
+.chat.is-folded { top: auto !important; bottom: .5rem; height: auto !important; } .chat.is-folded > :not(.chat__form) { display: none; } .chat.is-folded .guide__unfold { display: block; } .chat.is-folded .chat__form { border: 0; padding: .5rem; }
+.chat-folded .say { bottom: 5rem; } .chat-folded .hall { bottom: 5rem; }
+@media (max-height: 560px) { .chat-folded .map { bottom: 4.9rem; } .chat-folded .time { padding-bottom: 4.6rem !important; } }
 @media (max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10) {
   .chat.is-folded { bottom: calc(var(--foot) + .4rem + env(safe-area-inset-bottom)); } .chat-folded .say { bottom: calc(var(--foot) + 5.2rem + env(safe-area-inset-bottom)); }
+  .chat-folded .city__card { bottom: calc(var(--foot) + 5rem + env(safe-area-inset-bottom)); } .chat-folded .map { bottom: calc(var(--foot) + 14.8rem + env(safe-area-inset-bottom)); } .chat-folded .hall { bottom: calc(var(--foot) + 4.8rem + env(safe-area-inset-bottom)); }
   .chat-folded :is(.panel, .sheet, .detail, .floor) { padding-bottom: 5.5rem !important; }      /* the last lines can be scrolled above it */
 }
 @media (max-height: 560px) {
