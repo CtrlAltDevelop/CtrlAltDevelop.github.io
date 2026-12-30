@@ -2,7 +2,7 @@
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
 import fav, { youtubeId } from './favourites.js?v=20261229c';
-import { createOutside } from './outside.js?v=5';
+import { createOutside } from './outside.js?v=6';
 import { t } from './i18n.js?v=1';
 import { say } from './say.js?v=1';
 import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
@@ -437,7 +437,7 @@ async function strum(id, riff) {
 /* ---------- search palette ---------- */
 const palette = $('#palette'), q = $('#palette-q'), results = $('#palette-list');
 let found = [], at = 0;
-const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Papers', '#papers'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The city outside', '#city'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
+const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Papers', '#papers'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The city outside', '#city'], ['The exchange', '#city/exchange'], ['Time machine', '#time'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
   .map(([name, href]) => ({ name, href, desc: 'Page', hay: name.toLowerCase() }));
 function search() {
   const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -614,7 +614,7 @@ const SCREENS = () => [
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
   const opts = { calm, fav, folders: FOLDERS, screens: SCREENS(), jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=20')).createRoom : (await import('./scene.js?v=20261229d')).createScene;
+  const make = kind === '3d' ? (await import('./room.js?v=21')).createRoom : (await import('./scene.js?v=20261230a')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;
