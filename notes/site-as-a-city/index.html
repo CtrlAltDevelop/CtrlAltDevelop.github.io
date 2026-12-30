@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How my site became a city, without a framework — Mohammad Zarif</title>
+<meta name="description" content="Behind the scenes of this site: a street of plain Three.js, a real matching engine in the browser, what a crash does to its log, and what is still missing.">
+<meta name="author" content="Mohammad Zarif">
+<meta name="theme-color" content="#14122A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ctrlaltdev.me/notes/site-as-a-city/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://ctrlaltdev.me/">
+<meta property="article:tag" content="Three.js">
+<meta property="article:tag" content="WebAssembly">
+<meta property="article:tag" content="Pyodide">
+<meta property="article:tag" content="Write-ahead log">
+<meta property="article:tag" content="Accessibility">
+<meta property="og:site_name" content="Mohammad Zarif">
+<meta property="og:title" content="How my site became a city, without a framework — Mohammad Zarif">
+<meta property="og:description" content="Behind the scenes of this site: a street of plain Three.js, a real matching engine in the browser, what a crash does to its log, and what is still missing.">
+<meta property="og:url" content="https://ctrlaltdev.me/notes/site-as-a-city/">
+<meta property="og:image" content="https://ctrlaltdev.me/assets/img/og/site-as-a-city.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A snowy street at night with an exchange building, a tall building named Projects, and Mohammad Zarif standing at the door.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="A snowy street at night with an exchange building, a tall building named Projects, and Mohammad Zarif standing at the door.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Notes — Mohammad Zarif" href="/notes/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#C6C2DC'}}catch(e){}</script>
+<style>
+.notes figure { margin: 1.6rem 0; }
+.notes figure .study__cover { margin: 0; }
+.notes figcaption { margin-top: .6rem; color: var(--ink-2); font-size: .9rem; line-height: 1.5; }
+.notes pre { margin: 1.2rem 0; padding: .9rem 1.1rem; overflow-x: auto; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r); font: .875rem/1.65 var(--mono); }
+.notes pre code { padding: 0; background: none; font: inherit; overflow-wrap: normal; }
+.log { display: block; width: 100%; max-width: 36rem; height: auto; font: 500 14px var(--mono); }
+.log rect { fill: var(--panel-2); stroke: var(--edge); }
+.log text { fill: var(--ink); }
+.log .log__h { font-weight: 700; }
+.log__in text { text-anchor: middle; }
+.log .log__note text { fill: var(--ink-2); font-size: 13px; }
+.log .log__gone { fill: none; stroke: var(--ink-2); stroke-dasharray: 4 4; }
+.log__torn { fill: var(--go); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ctrlaltdev.me/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://ctrlaltdev.me/notes/"}, {"@type": "ListItem", "position": 3, "name": "How my site became a city, without a framework", "item": "https://ctrlaltdev.me/notes/site-as-a-city/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ctrlaltdev.me/notes/site-as-a-city/#post", "isPartOf": {"@id": "https://ctrlaltdev.me/notes/#blog"}, "inLanguage": "en", "keywords": "Three.js, WebAssembly, Pyodide, Write-ahead log, Accessibility", "wordCount": 1808, "headline": "How my site became a city, without a framework", "description": "Behind the scenes of this site: a street of plain Three.js, a real matching engine in the browser, what a crash does to its log, and what is still missing.", "url": "https://ctrlaltdev.me/notes/site-as-a-city/", "mainEntityOfPage": "https://ctrlaltdev.me/notes/site-as-a-city/", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@id": "https://ctrlaltdev.me/#person"}, "image": "https://ctrlaltdev.me/assets/img/og/site-as-a-city.jpg"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__name" href="/">Mohammad Zarif</a>
+  <nav class="bar__nav" aria-label="Primary">
+    <a class="key" href="/#work">Work</a>
+    <a class="key" href="/#experience">Experience</a>
+    <a class="key" href="/#about">About</a>
+    <a class="key" href="/#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="notes">
+<p class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / How my site became a city, without a framework</p>
+<p class="meta"><time datetime="2026-12-30">30 Dec 2026</time> · Three.js · Pyodide · Write-ahead log</p>
+<h1>How my site became a city, without a framework</h1>
+<p>This site is my résumé. You can read it as plain pages, or you can <a href="/#city">go outside</a> and walk down a street where every building is a kind of work and every floor is one project. Between the buildings stands <a href="/#city/exchange">an exchange</a> with play money and a red button that kills it. This note explains how it works, what I measured, and what went wrong.</p>
+<p>All numbers come from one computer: a Mac mini with an M4 and 16 GB of memory, headless Chrome 159, and the site served from the same machine. A phone will be slower.</p>
+<figure>
+<img class="study__cover" src="/notes/site-as-a-city/street.webp" width="1200" height="750" alt="The street of the site on a snowy evening. A red house called Home stands beside a tall building called Projects, with the name of one project on every floor. I stand at its door, and a map of the street runs along the bottom." loading="lazy" decoding="async">
+<figcaption>The street in winter. Everything in it is drawn in code, except the picture on the screen over the door.</figcaption>
+</figure>
+<h2>1. One page that is a room</h2>
+<p>The site opens in a room, and the room is one HTML page with all of its text inside. The part of the address after <code>#</code> says what is open, and the scene follows. Open a project, and I take its folder off the shelf. Open Contact, and I hold the phone. The words on the walls are read from the page, so nothing is written twice.</p>
+<p>The page has no framework and no build step. The HTML, CSS and ES modules in the repository are the files your browser gets. The one library behind the scene is Three.js.</p>
+<p>This was not the first idea. An earlier version had <a href="/notes/three-js-particle-name/">a name made of particles</a>. Then came a 3D keyboard with a crate of projects, and then a flat room drawn in SVG. The flat room is still here. It takes over when a device has no WebGL or cannot keep up. If that fails too, you get a list. Without JavaScript, the page is an ordinary document.</p>
+<h2>2. A street without model files</h2>
+<p>There are no 3D models to download. A building is made of boxes, cylinders and spheres, and a sign is text painted on a canvas. This line is the front door of Home:</p>
+<pre tabindex="0"><code>put(box(0.66, 1.42, 0.05), tint, g, 0, 0.71, z + 0.05);</code></pre>
+<p>Which windows are lit is decided by a random generator that starts from the building's name, so the same building always looks the same. The wet road is the whole city drawn a second time, upside down and at half the width and height.</p>
+<p>In my first street every project was a building of its own. Now there is one building for each kind of work, and a new project card in the HTML adds a floor.</p>
+<p>Riding the scooter through it takes about 400 to 440 draw calls a frame. The scripts need about 2.3 ms of each frame (the median), and the street stays at 60 frames a second in a 1280 by 800 window. That is the time in JavaScript. I did not measure the graphics card.</p>
+<p>My favourite part is the power cut. When the exchange dies, the street goes dark building by building. No lamp is switched off one by one. Everything that is lit knows where it stands on the street, and one value in the shaders says between which two points the power is out.</p>
+<h2>3. Load only what is needed</h2>
+<p>The first view is about 790 KB with gzip, including Three.js (171 KB), the fonts and the project pictures. Going outside adds about 58 KB. The hall of the exchange adds 27 KB. Python, the engine and the chart are another 9 MB, so they wait until you press "Open the market", and the page tells you the size before you press.</p>
+<h2>4. A real matching engine in a browser tab</h2>
+<p><a href="/case-studies/matching-engine/">matching-engine</a> is my Python package for the core of an exchange. The site runs version 0.5.2 as published on PyPI. I left out its HTTP server and changed nothing else. It runs on <a href="https://pyodide.org/">Pyodide</a>, which is Python compiled to WebAssembly, in a worker of its own. The market, the money and the four bots you trade with are invented.</p>
+<p>One thing did not fit. The package asks for msgspec 0.23 or newer, and this Pyodide has 0.20.0. So I ran the 463 tests of the package with the old version first. They pass.</p>
+<p>With an empty browser profile, it took 1.8 to 2.6 seconds from pressing the key to an open market. Over a real network, add the download.</p>
+<p>An order must be in the log, and the log must be on the disk, before you hear "confirmed". Orders wait up to 8 ms for company, and then the group is written and flushed together. This is called group commit, and this is the heart of it:</p>
+<pre tabindex="0"><code>const done = queue.splice(0).map(run), c = read(desk.commit());
+await mirror();                               // on the disk and flushed ...
+post({ t: 'commit', done, state: view(c) });  // ... and only now is anything confirmed</code></pre>
+<p>One order alone comes back in 11 to 13 ms. Up to eight of those are the wait.</p>
+<h2>5. What the red button really does</h2>
+<p>It is not an animation of a crash. The worker writes only a part of its next group, so the log ends in the middle of a record. Then the page terminates the worker.</p>
+<figure>
+<svg class="log" viewBox="0 0 400 222" role="img" aria-labelledby="log-title log-desc">
+<title id="log-title">The log after a kill and after the restart</title>
+<desc id="log-desc">After the kill the disk holds a snapshot, three whole orders that were flushed and confirmed, and a fourth record that stops halfway. After the restart the snapshot and the three orders are still there, and the torn record is cut off.</desc>
+<text class="log__h" x="5" y="18">On the disk after the kill</text>
+<g><rect x="5" y="30" width="74" height="44" rx="6"/><rect x="84" y="30" width="74" height="44" rx="6"/><rect x="163" y="30" width="74" height="44" rx="6"/><rect x="242" y="30" width="74" height="44" rx="6"/></g>
+<rect class="log__gone" x="321" y="30" width="74" height="44" rx="6"/><path class="log__torn" d="M327 30h25l-6 9 8 9-8 9 8 9-4 8h-23a6 6 0 0 1-6-6v-32a6 6 0 0 1 6-6z"/>
+<g class="log__in"><text x="42" y="57">state</text><text x="121" y="57">order</text><text x="200" y="57">order</text><text x="279" y="57">order</text></g>
+<g class="log__in log__note"><text x="42" y="95">snapshot</text><text x="200" y="95">flushed, confirmed</text><text x="358" y="95">torn</text></g>
+<text class="log__h" x="5" y="138">After the restart</text>
+<g><rect x="5" y="150" width="74" height="44" rx="6"/><rect x="84" y="150" width="74" height="44" rx="6"/><rect x="163" y="150" width="74" height="44" rx="6"/><rect x="242" y="150" width="74" height="44" rx="6"/></g>
+<rect class="log__gone" x="321" y="150" width="74" height="44" rx="6"/>
+<g class="log__in"><text x="42" y="177">state</text><text x="121" y="177">order</text><text x="200" y="177">order</text><text x="279" y="177">order</text></g>
+<g class="log__in log__note"><text x="42" y="215">loaded</text><text x="200" y="215">replayed</text><text x="358" y="215">cut off</text></g>
+</svg>
+<figcaption>Nobody was told about the torn order, so cutting it off breaks no promise.</figcaption>
+</figure>
+<p>"Start it again" starts a new worker with a new Python. The package loads its last snapshot and replays the log after it. Each record is a length, a checksum and a command, so a record whose end is missing is easy to see. This is a torn tail, and it is cut off. Damage in the middle of the log, with good records behind it, is something else. There the package refuses to go on, because going on would silently lose confirmed orders.</p>
+<p>Then the page checks the result. Before the crash it kept a hash of the whole market at the last confirmed command. The new market must have the same hash at the same command, every confirmed order must be there, and so must your account.</p>
+<p>One press proves little, so a test presses it again and again at random moments. In some rounds the worker gets no warning at all. In my last run of 40 crashes, 1,856 orders were confirmed and none of them was lost. Another 385 orders never got an answer, and 98 of those had reached the disk anyway. The page reports that too. Coming back took 1.2 seconds (the median), and replaying the log was less than 8 ms of it. The rest is mostly Python starting. That test runs without the scene. On the full page I measured 3 to 5 seconds.</p>
+<h2>6. What a browser cannot promise</h2>
+<p>The log is a real file in the <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system">Origin Private File System</a>, or OPFS. I chose it because a worker gets an open file there that it can write, flush and lock. You can close the tab, come back, and find your orders. But there are limits:</p>
+<ul>
+<li>A flush is the most a page can ask for. I kill a process, not the electricity, and I have no test for a real power cut.</li>
+<li>The browser may delete the storage of a site when the disk is full, and you can clear it yourself.</li>
+<li>Only one tab can hold the files. A second tab gets a market of its own in memory, and says so.</li>
+<li>The lock of a killed worker can stay for a moment. The first thing a new worker does is ask for it until it gets it, for up to 8 seconds.</li>
+</ul>
+<h2>7. The bug this found in my own chart</h2>
+<p>The candles are drawn by <a href="/case-studies/ohlcv_chart/">ohlcv_chart</a>, my Flutter package. When I built it for the exchange, every label on the price axis showed the same price. The live demo of the package did it too: 66000.00 on every line. It had been wrong since version 3.3.0, and all tests were green.</p>
+<p>The chart keeps text that is already laid out in a cache. For rich text, the key was made with <code>toStringDeep()</code>. Flutter fills that string inside an <code>assert</code>, and release builds have no asserts. There it is always empty. So all labels had one key, and each of them got the text of the first. Tests run in debug mode, where the string is fine.</p>
+<pre tabindex="0"><code>// before: the same key for every label in a release build
+final key = _Key('\u0000${span.toStringDeep()}', null, null, null);
+
+// after: the span itself is the key
+final found = _entries.remove(span);</code></pre>
+<p><a href="https://pub.dev/packages/ohlcv_chart/changelog">Version 3.6.1</a>, published on 30 December 2026, fixes it. It also has a test with a span that behaves as it does in a release build.</p>
+<h2>8. Other visitors, without accounts</h2>
+<p>This part is built but not switched on. The street can show the other people who are on the site, and it will do so when its small server runs. Until then you walk alone.</p>
+<p>There is no account and no text field. You get one of 48 made-up names, and you can wave. One step is 17 bytes: where you are, and three yes-or-no answers (on the scooter, outside, carrying the umbrella or whatever the season gives you).</p>
+<pre tabindex="0"><code>["m",0.123,1,1,0]</code></pre>
+<p>Your browser sends at most two of these a second, and none while you are alone. The server knows a few fixed shapes and closes the connection on anything else. Where nobody can write, there is nothing to moderate.</p>
+<h2>9. Less motion, keyboards and phones</h2>
+<p>If your system asks for reduced motion, nobody walks or rides. I am simply there. While you stand still, the street draws nothing: I counted zero draw calls in two seconds. The arrow keys walk, the number keys pick a building, Enter goes in, and the map is made of real buttons. On a phone the text moves below the scene, and there is less rain and snow.</p>
+<p>You need none of this to see my work. Every project also has <a href="/case-studies/">a plain page</a>.</p>
+<h2>10. What is still missing</h2>
+<ul>
+<li>I tested in desktop browsers, with phone sizes emulated. Real phones, Firefox and a real screen reader are still on my list.</li>
+<li>The exchange is a 9 MB download. That is a lot for a visitor in a hurry.</li>
+<li>The ledger and the candle maker in the exchange are small stand-ins that I wrote for this page. My real services for that need a server.</li>
+<li>The other visitors are waiting for theirs.</li>
+</ul>
+<p>The code is in <a href="https://github.com/CtrlAltDevelop/CtrlAltDevelop.github.io">the site repository</a>. Go and <a href="/#city/exchange">press the red button</a>. If it ever loses an order it had confirmed, please <a href="/#contact">tell me</a>.</p>
+<p class="more"><a href="/">← Back to the portfolio</a> · <a href="/notes/">Notes</a> · <a href="/packages/">Packages</a> · <a href="/case-studies/">Case studies</a></p>
+</main>
+</body></html>
