@@ -5,11 +5,12 @@
    What the server says: ["hi", id, name, tint, [person...]]  ["u", [person...] joined, [[id, x, riding, outside, carries]...], [id...] left, [[from, gesture, to]...]]
    ["i", id] wants to play  ["n", id] no  ["x", id] took it back  ["p", id, code, host]; a person is [id, name, tint, x, riding, outside, carries]:
    carries is whether he took the thing of the season along */
-import { PEOPLE, STREETS, FLUSH_MS, IDLE_MS, SILENT_MS, SWEEP_MS, INVITE_MS, INVITE_GAP_MS, NAMES, TINTS, FULL, makeId, makeCode, read, spend, isAbuse } from './rules.js';
+import { PEOPLE, STREETS, FLUSH_MS, IDLE_MS, SILENT_MS, SWEEP_MS, INVITE_MS, INVITE_GAP_MS, WAVE_GAP_MS, NAMES, TINTS, FULL, makeId, makeCode, read, spend, isAbuse } from './rules.js';
+import { visitor } from '../address.js';
 
 const ALLOWED_ORIGINS = ['https://ctrlaltdev.me', 'http://localhost:5280'];
 const KNOCKS = 20;                         // new connections a minute from one address
-// shortcut: counted per isolate, best effort. Use Cloudflare's rate limiting binding when a hard cap is needed.
+// Counted here per isolate, best effort; the DOOR binding of wrangler.toml counts for a whole Cloudflare location.
 let knocks = new Map(), since = 0;         // addresses stay in memory, for a minute at most: never logged, never sent on
 
 function tooMany(ip, most) {
@@ -21,7 +22,8 @@ export default {
   async fetch(request, env) {
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket only', { status: 426 });
     if (!ALLOWED_ORIGINS.includes(request.headers.get('Origin'))) return new Response('Origin not allowed', { status: 403 });
-    if (tooMany(request.headers.get('CF-Connecting-IP') || 'local', Number(env.KNOCKS) || KNOCKS)) return new Response('Too many connections', { status: 429 });
+    const who = visitor(request.headers.get('CF-Connecting-IP')), most = Number(env.KNOCKS) || KNOCKS;
+    if (tooMany(who, most) || env.DOOR && !env.KNOCKS && !(await env.DOOR.limit({ key: who })).success) return new Response('Too many connections', { status: 429 });      // KNOCKS is only set for load.mjs
     for (let i = 1; i <= STREETS; i++) {
       const res = await env.STREET.getByName(`street-${i}`).fetch('https://street/', { headers: { Upgrade: 'websocket' } });      // a new request: no address and no header of the visitor goes along
       if (res.status !== 409) return res;
@@ -51,7 +53,7 @@ export class Street {
 
   join(ws, now) {
     const used = new Set([...this.people.values()].map((p) => p.name)), free = Array.from({ length: NAMES }, (_, i) => i).filter((i) => !used.has(i));
-    const p = { id: makeId(), name: free[Math.floor(Math.random() * free.length)], tint: Math.floor(Math.random() * TINTS), x: 0, riding: 0, out: 0, take: 0, left: FULL, seen: now, ask: '', asked: 0 };
+    const p = { id: makeId(), name: free[Math.floor(Math.random() * free.length)], tint: Math.floor(Math.random() * TINTS), x: 0, riding: 0, out: 0, take: 0, left: FULL, seen: now, ask: '', asked: 0, waved: 0 };
     this.tell(ws, ['hi', p.id, p.name, p.tint, [...this.people.values()].map(card)]);
     this.keep(ws, p); this.news.joined.add(p.id); this.later();
   }
@@ -64,7 +66,7 @@ export class Street {
     const me = { ...p, left, seen: now }; this.keep(ws, me);
     if (left < 0) return;
     if (act.kind === 'm') { this.keep(ws, { ...me, x: act.x, riding: act.riding, out: act.out, take: act.take }); this.news.moved.add(p.id); this.later(); }
-    else if (act.kind === 'g') { if (p.out) { this.news.gestures.push([p.id, act.gesture, act.id]); this.later(); } }
+    else if (act.kind === 'g') { if (p.out && now - p.waved >= WAVE_GAP_MS) { this.keep(ws, { ...me, waved: now }); this.news.gestures.push([p.id, act.gesture, act.id]); this.later(); } }
     else this.game(ws, me, act, now);
   }
 
@@ -96,7 +98,8 @@ export class Street {
   drop(ws, code, why) { this.leave(ws); ws.close(code, why); }
   leave(ws) {
     const p = this.people.get(ws) || ws.deserializeAttachment(); if (!p) return;      // a close can be what woke this object up
-    this.people.delete(ws); ws.serializeAttachment(null); this.news.left.push(p.id); this.later();
+    this.people.delete(ws); ws.serializeAttachment(null); for (const [other, q] of this.people) if (q.ask === p.id) this.keep(other, { ...q, ask: '' });      // nobody is left to answer
+    this.news.left.push(p.id); this.later();
   }
   tell(ws, message) { this.push(ws, JSON.stringify(message)); }
   push(ws, text) { try { ws.send(text); } catch (e) { this.leave(ws); } }      // it closed a moment ago; its close event may still be on the way

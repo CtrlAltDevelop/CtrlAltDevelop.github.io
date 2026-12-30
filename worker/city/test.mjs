@@ -1,6 +1,6 @@
 // The rules and the street with fake sockets: `node worker/city/test.mjs` (no dependencies). The real thing: load.mjs.
 import assert from 'node:assert/strict';
-import { read, makeCode, spend, isAbuse, FULL, PEOPLE, IDLE_MS, SILENT_MS, INVITE_GAP_MS } from './rules.js';
+import { read, makeCode, spend, isAbuse, FULL, PEOPLE, IDLE_MS, SILENT_MS, INVITE_GAP_MS, WAVE_GAP_MS } from './rules.js';
 import { parseCode } from '../../duoplay/room.js';
 globalThis.WebSocketRequestResponsePair = class {};
 const { default: worker, Street } = await import('./index.js');
@@ -13,8 +13,8 @@ for (const bad of ['', '{}', 'null', '["m",2,0,1,0]', '["m",-0.1,0,1,0]', '["m",
 // the room code is one DuoPlay itself accepts: Four in a row, online
 for (let i = 0; i < 500; i++) assert.deepEqual({ ...parseCode(makeCode()), code: 0 }, { code: 0, game: 4, local: false });
 
-// the bucket: five a second is fine for ever, a flood is not
-let left = FULL; for (let i = 0; i < 1000; i++) left = spend(left, 200); assert.ok(left > 0);
+// the bucket: two and a half a second is fine for ever, a flood is not
+let left = FULL; for (let i = 0; i < 1000; i++) left = spend(left, 400); assert.ok(left > 0);
 let n = 0; for (left = FULL; !isAbuse(left); n++) left = spend(left, 1); assert.ok(n > 50 && n < 80, String(n));
 
 const sockets = []; let pinged = new Date();
@@ -41,6 +41,11 @@ say(b, 'a', A); const [, , code, host] = a.last('p'); assert.equal(host, 1); ass
 say(a, 'i', B); assert.deepEqual(a.last('n'), ['n', B], `not again within ${INVITE_GAP_MS} ms`);
 street.keep(a, { ...street.people.get(a), asked: 0 }); say(a, 'i', B); say(b, 'd', A); assert.equal(street.people.get(a).ask, '');
 
+// a question to someone who leaves is over, and gestures have a pace
+{ const [f, g] = [socket(), socket()]; street.join(f, now); street.join(g, now); for (const s of [f, g]) say(s, 'm', 0.5, 0, 1, 0); const F = f.last('hi')[1], G = g.last('hi')[1];
+  say(f, 'i', G); assert.equal(street.people.get(f).ask, G); street.webSocketClose(g); assert.equal(street.people.get(f).ask, '');
+  street.news.gestures = []; say(f, 'g', 0, ''); say(f, 'g', 1, ''); assert.deepEqual(street.news.gestures, [[F, 0, '']], `not twice within ${WAVE_GAP_MS} ms`); street.webSocketClose(f); f.readyState = g.readyState = 3; }
+
 // leaving, also when the close is what wakes the object
 b.readyState = 3; street = new Street(ctx); street.webSocketClose(b); await wait(230); assert.deepEqual(a.last('u')[3], [B]);
 street.webSocketMessage(c, 'hello'); assert.equal(c.code, 4002);
@@ -54,4 +59,5 @@ const home = { Upgrade: 'websocket', Origin: 'https://ctrlaltdev.me', 'CF-Connec
 assert.equal((await ask({ ...home, Upgrade: 'h2c' })).status, 426); assert.equal((await ask({ ...home, Origin: 'https://evil.example' })).status, 403);
 assert.equal((await ask(home)).status, 200); assert.equal((await ask(home, true)).status, 503);
 let res; for (let i = 0; i < 20; i++) res = await ask(home); assert.equal(res.status, 429);
+const six = (n) => ask({ ...home, 'CF-Connecting-IP': `2001:db8:1:2::${n}` }); for (let i = 0; i < 21; i++) res = await six(i); assert.equal(res.status, 429, 'a whole /64 is one visitor');
 await wait(230); assert.equal(PEOPLE, 24); console.log('street ok');

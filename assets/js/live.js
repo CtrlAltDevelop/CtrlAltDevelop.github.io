@@ -22,6 +22,8 @@ const gestures = () => [
   { key: t('Coffee'), say: t('Coffee?'), to: (name) => t('{name} brings you a coffee.', { name }) }, { key: t('Music'), say: t('La la la'), to: (name) => t('{name} hums you a tune.', { name }) }
 ];
 
+const WAVE_GAP_MS = 2000, TOLD_GAP_MS = 10_000, QUIET_MS = 5 * 60_000;      // nobody can pester: gestures, news of the same person, and questions after a no
+
 /* ---------- what may come in ---------- */
 const ID = /^[a-z0-9]{8}$/, CODE = /^6[2-9A-G][2-9A-HJKMNP-Z]{4}$/;      // a DuoPlay room for Four in a row, online (duoplay/room.js)
 const isId = (v) => typeof v === 'string' && ID.test(v), below = (v, n) => Number.isInteger(v) && v >= 0 && v < n, isX = (v) => typeof v === 'number' && v >= 0 && v <= 1, list = (v) => (Array.isArray(v) ? v.slice(0, 2 * MOST) : []);
@@ -37,7 +39,7 @@ const key = (text, cls, fn) => { const b = el('button', cls, text); b.type = 'bu
 export function create(api) {
   const meta = document.querySelector('meta[name="city-endpoint"]'), url = (meta && meta.content.trim()) || (api.local ? 'ws://localhost:8788' : ''), host = document.querySelector('#city'), street = host && host.querySelector('.on-street'), bag = document.querySelector('#city-umbrella');
   if (!url || !street) return {};
-  const people = new Map(), refused = new Set(), me = { id: '', name: '', x: 0, riding: false }; let wanted = true, away = false, resting = false, ws = null, up = false, opened = 0, tries = 0, retry = 0, ping = 0, heard = true, told = '', telling = 0, awayTimer = 0, ask = null, askTimer = 0, lineTimer = 0, back = null;
+  const people = new Map(), refused = new Set(); let waved = 0, quietTill = 0; const me = { id: '', name: '', x: 0, riding: false }; let wanted = true, away = false, resting = false, ws = null, up = false, opened = 0, tries = 0, retry = 0, ping = 0, heard = true, told = '', telling = 0, awayTimer = 0, ask = null, askTimer = 0, lineTimer = 0, back = null;
   try { wanted = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* private mode: it stays on */ }
   const outside = () => api.outside || {}, onStreet = () => host.dataset.place === 'street', playing = () => !!document.querySelector('#runner.is-full'), near = () => [...people.values()].filter((p) => p.out);
 
@@ -60,7 +62,7 @@ export function create(api) {
   let shown = null;
   function paint() {
     const [title, text] = status(), here = near(), names = here.map((p) => p.id).join(); count.textContent = title; note.textContent = text; box.dataset.line = !wanted ? 'off' : up && !resting ? 'on' : 'wait';
-    row.hidden = !up || !here.length; power.textContent = wanted ? t('Switch other visitors off') : t('Switch other visitors on');
+    const alone = !up || !here.length; if (alone && row.contains(document.activeElement)) head.focus({ preventScroll: true }); row.hidden = alone; power.textContent = wanted ? t('Switch other visitors off') : t('Switch other visitors on');
     if (names !== shown) {      // only when somebody comes or goes, so that the focus stays on a name
       const had = document.activeElement && document.activeElement.dataset.peer; shown = names;
       who.replaceChildren(...here.map((p) => { const li = el('li'), b = key(p.name, 'crowd__name', () => meet(p.id)); b.dataset.peer = p.id; b.style.setProperty('--tint', `var(--s-${p.tint})`); li.append(b); return li; })); who.hidden = !here.length;
@@ -70,7 +72,8 @@ export function create(api) {
   }
   function hands() { row.replaceChildren(...gestures().map((g, i) => key(g.key, 'crowd__key', () => gesture(i, '')))); }
   hands(); new MutationObserver(hands).observe(api.root, { attributes: true, attributeFilter: ['data-season'] });
-  function gesture(i, to) { if (!send(['g', i, to])) return; const p = people.get(to); tellMe(p ? t('For {name}: {what}', { name: p.name, what: gestures()[i].say }) : t('You: {what}', { what: gestures()[i].say })); }
+  function gesture(i, to) { if (Date.now() - waved < WAVE_GAP_MS || !send(['g', i, to])) return; waved = Date.now();      // the server drops a faster one
+    const p = people.get(to); tellMe(p ? t('For {name}: {what}', { name: p.name, what: gestures()[i].say }) : t('You: {what}', { what: gestures()[i].say })); }
 
   /* ---------- the card: somebody was pressed, or somebody asks. One at a time ---------- */
   function shut(text = '') { clearTimeout(askTimer); const inside = card.contains(document.activeElement); ask = null; card.hidden = true; card.replaceChildren(); if (inside) (back && back.isConnected ? back : head).focus({ preventScroll: true }); back = null; if (text) tellMe(text); }
@@ -89,8 +92,8 @@ export function create(api) {
     askTimer = setTimeout(() => { send(['d', id]); shut(t('No answer from {name}.', { name: p.name })); }, ASK_MS);
   }
   function invited(id) {
-    const p = people.get(id); if (!p || ask && ask.kind !== 'meet' || !onStreet() || playing() || refused.has(id)) { send(['d', id]); return; }
-    const no = () => { refused.add(id); send(['d', id]); shut(); }; shut();      // a no is a no: this visitor is not asked by the same person again
+    const p = people.get(id); if (!p || ask && ask.kind !== 'meet' || !onStreet() || playing() || refused.has(id) || Date.now() < quietTill) { send(['d', id]); return; }
+    const no = () => { refused.add(id); quietTill = Date.now() + QUIET_MS; send(['d', id]); shut(); }; shut();      // a no is a no: the same person does not ask again, and for a while nobody does
     show('invited', p, t('Wants to play Four in a row with you.') + ' ' + LINKS, [key(t('Play'), 'key key--go', () => { if (send(['a', id])) ask = { kind: 'accepted', id }; else shut(); }), key(t('No, thanks'), 'key', no)], false);
     const aloud = document.querySelector('#city-say'); if (aloud) aloud.textContent = t('{name} wants to play a game with you.', { name: p.name });      // read out; the focus stays where it is
     askTimer = setTimeout(() => { send(['d', id]); shut(); }, ASK_MS);
@@ -122,7 +125,7 @@ export function create(api) {
     n([id]) { if (ask && ask.id === id && (ask.kind === 'asked' || ask.kind === 'accepted')) shut(t('Not now. Maybe later.')); }, x([id]) { if (ask && ask.id === id && ask.kind !== 'meet') shut(t('They took the question back.')); }
   };
   function heardOf(id, i, to) {
-    const p = people.get(id); if (!p) return; const g = gestures()[i], mark = {}; people.set(id, { ...p, say: g.say, mark }); if (to === me.id) tellMe(g.to(p.name));
+    const p = people.get(id); if (!p) return; const g = gestures()[i], mark = {}; people.set(id, { ...p, say: g.say, mark }); if (to === me.id && !(Date.now() - p.told < TOLD_GAP_MS)) { people.set(id, { ...people.get(id), told: Date.now() }); tellMe(g.to(p.name)); }
     setTimeout(() => { const q = people.get(id); if (q && q.mark === mark) { people.set(id, { ...q, say: '', mark: null }); paint(); } }, SAY_MS);
   }
   function hear({ data }) {

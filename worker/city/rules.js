@@ -1,15 +1,16 @@
 /* The rules of the street, without anything from Cloudflare, so that test.mjs can run them in node. */
 export const PEOPLE = 24;                  // in one street; the next one starts a new street
-export const STREETS = 20;
+export const STREETS = 5;                  // 120 people at once; more would let one flood use up the day's free quota
 export const FLUSH_MS = 200;               // at most five broadcasts a second per street
 export const IDLE_MS = 15 * 60_000;        // no step and no gesture for this long: the line is closed
 export const SILENT_MS = 3 * 60_000;       // no sign of life at all: the browser is gone. The page pings every 45 s
 export const SWEEP_MS = 5 * 60_000;
 export const INVITE_MS = 50_000;           // the page gives up after 45 s
 export const INVITE_GAP_MS = 8_000;
+export const WAVE_GAP_MS = 2_000;          // between two gestures of one person
 export const NAMES = 48, TINTS = 7;        // both lists live in assets/js/live.js: only a number travels
 const GESTURES = 4, MAX_CHARS = 48;
-const BURST = 20, PER_SECOND = 6, ABUSE = -40;
+const BURST = 20, PER_SECOND = 3, ABUSE = -40;
 
 const ID = /^[a-z0-9]{8}$/;
 const bit = (v) => v === 0 || v === 1;

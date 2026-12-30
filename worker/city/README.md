@@ -2,7 +2,7 @@
 
 The other visitors in the street of <https://ctrlaltdev.me/#city>. It is a [Cloudflare Worker](https://developers.cloudflare.com/workers/)
 with one [Durable Object](https://developers.cloudflare.com/durable-objects/) class. Each street holds up to 24 people; the 25th
-opens the next street, up to 20 streets. The page's side is `assets/js/live.js`.
+opens the next street, up to 5 streets. The page's side is `assets/js/live.js`.
 
 ## What it knows about a visitor
 
@@ -46,8 +46,8 @@ While this is empty, the live site shows nothing of it. To switch it off again, 
 ## Protection
 
 Only the origins in `ALLOWED_ORIGINS` (`index.js`) get in; a program can fake an origin, so there is also a limit of 20 new connections a
-minute from one address (`KNOCKS`). A message must be one of the shapes in `rules.js` and at most 48 characters, or the connection is closed.
-More than about six messages a second are dropped, and a flood is closed. No step for 15 minutes, or no sign of life for 3, closes it too.
+minute from one address (`KNOCKS`, and the `DOOR` binding for a whole Cloudflare location; an IPv6 /64 counts as one address). A message must be one of the shapes in `rules.js` and at most 48 characters, or the connection is closed.
+More than about three messages a second are dropped, a gesture counts once in two seconds, and a flood is closed. No step for 15 minutes, or no sign of life for 3, closes it too.
 
 ## Local checks
 
