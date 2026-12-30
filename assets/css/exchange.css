@@ -1,0 +1,88 @@
+/* The hall of the exchange (exchange.js). The place itself (.hall) is in city.css; everything here lies on its dark board.
+   Buying is green-blue and selling is coral, and both always say so in words too. Red as a whole surface belongs to one button only. */
+.ex { --ex-up: color-mix(in oklab, var(--s-cactus) 48%, var(--s-cyan)); --ex-down: var(--s-coral); --ex-up-soft: color-mix(in srgb, var(--ex-up) 24%, transparent); --ex-down-soft: color-mix(in srgb, var(--ex-down) 24%, transparent); --ex-gap: .75rem; position: absolute; inset: 0; font-size: .875rem; line-height: 1.45; }
+[data-theme="light"] .ex { --ex-up: color-mix(in oklab, var(--s-cactus) 72%, var(--ink)); --ex-down: color-mix(in oklab, var(--s-coral-d) 86%, var(--ink)); }
+.ex .seg__b { min-height: 2.75rem; } .ex input { font-variant-numeric: tabular-nums; }
+.ex-fine { color: var(--ink-2); font-size: .8rem; line-height: 1.45; }
+.ex-h { font-size: .85rem; line-height: 1.3; }
+.ex-box { background: var(--panel); border: 1px solid var(--edge); border-radius: var(--r-l); padding: .8rem 1rem .9rem; min-width: 0; }
+
+/* ---------- a card in the middle of the hall: before the market opens, and after it broke ---------- */
+.ex-gate, .ex-story { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding-block: 1rem 5.5rem; }      /* below it the owner speaks */
+.ex-card { width: min(33rem, 100%); max-height: 100%; overflow-y: auto; scrollbar-width: thin; --pad: 1.6rem; padding: var(--pad) 1.8rem; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--r-l); box-shadow: var(--lift); }
+.ex-card h2 { font-size: clamp(1.35rem, 2.2vw, 1.9rem); letter-spacing: -.04em; } .ex-lead { font-size: 1rem; line-height: 1.55; margin: .7rem 0 1rem; } .ex-card .actions { position: sticky; bottom: calc(var(--pad) * -1); padding: .9rem 0 calc(var(--pad) + 4px); margin-block-end: calc(var(--pad) * -1); background: var(--panel); }
+.ex-bar { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; margin-bottom: .7rem; } .ex-bar i { display: block; height: 100%; border-radius: inherit; background: var(--go); transition: inline-size .25s; }
+
+/* ---------- the floor: a wide chart, the book beside it, the ticket and the red button at the end ---------- */
+.ex-deck { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding-inline-end: .3rem; }
+.ex:not(.is-open) .ex-deck { visibility: hidden; }
+.ex-grid { display: grid; gap: var(--ex-gap); min-block-size: calc(100% - 3.6rem); grid-template: "head head head" auto "chart book ticket" minmax(21rem, 1fr) "lists lists ticket" auto "lists lists red" auto / minmax(0, 1fr) 13rem 17.5rem; }
+.ex-head { grid-area: head; } .chart { grid-area: chart; } .book { grid-area: book; } .ticket { grid-area: ticket; } .lists { grid-area: lists; } .red { grid-area: red; } .ex-nav { display: none; }
+
+.ex-head { display: flex; align-items: center; gap: .4rem 1.8rem; padding-block: .55rem .6rem; } .ex-name { flex: 1; min-width: 0; } .ex-name h2 { font-size: 1.05rem; letter-spacing: -.03em; }
+.ex-price { display: flex; align-items: center; gap: .55rem; font: 700 1.75rem/1.1 var(--mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.ex-price i { width: 0; height: 0; border-inline: 7px solid transparent; border-block-end: 11px solid var(--ex-up); visibility: hidden; } .ex-price i[data-way] { visibility: visible; } .ex-price i[data-way="down"] { border-block-end: 0; border-block-start: 11px solid var(--ex-down); }
+.ex-mine { display: flex; gap: 1.6rem; } .ex-mine dt { color: var(--ink-2); font-size: .76rem; } .ex-mine dd { font: 600 .95rem/1.3 var(--mono); font-variant-numeric: tabular-nums; } .ex-mine div:nth-child(1) dd, .ex-mine div:nth-child(3) dd { min-width: 6.2rem; }
+
+.ex .chart { display: flex; flex-direction: column; gap: .4rem; padding-block-end: .6rem; } .ex-chart { position: relative; flex: 1; min-height: 13.75rem; } .ex-chart iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; } .ex-chart iframe.is-ready { opacity: 1; } .ex-chart__note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--ink-2); padding: 1rem; pointer-events: none; }
+
+/* the book: the length of a bar is how many units wait at that price */
+.ex .book { display: flex; flex-direction: column; } .ex-table { flex: 1; display: flex; flex-direction: column; margin: .35rem -.45rem 0; font: 500 .82rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.ex-level { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; min-height: 1.25rem; max-height: 1.9rem; padding: 0 .45rem; } .ex-level > * { position: relative; } .ex-level > i { position: absolute; inset-block: 1px; inset-inline-end: 0; border-radius: 3px; }
+.ex-level[data-side="buy"] { color: var(--ex-up); } .ex-level[data-side="sell"] { color: var(--ex-down); } .ex-level[data-side="buy"] > i { background: var(--ex-up-soft); } .ex-level[data-side="sell"] > i { background: var(--ex-down-soft); } .ex-level > span:last-child { color: var(--ink); }
+.ex-level--head { flex: none; color: var(--ink-2); font: 500 .76rem/1 var(--body); } .ex-level--head > span:last-child { color: inherit; } .ex-level em { font: 700 .68rem/1 var(--body); color: var(--on-ink); background: var(--on); border-radius: 3px; padding: .1rem .3rem .15rem; margin-inline-start: .4rem; }
+.ex-mid { flex: none; padding: .4rem .45rem; color: var(--ink-2); font: 500 .76rem/1.3 var(--body); font-variant-numeric: tabular-nums; }
+
+/* the ticket */
+.ex-form { display: grid; gap: .55rem; } .ex-form .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: none; } .ex-form .seg__b { padding-inline: .3rem; }
+.ex-sides[data-on="buy"] [aria-pressed="true"] { background: var(--ex-up); color: var(--panel); } .ex-sides[data-on="sell"] [aria-pressed="true"] { background: var(--s-peach); color: var(--s-page-ink); }
+.ex-fields { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .55rem; } .ex-field span { display: block; color: var(--ink-2); font-size: .8rem; margin-block-end: .15rem; }
+.ex-field input { width: 100%; min-height: 2.75rem; padding: 0 .7rem; background: var(--panel-2); border: 1px solid var(--edge); border-radius: var(--r-s); font: 600 1.05rem/1 var(--mono); } .ex-field input[aria-invalid="true"] { border-color: var(--ex-down); box-shadow: 0 0 0 1px var(--ex-down); }
+.ex-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; } .ex-parts .seg__b { background: var(--panel-2); padding: 0 .3rem; }
+.ex-total { color: var(--ink-2); font-size: .8rem; line-height: 1.4; min-height: 1.4em; } .ex-go { --c: var(--ex-up); --i: var(--panel); --s: color-mix(in oklab, var(--ex-up) 55%, var(--s-black)); font-size: .95rem; min-height: 3rem; } [data-side="sell"] .ex-go { --c: var(--s-peach); --i: var(--s-page-ink); --s: color-mix(in oklab, var(--s-peach) 55%, var(--s-black)); }
+.ex-said { font-size: .84rem; line-height: 1.4; margin-block-start: .15rem; } .ticket .ex-said { min-height: 2.8em; } .lists .ex-said:empty { display: none; } .ex-said.is-bad, .ex-sum.is-bad { color: var(--ex-down); }
+
+/* orders, trades, account book: as high as the space that is left */
+.ex .lists { display: flex; flex-direction: column; gap: .6rem; block-size: 0; min-block-size: max(100%, 12rem); padding-block-start: .6rem; } .ex-lists__room { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; font-variant-numeric: tabular-nums; } .lists .seg { align-self: start; max-width: 100%; border: 0; padding: 0; background: none; }
+.ex-trades li { display: grid; grid-template-columns: 5.5rem 6rem 1fr auto; align-items: center; gap: .6rem; min-height: 1.6rem; } .ex-trades b { font: 600 .84rem/1 var(--mono); color: var(--ex-up); } .ex-trades [data-side="sell"] b { color: var(--ex-down); } .ex-trades time, .ex-entry time { color: var(--ink-2); font-size: .8rem; } .ex-trades em { font: 700 .78rem/1 var(--body); } .ex-trades .is-mine { background: var(--panel-2); border-radius: 4px; box-shadow: 0 0 0 .3rem var(--panel-2); clip-path: inset(0 -.3rem); }
+.ex-orders li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.2rem; border-block-end: 1px solid var(--line); } .ex-orders li span { font-weight: 600; border-inline-start: 4px solid var(--ex-up); padding-inline-start: .6rem; } .ex-orders [data-side="sell"] span { border-color: var(--ex-down); } .ex .ex-small { --c: var(--panel-2); --i: var(--ink); font-size: .8rem; padding-inline: .8rem; }
+.ex-sum { font-weight: 600; margin-block-end: .5rem; } .ex-entries > li { padding: .45rem 0 .5rem; border-block-start: 1px solid var(--line); } .ex-entry { display: flex; justify-content: space-between; gap: 1rem; } .ex-entries ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; margin-block-start: .15rem; } .ex-entries ul li { display: flex; gap: .4rem; color: var(--ink-2); font-size: .82rem; } .ex-entries ul b { margin-inline-start: auto; color: var(--ink); font: 500 .82rem/1.5 var(--mono); }
+
+/* the red button: a dome in a ring of warning stripes */
+.ex .red { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1rem; } .red p { color: var(--ink-2); font-size: .8rem; line-height: 1.4; }
+.ex-ring { width: 7rem; height: 7rem; padding: .55rem; border-radius: 50%; background: repeating-conic-gradient(var(--s-yellow) 0 15deg, var(--s-black) 15deg 30deg); }
+.ex-dome { display: grid; place-items: center; width: 100%; height: calc(100% - 5px); padding: .2rem; border: 0; border-radius: 50%; background: radial-gradient(circle at 38% 24%, color-mix(in srgb, var(--go), white 34%), var(--go) 46%); color: var(--go-ink); font: 700 1.02rem/1.15 var(--mono); box-shadow: 0 5px 0 var(--go-side), 0 0 0 4px var(--s-black); transition: transform .09s, box-shadow .09s; } .ex-dome:hover { transform: translateY(1px); box-shadow: 0 4px 0 var(--go-side), 0 -1px 0 4px var(--s-black); } .ex-dome:active { transform: translateY(5px); box-shadow: 0 0 0 var(--go-side), 0 -5px 0 4px var(--s-black); } .ex-dome:focus-visible { border-radius: 50%; outline-offset: 10px; }
+
+/* how this works */
+.ex-how { margin-block-start: var(--ex-gap); padding: 0; } .ex-how summary { min-height: 2.75rem; display: flex; align-items: center; padding: 0 1rem; cursor: pointer; font: 700 .85rem/1 var(--mono); border-radius: var(--r-l); list-style: none; } .ex-how summary::-webkit-details-marker { display: none; } .ex-how summary::after { content: ''; margin-inline-start: .7rem; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); } .ex-how[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.ex-how__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.2rem 1.8rem; padding: .4rem 1rem 1.2rem; } .ex-how__cols p { margin-block-start: .55rem; } .ex-how .actions { margin-block-start: .8rem; gap: .6rem; }
+
+/* ---------- broken: the panels lose their power one after the other, and only the card has light ---------- */
+.ex-grid > *, .ex-how { transition: filter .35s; } .ex.is-told .ex-deck { overflow: hidden; }
+.is-dark .ex-grid > *, .is-dark .ex-how { filter: grayscale(1) brightness(.36); } [data-theme="light"] .is-dark .ex-grid > *, [data-theme="light"] .is-dark .ex-how { filter: grayscale(1) brightness(.32); }
+.ex-grid > .chart { transition-delay: .08s; } .ex-grid > .book { transition-delay: .2s; } .ex-grid > .ticket { transition-delay: .32s; } .ex-grid > .lists { transition-delay: .44s; } .ex-grid > .red { transition-delay: .56s; }
+.ex-story .ex-card { width: min(38rem, 100%); } .ex-story[data-state="broken"] .ex-card, .ex-story[data-state="failed"] .ex-card { border-color: var(--ex-down); }
+.ex-steps:not(:empty) { display: grid; gap: .7rem; } .ex-steps > li { display: grid; grid-template-columns: 1.5rem 1fr; gap: .7rem; animation: ex-in .3s; } @keyframes ex-in { from { opacity: 0; transform: translateY(6px); } }
+.ex-steps > li::before { content: ''; width: .8rem; height: .42rem; margin: .32rem 0 0 .2rem; border: solid var(--ex-up); border-width: 0 0 3px 3px; transform: rotate(-45deg); } .ex-steps > li[data-ok="false"]::before { width: 1rem; height: 1rem; margin: .15rem 0 0 .1rem; border: 0; transform: none; background: linear-gradient(45deg, transparent 43%, var(--ex-down) 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, var(--ex-down) 43% 57%, transparent 57%); }
+.ex-steps b, .ex-steps span { display: block; } .ex-steps span { color: var(--ink-2); font-variant-numeric: tabular-nums; } .ex-steps > li[data-ok="false"] b { color: var(--ex-down); }
+.ex-pair { display: grid; grid-template-columns: auto 1fr; gap: 0 .9rem; font-variant-numeric: tabular-nums; } .ex-pair dt { color: var(--ink-2); } .ex-pair dd { font: 600 .84rem/1.75 var(--mono); color: var(--ex-up); overflow-wrap: anywhere; } .ex-pair[data-same="false"] dd { color: var(--ex-down); }
+.still .ex *, .still .ex *::before { transition: none !important; animation: none !important; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1180px) { .ex-grid { grid-template-columns: minmax(0, 1fr) 10.5rem 17rem; grid-template-rows: auto minmax(20rem, 1fr) auto auto; } .ex .lists { min-block-size: max(100%, 8rem); } .ex-mine { gap: 1rem; } .ex-head { gap: .4rem 1.1rem; } .ex-name .ex-fine { display: none; } .ex .red { gap: 0 .8rem; padding-inline: .8rem; } .ex-ring { width: 5.8rem; height: 5.8rem; } .ex-dome { font-size: .86rem; } }
+/* a phone, upright or on its side: one part at a time, and the red one always in sight */
+@media (max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px) {
+  .ex { inset-inline: var(--gap); } .ex-entries ul { grid-template-columns: 1fr; }
+  .ex-gate, .ex-story { place-items: start center; padding-block: 0 4.5rem; } .ex-gate { padding-block-end: 0; } .ex-card { --pad: 1.2rem; padding-inline: 1.2rem; } .ex-story .ex-card { width: 100%; } .ex-lead { font-size: .95rem; }
+  .ex-deck { padding-inline-end: 0; } .ex-grid { display: flex; flex-direction: column; min-block-size: 0; } .ex-how { margin-block-start: var(--ex-gap); }
+  .ex-nav { order: -1; position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 6px 14px rgb(8 6 20 / .3); } .ex-nav .seg__b[data-id="break"] { background: var(--go); color: var(--go-ink); } .ex-nav .seg__b[data-id="break"][aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--go-ink); }
+  .ex[data-show="market"] [data-tab]:not([data-tab="market"]), .ex[data-show="trade"] [data-tab]:not([data-tab="trade"]), .ex[data-show="break"] [data-tab]:not([data-tab="break"]) { display: none; } .ex[data-show="break"] .ex-head { display: none; }
+  .ex-head { flex-wrap: wrap; justify-content: space-between; } .ex-name { flex: none; } .ex-mine { flex: 1 1 100%; justify-content: space-between; }
+  .ex-chart { flex: none; height: 16rem; } .ex-level { min-height: 1.5rem; } .ex .lists { block-size: 17rem; min-block-size: 0; }
+  .ex .red { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-block: 1.2rem 1.4rem; } .ex-ring { order: 1; width: 11rem; height: 11rem; padding: .85rem; margin-block-start: .8rem; } .ex-dome { font-size: 1.5rem; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) {      /* on its side there is room for two next to each other */
+  .ex-grid { display: grid; min-block-size: 0; grid-template: "nav nav" auto "head head" auto / minmax(0, 1.35fr) minmax(0, 1fr); } .ex-nav { grid-area: nav; } .ex-grid > :is(.chart, .book, .ticket, .lists, .red) { grid-area: auto; } .ex-chart { height: 13.75rem; } .ex-grid > .red { grid-column: 1 / -1; }
+  .ex-story { padding-block-end: 0; } .lists .seg__b { padding-inline: .5rem; } .ex-head { flex-wrap: nowrap; } .ex-mine { flex: none; gap: 1rem; } .ex .lists { block-size: 100%; min-block-size: 17rem; }
+  .ex .red { grid-template-columns: auto 1fr; justify-items: start; text-align: start; } .ex-ring { order: 0; width: 8.5rem; height: 8.5rem; margin: 0; } .ex-dome { font-size: 1.15rem; }
+}
