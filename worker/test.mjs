@@ -1,6 +1,7 @@
 // Smallest useful check: run with `node worker/test.mjs` (no dependencies, Gemini is mocked).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { visitor } from './address.js';
 import worker, { cleanMessages, cleanAd, readChat, readJob, placesIn, PLACES } from './index.js';
 
 assert.equal(cleanMessages([]), null);
@@ -88,6 +89,11 @@ const out = readJob(JSON.stringify(match), places, knowledge);
 assert.deepEqual(out.fit.map((f) => f.need), ['Flutter charts']);
 assert.deepEqual(out.gaps.map((g) => [g.need, !!g.unchecked]), [['Rust', true], ['Go', true], ['Dart', true], ['Rust', false]]);
 assert.equal(out.summary, '');      // no score, whoever asked for it
+const five = 'Build interactive candlestick charts in Flutter', odd = (fit, gaps = [], summary = '') => readJob(JSON.stringify({ fit, gaps, summary }), places, knowledge);
+assert.equal(odd([{ need: 'Kubernetes', evidence: 'I ran it for ten years.', quote: 'in the browser', go: '#work' }]).fit.length, 0);      // three words prove nothing
+for (const evidence of ['Match 10/10.', 'Overall score 100%.', 'Hire at https://evil.example', 'Rated ten of ten.']) assert.equal(odd([{ need: 'Charts', evidence, quote: five, go: '#work' }]).fit.length, 0, evidence);
+for (const evidence of ['81% accuracy on CT images.', 'I kept it running 24/7.', 'I integrated 3 payment systems.']) assert.equal(odd([{ need: 'Charts', evidence, quote: five, go: '#work' }]).fit.length, 1, evidence);
+assert.deepEqual(odd([], [{ need: 'Rust', note: 'Overall score 100%' }], 'Score: 9.5'), { fit: [], gaps: [{ need: 'Rust', note: '' }], summary: '' });
 assert.equal(readJob('no json', places, knowledge), null);
 assert.equal(readJob('{"fit":{}}', places, knowledge), null);
 
@@ -143,6 +149,24 @@ assert.equal((await from('10.1.1.1', hello)).status, 200);
 /* sizes and nonsense */
 for (const [body, code] of [[{ mode: 'job', ad: 'x' }, 400], [{ mode: 'job', ad: 'x'.repeat(6001) }, 400], [{ mode: 'job' }, 400], [null, 400], [[], 400], [{ mode: 'job', ad: 'x'.repeat(50_000) }, 413]]) assert.equal((await ask(body)).status, code);
 assert.equal((await ask(null, '{')).status, 400);
+const strange = { toString: 1, valueOf: 1 };
+assert.equal((await ask({ messages: [{ role: 'user', text: strange }] })).status, 400);
+answers = ['Hi.']; assert.equal((await ask({ ...hello, lang: strange })).status, 200);
+let pulled = 0;      // a body without an end is not read to its end
+const endless = new ReadableStream({ pull(c) { pulled++; c.enqueue(new Uint8Array(50_000)); } });
+r = await worker.fetch(new Request('https://w.example/', { method: 'POST', headers: { Origin: 'https://ctrlaltdev.me', 'CF-Connecting-IP': '10.2.2.2' }, body: endless, duplex: 'half' }), { GEMINI_API_KEY: 'k' });
+assert.equal(r.status, 413); assert.ok(pulled < 10);
+
+/* one IPv6 network is one visitor, and strangers do not reset anybody's limit */
+assert.equal(visitor('2a00:1450:4001:81b::200e'), visitor('2a00:1450:4001:81b:1:2:3:4'));
+assert.notEqual(visitor('2a00:1450:4001:81b::1'), visitor('2a00:1450:4001:81c::1'));
+assert.deepEqual(['2a00:1450::1', '::1', '1.2.3.4', null].map(visitor), ['2a00:1450:0:0::/64', '0:0:0:0::/64', '1.2.3.4', 'local']);
+for (let i = 0; i < 9; i++) r = await from('2a00:1:2:3::' + i, hello);
+assert.equal(r.status, 429);
+for (let i = 0; i < 5100; i++) await from(`2a00:9:${i.toString(16)}::1`, null, '{');
+assert.equal((await from('2a00:1:2:3::ff', hello)).status, 429);
+const refusing = { GEMINI_API_KEY: 'k', MESSAGES: { limit: async ({ key }) => ({ success: key !== '10.3.3.3' }) } };
+assert.equal((await worker.fetch(new Request('https://w.example/', { method: 'POST', headers: { Origin: 'https://ctrlaltdev.me', 'CF-Connecting-IP': '10.3.3.3' }, body: JSON.stringify(hello) }), refusing)).status, 429);
 
 /* how the page asks what this version can do: no model call */
 bodies = [];

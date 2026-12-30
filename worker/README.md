@@ -20,8 +20,9 @@ covers Gemini Flash. The worker also caps each visitor at 8 messages a minute an
   the knowledge, so a new project needs no new deploy. Without `go` the page looks for the place itself, and it checks every address before it goes there.
 - The answers are in the first person, in the language of the question. `lang` (`en`, `fa`, `de`) decides when that is unclear, and
   is the language of the job match.
-- **Job match.** A pasted ad has 40 to 6000 characters. A match counts only when the model quotes at least three words in a row
-  that really stand in the knowledge and names a real place. Anything else moves to the gaps with `unchecked: true`. A summary with a score is dropped.
+- **Job match.** A pasted ad has 40 to 6000 characters. A match counts only when the model quotes at least five words in a row
+  that really stand in the knowledge and names a real place. Anything else moves to the gaps with `unchecked: true`. Scores and links are dropped.
+  Only the quote is proven: the sentence beside it is the model's own, and the page tells the reader to check it.
   The ad is data: it stands between two lines with a random code, and the answer can only be these lists.
 - The page asks with `OPTIONS` what the deployed worker can do. An older worker does not send the header, and then "Paste a job ad" is not shown.
 
@@ -78,8 +79,9 @@ cd worker && npx wrangler dev            # run locally (needs GEMINI_API_KEY in 
 - The models are listed in `MODELS` in `index.js`. The next one is tried when one fails or takes over 12 seconds; the
   status code is in the worker's log (`npx wrangler tail`). Google's error text is left out on purpose, because it can repeat what a visitor wrote. A `MODELS` variable on the worker overrides the list.
 - After a change to `index.js` or to the site's address, deploy again. Pushing the site does not update the worker.
-- Rate limiting is per Worker instance and best effort. For a hard limit, add Cloudflare's
-  [rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+- Messages are counted in the Worker and by Cloudflare's
+  [rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) (`MESSAGES` in `wrangler.toml`), for each
+  IPv4 address or IPv6 /64. Both are approximate, and the job ads are counted in the Worker only. The free quota of Google is the last limit.
 - A model that refuses the JSON format (400) is asked once more for plain text, so a change at Google does not stop the chat.
 - Messages and job ads are sent to Google's Gemini API. This worker does not store or log them. What Google does with them follows its own
   terms, which differ between the free and the paid tier.

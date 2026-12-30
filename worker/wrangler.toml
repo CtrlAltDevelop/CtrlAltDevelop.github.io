@@ -4,3 +4,8 @@ compatibility_date = "2026-01-01"
 workers_dev = true
 preview_urls = false
 
+# messages a minute from one visitor, counted by Cloudflare; the same number as CHAT.max in index.js
+[[ratelimits]]
+name = "MESSAGES"
+namespace_id = "5281"
+simple = { limit = 8, period = 60 }
