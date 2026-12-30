@@ -37,4 +37,5 @@ assert.equal(lastDay('2024-02'), '2024-02-29');
 assert.deepEqual([at('university').jobs, at('katana').jobs, at('deltafx').jobs], [0, 1, 6]);
 assert.deepEqual([at('university').papers.length, at('first-code').papers.length, at('alzheimer').papers.length, at('cansat').papers.length], [0, 3, 4, 5]);
 assert.ok(!cards.some(at('deltafx').released) && at('first-packages').released('django-ninja-starter') && !at('first-packages').released('ci-workflows') && !at('november').released('a-card-without-a-date'));
+assert.ok(!at('november').released('taskforge') && asOf({ date: now }).released('taskforge'));      // private code stands at its last update
 console.log(`timeline: ${TIMELINE.length} stops, ${cards.length} cards, ${tabs.length} jobs, ${papers.length} papers. All good.`);

@@ -13,8 +13,8 @@ export const TIMELINE = [
   { id: 'btcb', date: '2025-08', org: 'BTCB', title: 'A trading app in nine languages', text: 'I joined BTCB as a senior Flutter developer. I built trading screens for spot, futures and over-the-counter markets, and the app shipped on Google Play.', source: '#experience' },
   { id: 'deltafx', date: '2026-04', org: 'DeltaFX', title: 'A portal for traders', text: 'I joined DeltaFX as a senior full-stack developer. I built the Flutter client portal and the Django backend for its social feed.', source: '#experience' },
   { id: 'first-packages', date: '2026-08', title: 'The first packages', text: 'My first packages came out on pub.dev, and the first one on PyPI followed in the same month. The shelf got its first folders, and the street its first floors.', source: '#open-source' },
-  { id: 'september', date: '2026-09', title: 'Engines and servers', text: 'A matching engine and two outbox packages came out on PyPI. A ledger service and an OAuth server with DPoP were the first servers on the shelf.', source: '#open-source' },
-  { id: 'november', date: '2026-11', title: 'Whole apps', text: 'TaskForge, Summa and an uptime monitor got their first releases. On pub.dev, offline_mutations keeps changes in a queue while there is no connection.', source: '#open-source' },
+  { id: 'september', date: '2026-09', title: 'A matching engine', text: 'A matching engine and two outbox packages came out on PyPI. The checks and release steps that my repositories share went on the shelf too.', source: '#open-source' },
+  { id: 'november', date: '2026-11', title: 'Work without a connection', text: 'One more package came out on pub.dev, offline_mutations. It keeps changes in a queue while there is no connection.', source: '#open-source' },
   { id: 'today', date: null, title: 'Today', text: 'This is the room as it is now, with {n} projects on the shelf. Each of them is also a floor in the street.', source: '#open-source' }
 ];
 
@@ -22,16 +22,20 @@ export const TIMELINE = [
 export const PAPERS_SINCE = { epilepsy: '2017', parkinson: '2017', 'truth-in-speech': '2017', 'android-health': '2018', alzheimer: '2018-03' };
 export const CANSAT_SINCE = '2019';
 
-/* the day of the first release of every project card, by data-slug: pub.dev and PyPI for the packages, the first tag of the repository for the rest */
+/* the day a project card stands at, by data-slug. Public code: its first release on pub.dev or PyPI, or the first tag. Private code: UPDATED */
+const UPDATED = {      // the last update of the repository on GitHub. When one was first released is not told here
+  'ledger-service': '2026-12-29', 'uptime-monitor': '2026-12-29', summa: '2026-12-29', 'secure-letter-signing': '2026-12-29', power_cut: '2026-12-29', phonedock: '2026-12-29',
+  'oauth-dpop-server': '2026-12-30', app_bugsink: '2026-12-30', taskforge: '2026-12-30', btcb: '2026-12-30', 'oauth2-identity-platform': '2026-12-30',
+  'business-os': '2026-12-30', 'ai-platform-api': '2026-12-30', duoplay: '2026-12-30', cheshmak: '2026-12-30', 'storefront-demo': '2026-12-30'
+};
 export const SINCE = {
   toast_overlay: '2026-08-12', openapi_enum_patch: '2026-08-12', figma_tokens_gen: '2026-08-12',
   sliding_segmented_control: '2026-08-16', verdict: '2026-08-16', verdict_bloc: '2026-08-16',
   capsule_nav_bar: '2026-08-18', queued_toast: '2026-08-18', ohlcv_chart: '2026-08-18',
   dpop_client: '2026-08-23', safe_json_cast: '2026-08-23', indicator_tab_bar: '2026-08-23',
   diamond_percent_slider: '2026-08-25', anchored_popover: '2026-08-25', socket_hub: '2026-08-25', ruler_scrubber: '2026-08-25', 'django-ninja-starter': '2026-08-26',
-  'ci-workflows': '2026-09-08', 'django-reliable-outbox': '2026-09-29', 'matching-engine': '2026-09-29', 'mdp-outbox': '2026-09-29', 'oauth-dpop-server': '2026-09-30', 'ledger-service': '2026-09-30',
-  app_bugsink: '2026-11-05', 'uptime-monitor': '2026-11-08', taskforge: '2026-11-24', summa: '2026-11-24', btcb: '2026-11-24', 'secure-letter-signing': '2026-11-25', power_cut: '2026-11-25', 'oauth2-identity-platform': '2026-11-29', offline_mutations: '2026-11-30',
-  'business-os': '2026-12-08', 'ai-platform-api': '2026-12-08', phonedock: '2026-12-15', duoplay: '2026-12-22', sse_connect: '2026-12-28', cheshmak: '2026-12-29', 'storefront-demo': '2026-12-29'
+  'ci-workflows': '2026-09-08', 'django-reliable-outbox': '2026-09-29', 'matching-engine': '2026-09-29', 'mdp-outbox': '2026-09-29',
+  offline_mutations: '2026-11-30', sse_connect: '2026-12-28', ...UPDATED
 };
 
 /* the last day of a year, of a month, or the day itself: a stop shows everything there was by its end */

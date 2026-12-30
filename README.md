@@ -36,7 +36,7 @@ assets/js/room-papers.js    3D room: the wall of the papers, a head wired to one
 assets/js/room-season.js    3D room: what a season leaves on the window sill, on the door and on the bench
 assets/js/room-time.js      3D room: how it was at a stop of the time machine
 assets/js/time.js           the time machine: the line of years and its keys
-assets/js/timeline.js       its stops, and SINCE, the day each project first came out
+assets/js/timeline.js       its stops, and SINCE, the day each project stands at
 assets/js/tour.js           the one-minute tour: its stops and words, the strip with the keys, the last card
 assets/js/screens.js        3D room: what the desk's monitor takes turns with
 assets/js/season.js         the four seasons: picked by the date or the visitor, their colours, weather and words
@@ -141,7 +141,8 @@ change in `tools/exchange-chart/`, run `tools/exchange-chart/build.sh`. Both wri
 ## The time machine
 
 `#time` and `#time/<stop>` show the room as it was, and from there the street of that day. The stops are in `timeline.js`, and each of them
-is something `index.html` already says. **When you add a project card, add its first release to `SINCE` there**; the test fails without it.
+is something `index.html` already says. **When you add a project card, add its first release to `SINCE` there**, or, when its
+code is private, the last update of its repository to `UPDATED`. The test fails without it.
 
 ## The tour
 

@@ -55,7 +55,7 @@ export function create(api) {
       const first = !host.contains(document.activeElement) && document.activeElement === document.body, stop = TIMELINE[at = Math.max(0, TIMELINE.findIndex((s) => s.id === id))];
       big.textContent = year(stop); small.textContent = stop.date ? month(stop) : t('Today'); title.textContent = stop.date ? t(stop.title) : t('The room today'); text.textContent = t(stop.text, { n: num(all.length) });
       line.value = at; line.setAttribute('aria-valuetext', `${when(stop)}. ${title.textContent}`); rail.style.setProperty('--at', at / LAST); [...ticks.children].forEach((li, i) => li.classList.toggle('is-on', i === at));
-      note.textContent = root.classList.contains('room3d') ? t('The dates are real. The computers on the desk are only a drawing.') : t('Without 3D the picture of the room stays as it is today.');
+      note.textContent = root.classList.contains('room3d') ? t('The dates are real. A project with private code stands at its last update. The computers on the desk are only a drawing.') : t('Without 3D the picture of the room stays as it is today.');
       out.hidden = !canGoOut(); seg.hidden = out.hidden; past = true; api.world?.at?.(stop); if (first) title.focus({ preventScroll: true });
     }
   };
