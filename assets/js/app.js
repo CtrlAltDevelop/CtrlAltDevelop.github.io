@@ -3,6 +3,8 @@
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
 import fav, { youtubeId } from './favourites.js?v=20261229c';
 import { createOutside } from './outside.js?v=5';
+import { t } from './i18n.js?v=1';
+import { say } from './say.js?v=1';
 import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
@@ -50,7 +52,7 @@ const FOLDERS = [
 ];
 /* who the visitor said they are: each has a page of that name on the main monitor */
 const ROLES = $$('.view--screen').map((v) => v.dataset.view);
-const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'papers', 'music', 'guitars', 'games', 'films', 'books', 'city'];
+const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'papers', 'music', 'guitars', 'games', 'films', 'books', 'city', 'time'];
 const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
 const runner = $('#runner'), stageEl = $('#runner-stage');
 const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // a phone, upright or on its side
@@ -59,8 +61,26 @@ const state = { view: 'welcome', wall: 'home', role: null, straight: false, fold
 let world = null;
 const inFolder = (id) => all.filter((x) => x.folder === id);
 
+/* ---------- the larger features: each is one file with one stylesheet, loaded the first time it is needed ----------
+   A file exports create(api) and returns what it offers. api is all it may know about this page. */
+const watchers = [], made = {};
+const FEATURES = { tour: 1, time: 1, live: 1, guide: 1, exchange: 1 };      // name: version
+const api = {
+  t, say, calm, local, small, root, all, state, run: runSite, go: (hash, more) => go(hash, more), get world() { return world; }, get outside() { return outside; },
+  /* f(view, item) after every change of address */
+  onGo(f) { watchers.push(f); }, feature
+};
+function feature(name) {
+  return (made[name] ||= (async () => {
+    const v = FEATURES[name], sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = `/assets/css/${name}.css?v=${v}`;
+    const ready = new Promise((done) => { sheet.onload = sheet.onerror = done; }); document.head.append(sheet);
+    const file = await import(`./${name}.js?v=${v}`); await ready; return file.create(api);
+  })().catch((e) => { console.warn(`${name} did not load.`, e); made[name] = null; return null; }));
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-tour]'); if (b) feature('tour').then((f) => f && f.start()); });
+
 /* ---------- the city outside the window ---------- */
-const outside = createOutside({ all, fav, calm, go, run: runSite, room: { umbrella: (taken) => world && world.umbrella && world.umbrella(taken) }, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
+const outside = createOutside({ api, all, fav, calm, go, run: runSite, room: { umbrella: (taken) => world && world.umbrella && world.umbrella(taken) }, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
 
 /* ---------- tabs (roles, about) ---------- */
 function tabs(name, onPick) {
@@ -117,6 +137,8 @@ function go(hash, { push = true, focus = true } = {}) {
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
   if (push) root.classList.remove('first');
+  if (r.view === 'city') feature('live');
+  if (r.view === 'time') feature('time').then((f) => { if (f && state.view === 'time') f.show(r.item); });
   const changed = state.view !== r.view, fromPage = ROLES.includes(state.view), fromStreet = state.view === 'city';
   state.view = r.view;
   if (ROLES.includes(r.view)) state.role = r.view; else if (r.view === 'home' || r.view === 'welcome') state.role = null;
@@ -138,6 +160,7 @@ function go(hash, { push = true, focus = true } = {}) {
   placeDeck();
   if (world) world.show(r.view, ROLES.includes(r.view) && $('h2', $('#' + r.view)).textContent, r.view === 'about' && state.note ? ABOUT[state.note] : r.item ? r.view + '/' + r.item : r.view);
   if (r.view === 'city') { if (world) outside.show(r.item); } else outside.hide();
+  watchers.forEach((f) => f(r.view, r.item || ''));
   if ((changed || r.view === 'papers') && focus) { const h = $$(`.view[data-view="${r.view}"] [tabindex="-1"]`).find((x) => !x.closest('[hidden]')); if (h) h.focus({ preventScroll: true }); }
 }
 addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); });
@@ -575,7 +598,8 @@ jobTabs.pick(0); aboutTabs.pick(0); paintNow(); setLayout('list');
 history.scrollRestoration = 'manual';
 go(location.hash || '#welcome', { push: false, focus: false });
 
-const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
+if (location.hash === '#tour') feature('tour').then((f) => f && f.start());
+const fab = $('.chat-fab'); if (fab) { $('.bar__tools').prepend(fab); fab.addEventListener('click', () => feature('guide'), { once: true }); }
 
 /* what the monitor takes turns with, after the code; screens.js draws each kind */
 const FEATURED = ['btcb', 'ohlcv_chart', 'ledger-service'];

@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#14122A">
 <!-- Fill in the deployed Cloudflare Worker URL (see worker/README.md) to switch the AI chat on. -->
 <meta name="chat-endpoint" content="https://portfolio-chat.zarif-dev.workers.dev">
+<!-- The deployed address of worker/city (see its README) shows other visitors on the street. Empty: nobody else is there. -->
+<meta name="city-endpoint" content="">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 
@@ -625,6 +627,7 @@
       <a class="who" href="#academic"><b>I’m a researcher</b><span>Papers and education</span></a>
       <a class="who" href="#home"><b>Just looking around</b><span>Explore the room</span></a>
     </nav>
+    <button type="button" class="link welcome__tour" data-tour>Short on time? Take the one-minute tour</button>
   </div>
 </section>
 
@@ -2314,6 +2317,9 @@
   <div class="doors" id="lift-doors" aria-hidden="true"><i></i><i></i><b id="lift-count"></b></div>
   <p class="sr-only" id="city-say" aria-live="polite"></p>
 </section>
+
+<!-- ─────────────  TIME: the room and the street as they were (time.js)  ───────────── -->
+<section class="view view--time" id="time" data-view="time"></section>
 </main>
 
 <div class="deck" id="deck" hidden>
