@@ -10,7 +10,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = root.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
-root.classList.add('stage');
+root.classList.add('stage', 'first');      // first: the view the page opens on is there at once; building the room would hold its fade back
 if (calm) root.classList.add('still');
 $('#year').textContent = new Date().getFullYear();
 
@@ -116,6 +116,7 @@ function go(hash, { push = true, focus = true } = {}) {
   if (r.view === 'city' && !r.item && push && state.view !== 'city' && world && !leaving) { askUmbrella(hash); return; }
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
+  if (push) root.classList.remove('first');
   const changed = state.view !== r.view, fromPage = ROLES.includes(state.view), fromStreet = state.view === 'city';
   state.view = r.view;
   if (ROLES.includes(r.view)) state.role = r.view; else if (r.view === 'home' || r.view === 'welcome') state.role = null;
