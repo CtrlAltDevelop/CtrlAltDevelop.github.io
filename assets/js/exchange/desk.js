@@ -4,12 +4,26 @@
 const WORKER = new URL('./desk-worker.js?v=1', import.meta.url);
 const BOTS = 4, PACE = 4, FASTEST = 20;      // traders, and how many times a second they move
 const DYING = 4000;                          // ms the worker gets to tear its last write before it is killed anyway
+const CLAIM = 1500;                          // ms to wait for the files: a page that was just left lets go of them a moment later
 /* Why an order or a cancel was refused: code -> the words to show (English, the keys for t()). */
 export const REASONS = {
   bad_price: 'The price must be a whole number of cents.', bad_quantity: 'The amount must be a whole number of units.', bad_order: 'Choose buy or sell, and limit or market.',
   not_enough_cash: 'There is not enough free cash for this order.', not_enough_units: 'There are not enough free units for this order.', too_many_open_orders: 'Too many open orders. Cancel one first.',
   unknown_order: 'That order is no longer open.', closed: 'The desk is not open.', unconfirmed: 'The desk went down before this was confirmed. It may be lost.'
 };
+/* One tab at a time has the market in the files, and it keeps it while the market is down: what it finds after a crash must be its own.
+   true: this tab has it, or the browser has no such locks and the worker's lock file has to do */
+let hold = null;
+function claim() {
+  if (!navigator.locks || !AbortSignal.timeout) return Promise.resolve(true);
+  if (!hold) {
+    let end; const until = new Promise((done) => { end = done; });
+    const mine = new Promise((got) => { navigator.locks.request('exchange-desk', { signal: AbortSignal.timeout(CLAIM) }, () => { got(true); return until; }).catch((e) => got(e.name !== 'TimeoutError')); });
+    hold = { mine, end };
+  }
+  return hold.mine;
+}
+function release() { if (hold) hold.end(); hold = null; }
 const refuse = (code, orderId = null) => ({ ok: false, orderId, code, reason: REASONS[code] || 'The engine refused this order.' });
 
 export function createDesk({ on = () => {} } = {}) {
@@ -55,8 +69,14 @@ export function createDesk({ on = () => {} } = {}) {
           done({ ms: Math.round(performance.now() - from), recovered: report, disk: where });
         }
       };
-      // after a crash the log is known to be in the files, so a new worker may not quietly start without them
-      w.postMessage({ t: 'boot', expect: confirmed && { seq: confirmed.seq }, files: where === 'page' ? [...files] : null, must: where === 'file', wait: where === 'file' ? 8000 : 1200, ...extra });
+      const boot = (more) => w.postMessage({ t: 'boot', expect: confirmed && { seq: confirmed.seq }, files: where === 'page' ? [...files] : null, must: where === 'file', wait: where === 'file' ? 8000 : 1200, ...extra, ...more });
+      if (where === 'page') { boot(); return; }
+      claim().then((mine) => {
+        if (worker !== w) return;
+        // after a crash the log is known to be in the files, so a new worker may not quietly start without them
+        if (mine) { boot(); return; }
+        release(); where = confirmed = null; doubt = []; boot({ taken: true });      // another tab has that market now; here a new one begins
+      });
     }).finally(() => { opening = null; });
     return opening;
   }
@@ -107,7 +127,7 @@ export function createDesk({ on = () => {} } = {}) {
   }
   document.addEventListener('visibilitychange', plan);      // nobody looks: the bots wait
   /* a page kept for the Back button must not keep the files from the next one */
-  addEventListener('pagehide', () => { asleep = status === 'open' || !!opening; if (asleep) { kill(); tell('closed'); } });
+  addEventListener('pagehide', () => { asleep = status === 'open' || !!opening; if (asleep) { kill(); release(); tell('closed'); } });
   addEventListener('pageshow', (e) => { if (e.persisted && asleep) start('loading').catch(() => {}); });      // the status event has said what went wrong
 
   const PRICE = /^[0-9]{1,7}(\.[0-9]{1,8})?$/;
@@ -146,7 +166,7 @@ export function createDesk({ on = () => {} } = {}) {
     /* a new market and a new account; the files of the old one are removed */
     async reset() { kill(); await opening?.catch(() => {}); confirmed = null; doubt = []; files = new Map(); return start('loading', { wipe: true }); },
     /* everything confirmed is on the disk already, so closing is only letting go; open() goes on from there */
-    close() { kill(); doubt = []; if (status !== 'closed') tell('closed'); },
+    close() { if (status !== 'recovering') release(); kill(); doubt = []; if (status !== 'closed') tell('closed'); },
     /* how often the bots move, 0 to 20 times a second */
     pace(n) { pace = Math.min(FASTEST, Math.max(0, +n || 0)); plan(); return pace; },
     /* commands per second on this device, on a separate log: { commands, ms, perSecond } */

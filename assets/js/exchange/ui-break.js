@@ -31,15 +31,15 @@ export function createStory({ calm, back, fresh, leave }) {
       all.push(line(r.accountSame, r.accountSame ? t('Your account is the same') : t('Your account is NOT the same'), ...(account ? [t('{cash} and {units}', { cash: money(account.cash), units: units(account.units) })] : [])));
     } else all.push(line(true, t('Your account was read back from the log'), t('There was nothing to compare it with.')));
     for (const u of r.unconfirmed) { const vars = { units: units(u.qty) }; all.push(line(true, u.side === 'buy' ? t('Your order to buy {units} had no answer yet', vars) : t('Your order to sell {units} had no answer yet', vars), u.kept ? t('It had reached the disk just in time, so it counts.') : t('It had not reached the disk, so it is gone. You had not been told that it was safe.'))); }
-    if (r.extra) all.push(line(true, r.extra === 1 ? t('1 more command had reached the disk') : t('{n} more commands had reached the disk', { n: num(r.extra) }), t('Nobody had been told yet. They count too.')));
+    if (r.extra) all.push(line(true, r.extra === 1 ? t('1 more command had reached the disk') : t('{n} more commands had reached the disk', { n: num(r.extra) }), r.extra === 1 ? t('Nobody had been told yet. It counts too.') : t('Nobody had been told yet. They count too.')));
     return all;
   }
   return {
     box,
     down({ tornBytes, confirmed, error, inPage, left }) {
       turn++; list.replaceChildren();
-      const what = left ? t('You left while it was starting. Its log is still here.') : error ? t('It stopped by itself: {error}', { error }) : tornBytes ? (inPage ? t('Its process was killed while it was writing. The log ends in the middle of a record: only {bytes} of it got there.', { bytes: bytes(tornBytes) }) : t('Its process was killed while it was writing. The file on the disk ends in the middle of a record: only {bytes} of it got there.', { bytes: bytes(tornBytes) })) : t('Its process was killed. The log ends on a whole record.');
-      say('down', t('The market is down'), confirmed ? what + ' ' + t('The log holds {orders} it had confirmed, yours and the bots\'. Each of them has to come back.', { orders: orders(confirmed) }) : what, key(t('Start it again'), back, 'key--go')); look();
+      const what = left ? t('You left while it was starting. Its log is still here.') : error ? (/quota|no space/i.test(error) ? t('There is no space left on this device for its log, so it stopped.') : t('It stopped by itself: {error}', { error })) : tornBytes ? (inPage ? t('Its process was killed while it was writing. The log ends in the middle of a record: only {bytes} of it got there.', { bytes: bytes(tornBytes) }) : t('Its process was killed while it was writing. The file on the disk ends in the middle of a record: only {bytes} of it got there.', { bytes: bytes(tornBytes) })) : t('Its process was killed. The log ends on a whole record.');
+      say('down', t('The market is down'), confirmed ? what + ' ' + t('The log holds {orders} it had confirmed, yours and the bots\'. Each of them has to come back.', { orders: orders(confirmed) }) : what, key(t('Start it again'), back, 'key--go'), ...(error ? [key(t('Delete it and start a new market'), fresh)] : [])); look();
     },
     starting() { turn++; say('back', t('Starting again'), t('A new process starts with an empty memory. All it gets is the log.')); list.replaceChildren(); look(); },
     failed(error, net) { say('failed', t('It did not start'), t('This is the reason: {error}', { error }), key(t('Try again'), back, 'key--go'), ...(net ? [] : [key(t('Delete it and start a new market'), fresh)])); list.replaceChildren(); look(); },

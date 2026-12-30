@@ -55,8 +55,8 @@ const pageDisk = (files) => ({
   async truncate(name, size) { post({ t: 'disk', op: 'truncate', name, size }); },
   async remove(name) { post({ t: 'disk', op: 'remove', name }); }
 });
-async function openDisk({ files, must, wait }) {
-  if (files) return [pageDisk(files), 'kept'];
+async function openDisk({ files, must, wait, taken }) {
+  if (files) return [pageDisk(files), 'kept']; if (taken) return [pageDisk([]), 'other-tab'];
   if (!navigator.storage?.getDirectory || !self.FileSystemFileHandle?.prototype.createSyncAccessHandle) { if (must) throw new Error('This browser gives the page no files'); return [pageDisk([]), 'unsupported']; }
   try { return [await fileDisk(wait), null]; } catch (e) {
     if (must) throw e;      // the log is in those files: going on without them would lose it
