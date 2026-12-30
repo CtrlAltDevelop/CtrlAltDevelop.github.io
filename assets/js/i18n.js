@@ -1,5 +1,5 @@
-/* The language of the page: <html lang>, set by the address (/, /fa/, /de/). English is written in the code and is the key;
-   assets/i18n/<lang>.json holds the other two. A missing line stays English. Every word a script shows goes through t(). */
+/* Every word a newer script shows goes through t(). The site is in English, so t() gives back what it gets; the paths for another
+   <html lang> are not used now. */
 const root = document.documentElement;
 export const lang = ['fa', 'de'].includes(root.lang) ? root.lang : 'en', rtl = root.dir === 'rtl';
 let words = {};

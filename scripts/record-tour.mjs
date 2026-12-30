@@ -3,7 +3,7 @@
      npm install --no-save playwright-core        in any folder; node looks for it next to this file and above, or in NODE_PATH's place:
      PLAYWRIGHT=/path/to/node_modules/playwright-core/index.mjs node scripts/record-tour.mjs [options]
 
-     --url http://localhost:4321/     where the site is served (python3 -m http.server 4321)
+     --url http://localhost:5280/     where the site is served (python3 -m http.server 5280)
      --out folder                     default: the system's folder for temporary files; videos do not belong in this repository
      --size 1920x1080,1080x1350       one video for each; an upright size is laid out as on a phone
      --theme dark|light   --season spring|summer|autumn|winter
@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-const { values: opt } = parseArgs({ options: { url: { type: 'string', default: 'http://localhost:4321/' }, out: { type: 'string', default: path.join(tmpdir(), 'tour-video') }, size: { type: 'string', default: '1920x1080,1080x1350' }, theme: { type: 'string', default: 'dark' }, season: { type: 'string', default: '' } } });
+const { values: opt } = parseArgs({ options: { url: { type: 'string', default: 'http://localhost:5280/' }, out: { type: 'string', default: path.join(tmpdir(), 'tour-video') }, size: { type: 'string', default: '1920x1080,1080x1350' }, theme: { type: 'string', default: 'dark' }, season: { type: 'string', default: '' } } });
 const SIZES = opt.size.split(',').map((s) => { const m = /^(\d{3,4})x(\d{3,4})$/.exec(s.trim()); if (!m) throw new Error(`Not a size: ${s}`); return [+m[1], +m[2]]; });
 const WIDE = 1280, UPRIGHT = 540;               // CSS pixels across the picture; more real pixels make it sharp
 const LAST = 4000, LIMIT = 100000;              // ms: how long the last card stays, when to give up
