@@ -343,16 +343,16 @@ runner.addEventListener('click', (e) => {
 $$('.view--side:not(.view--welcome) .panel, .contact').forEach((p) => { const a = $('#back').cloneNode(true); a.id = ''; a.removeAttribute('id'); a.className = 'key key--back panel__back'; p.prepend(a); });
 
 /* ---------- papers: every title opens that paper alone, at #papers/<id>. All words come from the list under Education ---------- */
-const PAPERS = $$('.paper-list .paper').map((li) => ({ id: li.dataset.id, name: li.dataset.name, title: $('.paper__title', li).textContent, date: $('.paper__date', li).textContent, venue: $('.paper__venue', li).textContent, about: $('.paper__about', li).textContent, how: $('.paper__how', li), file: $('.paper__title a', li).getAttribute('href'), record: $('.card__link', li) }));
+const PAPERS = $$('.paper-list .paper').map((li) => ({ id: li.dataset.id, name: li.dataset.name, title: $('.paper__title', li).textContent, date: $('.paper__date', li).textContent, venue: $('.paper__venue', li).textContent, about: $('.paper__about', li).textContent, access: $('.paper__access', li).textContent, how: $('.paper__how', li), file: $('.paper__title a', li).getAttribute('href'), record: $('.card__link', li) }));
 $$('.paper-list .paper').forEach((li) => { const a = $('.paper__title a', li); a.href = '#papers/' + li.dataset.id; a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('data-paper'); });
 function pickPaper(id) {
   const at = PAPERS.findIndex((p) => p.id === id), p = PAPERS[at], body = $('#papers-body'); $('#papers-intro').hidden = !!p; body.replaceChildren(); body.closest('.panel').scrollTop = 0;
   const link = (q, cls, text) => { const a = el('a', cls, text); a.href = '#papers/' + q.id; return a; };
   if (!p) { const ul = el('ul', 'papers-index'); PAPERS.forEach((q) => { const li = el('li'), a = link(q, ''); a.append(el('b', '', q.name), el('span', '', q.date)); li.append(a); ul.append(li); }); body.append(ul); return; }
-  const read = el('a', 'key key--go', p.file.endsWith('.pdf') ? 'Read the paper' : 'Read on Civilica'), acts = el('div', 'actions'), turn = el('div', 'actions papers-turn'), n = PAPERS.length, h = el('h2', 'papers-title', p.title);
-  read.href = p.file; read.target = '_blank'; read.rel = 'noopener'; if (p.file.endsWith('.pdf')) read.dataset.paper = p.title; acts.append(read); if (p.file !== p.record.getAttribute('href')) { const r = p.record.cloneNode(true); r.className = 'key'; acts.append(r); }
+  const read = el('a', 'key key--go', 'Read the PDF'), record = p.record.cloneNode(true), pdf = p.file.endsWith('.pdf'), acts = el('div', 'actions'), turn = el('div', 'actions papers-turn'), n = PAPERS.length, h = el('h2', 'papers-title', p.title);
+  read.href = p.file; read.target = '_blank'; read.rel = 'noopener'; read.dataset.paper = p.title; if (pdf) acts.append(read); record.className = pdf ? 'key' : 'key key--go'; acts.append(record);
   const before = link(PAPERS[(at + n - 1) % n], 'key', 'Previous'), next = link(PAPERS[(at + 1) % n], 'key', 'Next'); turn.append(before, el('span', '', `${at + 1} / ${n}`), next);
-  h.tabIndex = -1; body.append(el('p', 'paper__date', p.date), h, el('p', 'paper__venue', p.venue), el('p', 'papers-about', p.about), p.how.cloneNode(true), acts, turn);
+  h.tabIndex = -1; body.append(el('p', 'paper__date', p.date), h, el('p', 'paper__venue', p.venue), el('p', 'papers-about', p.about), p.how.cloneNode(true), el('p', 'paper__access', p.access), acts, turn);
 }
 
 /* ---------- the personal corners, filled from favourites.js ---------- */
