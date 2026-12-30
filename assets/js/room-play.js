@@ -1,5 +1,6 @@
 /* What there is to play with on the right wall: the four guitars, and the screen with the console and the games.
    A guitar here is cut from the same outlines as the one he holds (SHAPES in things.js), so it is the same guitar. */
+import { num, paintFont } from './i18n.js?v=1';
 import { SHAPES } from './things.js?v=20261229d';
 
 export function furnishGuitars(wall, { THREE, c, put, group, box, rod, plain, tag, parts }, guitars) {
@@ -39,7 +40,7 @@ export function furnishGames(wall, { THREE, c, put, group, box, rod, plain, draw
     const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#1A1440'); sky.addColorStop(1, '#3A2470'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
     g.strokeStyle = 'rgba(167,159,219,.28)'; g.lineWidth = 2; for (let i = 1; i < 12; i++) { g.beginPath(); g.moveTo(w * i / 12, 0); g.lineTo(w * i / 12, h); g.stroke(); } for (let i = 1; i < 7; i++) { g.beginPath(); g.moveTo(0, h * i / 7); g.lineTo(w, h * i / 7); g.stroke(); }
     g.setLineDash([h * 0.05, h * 0.04]); g.strokeStyle = '#ECEAF7'; g.lineWidth = w * 0.008; g.beginPath(); g.moveTo(w / 2, h * 0.24); g.lineTo(w / 2, h); g.stroke(); g.setLineDash([]);
-    g.textAlign = 'center'; g.font = `700 ${h * 0.12}px "JetBrains Mono"`; g.fillStyle = '#F2E394'; g.fillText('DuoPlay', w / 2, h * 0.16); g.font = `700 ${h * 0.17}px "JetBrains Mono"`; g.fillStyle = '#F0697B'; g.fillText('3', w * 0.3, h * 0.2); g.fillStyle = '#6CCBE8'; g.fillText('2', w * 0.7, h * 0.2);
+    g.textAlign = 'center'; g.font = `700 ${h * 0.12}px ${paintFont()}`; g.fillStyle = '#F2E394'; g.fillText('DuoPlay', w / 2, h * 0.16); g.font = `700 ${h * 0.17}px ${paintFont()}`; g.fillStyle = '#F0697B'; g.fillText(num(3), w * 0.3, h * 0.2); g.fillStyle = '#6CCBE8'; g.fillText(num(2), w * 0.7, h * 0.2);
   }, 768), set, 0, 0, 0.0185);
   const bat = (n, x) => put(new THREE.PlaneGeometry(0.018, 0.085), plain(n), set, x, 0, 0.021), one = bat('#F0697B', -W * 0.44), two = bat('#6CCBE8', W * 0.44), ball = put(new THREE.CircleGeometry(0.013, 18), plain('#FFFFFF'), set, 0, 0, 0.022);
   /* the ball goes to and fro, and each bat is there in time */
@@ -49,7 +50,7 @@ export function furnishGames(wall, { THREE, c, put, group, box, rod, plain, draw
   /* the console: two pale covers round a dark middle with a line of light */
   const box5 = group(shelf, -0.25, 0.013, 0.1); put(rod(0.06, 0.06, 0.012), plain(c('black')), box5, 0, 0.006, 0); put(box(0.05, 0.19, 0.13), plain(c('black')), box5, 0, 0.107, 0); for (const k of [-1, 1]) { const side = put(box(0.014, 0.215, 0.15), c('pale'), box5, k * 0.034, 0.12, 0); side.rotation.z = -k * 0.06; put(box(0.004, 0.17, 0.004), plain(c('cyan')), box5, k * 0.021, 0.107, 0.067); }
   /* the games stand beside it, with their names on the backs */
-  fav.games.slice(0, 3).forEach((q, i) => { const w = 0.045, h = 0.17, s = group(shelf, -0.11 + i * 0.05, 0.013 + h / 2, 0.1); put(box(w, h, 0.12), plain(q.color), s); put(new THREE.PlaneGeometry(w, h), drawn(w, h, (g, W2, H2) => { g.fillStyle = q.color; g.fillRect(0, 0, W2, H2); g.fillStyle = 'rgba(16,14,32,.35)'; g.fillRect(0, 0, W2, H2 * 0.09); g.translate(W2 / 2, H2 * 0.55); g.rotate(-Math.PI / 2); g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${W2 * 0.46}px "JetBrains Mono"`; g.fillText(q.title, 0, 0, H2 * 0.84); }, 128), s, 0, 0, 0.061); });
+  fav.games.slice(0, 3).forEach((q, i) => { const w = 0.045, h = 0.17, s = group(shelf, -0.11 + i * 0.05, 0.013 + h / 2, 0.1); put(box(w, h, 0.12), plain(q.color), s); put(new THREE.PlaneGeometry(w, h), drawn(w, h, (g, W2, H2) => { g.fillStyle = q.color; g.fillRect(0, 0, W2, H2); g.fillStyle = 'rgba(16,14,32,.35)'; g.fillRect(0, 0, W2, H2 * 0.09); g.translate(W2 / 2, H2 * 0.55); g.rotate(-Math.PI / 2); g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${W2 * 0.46}px ${paintFont()}`; g.fillText(q.title, 0, 0, H2 * 0.84); }, 128), s, 0, 0, 0.061); });
   /* a gamepad leans on a small stand, its face to the room */
   const pad = group(shelf, 0.21, 0.09, 0.11); put(box(0.05, 0.05, 0.04), plain(c('black')), pad, 0, -0.052, -0.02); put(box(0.15, 0.06, 0.03), plain(c('neon')), pad, 0, 0.012, -0.004); put(box(0.142, 0.052, 0.034), plain(c('black')), pad, 0, 0.012, 0);
   for (const k of [-1, 1]) { const grip = put(rod(0.021, 0.014, 0.075, 14), plain(c('black')), pad, k * 0.066, -0.022, 0); grip.rotation.z = k * 0.3; put(new THREE.CircleGeometry(0.0095, 16), plain(c('furn-l')), pad, k * 0.028, 0, 0.0185); } put(new THREE.PlaneGeometry(0.04, 0.02), plain(c('neon')), pad, 0, 0.022, 0.0185);

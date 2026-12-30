@@ -30,6 +30,8 @@ const paper = (x, y, w = 1) => ({ at: [L, y - 0.03, -x - 0.12 * w], yaw: -90, pi
 const shelf = { at: [1.35, 0.9, -1.94], yaw: 0, pitch: 3, see: [2.1, 1.85], me: by('right') };
 const folder = (i) => ({ at: [1.1 + i * 0.25, 1.13, -1.9], yaw: 0, pitch: 3, see: [1, 0.8], me: by('fold') });
 
+const years = (phone) => ({ at: [L, 1.2, 0], yaw: -90, pitch: 2, see: [4.3, 2.1], phone, me: story('fold') });
+
 export const ROUTES = {
   // the four walls
   welcome: { at: [0.35, 0.95, -1.7], yaw: 0, pitch: 2, see: [2, 1.6], me: by('wave') },
@@ -42,6 +44,12 @@ export const ROUTES = {
   // out: the question at the door, then through it; from there city.js takes over. The window is another way to the door
   door: { at: [0, 1.1, F], yaw: 180, pitch: 1, see: [2.6, 2.1], me: { at: [0.62, 1.4], pose: 'left' }, pin: [0.34, 1.2, 2.02] },
   city: { at: [0, 1.15, F], yaw: 180, pitch: 0, see: [0.7, 0.8], me: { at: [0, 1.75], pose: 'fold' }, pin: [-1.58, 1.42, -2.02], pinYaw: 0 },
+
+  // the room as it was, a stop of the timeline at a time (time.js). For three of them what is new hangs on the left wall
+  time: { at: [0, 1.02, B], yaw: 0, pitch: 2, see: [4.7, 2.25], phone: { at: [0.4, 1.1, B], see: [3.4, 2] }, me: by('fold'), pin: [0.62, 1.84, -2.02] },
+  'time/alzheimer': years({ at: [L, 1.45, 1.27], see: [1.75, 1.5] }),
+  'time/katana': years({ at: [L, 1.35, -1], see: [2, 1.6] }),
+  'time/cansat': years({ at: [L, 1.05, -1.05], see: [1.9, 1.7] }),
 
   // left wall
   hiring: { at: [L, 1.4, -0.3], yaw: -90, pitch: 1, see: [1.75, 1.5], me: story('left') },
