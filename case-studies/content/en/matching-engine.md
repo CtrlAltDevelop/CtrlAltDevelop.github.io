@@ -14,7 +14,7 @@ Each market has one thread, so there are no races to reason about. An order is w
 Prices are whole numbers of the smallest step, never decimals with rounding. Text decimals exist only at the edge, where clients send and read them.
 
 ## Result
-On a laptop, the engine processed about 200,000 commands per second, and a million records were recovered from a snapshot in about 4 seconds. Over HTTP it accepted about 900 orders per second. The web layer is the limit, not the matching, and the README shows both figures. Tests kill a real process under load. There are about 190.
+On a laptop, the engine processed about 200,000 commands per second, and a million records were recovered from a snapshot in about 4 seconds. Over HTTP it accepted about 900 orders per second. The web layer is the limit, not the matching, and the README shows both figures. Tests kill a real process under load. There are more than 450.
 
 ![Benchmarks, from the project page](benchmarks.webp)
 

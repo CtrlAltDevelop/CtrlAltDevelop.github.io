@@ -33,7 +33,7 @@
 <link>https://ctrlaltdev.me/notes/three-js-particle-name/</link>
 <guid isPermaLink="true">https://ctrlaltdev.me/notes/three-js-particle-name/</guid>
 <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-<description>How this site turns its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.</description>
+<description>How an earlier version of this site turned its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.</description>
 </item>
 <item>
 <title>Idempotency keys and row locks in a double-entry ledger</title>

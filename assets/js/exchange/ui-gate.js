@@ -9,7 +9,7 @@ export function createGate({ open, fresh }) {
   return {
     box,
     ask(known) {
-      say(t('A small exchange, open to everyone'), t('My real matching engine runs here, inside your browser. You trade play money with four bots. And there is a red button that breaks it.'), (known ? t('You were here before: your account is still on this device.') + ' ' : '') + t('Loads about 10 MB. There is no server, so your orders stay on this device.'), key(t('Open the market'), open, 'key--go'));
+      say(t('A small exchange, open to everyone'), t('My real matching engine runs here, inside your browser. You trade play money with four bots. And there is a red button that breaks it.'), (known ? t('You were here before: your account is still on this device.') + ' ' : '') + t('Loads about 9 MB. There is no server, so your orders stay on this device.'), key(t('Open the market'), open, 'key--go'));
     },
     loading() { say(t('Opening the market'), t('Python, the engine and the chart are on their way.'), ''); bar.hidden = false; this.progress(0); if (box.contains(document.activeElement) || document.activeElement === document.body) h.focus({ preventScroll: true }); },
     progress(k) { const p = Math.round(k * 100); fill.style.inlineSize = p + '%'; bar.setAttribute('aria-valuenow', String(p)); more.textContent = k < 1 ? t('Loaded {n}%', { n: num(p) }) : t('Everything is here. Python starts and reads the log.'); },
