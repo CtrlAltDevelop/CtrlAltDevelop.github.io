@@ -2,7 +2,9 @@
    this file reads the project cards out of the page, turns the sections into views,
    and drives the room (room.js, or scene.js without 3D). If neither loads, the list layout takes over. */
 import fav, { youtubeId } from './favourites.js?v=20261229c';
-import { createOutside } from './outside.js?v=5';
+import { createOutside } from './outside.js?v=6';
+import { t } from './i18n.js?v=1';
+import { say } from './say.js?v=1';
 import { SEASONS, season, byDate, picked, pick } from './season.js?v=1';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
@@ -10,7 +12,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = root.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
-root.classList.add('stage');
+root.classList.add('stage', 'first');      // first: the view the page opens on is there at once; building the room would hold its fade back
 if (calm) root.classList.add('still');
 $('#year').textContent = new Date().getFullYear();
 
@@ -50,7 +52,7 @@ const FOLDERS = [
 ];
 /* who the visitor said they are: each has a page of that name on the main monitor */
 const ROLES = $$('.view--screen').map((v) => v.dataset.view);
-const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'papers', 'music', 'guitars', 'games', 'films', 'books', 'city'];
+const VIEWS = ['welcome', ...ROLES, 'home', 'work', 'experience', 'about', 'contact', 'papers', 'music', 'guitars', 'games', 'films', 'books', 'city', 'time'];
 const ABOUT = ['about-me', 'approach', 'stack', 'research', 'collaborations'];
 const runner = $('#runner'), stageEl = $('#runner-stage');
 const small = matchMedia('(max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10), (max-height: 560px)');   // a phone, upright or on its side
@@ -59,8 +61,27 @@ const state = { view: 'welcome', wall: 'home', role: null, straight: false, fold
 let world = null;
 const inFolder = (id) => all.filter((x) => x.folder === id);
 
+/* ---------- the larger features: each is one file with one stylesheet, loaded the first time it is needed ----------
+   A file exports create(api) and returns what it offers. api is all it may know about this page. */
+const watchers = [], made = {};
+const FEATURES = { tour: 1, time: 1, live: 1, guide: 1, exchange: 1 };      // name: version
+const api = {
+  t, say, calm, local, small, root, all, state, run: runSite, go: (hash, more) => go(hash, more), get world() { return world; }, get outside() { return outside; },
+  /* f(view, item) after every change of address */
+  onGo(f) { watchers.push(f); }, feature
+};
+function feature(name) {
+  return (made[name] ||= (async () => {
+    const v = FEATURES[name], sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = `/assets/css/${name}.css?v=${v}`;
+    const ready = new Promise((done) => { sheet.onload = sheet.onerror = done; }); document.head.append(sheet);
+    const file = await import(`./${name}.js?v=${v}`); await ready; return file.create(api);
+  })().catch((e) => { console.warn(`${name} did not load.`, e); made[name] = null; return null; }));
+}
+const startTour = () => feature('tour').then((f) => f && f.start());
+document.addEventListener('click', (e) => { if (e.target.closest('[data-tour]')) startTour(); });
+
 /* ---------- the city outside the window ---------- */
-const outside = createOutside({ all, fav, calm, go, run: runSite, room: { umbrella: (taken) => world && world.umbrella && world.umbrella(taken) }, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
+const outside = createOutside({ api, all, fav, calm, go, run: runSite, room: { umbrella: (taken) => world && world.umbrella && world.umbrella(taken) }, rest: (on) => world && world.rest && world.rest(on), fail: () => go('#work') });
 
 /* ---------- tabs (roles, about) ---------- */
 function tabs(name, onPick) {
@@ -88,7 +109,8 @@ const aboutTabs = tabs('about', (i) => { state.note = i; if (world) world.note(i
    #work, #work/<folder>, #work/<project>, #guitars/<id>, #about, #stack ... every old anchor still lands. */
 const ALIAS = { top: 'welcome', hero: 'welcome', main: 'welcome', 'open-source': 'work', story: 'experience' };
 function parse(hash) {
-  const [a, b] = decodeURIComponent(hash.replace(/^#/, '')).split('/');
+  let to; try { to = decodeURIComponent(hash.replace(/^#/, '')); } catch (e) { return { view: 'welcome' }; }      // '#100%' is no address
+  const [a, b] = to.split('/');
   if (a === 'products') return { view: 'work', item: 'product' };
   const v = ALIAS[a] || a;
   if (ABOUT.includes(v)) return { view: 'about', tab: ABOUT.indexOf(v) };
@@ -112,10 +134,13 @@ function askUmbrella(hash) {
 }
 function go(hash, { push = true, focus = true } = {}) {
   let r = parse(hash);
-  if (r.view === 'city' && (root.classList.contains('flat') || world && !root.classList.contains('room3d'))) { hash = '#work'; r = parse(hash); }      // the city needs 3D
+  if (r.view === 'city' && (root.classList.contains('flat') || world && !root.classList.contains('room3d'))) { hash = '#work'; r = parse(hash); if (!push) history.replaceState(null, '', hash); }      // the city needs 3D
   if (r.view === 'city' && !r.item && push && state.view !== 'city' && world && !leaving) { askUmbrella(hash); return; }
   if (push && location.hash !== hash) history.pushState(null, '', hash);
   if (r.tab !== undefined) aboutTabs.pick(r.tab);
+  if (push) root.classList.remove('first');
+  if (r.view === 'city') feature('live');
+  if (r.view === 'time') feature('time').then((f) => { if (f && state.view === 'time') f.show(r.item); });
   const changed = state.view !== r.view, fromPage = ROLES.includes(state.view), fromStreet = state.view === 'city';
   state.view = r.view;
   if (ROLES.includes(r.view)) state.role = r.view; else if (r.view === 'home' || r.view === 'welcome') state.role = null;
@@ -137,9 +162,10 @@ function go(hash, { push = true, focus = true } = {}) {
   placeDeck();
   if (world) world.show(r.view, ROLES.includes(r.view) && $('h2', $('#' + r.view)).textContent, r.view === 'about' && state.note ? ABOUT[state.note] : r.item ? r.view + '/' + r.item : r.view);
   if (r.view === 'city') { if (world) outside.show(r.item); } else outside.hide();
+  watchers.forEach((f) => f(r.view, r.item || ''));
   if ((changed || r.view === 'papers') && focus) { const h = $$(`.view[data-view="${r.view}"] [tabindex="-1"]`).find((x) => !x.closest('[hidden]')); if (h) h.focus({ preventScroll: true }); }
 }
-addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); });
+addEventListener('popstate', () => { if (full) shrinkSite(); go(location.hash, { push: false }); if (location.hash === '#tour') startTour(); });
 // the browser also jumps to the anchor inside a panel; start panels from the top instead
 const toTop = () => $$('.panel').forEach((p) => { p.scrollTop = 0; });
 addEventListener('hashchange', toTop);
@@ -319,16 +345,16 @@ runner.addEventListener('click', (e) => {
 $$('.view--side:not(.view--welcome) .panel, .contact').forEach((p) => { const a = $('#back').cloneNode(true); a.id = ''; a.removeAttribute('id'); a.className = 'key key--back panel__back'; p.prepend(a); });
 
 /* ---------- papers: every title opens that paper alone, at #papers/<id>. All words come from the list under Education ---------- */
-const PAPERS = $$('.paper-list .paper').map((li) => ({ id: li.dataset.id, name: li.dataset.name, title: $('.paper__title', li).textContent, date: $('.paper__date', li).textContent, venue: $('.paper__venue', li).textContent, about: $('.paper__about', li).textContent, how: $('.paper__how', li), file: $('.paper__title a', li).getAttribute('href'), record: $('.card__link', li) }));
+const PAPERS = $$('.paper-list .paper').map((li) => ({ id: li.dataset.id, name: li.dataset.name, title: $('.paper__title', li).textContent, date: $('.paper__date', li).textContent, venue: $('.paper__venue', li).textContent, about: $('.paper__about', li).textContent, access: $('.paper__access', li).textContent, how: $('.paper__how', li), file: $('.paper__title a', li).getAttribute('href'), record: $('.card__link', li) }));
 $$('.paper-list .paper').forEach((li) => { const a = $('.paper__title a', li); a.href = '#papers/' + li.dataset.id; a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('data-paper'); });
 function pickPaper(id) {
   const at = PAPERS.findIndex((p) => p.id === id), p = PAPERS[at], body = $('#papers-body'); $('#papers-intro').hidden = !!p; body.replaceChildren(); body.closest('.panel').scrollTop = 0;
   const link = (q, cls, text) => { const a = el('a', cls, text); a.href = '#papers/' + q.id; return a; };
   if (!p) { const ul = el('ul', 'papers-index'); PAPERS.forEach((q) => { const li = el('li'), a = link(q, ''); a.append(el('b', '', q.name), el('span', '', q.date)); li.append(a); ul.append(li); }); body.append(ul); return; }
-  const read = el('a', 'key key--go', p.file.endsWith('.pdf') ? 'Read the paper' : 'Read on Civilica'), acts = el('div', 'actions'), turn = el('div', 'actions papers-turn'), n = PAPERS.length, h = el('h2', 'papers-title', p.title);
-  read.href = p.file; read.target = '_blank'; read.rel = 'noopener'; if (p.file.endsWith('.pdf')) read.dataset.paper = p.title; acts.append(read); if (p.file !== p.record.getAttribute('href')) { const r = p.record.cloneNode(true); r.className = 'key'; acts.append(r); }
+  const read = el('a', 'key key--go', 'Read the PDF'), record = p.record.cloneNode(true), pdf = p.file.endsWith('.pdf'), acts = el('div', 'actions'), turn = el('div', 'actions papers-turn'), n = PAPERS.length, h = el('h2', 'papers-title', p.title);
+  read.href = p.file; read.target = '_blank'; read.rel = 'noopener'; read.dataset.paper = p.title; if (pdf) acts.append(read); record.className = pdf ? 'key' : 'key key--go'; acts.append(record);
   const before = link(PAPERS[(at + n - 1) % n], 'key', 'Previous'), next = link(PAPERS[(at + 1) % n], 'key', 'Next'); turn.append(before, el('span', '', `${at + 1} / ${n}`), next);
-  h.tabIndex = -1; body.append(el('p', 'paper__date', p.date), h, el('p', 'paper__venue', p.venue), el('p', 'papers-about', p.about), p.how.cloneNode(true), acts, turn);
+  h.tabIndex = -1; body.append(el('p', 'paper__date', p.date), h, el('p', 'paper__venue', p.venue), el('p', 'papers-about', p.about), p.how.cloneNode(true), el('p', 'paper__access', p.access), acts, turn);
 }
 
 /* ---------- the personal corners, filled from favourites.js ---------- */
@@ -413,7 +439,7 @@ async function strum(id, riff) {
 /* ---------- search palette ---------- */
 const palette = $('#palette'), q = $('#palette-q'), results = $('#palette-list');
 let found = [], at = 0;
-const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Papers', '#papers'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The city outside', '#city'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
+const PAGES = [['Résumé on one page', '#hiring'], ['For team leads', '#manager'], ['For developers', '#developer'], ['For clients', '#client'], ['For researchers', '#academic'], ['The room', '#home'], ['Work', '#work'], ['Experience', '#experience'], ['About', '#about-me'], ['How I work', '#approach'], ['Stack', '#stack'], ['Education and publications', '#research'], ['Papers', '#papers'], ['Collaborations', '#collaborations'], ['Contact', '#contact'], ['Guitars', '#guitars'], ['Gramophone', '#music'], ['Games', '#games'], ['Posters', '#films'], ['Books', '#books'], ['The city outside', '#city'], ['The exchange', '#city/exchange'], ['Time machine', '#time'], ['Notes', '/notes/'], ['Packages', '/packages/'], ['Résumé (PDF)', 'assets/Mohammad-Zarif-Resume.pdf']]
   .map(([name, href]) => ({ name, href, desc: 'Page', hay: name.toLowerCase() }));
 function search() {
   const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -483,8 +509,8 @@ addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); openPalette(); return; }
   if (e.ctrlKey && e.altKey && e.code === 'KeyD') { e.preventDefault(); go('#work'); return; }
   if (full && e.key === 'Escape') { closeSite(); return; }
-  if (palette.open || full || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.target.closest('input, textarea, select, .chat')) return;
+  if ($('dialog[open]') || full || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest('input, textarea, select, .chat') && !(e.key === 'Escape' && e.target.type === 'range')) return;
   if (e.key === 'Escape' && state.view !== 'welcome') { go($('#back').getAttribute('href')); return; }
   if (state.view === 'home' && /^Arrow(Left|Right)$/.test(e.key) && turnWall(e.key === 'ArrowRight' ? 1 : -1)) { e.preventDefault(); return; }
   if (state.view === 'city') { if (!e.target.closest('summary') && outside.key(e)) e.preventDefault(); return; }
@@ -574,7 +600,8 @@ jobTabs.pick(0); aboutTabs.pick(0); paintNow(); setLayout('list');
 history.scrollRestoration = 'manual';
 go(location.hash || '#welcome', { push: false, focus: false });
 
-const fab = $('.chat-fab'); if (fab) $('.bar__tools').prepend(fab);
+if (location.hash === '#tour') startTour();
+const fab = $('.chat-fab'); if (fab) { $('.bar__tools').prepend(fab); fab.addEventListener('click', () => feature('guide')); }
 
 /* what the monitor takes turns with, after the code; screens.js draws each kind */
 const FEATURED = ['btcb', 'ohlcv_chart', 'ledger-service'];
@@ -589,7 +616,7 @@ const SCREENS = () => [
 async function enter(kind) {
   const hooks = { pick: onPick, hover: onHover, pins: onPins, screen: onScreen, live: onLive, slow: () => enter('flat') }, old = world;
   const opts = { calm, fav, folders: FOLDERS, screens: SCREENS(), jobs: $$('[data-tabs="job"] [role="tab"]').map((b) => ({ org: b.dataset.org, date: b.dataset.date })) };
-  const make = kind === '3d' ? (await import('./room.js?v=20')).createRoom : (await import('./scene.js?v=20261229d')).createScene;
+  const make = kind === '3d' ? (await import('./room.js?v=21')).createRoom : (await import('./scene.js?v=20261230a')).createScene;
   if (old) old.destroy();
   world = await make(canvas, hooks, opts);
   if (local) window.__scene = world;

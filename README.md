@@ -22,7 +22,10 @@ Plain HTML, CSS and ES modules — no build step, no framework, no dependencies 
 index.html                  all page content; the only source for the scene's text
 assets/css/home.css         home page styles
 assets/css/style.css        styles of the other pages (notes, packages, landing pages)
+assets/css/<feature>.css    styles of city, exchange, time, tour, guide and live, loaded together with their script
 assets/js/app.js            state, routing, album controls, search, live preview, keyboard
+assets/js/i18n.js           t() around every visible text of the newer files, num() and the fonts of the canvases; English only
+assets/js/say.js            the subtitle line that the owner, the tour, the guide and the exchange share
 assets/js/favourites.js     what changes often: jazz link, guitars and songs, games, posters, books
 assets/js/routes.js         3D room: where the camera looks and where the owner stands, one line per address
 assets/js/room.js           3D room: the furniture, the camera and pressing things
@@ -31,6 +34,10 @@ assets/js/me.js             3D room: the owner, a small skeleton with his poses 
 assets/js/room-desk.js      3D room: the three monitors and the MacBook they hang on
 assets/js/room-papers.js    3D room: the wall of the papers, a head wired to one instrument for each paper
 assets/js/room-season.js    3D room: what a season leaves on the window sill, on the door and on the bench
+assets/js/room-time.js      3D room: how it was at a stop of the time machine
+assets/js/time.js           the time machine: the line of years and its keys
+assets/js/timeline.js       its stops, and SINCE, the day each project stands at
+assets/js/tour.js           the one-minute tour: its stops and words, the strip with the keys, the last card
 assets/js/screens.js        3D room: what the desk's monitor takes turns with
 assets/js/season.js         the four seasons: picked by the date or the visitor, their colours, weather and words
 assets/js/outside.js        the city: the question at the door, the card, the map, the lift's buttons, loading it on the first visit
@@ -42,6 +49,16 @@ assets/js/city-season.js    the city: the trees, the ground, the roofs and the c
 assets/js/inside.js         the city: the lift and the wall of a floor, one look per building
 assets/js/cabins.js         the city: the cabins of the four lifts, and the phone box
 assets/js/city-weather.js   the city: rain, snow, leaves, petals, fireflies, wet street, light
+assets/js/city-exchange.js  the city: the front, the hall and the ticker of the exchange
+assets/js/city-power.js     the city: the power cut, building by building
+assets/js/city-people.js    the city: the other visitors, their names and bubbles
+assets/js/city-lot.js       the city: the fenced lot with a crane, where nothing was built yet
+assets/js/live.js           the city: who else is here, gestures and a game together; its server is worker/city
+assets/js/exchange.js       the hall of the exchange: opening, trading, the red button and the way back
+assets/js/exchange/         its desk: desk.js (the page's side), desk-worker.js and desk.py (matching-engine in a worker),
+                            ledger.js (the account book), ui-*.js (the panels)
+assets/js/vendor/pyodide/   Python in WebAssembly and matching-engine; made by scripts/build-exchange.sh, do not edit
+exchange-chart/             the candle chart, built from tools/exchange-chart/, do not edit
 assets/js/rain.js           the city: the sound of rain, wind or crickets, synthesised in the browser
 assets/js/scene.js          the flat room, used without 3D or on a slow device: the owner's poses and walking, camera, album, picking
 assets/js/things.js         the drawings (wall, desk, shelf, guitars, posters, the owner), flat SVG
@@ -50,8 +67,11 @@ assets/js/sound.js          four riffs of our own and eight old, copyright-free 
 assets/js/live-meta.js      live versions, topics and counts from pub.dev, PyPI, GitHub
 assets/js/pkg-stats.js      pub.dev download totals
 assets/js/chat.js           AI chat
+assets/js/guide.js          AI chat: walks to the place an answer is about, and compares a job ad with the site
 assets/img/covers/          one 960x600 WebP of each project's own site
 assets/img/studies/         screenshots for the case studies, one folder per project
+scripts/, tests/, tools/    see "Checks and build scripts"
+worker/, worker/city/       the two Cloudflare Workers: the chat, and the other visitors
 ```
 
 The home page is one flat wall with a desk seen from behind, and the owner sitting at it. Whatever is
@@ -88,6 +108,11 @@ wears sunglasses, in the room too. With reduced motion nothing rides or slides: 
 The phone box at the end of the street is `#city/phone`: he makes a call there, beside the words of the contact page, which are copied
 from `#contact` so that they are written once.
 
+Between the first two buildings stands the exchange, `#city/exchange`: no lift, one hall, filled by `exchange.js`.
+
+A larger feature is one file with a `create(api)` and one stylesheet, listed with its version in `FEATURES` in `app.js` and loaded the
+first time it is needed.
+
 The season follows the date (`season.js`), and the flower, parasol, leaf or snowflake key in the top bar picks another. It changes the
 weather, trees, roofs, people and sounds of the city, the view from the window, the string lights and small things in the room.
 
@@ -103,22 +128,43 @@ arrow keys flick through whatever the current view holds. Every project has a li
 Without JavaScript the page is an ordinary document. If the scene fails to load, the work view
 uses the list layout.
 
+## The exchange
+
+`#city/exchange` runs the published `matching-engine` package in a web worker, on Pyodide. Nothing heavy is loaded before "Open the
+market" is pressed. The market, its four bots and the money are invented. An order is confirmed only after the log is written and
+flushed to a file of the browser (OPFS). "Break it" ends the worker in the middle of a write; "Start it again" recovers from the log
+and compares the market with what was confirmed before.
+
+To raise the version of Pyodide or of the engine, change it with its checksum in `scripts/build-exchange.sh` and run the script. After a
+change in `tools/exchange-chart/`, run `tools/exchange-chart/build.sh`. Both write several MB into git, so do it rarely.
+
+## The time machine
+
+`#time` and `#time/<stop>` show the room as it was, and from there the street of that day. The stops are in `timeline.js`, and each of them
+is something `index.html` already says. **When you add a project card, add its first release to `SINCE` there**, or, when its
+code is private, the last update of its repository to `UPDATED`. The test fails without it.
+
+## The tour
+
+`#tour` shows the site in one minute. With reduced motion the visitor steps through it himself. `/?tour=record#tour` hides the keys and
+the cursor for a recording; `scripts/record-tour.mjs` makes the video by itself. Videos do not belong in this repository.
+
 ## Running locally
 
 No tooling required — serve the folder over HTTP (ES modules won't load from `file://`):
 
 ```bash
-python3 -m http.server 4321
+python3 -m http.server 5280 --bind 127.0.0.1
 ```
 
-Then open <http://localhost:4321>.
+Then open <http://localhost:5280>. The two workers accept this port, and the page finds a local `worker/city` by itself.
 
 ## Notes
 
 - The scene updates only while something moves, and stops after 40 seconds without input.
 - `prefers-reduced-motion` and the "Reduce effects" button replace every movement with a cut.
 - Everything in the scene is drawn in code; there are no image or model files for it.
-- Bump the `?v=` query in `index.html` and `app.js` when a script or stylesheet changes.
+- Bump the `?v=` query wherever a changed script or stylesheet is loaded: `index.html`, the imports, and `FEATURES` in `app.js`.
 
 ## Changing the songs, games, posters and books
 
@@ -132,11 +178,30 @@ YouTube's own player. Nothing is loaded before a click.
 The papers on the shelf, on the wall (`#papers`) and alone (`#papers/<id>`) all come from the list under Education in `index.html`; edit them
 there. A new paper also needs its `data-id` in `PAPERS` (`room-papers.js`) and a line in `routes.js`.
 
+## Checks and build scripts
+
+```bash
+python3 scripts/check-pages.py                       # local links, preview images, structured data
+for t in timeline tour guide exchange-ledger exchange-ui live city; do node "tests/$t.mjs"; done
+node worker/test.mjs && node worker/city/test.mjs
+```
+
+`tests/exchange-crash.mjs` is optional and needs playwright-core and the local server: it crashes the exchange many times in a real
+browser and checks that nothing confirmed is lost. How to run it is at the top of the file.
+
+```
+scripts/build-case-studies.py   the case study pages, the sitemap and the structured data
+scripts/build-knowledge.py      what the AI chat knows; needs the network and a signed-in GitHub CLI
+scripts/build-exchange.sh       Pyodide and matching-engine for the exchange
+scripts/record-tour.mjs         the tour as a video
+tools/exchange-chart/           the Flutter source of the candle chart, with its build.sh
+```
+
 ## Adding a project
 
 Add an `<article class="pkg pkg--mini" id="p-<slug>" data-kind="..." data-slug="<slug>">` to
 `#catalog` in `index.html` and a cover at `assets/img/covers/<slug>.webp`. The shelf, list,
-search and counters read the card. A public repository with a release and no card appears on its
+search and counters read the card. Its date goes into `SINCE` in `assets/js/timeline.js`. A public repository with a release and no card appears on its
 own with a plain cover. `data-kind` picks the folder; `data-folder="personal"` moves a card to Personal.
 
 ## Updating the résumé
@@ -149,8 +214,8 @@ meta and Open Graph descriptions, the JSON-LD `Person`, and `assets/img/og-cover
 
 ## Page structure
 
-Views run Welcome, the five visitor pages, Home (the room), Work, Experience, About, Contact, plus the personal corners `#music`, `#guitars`,
-`#games`, `#films` and `#books`. About holds five tabs: About, How I work, Stack, Education and Open source.
+Views run Welcome, the five visitor pages, Home (the room), Work, Experience, About, Contact, Papers, City and Time, plus the personal
+corners `#music`, `#guitars`, `#games`, `#films` and `#books`. About holds five tabs: About, How I work, Stack, Education and Open source.
 The role buttons in Experience are the log on the vertical monitor.
 
 ## Project pages
@@ -201,6 +266,15 @@ Gemini, from the text in `assets/knowledge.txt`. The API key lives in a free Clo
 rebuild the knowledge after editing the page, a note or a product landing page (`btcb`, `business-os`,
 `cheshmak`) with `python3 scripts/build-knowledge.py`. The
 button stays hidden until `<meta name="chat-endpoint">` in `index.html` is filled in.
+
+`guide.js` goes to the place an answer is about, if the visitor chose "Show me". "Paste a job ad" compares an ad with the site and shows
+the gaps as clearly as the matches; it appears only when the deployed worker can do it, so deploy `worker/` again after changing it.
+
+## Other visitors in the street
+
+`live.js` shows who else is in `#city`. The server is a second free Cloudflare Worker with a Durable Object; its setup, limits and
+privacy are in [`worker/city/README.md`](worker/city/README.md). While `<meta name="city-endpoint">` in `index.html` is empty, the live
+site shows nothing of it.
 
 ## License
 

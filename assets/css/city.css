@@ -1,0 +1,26 @@
+/* The city: the hall of the exchange, its picture and the empty lots on the map. outside.js loads this file with the street; the rest of
+   the city is in home.css. */
+.view--city[data-place="exchange"] :is(.on-street, .lift, .floor, .booth), .view--city:not([data-place="exchange"]) .hall { display: none; }
+
+/* the hall: what .floor is to a project. exchange.css lays out what is in it */
+.hall { position: absolute; inset-inline: 21% var(--gap); top: calc(var(--bar) + .6rem); bottom: 1rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: .4rem; pointer-events: auto; }
+.hall:focus { outline: none; }
+.hall__note { display: grid; justify-items: start; gap: 1rem; width: min(30rem, 100%); padding: 1.4rem 1.6rem 1.6rem; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--r-l); }
+
+/* the map */
+.map__pic[data-look="exchange"] { width: 2.7rem; border-radius: 0; background: linear-gradient(var(--tint), var(--tint)) 50% 0 / 100% 46% no-repeat, linear-gradient(var(--tint), var(--tint)) 50% 100% / 100% 10% no-repeat, repeating-linear-gradient(90deg, var(--tint) 0 5px, rgb(16 14 32 / .55) 5px 10px) 50% 100% / 100% 60% no-repeat; clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 48%, 95% 48%, 95% 90%, 100% 90%, 100% 100%, 0 100%, 0 90%, 5% 90%, 5% 48%, 0 48%); }
+[data-theme="light"] .map__pic[data-look="exchange"] { --tint: var(--s-honey) !important; }
+.map__pic[data-look="lot"] { opacity: .85; border-radius: 0; background: repeating-linear-gradient(90deg, var(--s-honey) 0 5px, transparent 5px 7px) 50% 100% / 100% 34% no-repeat, linear-gradient(var(--ink-2), var(--ink-2)) 30% 0 / 3px 100% no-repeat, linear-gradient(var(--ink-2), var(--ink-2)) 0 10% / 100% 3px no-repeat; }
+
+/* the street is not mirrored, so the keys for left and right keep their sides on a page that is read from right to left */
+[dir="rtl"] .city__card #city-next { order: 1; } [dir="rtl"] .city__card #city-prev { order: 2; }
+.city__card #city-open:disabled { opacity: .6; cursor: default; box-shadow: none; }
+
+@media (min-width: 821px) and (max-width: 1180px) { .hall { inset-inline-start: 17%; } }
+@media (max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10) {
+  .hall { inset-inline: 0; top: 30%; bottom: calc(var(--foot) + env(safe-area-inset-bottom)); padding: 0 var(--gap) 1rem; }
+  .map__pic[data-look="exchange"] { width: 1.9rem; }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 9/10) {      /* a phone on its side: the names in two lines */
+  .map__b { width: 3.6rem; font-size: .68rem; line-height: 1.1; white-space: normal; } .map__b span { height: 1.5rem; max-width: 3.4rem; display: grid; place-items: center; }
+}

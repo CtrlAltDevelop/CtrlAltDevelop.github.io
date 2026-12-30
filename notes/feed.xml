@@ -6,7 +6,14 @@
 <atom:link href="https://ctrlaltdev.me/notes/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short engineering notes on Flutter, Python backends and money-moving systems.</description>
 <language>en</language>
-<lastBuildDate>Thu, 17 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>How my site became a city, without a framework</title>
+<link>https://ctrlaltdev.me/notes/site-as-a-city/</link>
+<guid isPermaLink="true">https://ctrlaltdev.me/notes/site-as-a-city/</guid>
+<pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+<description>Behind the scenes of this site: a street of plain Three.js, a real matching engine in the browser, what a crash does to its log, and what is still missing.</description>
+</item>
 <item>
 <title>One WebSocket, many screens: ref-counted subscriptions in Dart</title>
 <link>https://ctrlaltdev.me/notes/websocket-hub-flutter/</link>
@@ -26,7 +33,7 @@
 <link>https://ctrlaltdev.me/notes/three-js-particle-name/</link>
 <guid isPermaLink="true">https://ctrlaltdev.me/notes/three-js-particle-name/</guid>
 <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
-<description>How this site turns its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.</description>
+<description>How an earlier version of this site turned its hero name into Three.js particles while keeping a real h1 for search engines, screen readers and reduced-motion users.</description>
 </item>
 <item>
 <title>Idempotency keys and row locks in a double-entry ledger</title>

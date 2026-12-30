@@ -1,8 +1,12 @@
-/* Inside a building: the cabin of its lift (cabins.js), and the wall of a floor. Both are one flat wall seen straight on, like the walls of the
+/* Inside a building: the cabin of its lift (cabins.js), the hall of the exchange (city-exchange.js), and the wall of a floor. All are one flat wall seen straight on, like the walls of the
    room; the words and pictures hang on it as ordinary HTML (floor.js). Each building has its own wall (look in towers.js).
    city.js moves the camera and the owner. */
 import * as THREE from './vendor/three.module.min.js';
-import { furnishCabin } from './cabins.js?v=2';
+import { furnishCabin } from './cabins.js?v=3';
+import { exchangeHall } from './city-exchange.js?v=1';
+import { createGlow } from './city-weather.js?v=2';
+import { createPower } from './city-power.js?v=1';
+import { paintFont } from './i18n.js?v=1';
 
 export const WALL = -0.7;      // where the wall stands; he walks in front of it
 
@@ -53,17 +57,18 @@ export function buildInside({ light, look, tint, small }) {
 
   /* ---------- the cabin, or the phone box (cabins.js) ---------- */
   const near = new THREE.Group(), live = []; lift.add(near);
-  const ground2 = furnishCabin(look, { THREE, c, light, put, box, rod, ball, plain, mixed, drawn: (w, h, draw, px) => plain('#FFFFFF', { map: drawn(w, h, draw, px) }), tiled, T, W, H, Z, dark, lift, near, moving: live, small });
-  put(new THREE.PlaneGeometry(40, 24).rotateX(-Math.PI / 2), plain(ground2), lift, 0, 0, look === 'booth' ? 8.6 : Z + 12);
+  const hall = look === 'exchange', ground2 = (hall ? exchangeHall : (kit) => furnishCabin(look, kit))({ THREE, c, light, put, box, rod, ball, plain, mixed, drawn: (w, h, draw, px) => plain('#FFFFFF', { map: drawn(w, h, draw, px) }), tiled, T, W, H, Z, dark, lift, near, moving: live, small, glow: hall && createGlow() });
+  put(new THREE.PlaneGeometry(40, 24).rotateX(-Math.PI / 2), plain(ground2, { userData: { power: 'wall' } }), lift, 0, 0, look === 'booth' ? 8.6 : Z + 12);
+  const power = hall && createPower({ light, edges: Array.from({ length: 9 }, (_, i) => -6.4 + i * 1.6) }); if (power) power.wire(lift);      // one lamp after another
 
   return {
-    scene,
+    scene, power,
     /* which of the two is seen, and the number over the doors */
     show(kind, label) {
       lift.visible = kind === 'lift'; floor.visible = kind === 'floor'; if (sign.map) sign.map.dispose();
-      sign.map = drawn(0.48, 0.14, (g, w, h) => { g.fillStyle = dark; g.fillRect(0, 0, w, h); g.fillStyle = T; g.font = `700 ${h * 0.7}px "JetBrains Mono"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label || '', w / 2, h * 0.54); }, 256); sign.needsUpdate = true;
+      sign.map = drawn(0.48, 0.14, (g, w, h) => { g.fillStyle = dark; g.fillRect(0, 0, w, h); g.fillStyle = T; g.font = `700 ${h * 0.7}px ${paintFont()}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label || '', w / 2, h * 0.54); }, 256); sign.needsUpdate = true;
     },
     step(t, x) { bay.position.x = near.position.x = x; for (const f of floor.visible ? moving : live) f(t, x); },
-    destroy() { scene.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.material) { if (n.material.map) n.material.map.dispose(); n.material.dispose(); } }); tones.dispose(); }
+    destroy() { scene.traverse((n) => { if (n.geometry) n.geometry.dispose(); if (n.isInstancedMesh) n.dispose(); if (n.material) { if (n.material.map) n.material.map.dispose(); n.material.dispose(); } }); tones.dispose(); }
   };
 }

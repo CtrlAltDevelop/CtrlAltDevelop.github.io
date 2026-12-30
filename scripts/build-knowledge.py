@@ -2,9 +2,11 @@
 """Rebuild assets/knowledge.txt, the text the chat assistant answers from, out of index.html, the notes and the product landing pages.
 
 Run after editing the page:  python3 scripts/build-knowledge.py
+Needs the network and a signed-in GitHub CLI. If anything does not answer it stops, and the old file stays as it was.
 The Cloudflare Worker fetches the published file, so no redeploy is needed.
 """
 import json, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -54,16 +56,17 @@ class Text(HTMLParser):
 
 
 def get_json(url):
-    """Public JSON over HTTPS via curl (uses the system certificates); None on any failure,
-    so the build never breaks offline."""
+    """Public JSON: GitHub through gh, because its limit without an account is soon used up; the rest via curl
+    (uses the system certificates). A missing answer ends the build: a file without it would look complete."""
+    github = url.startswith("https://api.github.com/")
     try:
-        out = subprocess.run(["curl", "-fsSL", "-m", "20", "-H", "Accept: application/json",
+        out = subprocess.run(["gh", "api", url] if github else
+                             ["curl", "-fsSL", "-m", "20", "-H", "Accept: application/json",
                               "-A", "portfolio-knowledge-build", url],
-                             capture_output=True, text=True, check=True).stdout
+                             capture_output=True, encoding="utf-8", check=True, timeout=30).stdout
         return json.loads(out)
-    except Exception as e:  # noqa: BLE001
-        print(f"warning: {url}: {e}", file=sys.stderr)
-        return None
+    except (OSError, subprocess.SubprocessError, ValueError) as e:
+        sys.exit(f"{url}: {e}\n{getattr(e, 'stderr', None) or ''}\nassets/knowledge.txt was not changed.")
 
 
 def day(iso):
@@ -72,11 +75,9 @@ def day(iso):
 
 def github_section():
     repos = get_json("https://api.github.com/users/CtrlAltDevelop/repos?per_page=100&type=owner")
-    if not repos:
-        return ""
     out = ["", "ALL PUBLIC GITHUB REPOSITORIES (github.com/CtrlAltDevelop), from the GitHub API:"]
     for r in sorted(repos, key=lambda r: r["name"].lower()):
-        if r["name"] in (".github", "CtrlAltDevelop") or r["name"].endswith(".github.io"):
+        if r.get("private") or r["name"] in (".github", "CtrlAltDevelop") or r["name"].endswith(".github.io"):
             continue
         flags = [f for f, on in (("archived", r.get("archived")), ("fork", r.get("fork"))) if on]
         lic = (r.get("license") or {}).get("spdx_id")
@@ -93,11 +94,11 @@ def registry_section(page):
     dart = sorted(set(re.findall(r"pub\.dev/packages/([\w]+)", page)))
     py = sorted(set(re.findall(r"pypi\.org/project/([\w.\-]+)", page)))
     out = ["", "LIVE PACKAGE DATA from pub.dev and PyPI (at build time):"]
-    for n in dart:
-        info = get_json(f"https://pub.dev/api/packages/{n}")
-        score = get_json(f"https://pub.dev/api/packages/{n}/score")
-        if not info or not score:
-            continue
+    with ThreadPoolExecutor(3) as pool:
+        infos = list(pool.map(get_json, [f"https://pub.dev/api/packages/{n}" for n in dart]))
+        scores = list(pool.map(get_json, [f"https://pub.dev/api/packages/{n}/score" for n in dart]))
+        pypi = list(pool.map(get_json, [f"https://pypi.org/pypi/{n}/json" for n in py]))
+    for n, info, score in zip(dart, infos, scores):
         latest = info.get("latest", {})
         pub = latest.get("pubspec", {})
         sdk = [t.split(":")[1] for t in score.get("tags", []) if t.startswith("sdk:")]
@@ -110,10 +111,7 @@ def registry_section(page):
         out.append(f"- {n} (Dart/Flutter, pub.dev): version {latest.get('version')}, published {day(latest.get('published'))}; "
                    f"{stats}SDK: {', '.join(sdk) or 'dart'}; "
                    f"platforms: {', '.join(plat) or 'n/a'}. {pub.get('description', '')} https://pub.dev/packages/{n}")
-    for n in py:
-        d = get_json(f"https://pypi.org/pypi/{n}/json")
-        if not d:
-            continue
+    for n, d in zip(py, pypi):
         i = d["info"]
         files = d["releases"].get(i["version"]) or []
         out.append(f"- {n} (Python, PyPI): version {i['version']}, published {day(files[0]['upload_time_iso_8601']) if files else 'n/a'}; "

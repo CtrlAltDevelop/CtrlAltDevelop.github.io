@@ -249,7 +249,7 @@ export function createScene(svg, hooks, opts) {
   document.addEventListener('visibilitychange', wake);
 
   const api = {
-    theme: wake, add() {}, wake, who, hit,
+    theme: wake, add() {}, at() {} /* the years are only in the 3D room */, wake, who, hit,
     show(v, title) { sheet = title ? { name: title, color: 'var(--s-pale)' } : null; paintWide(); if (v !== view) { view = v; coffee = 0; svg.classList.remove('is-brewing'); setHot(null); paintLog(); } arrange(); aim(); },
     folder(id, items) { const same = id === folderId && items.length === list.length; folderId = id; list = items; if (!same) { page = 0; if (id) { const f = folders.find((q) => q.id === id); if (A.s.v < 1) { A.x.v = f.x; A.y.v = FOLD.y + 30; } } } if (id) paintAlbum(); arrange(); aim(); },
     cursor(i) { cur = i; if (folderId) { if (!setPage(Math.floor(i / per()))) markCard(); } arrange(); },

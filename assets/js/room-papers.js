@@ -1,6 +1,7 @@
 /* The papers on the left wall. A head with its brain signals hangs in the middle; a wire goes from it to one instrument for each paper:
    scans on a light box, an EEG screen, a lie detector, a phone and a drawing test. Pressing one opens #papers/<id>.
    Which papers there are, and their names, is read from the list under Education in index.html. x and y are those of the wall. */
+import { t, paintFont } from './i18n.js?v=1';
 export const PAPERS = {
   alzheimer: { at: [-1.85, 1.9], color: 'cyan', from: [-0.2, 0.2] },
   epilepsy: { at: [-0.7, 1.9], color: 'yellow', from: [0.17, 0.24] },
@@ -70,20 +71,21 @@ export function furnishPapers(wall, { THREE, c, light, put, group, box, rod, pla
   function rounded(w, h, r) { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return s; }
 
   const ink = (id) => (light && PAPERS[id].color === 'yellow' ? c('honey') : c(PAPERS[id].color)), rest = () => c(light ? 'furn' : 'dim');
+  parts.hung = { head };      // what hangs here, for the room as it was (room-time.js)
   papers.forEach(({ id, name, title }) => {
-    const p = PAPERS[id]; if (!p) return; const [x, y] = p.at, wide = id === 'truth-in-speech', side = Math.sign(x - HEAD[0]), g = group(root, x, y, 0); MAKE[id](g);
+    const p = PAPERS[id]; if (!p) return; const [x, y] = p.at, wide = id === 'truth-in-speech', side = Math.sign(x - HEAD[0]), set = parts.hung[id] = group(root, 0, 0, 0), g = group(set, x, y, 0); MAKE[id](g);
     /* the name below it, on a small plate in the colour of its wire */
-    const pw = 0.38, ph = 0.062; put(new THREE.PlaneGeometry(pw, ph), drawn(pw, ph, (q, w, h) => { q.fillStyle = c('black'); q.fillRect(0, 0, w, h); q.fillStyle = c(p.color); q.fillRect(0, 0, w * 0.022, h); q.fillStyle = '#ECEAF7'; q.font = `700 ${h * 0.54}px "JetBrains Mono"`; q.textBaseline = 'middle'; q.fillText(name, w * 0.065, h * 0.54); }, 512), g, 0, wide ? -0.18 : -0.275, 0.006);
+    const pw = 0.38, ph = 0.062; put(new THREE.PlaneGeometry(pw, ph), drawn(pw, ph, (q, w, h) => { q.fillStyle = c('black'); q.fillRect(0, 0, w, h); q.fillStyle = c(p.color); q.fillRect(0, 0, w * 0.022, h); q.fillStyle = '#ECEAF7'; q.font = `700 ${h * 0.54}px ${paintFont()}`; q.textBaseline = 'middle'; q.fillText(name, w * 0.065, h * 0.54, w * 0.92); }, 512), g, 0, wide ? -0.18 : -0.275, 0.006);
     tag(g, { paper: id, name: title });
     const [a, b] = p.from, sx = HEAD[0] + a, sy = HEAD[1] + b, skin = plain(rest());
     /* the lie detector hangs below the head: its wire goes round the back of it */
     const way = wide ? [[sx, sy, 0.02], [sx - 0.17, sy - 0.01, 0.01], [HEAD[0] - 0.31, sy - 0.22, 0.01], [HEAD[0] - 0.29, sy - 0.5, 0.012], [HEAD[0] - 0.2, y + 0.25, 0.014], [x - 0.2, y + 0.135, 0.02]] : [[sx, sy, 0.02], [sx + side * 0.05, sy + (b > 0.15 ? 0.05 : -0.02), 0.014], [(sx + x - side * 0.2) / 2, (sy + y) / 2 + (b > 0.15 ? 0.05 : -0.06), 0.014], [x - side * (id === 'android-health' ? 0.12 : 0.18), y + (b > 0.15 ? 0.02 : 0.08), 0.02]];
-    const curve = tube(way, 0.0055, skin, root), node = plain(c(p.color)); put(new THREE.SphereGeometry(0.017, 14, 10), node, root, sx, sy, 0.022);
+    const curve = tube(way, 0.0055, skin, set), node = plain(c(p.color)); put(new THREE.SphereGeometry(0.017, 14, 10), node, set, sx, sy, 0.022);
     wires[id] = { curve, skin }; spark[id] = [0, 1, 2].map(() => loose(new THREE.SphereGeometry(0.014, 10, 8), ink(id), root, 0, 0, 0));
     const run = parts.toys['signal-' + id] = { name: title, secs: 3.4, step(t) { spark[id].forEach((s, i) => { const k = (t - i * 0.42) / 1.7; s.visible = t < 3.4 && k > 0 && k < 1; if (s.visible) curve.getPointAt(soft(k), s.position); }); } }; run.step(9);
   });
   /* pressing the head sends a signal to all of them */
-  toy('brain', head, 'Brain signals', 3.4, (t) => { for (const id in wires) parts.toys['signal-' + id].step(t); head.scale.setScalar(1 + (t < 3.4 ? 0.02 * Math.sin(t * 9) * Math.exp(-t) : 0)); });
+  toy('brain', head, t('Brain signals'), 3.4, (t) => { for (const id in wires) parts.toys['signal-' + id].step(t); head.scale.setScalar(1 + (t < 3.4 ? 0.02 * Math.sin(t * 9) * Math.exp(-t) : 0)); });
   /* the wire of the open paper is lit */
   parts.paper = (open) => { for (const id in wires) wires[id].skin.color.set(id === open ? ink(id) : open ? rest() : ink(id)); }; parts.paper('');
 }
