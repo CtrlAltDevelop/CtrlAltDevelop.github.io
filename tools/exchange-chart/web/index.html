@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Candle chart</title>
+  <script>
+    /* A frame whose colour scheme differs from the page's gets an opaque white or black background from the browser. */
+    if (window.frameElement) document.documentElement.style.colorScheme = getComputedStyle(window.frameElement).colorScheme;
+  </script>
+  <style>
+    /* An up or down swipe scrolls the page around the frame; sideways and two fingers are the chart's.
+       Flutter sets touch-action itself, so this one has to win. */
+    body { margin: 0; touch-action: pan-y !important; }
+    #failed { margin: 1rem; font: 14px/1.5 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <script>
+    {{flutter_js}}
+    {{flutter_build_config}}
+    /* Anything that goes wrong before the first frame means there is no chart: say so here and tell the page. */
+    const failed = (error) => {
+      if (document.getElementById('failed')) return;
+      console.error('exchange-chart did not start', error);
+      const p = document.createElement('p');
+      p.id = 'failed'; p.setAttribute('role', 'alert'); p.textContent = 'The chart could not start in this browser.';
+      document.body.append(p);
+      if (window.parent !== window) window.parent.postMessage({ type: 'failed' }, location.origin);
+    };
+    const onError = (e) => failed(e.reason || e.error);
+    addEventListener('error', onError); addEventListener('unhandledrejection', onError);
+    addEventListener('flutter-first-frame', () => { removeEventListener('error', onError); removeEventListener('unhandledrejection', onError); });
+
+    /* skwasm, the small renderer kept here, needs both of these; without them (http on a local address, say) CanvasKit draws */
+    const skwasm = 'ImageDecoder' in window && 'v8BreakIterator' in Intl;
+    _flutter.loader.load({ config: {
+      ...(skwasm ? {} : { renderer: 'canvaskit' }),
+      canvasKitVariant: 'full',              // the only one kept for browsers that cannot run the WebAssembly build
+      suppressMultithreadingWarning: true,   // one thread is plenty for one chart
+      fontFallbackBaseUrl: 'no-fonts/',      // never ask fonts.gstatic.com; the one font here has every letter used
+    } }).catch(failed);
+  </script>
+</body>
+</html>
