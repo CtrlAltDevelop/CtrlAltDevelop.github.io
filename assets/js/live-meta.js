@@ -5,6 +5,7 @@
    archived counts towards the repository tally, and every one of those that has
    a published release gets a card. Publish a release and the package appears
    here; archive a repository and its card goes away. Nothing to edit twice.
+   The site's own repository, the profile and .github are counted but get no card.
 
    The cards already in index.html are the baseline: they are what Google indexes
    and what a visitor without JavaScript reads, and they cover the packages that
@@ -28,7 +29,7 @@
   var PKG_CACHE = 'pkg-meta-v2';          // sessionStorage: registry lookups
   var PKG_TTL = 6 * 60 * 60 * 1000;
 
-  var GH_CACHE = 'gh-index-v1';           // localStorage: the account index
+  var GH_CACHE = 'gh-index-v2';           // localStorage: the account index
   var GH_TTL = 24 * 60 * 60 * 1000;
 
   var MAX_TOPICS = 7;                     // the tag row is one or two lines by design
@@ -373,7 +374,8 @@
         // ones that have a card are released by definition and read their version
         // from pub.dev or PyPI, which costs nothing against the GitHub limit.
         var unknown = repos.filter(function (repo) {
-          return !repo.fork && !repo.archived && !known[repo.name.toLowerCase()];
+          var own = /^\.github$|\.github\.io$/i.test(repo.name) || repo.name === owner;      // about this account, not projects
+          return !repo.fork && !repo.archived && !own && !known[repo.name.toLowerCase()];
         });
 
         return Promise.all(unknown.map(function (repo) {
