@@ -66,23 +66,26 @@ export function create(api) {
     got[mine] += +qty;
   }
 
+  /* nothing under the card can be pressed; the focus waits on the hall until the card has its words */
+  const rest = () => { if (deck.contains(document.activeElement) && box.parentElement) box.parentElement.focus({ preventScroll: true }); deck.inert = true; };
+
   /* ---------- opening ---------- */
   async function start() {
     show('loading'); gate.loading(); chart.start();
     try { await desk.open(); } catch (e) { if (phase === 'loading' && desk.status === 'closed') show('paused'); }      // the status event has said why
   }
   function opened() {
-    const mine = box.contains(document.activeElement) || document.activeElement === document.body, first = !box.classList.contains('is-open');
+    const mine = box.parentElement && box.parentElement.contains(document.activeElement) || document.activeElement === document.body, first = !box.classList.contains('is-open');
     show('open'); gate.hide(); box.classList.add('is-open'); deck.inert = false; if (mine && first) head.h.focus({ preventScroll: true });
     if (first) setTimeout(() => { if (!on || phase !== 'open') return; const open = now.account ? now.account.orders.length : 0; say(open ? t('Welcome back. Your account was read from the log, with {orders} still open.', { orders: orders(open) }) : t('It is a real engine, so be rough. The red button is there to be pressed.'), { ms: SAID }); }, 700);
   }
   async function fresh() {
-    story.hide(); dark(false); box.classList.remove('is-open', 'is-told'); deck.inert = true; chart.stop(); show('loading'); gate.loading(); chart.start();
+    story.hide(); dark(false); box.classList.remove('is-open', 'is-told'); rest(); chart.stop(); show('loading'); gate.loading(); chart.start();
     try { await desk.reset(); } catch (e) { console.warn('No new market.', e); }
   }
 
   /* ---------- the red button ---------- */
-  const dark = (yes) => { box.classList.toggle('is-dark', yes); if (yes) { deck.inert = true; deck.scrollTop = 0; box.classList.add('is-told'); } if (on) light(yes); };
+  const dark = (yes) => { box.classList.toggle('is-dark', yes); if (yes) { rest(); deck.scrollTop = 0; box.classList.add('is-told'); } if (on) light(yes); };
   async function smash() {
     if (phase !== 'open') return; show('breaking'); ticket.quiet(); say('');
     let crash; try { crash = await desk.crash(); } catch (e) { console.warn('It could not be broken.', e); if (phase === 'breaking') show(desk.status === 'open' ? 'open' : 'down'); return; }

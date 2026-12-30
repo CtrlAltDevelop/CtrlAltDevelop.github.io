@@ -17,7 +17,7 @@ const press = (s) => { const n = $(s); if (n) n.click(); };
 /* the result itself, where a small panel shows only the top of the page */
 function job(name) { press(`[data-tabs="job"] [data-org="${name}"]`); const panel = $('#experience .panel'), now = $('#experience [role="tabpanel"]:not([hidden])'), bar = $('#experience .tabs'); if (!now) return; const down = now.getBoundingClientRect().top - panel.getBoundingClientRect().top; if (down > panel.clientHeight / 2) panel.scrollTop += down - bar.offsetHeight; }
 /* the stops. hello: the whole room is too small on an upright screen, and not there in the list; the first page says his name instead.
-   secs is a weight, near to the seconds it gets. act: once its view is there; the market is 10 MB, so only a recording opens it unasked. Every fact is in index.html */
+   secs is a weight, near to the seconds it gets. act: once its view is there; the market is 9 MB, so only a recording opens it unasked. Every fact is in index.html */
 export function stopsFor({ city, exchange, hello }) {
   const both = [
     { hash: hello ? '#welcome' : '#home', secs: 7.5, name: t('Who I am'), line: t('Hi, I’m Mohammad. I build trading apps in Flutter, and the Python services behind them. Nine years of writing software so far.') },
@@ -101,7 +101,7 @@ export function create(api) {
 
   /* ---------- the visitor ---------- */
   function aside() { if (mode !== 'on') return; turn++; run(false); say(''); look('aside'); dispatchEvent(new Event('resize')); }
-  function resume() { const push = location.hash !== list[cur].hash; run(true); to(cur, push); }
+  function resume() { const push = location.hash !== list[cur].hash; run(true); to(cur, push); lead().focus({ preventScroll: true }); }
   function key(e) {
     if (mode !== 'on') return; if (e.ctrlKey || e.metaKey || e.altKey) { if (/^Key[KD]$/.test(e.code)) aside(); return; }
     const control = e.target.closest('button, a, input, textarea, select, summary'), mine = bar.contains(e.target), ahead = rtl ? 'ArrowLeft' : 'ArrowRight';

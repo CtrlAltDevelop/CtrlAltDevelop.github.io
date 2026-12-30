@@ -30,7 +30,7 @@ export function createOutside({ api, all, fav, calm, go, run, rest, fail, room }
   const hooks = {
     near(stop, i, n) {
       const lot = stop.kind === 'tower' && !stop.floors.length; $('#city-n').textContent = lot ? t('Empty lot') : stop.kind === 'tower' ? floorsOf(stop) : stop.kind === 'hall' ? t('Play money') : i ? t('End of the street') : t('Start of the street');
-      $('#city-name').textContent = stop.name; $('#city-desc').textContent = lot ? t('Nothing is published here yet.') : stop.desc; open.textContent = lot ? t('Not built yet') : LABEL[stop.kind]; open.disabled = lot;
+      $('#city-name').textContent = stop.name; $('#city-desc').textContent = lot ? t('No project here has a date this early.') : stop.desc; open.textContent = lot ? t('Not built yet') : LABEL[stop.kind]; open.disabled = lot;
       prev.disabled = i === 0; next.disabled = i === n - 1; $$('.map__b', map).forEach((b) => { if (b.dataset.stop === stop.id) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
     },
     stopped(stop) { $('#city-say').textContent = `${stop.name}. ${$('#city-desc').textContent}`; },      // read out when he stands still, not for every building he passes
@@ -41,7 +41,7 @@ export function createOutside({ api, all, fav, calm, go, run, rest, fail, room }
   };
   function drop() { city = loading = null; $$('.city__canvas', host).forEach((n) => n.remove()); host.classList.remove('is-ready'); }
   async function load() {
-    const ready = $(`link[href="${SHEET}"]`) || new Promise((done) => { const n = document.createElement('link'); n.rel = 'stylesheet'; n.href = SHEET; n.onload = done; n.onerror = () => { console.warn('The styles of the exchange did not load.'); done(); }; document.head.append(n); });
+    const ready = $(`link[href="${SHEET}"]`) || new Promise((done, fail) => { const n = document.createElement('link'); n.rel = 'stylesheet'; n.href = SHEET; n.onload = done; n.onerror = () => { n.remove(); fail(new Error('The styles of the city did not load')); }; document.head.append(n); });
     const [{ createCity }, front] = await Promise.all([import('./city.js?v=7'), import('./city-exchange.js?v=1'), ready]); price = front.setPrice; const made = await createCity(host, hooks, { calm, fav, towers: today }); if (day) made.setFloors(towers); if (crowd.length) made.peers(crowd); if (api && api.local) window.__city = made; return made;
   }
 
@@ -99,12 +99,15 @@ export function createOutside({ api, all, fav, calm, go, run, rest, fail, room }
     }
     city.inside(p.tower.id, p.floor);
   }
+  /* where the keyboard goes in the street: to the date of the time machine, or to the key of this building */
+  const curb = () => $('.time-chip:not([hidden]) a', host) || (open.disabled ? prev.disabled ? next : prev : open);
+  const lost = () => { const n = document.activeElement; return n === document.body || !n.getClientRects().length; };      // what had the focus is gone
   async function show(id) {
     want = id; on = true; clearTimeout(resting); const fresh = !host.classList.contains('is-ready');
     if (!city) { try { city = await (loading ||= load()); } catch (e) { console.warn('The city is unavailable, showing the list.', e); drop(); if (on) fail(); return; } if (!on) return; }
     city.umbrella(taken); const p = find(want), was = at; host.classList.add('is-ready');
-    if (!fresh && p && was && p.tower.id === was.tower.id && p.floor !== was.floor) { const a = $(`.lift__key[href="#city/${want}"]`, keys); if (a) a.classList.add('is-lit'); await travel(was.floor, p.floor, () => { if (on && want === id) { place(p); if (p.floor >= 0) $('.floor__name', wall).focus({ preventScroll: true }); } }); }
-    else { still(); place(p); if (p && !fresh) $(at !== p ? '#city-open' : p.tower === BOOTH ? '#booth-name' : p.tower === HALL ? '#hall' : p.floor < 0 ? '#lift-name' : '.floor__name').focus({ preventScroll: true }); }
+    if (!fresh && p && was && p.tower.id === was.tower.id && p.floor !== was.floor) { const a = $(`.lift__key[href="#city/${want}"]`, keys); if (a) a.classList.add('is-lit'); await travel(was.floor, p.floor, () => { if (on && want === id) { place(p); (p.floor >= 0 ? $('.floor__name', wall) : $('#lift-name')).focus({ preventScroll: true }); } }); }
+    else { still(); place(p); if (p && !fresh || lost() && !document.documentElement.classList.contains('first')) (at !== p || !p ? curb() : $(p.tower === BOOTH ? '#booth-name' : p.tower === HALL ? '#hall' : p.floor < 0 ? '#lift-name' : '.floor__name')).focus({ preventScroll: true }); }
     clearTimeout(resting); resting = setTimeout(() => rest(true), calm ? 0 : OUT_MS);
   }
   function hide() { if (!on) return; on = false; if (at && at.tower === HALL) leaveHall(); at = null; goneTo(''); still(); clearTimeout(resting); rest(false); hush(); if (city) city.hide(); host.classList.remove('is-ready'); }

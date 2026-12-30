@@ -40,7 +40,7 @@ export function create(api) {
   before.setAttribute('aria-label', t('Earlier')); after.setAttribute('aria-label', t('Later')); chip.setAttribute('role', 'group'); chip.setAttribute('aria-label', t('Time machine')); { const live = el('p', '', date); live.setAttribute('aria-live', 'polite'); chip.append(before, live, after, today); } chip.hidden = true; street.append(chip);
   const canGoOut = () => typeof api.outside.at === 'function' && root.classList.contains('room3d');
   function paintOut() { const stop = TIMELINE[at]; api.outside.at(stop.date && lastDay(stop.date), SINCE); date.textContent = when(stop); date.href = '#time/' + stop.id; date.title = t('Back to the years'); before.disabled = at === 0; after.disabled = at === LAST; }
-  function goOut() { play(false); outside = true; paintOut(); chip.hidden = false; history.pushState(null, '', '#city'); go('#city', { push: false }); }      // the question about the umbrella is for today
+  function goOut() { play(false); outside = true; paintOut(); chip.hidden = false; history.pushState(null, '', '#city'); root.classList.remove('first'); go('#city', { push: false, focus: false }); }      // the question about the umbrella is for today
   function walk(by) { at = Math.max(0, Math.min(LAST, at + by)); paintOut(); if (before.disabled || after.disabled) date.focus({ preventScroll: true }); }      // a key that goes dark lets go of the focus
   function leaveOut() { outside = false; chip.hidden = true; api.outside.at(null); }
 
@@ -55,7 +55,7 @@ export function create(api) {
       const first = !host.contains(document.activeElement) && document.activeElement === document.body, stop = TIMELINE[at = Math.max(0, TIMELINE.findIndex((s) => s.id === id))];
       big.textContent = year(stop); small.textContent = stop.date ? month(stop) : t('Today'); title.textContent = stop.date ? t(stop.title) : t('The room today'); text.textContent = t(stop.text, { n: num(all.length) });
       line.value = at; line.setAttribute('aria-valuetext', `${when(stop)}. ${title.textContent}`); rail.style.setProperty('--at', at / LAST); [...ticks.children].forEach((li, i) => li.classList.toggle('is-on', i === at));
-      note.textContent = root.classList.contains('room3d') ? t('The dates are real. A project with private code stands at its last update. The computers on the desk are only a drawing.') : t('Without 3D the picture of the room stays as it is today.');
+      note.textContent = root.classList.contains('room3d') ? t('The dates are real. A project with private code stands at its last update. The computers on the desk are only a drawing, and the exchange in the street belongs to today.') : t('Without 3D the picture of the room stays as it is today.');
       out.hidden = !canGoOut(); seg.hidden = out.hidden; past = true; api.world?.at?.(stop); if (first) title.focus({ preventScroll: true });
     }
   };
