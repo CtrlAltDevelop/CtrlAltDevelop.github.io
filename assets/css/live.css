@@ -1,0 +1,19 @@
+/* The other visitors in the street (live.js): one box under the keys at the top, the same on a phone but folded */
+.crowd { position: absolute; z-index: 2; inset-inline-end: var(--gap); top: calc(var(--bar) + 4.7rem); width: 19.5rem; max-width: calc(100vw - 2 * var(--gap)); display: grid; justify-items: end; gap: .5rem; pointer-events: none; }
+.crowd > :not([hidden]) { pointer-events: auto; }
+.crowd__head { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--edge); border-radius: var(--r); background: var(--panel); color: var(--ink); font: 500 .8125rem/1.2 var(--mono); text-align: start; }
+.crowd__head::after { content: ''; width: .45rem; height: .45rem; margin-block-end: .2rem; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg); } .is-open > .crowd__head::after { margin-block: .25rem 0; transform: rotate(225deg); }
+.crowd__dot { width: .6rem; height: .6rem; border-radius: 50%; border: 2px solid var(--ink-2); } [data-line="on"] > .crowd__head .crowd__dot { border-color: var(--s-cactus); background: var(--s-cactus); }
+.crowd :is(.crowd__body, .crowd__card) { width: 100%; padding: .9rem 1rem 1rem; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--r-l); box-shadow: var(--lift); }
+.crowd__body { display: grid; gap: .7rem; } .crowd__card { border-block-start: 4px solid var(--go); }
+.crowd__note { color: var(--ink-2); font-size: .84rem; line-height: 1.45; } .crowd__note:empty, .crowd__line:empty { display: none; }
+.crowd__title { font: 700 1.05rem/1.2 var(--mono); margin-block-end: .4rem; } .crowd__card .crowd__row { margin-block-start: .8rem; padding-block-end: 4px; gap: .6rem; } .crowd__card .key { padding-inline: .9rem; font-size: .82rem; }
+.crowd__card:not([hidden]) ~ .crowd__body { display: none; }      /* one thing at a time */
+.crowd__line { padding: .55rem .9rem; border-radius: var(--r); background: var(--on); color: var(--on-ink); font-size: .88rem; line-height: 1.35; }
+.crowd__row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.crowd__who { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 9.4rem; overflow-y: auto; scrollbar-width: thin; margin: 0; padding: 3px; }
+.crowd__key, .crowd__name { min-height: 2.75rem; padding: 0 .8rem; border: 0; border-radius: var(--r-s); background: var(--panel-2); color: var(--ink); font: 500 .8rem/1.1 var(--mono); }
+.crowd__name { border-inline-start: 5px solid var(--tint); font-family: var(--body); font-weight: 600; } .crowd :is(.crowd__key, .crowd__name):hover { background: var(--on); color: var(--on-ink); } .crowd :focus-visible { outline-offset: 1px; }
+.crowd__body > .crowd__key { justify-self: start; margin-block: -.4rem -.5rem; background: none; padding-inline: 0; color: var(--ink-2); text-decoration: underline; text-underline-offset: .25em; } .crowd__body > .crowd__key:hover { background: none; color: var(--ink); }
+@media (max-width: 820px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 9/10) { .crowd { inset-inline: var(--gap) auto; justify-items: start; top: calc(var(--bar) + 4.3rem); } }
+@media (max-height: 640px) { .crowd { max-height: calc(100dvh - var(--bar) - 5.4rem); overflow-y: auto; scrollbar-width: thin; } }

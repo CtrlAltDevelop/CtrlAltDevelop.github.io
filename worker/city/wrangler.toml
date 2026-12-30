@@ -1,0 +1,21 @@
+name = "portfolio-city"
+main = "index.js"
+compatibility_date = "2026-04-07"
+workers_dev = true
+preview_urls = false
+
+# Invocation logs would hold the visitors' addresses: none are kept
+[observability]
+enabled = false
+
+[dev]
+port = 8788
+
+[[durable_objects.bindings]]
+name = "STREET"
+class_name = "Street"
+
+# SQLite-backed classes are the ones the free plan allows
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Street"]
