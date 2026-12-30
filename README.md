@@ -154,7 +154,7 @@ the cursor for a recording; `scripts/record-tour.mjs` makes the video by itself.
 No tooling required — serve the folder over HTTP (ES modules won't load from `file://`):
 
 ```bash
-python3 -m http.server 5280
+python3 -m http.server 5280 --bind 127.0.0.1
 ```
 
 Then open <http://localhost:5280>. The two workers accept this port, and the page finds a local `worker/city` by itself.
