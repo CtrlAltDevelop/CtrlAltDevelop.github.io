@@ -43,7 +43,7 @@ async function inPage(rounds) {
     }
     if (account.orders.length > 8) account.orders.slice(0, 5).forEach((o) => desk.cancel(o.orderId));
     await wait(rand(count > 100 ? 400 : 40)); check(account.balanced, 'round ' + i + ': the book does not balance'); check(+account.freeCash >= 0 && +account.freeUnits >= 0, 'round ' + i + ': spent more than there is ' + JSON.stringify([account.freeCash, account.freeUnits]));
-    const crash = await desk.crash({ now: !rand(3) }), held = new Set(confirmed), before = account, answers = await Promise.all(asked);
+    const crash = await desk.crash({ now: !rand(3) }), held = new Set(confirmed), answers = await Promise.all(asked); let before = account;
     sum.crashes++; sum.orders += answers.filter((r) => r.ok).length; sum.refused += answers.filter((r) => !r.ok && r.code !== 'unconfirmed').length;
     const open = answers.filter((r) => r.code === 'unconfirmed').length; sum.unconfirmed += open; if (crash.tornBytes) sum.tornTails++;
     if (sum.disk === 'file') {
@@ -51,7 +51,7 @@ async function inPage(rounds) {
       for (const id of held) check(d.ids.has(id) || id <= d.snapshot, 'round ' + i + ': confirmed order ' + id + ' is not on the disk');
       check(d.torn === crash.tornBytes || !crash.tornBytes, 'round ' + i + ': the tail is ' + d.torn + ' bytes, not ' + crash.tornBytes);
     }
-    if (!rand(5)) { const half = desk.recover().catch(() => {}); await wait(rand(1200)); desk.close(); await half; }      // and once more, in the middle of recovering
+    if (!rand(5)) { const half = desk.recover().catch(() => {}); await wait(rand(1200)); if (desk.status === 'open') before = account; desk.close(); await half; }      // and once more, in the middle of recovering
     const r = desk.status === 'closed' ? (await desk.open()).recovered : await desk.recover();
     check(r.same === true && r.hashBefore === r.hashAfter && r.hashAfter.length === 64, 'round ' + i + ': not the same state ' + JSON.stringify(r));
     check(!r.lost.length && r.confirmedBefore === r.confirmedAfter, 'round ' + i + ': lost ' + r.lost); check(r.accountSame, 'round ' + i + ': another account');
