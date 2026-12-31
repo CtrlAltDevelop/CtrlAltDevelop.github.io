@@ -1,0 +1,28 @@
+/* Group games on one phone. */
+#menu:not(:has(#in-group:checked)) #party-cards,
+#menu:has(#in-group:checked) :is(#where,#menu-features,#join,#join-error,#duo-cards){display:none}
+.modes{flex-wrap:wrap}
+#party h2{margin:.2rem 0 .6rem}
+#party-play{padding:1rem;border:1px solid #7b5cff99;border-radius:1.5rem;background:rgb(var(--ink)/.05);box-shadow:0 12px 32px #0005}
+#party-play p{margin:.5rem 0}
+#party-play p:focus{outline:0}
+.party-big{font-size:1.3rem;font-weight:800}
+.party-word{font-size:clamp(1.8rem,9vw,2.8rem);font-weight:900;line-height:1.3;color:var(--y)}
+.party-bad{padding:.6rem;border-radius:1rem;font-weight:700;color:var(--x);background:color-mix(in srgb,var(--x) 15%,transparent)}
+.party-clock{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums}
+.party-clock.low{color:var(--x);animation:beat 1s ease-in-out infinite}
+.party-clock.bomb{font-size:4rem;animation:m-shake .8s infinite}
+.party-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1rem}
+.party-buttons button{flex:1 1 8rem;margin:0;padding:.7rem 1rem;font-size:1.1rem}
+.party-row{display:flex;align-items:center;gap:.4rem;margin:.4rem 0;text-align:start}
+.party-row>:first-child{flex:1;min-width:0}
+.party-row input{flex:2 1 0;width:0}
+.party-row button{unicode-bidi:plaintext;flex:none;max-width:50%;padding:.3rem .8rem}
+.party-scores{margin:.9rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;list-style:none}
+.party-scores li{padding:.2rem .8rem;border-radius:1rem;background:rgb(var(--ink)/.1)}
+.party-more{margin-top:.8rem;font-size:.9rem}
+.party-more summary{cursor:pointer}
+.party-pens{display:flex;justify-content:center;gap:.5rem;margin:.6rem 0}
+.party-pens .pen{width:2.75rem;border-radius:50%;background:var(--pen)}
+.party-pens .pen[aria-pressed=true]{outline:3px solid var(--y);outline-offset:2px}
+.party-canvas{background:#fff;max-width:55vh;margin-inline:auto}

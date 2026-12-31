@@ -54,9 +54,9 @@
 <p>DPoP is not a setting here. Every token is bound, for every client, and there is no weaker mode to fall into. The same strictness goes for the older parts of the flow: PKCE is required, and redirect addresses must match exactly.</p>
 <div class="study__shots"><figure style="--r:1.600"><a href="/assets/img/studies/oauth-dpop-server/flow.webp"><img src="/assets/img/studies/oauth-dpop-server/flow.webp" width="1440" height="900" loading="lazy" decoding="async" alt="What happens in one request, from the project page"></a><figcaption>What happens in one request, from the project page</figcaption></figure></div>
 <h2>Following the standard to the letter</h2>
-<p>Each check the DPoP standard requires has its own test, named after the step. The Dart package <code>dpop_client</code> is the other half of the conversation, and it is run against this server on every push, so the two cannot drift apart.</p>
+<p>Each check the DPoP standard requires has its own test, named after the step. The Dart package <code>dpop_client</code> is the other half of the conversation, and it is run against this server on every pull request to <code>main</code>, so the two cannot drift apart.</p>
 <h2>Result</h2>
-<p>Refresh tokens change on every use, and reusing an old one ends the whole grant. Signing keys can be replaced without signing anyone out. A small library, <code>ninja_dpop</code>, lets another Django Ninja API accept these tokens with the same checks.</p>
+<p>Refresh tokens change on every use, and reusing an old one ends the whole grant. Signing keys can be replaced without signing anyone out. A small library, <code>ninja_dpop</code>, lets another Django Ninja API accept these tokens with the same checks. There are 381 tests.</p>
 <h2>Limits</h2>
 <p>It protects against copied tokens, not against a compromised device. Tokens are short-lived, so a revoked one stops working everywhere within minutes. Redis is a required part of the setup.</p>
 <p class="actions"><a class="key key--go" href="/oauth-dpop-server/">Live page</a></p>

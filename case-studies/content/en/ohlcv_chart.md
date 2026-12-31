@@ -17,7 +17,7 @@ Values from a higher timeframe never change after the fact. Many charts quietly 
 ![A higher timeframe drawn on a lower one](higher-timeframe.webp)
 
 ## Result
-Version 3.5 has 46 indicators, 29 drawing tools and 55 other chart widgets. Only visible candles are drawn, so 50,000 candles of history cost no more per frame than a short one; that case became 13.5 times faster in version 2.3.1. It has about 1,750 tests and draws the charts in BTCB Exchange.
+Version 3.6 has 49 indicators, 29 drawing tools and 55 other chart widgets. Only visible candles are drawn, so 50,000 candles of history cost no more per frame than a short one; that case became 13.5 times faster in version 2.3.1. It has 4,687 tests and draws the charts in BTCB Exchange.
 
 ![Order flow by price](footprint.webp)
 ![Market depth](depth.webp)

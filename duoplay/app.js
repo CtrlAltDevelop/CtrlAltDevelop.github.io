@@ -36,6 +36,8 @@ import { reactionBar, react } from './reactions.js';
 import { createFeatures } from './features.js';
 import { createBot, hasBot } from './bot.js';
 import { ROBOT } from './games/features-data.js';
+import { PARTY } from './games/party.js';
+import { createParty } from './games/party-view.js';
 
 const BOARD_GAMES = { four, five, flip, dots, memory, sticks, mancala, ships, dice, number, nim, chomp, domineering, obstruct, clobber, breakthrough, flood, mines, isolation, math };
 const GAMES = {
@@ -102,6 +104,26 @@ function learn(name, then) {
   explain(name, then);
 }
 
+let wakeLock = null;
+// Phones turn the screen off mid-game otherwise. The lock ends whenever the page is hidden.
+async function stayAwake() {
+  if (wakeLock && !wakeLock.released) return;
+  try { wakeLock = await navigator.wakeLock?.request('screen'); } catch { /* low battery or not allowed */ }
+}
+
+// A group game: one phone, so no room, robot, voice or scoreboard of two.
+function startParty(key, resume = false) {
+  $('menu').hidden = true;
+  $('party').hidden = false;
+  document.body.classList.add('playing');
+  setText($('party-title'), key);
+  $('party-how').onclick = () => explain(key);
+  history.replaceState(null, '', `#party=${key}`);
+  createParty({ root: $('party-play'), key, myName: myName(), resume });
+  stayAwake();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') stayAwake(); });
+}
+
 // `bot` is the robot's level when playing alone: no room, voice or reactions then.
 function start(first, joined, resumed, bot) {
   let name = first;
@@ -134,7 +156,6 @@ function start(first, joined, resumed, bot) {
   let taken = 0;
   let heardAt = 0;
   let refused = 0;
-  let wakeLock = null;
   let foeName = '';
 
   const voice = bot ? null : createVoice(() => peer, () => conn?.peer, { button: $('mic'), hear: $('hear'), note: $('voice-note') });
@@ -217,12 +238,6 @@ function start(first, joined, resumed, bot) {
     if (host) $('invite').hidden = false;
     say('left');
     c.close();
-  }
-
-  // Phones turn the screen off mid-game otherwise. The lock ends whenever the page is hidden.
-  async function stayAwake() {
-    if (wakeLock && !wakeLock.released) return;
-    try { wakeLock = await navigator.wakeLock?.request('screen'); } catch { /* low battery or not allowed */ }
   }
 
   function fromApp(msg) {
@@ -380,13 +395,18 @@ const store = (key, value) => { try { localStorage.setItem(key, value); } catch 
 const robotLevel = () => ($('level-easy').checked ? 'easy' : 'normal');
 const withRobot = () => $('vs-bot').checked;
 const markCards = () => document.querySelectorAll('[data-game]').forEach((b) => { b.disabled = withRobot() && !hasBot(b.dataset.game); });
+const inGroup = () => $('in-group').checked;
 $('vs-bot').checked = recall('against') === 'bot';
+$('in-group').checked = recall('against') === 'group';
 $('level-easy').checked = recall('level') === 'easy';
-$('against').onchange = () => { store('against', withRobot() ? 'bot' : 'friend'); markCards(); };
+$('against').onchange = () => { store('against', withRobot() ? 'bot' : inGroup() ? 'group' : 'friend'); markCards(); };
 $('level').onchange = () => store('level', robotLevel());
 markCards();
 document.querySelectorAll('[data-game]').forEach((b) => {
   b.onclick = () => learn(b.dataset.game, () => start(b.dataset.game, null, null, withRobot() ? robotLevel() : null));
+});
+document.querySelectorAll('[data-party]').forEach((b) => {
+  b.onclick = () => learn(b.dataset.party, () => startParty(b.dataset.party));
 });
 $('lang').onclick = toggle;
 muteButton($('mute'));
@@ -448,11 +468,13 @@ const resumed = parseCode(hash.get('host'));
 const resumedGame = hash.get('game');
 const robotGame = hash.get('bot'); // a reloaded match against the robot
 const resumedRobot = Object.hasOwn(GAMES, robotGame ?? '') && hasBot(robotGame);
+const resumedParty = Object.hasOwn(PARTY, hash.get('party') ?? '') ? hash.get('party') : null;
 // No microphone question when there is nobody to talk to.
-const alone = resumed || resumedRobot || navigator.onLine === false || (withRobot() && !params.has('room'));
+const alone = resumed || resumedRobot || resumedParty || navigator.onLine === false || ((withRobot() || inGroup()) && !params.has('room'));
 const asked = alone ? Promise.resolve() : micPopup();
 if (params.has('room')) asked.then(() => { $('join-error').hidden = join(params.get('room')); });
 else if (resumed) {
   const name = Object.hasOwn(GAMES, resumedGame) ? resumedGame : NAMES[resumed.game];
   if (name) start(name, null, resumed.code);
 } else if (resumedRobot) start(robotGame, null, 'bot', robotLevel());
+else if (resumedParty) startParty(resumedParty, true);

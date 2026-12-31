@@ -16,10 +16,10 @@ DPoP is not a setting here. Every token is bound, for every client, and there is
 ![What happens in one request, from the project page](flow.webp)
 
 ## Following the standard to the letter
-Each check the DPoP standard requires has its own test, named after the step. The Dart package `dpop_client` is the other half of the conversation, and it is run against this server on every push, so the two cannot drift apart.
+Each check the DPoP standard requires has its own test, named after the step. The Dart package `dpop_client` is the other half of the conversation, and it is run against this server on every pull request to `main`, so the two cannot drift apart.
 
 ## Result
-Refresh tokens change on every use, and reusing an old one ends the whole grant. Signing keys can be replaced without signing anyone out. A small library, `ninja_dpop`, lets another Django Ninja API accept these tokens with the same checks.
+Refresh tokens change on every use, and reusing an old one ends the whole grant. Signing keys can be replaced without signing anyone out. A small library, `ninja_dpop`, lets another Django Ninja API accept these tokens with the same checks. There are 381 tests.
 
 ## Limits
 It protects against copied tokens, not against a compromised device. Tokens are short-lived, so a revoked one stops working everywhere within minutes. Redis is a required part of the setup.

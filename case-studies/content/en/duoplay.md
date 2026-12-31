@@ -1,5 +1,5 @@
 title: DuoPlay
-summary: Twenty-seven small games for two people, with voice chat and no server to run.
+summary: Twenty-seven small games for two people and fourteen for a group on one phone, with no server to run.
 kind: product
 
 ## Problem
@@ -22,8 +22,11 @@ Messages between the players carry the name of a text, not the text itself. One 
 
 ![The Persian menu on a phone](menu-fa-phone.webp)
 
+## A group on one phone
+Fourteen more games need no room at all: charades, forbidden words, spy, mafia and others. The phone is passed around and shows each player only their own screen. In mafia it also takes the narrator's part: at night everyone taps a name, so nobody can tell who has a role.
+
 ## Result
-There are twenty-seven games, from tic-tac-toe to chess, billiards and disc football. Against the robot they also work without internet after the first visit. The rules of each game are kept apart from the drawing and have their own tests.
+There are twenty-seven games for two, from tic-tac-toe to chess, billiards and disc football. Against the robot they also work without internet after the first visit, and so do the fourteen group games. The rules of each game are kept apart from the drawing and have their own tests.
 
 ## Limits
 The host's page stays open during a game, and the games are meant for friends who trust each other. A direct connection depends on both networks allowing it.

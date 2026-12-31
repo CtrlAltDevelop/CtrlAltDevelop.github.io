@@ -220,7 +220,7 @@ The role buttons in Experience are the log on the vertical monitor.
 
 ## Project pages
 
-Each project with a private repository has its public page in a folder here: `storefront-demo/`, `duoplay/`, `summa/`, `taskforge/`, `ledger-service/`, `secure-letter-signing/`, `oauth-dpop-server/`, `oauth2-identity-platform/`, `phonedock/`, `uptime-monitor/`, `btcb/`, `business-os/`. Merging into `main` publishes them.
+Each project with a private repository has its public page in a folder here: `storefront-demo/`, `duoplay/`, `summa/`, `taskforge/`, `ledger-service/`, `secure-letter-signing/`, `oauth-dpop-server/`, `oauth2-identity-platform/`, `phonedock/`, `uptime-monitor/`, `btcb/`, `business-os/`. They go live with the rest of the site when a GitHub release is made from `main`; a merge alone publishes nothing.
 
 - Static pages are edited here.
 - `storefront-demo/` and `summa/` are build output of the Flutter app and the Vite site in their own repositories; rebuild there and copy the result here.
@@ -255,7 +255,7 @@ eight other Dart packages (`verdict`, `verdict_bloc`, `dpop_client`, `socket_hub
 same route, so every Dart and Flutter package has one or the other.
 
 Demo and landing links are plain links. A route 404s until its repository's Pages workflow
-has run on `main` (the widget demos deploy when `develop` is merged), then starts working with
+has run on `main` (a GitHub release starts it), then starts working with
 no edit here.
 
 ## AI chat

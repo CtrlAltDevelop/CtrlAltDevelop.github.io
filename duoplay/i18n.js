@@ -26,6 +26,7 @@ import mathStrings from './games/math.strings.js';
 import chessStrings from './games/chess.strings.js';
 import soccerStrings from './games/soccer.strings.js';
 import poolStrings from './games/pool.strings.js';
+import partyStrings from './games/party.strings.js';
 import featureStrings from './features.strings.js';
 
 // key: [Persian, English]
@@ -92,7 +93,7 @@ export const STRINGS = {
   bombInfo: ['💣 تو: {mine} — حریف: {theirs}', '💣 You: {mine} — opponent: {theirs}'],
   versionButton: ['تازه‌ها · نسخهٔ {v}', 'What\'s new · v{v}'],
   whatsNew: ['تازه‌ها', 'What\'s new'],
-  changes: ['نسخهٔ ۱٫۳٫۰\n• بازی با ربات در هر ۲۷ بازی، آسان یا معمولی، حتی بدون اینترنت\n• سه بازیِ تازه: شطرنج، فوتبالِ مهره‌ای و بیلیارد\n• برای هر بازی حالت‌ها و قدرت‌های تازه\n• بهترینِ ۵، مدال، آواتار، شرط و رکوردِ دو نفره\n• در نبرد کشتی خودت کشتی‌ها را می‌چینی\n• ری‌اکت‌های تازه و منوی جدید\n\nنسخهٔ ۱٫۲٫۰\n• جدولِ امتیاز، ساعتِ مسابقه و صفحهٔ نتیجه\n• پرسشِ دسترسی به میکروفون هنگامِ باز شدنِ سایت', 'Version 1.3.0\n• Play against a robot in all 27 games, easy or normal, even with no internet\n• Three new games: chess, disc football and billiards\n• New modes and powers in every game\n• Best of 5, medals, avatars, bets and a head-to-head record\n• Place your own ships in Battleship\n• New reactions and a new menu\n\nVersion 1.2.0\n• Scoreboard, match clock and result window\n• The microphone question when the site opens'],
+  changes: ['نسخهٔ ۱٫۴٫۰\n• ۱۴ بازی گروهی با یک گوشی، بدون اتاق و اتصال: پانتومیم، حدس کلمه، جاسوس، مافیا و بیشتر\n\nنسخهٔ ۱٫۳٫۰\n• بازی با ربات در هر ۲۷ بازی، آسان یا معمولی، حتی بدون اینترنت\n• سه بازیِ تازه: شطرنج، فوتبالِ مهره‌ای و بیلیارد\n• برای هر بازی حالت‌ها و قدرت‌های تازه\n• بهترینِ ۵، مدال، آواتار، شرط و رکوردِ دو نفره\n• در نبرد کشتی خودت کشتی‌ها را می‌چینی\n• ری‌اکت‌های تازه و منوی جدید\n\nنسخهٔ ۱٫۲٫۰\n• جدولِ امتیاز، ساعتِ مسابقه و صفحهٔ نتیجه\n• پرسشِ دسترسی به میکروفون هنگامِ باز شدنِ سایت', 'Version 1.4.0\n• 14 group games on one phone, with no room and no connection: charades, word on your forehead, spy, mafia and more\n\nVersion 1.3.0\n• Play against a robot in all 27 games, easy or normal, even with no internet\n• Three new games: chess, disc football and billiards\n• New modes and powers in every game\n• Best of 5, medals, avatars, bets and a head-to-head record\n• Place your own ships in Battleship\n• New reactions and a new menu\n\nVersion 1.2.0\n• Scoreboard, match clock and result window\n• The microphone question when the site opens'],
   back: ['بازگشت به منو', 'Back to menu'],
   again: ['دوباره', 'Play again'],
   connecting: ['در حال اتصال...', 'Connecting...'],
@@ -161,6 +162,7 @@ export const STRINGS = {
   ...chessStrings,
   ...soccerStrings,
   ...poolStrings,
+  ...partyStrings,
   ...featureStrings,
 };
 
