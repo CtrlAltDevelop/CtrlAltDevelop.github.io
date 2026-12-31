@@ -79,7 +79,7 @@ h1{font-size:clamp(2.2rem,11vw,3.2rem)}
 #play{width:min(100%,max(18rem,70vh));margin-inline:auto}
 form input{min-width:0}
 canvas{display:block}
-@media(min-width:44rem){body:has(#game[hidden]){max-width:46rem}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:44rem){body:has(#game[hidden]):has(#party[hidden]){max-width:46rem}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-height:30rem){.logo{display:none}h1{font-size:2rem}}
 .modes{display:flex;justify-content:center;gap:1.2rem;border:0;margin:0 0 1rem;padding:0}
 .modes legend{width:100%;margin-bottom:.4rem}
@@ -323,6 +323,7 @@ footer{display:flex;justify-content:center;margin:1.2rem 0}
 <link rel="stylesheet" href="games/chess.css">
 <link rel="stylesheet" href="games/soccer.css">
 <link rel="stylesheet" href="games/pool.css">
+<link rel="stylesheet" href="games/party.css">
 <link rel="stylesheet" href="features.css">
 </head>
 <body>
@@ -339,6 +340,7 @@ footer{display:flex;justify-content:center;margin:1.2rem 0}
     <legend data-i18n="against"></legend>
     <label><input type="radio" name="against" checked> <span data-i18n="withFriend"></span></label>
     <label><input type="radio" name="against" id="vs-bot"> <span data-i18n="withRobot"></span></label>
+    <label><input type="radio" name="against" id="in-group"> <span data-i18n="inGroup"></span></label>
   </fieldset>
   <fieldset class="modes" id="level">
     <legend data-i18n="botLevel"></legend>
@@ -351,7 +353,7 @@ footer{display:flex;justify-content:center;margin:1.2rem 0}
     <label><input type="radio" name="mode" id="local"> <span data-i18n="localMode"></span></label>
   </fieldset>
   <div id="menu-features"></div>
-  <div class="cards">
+  <div class="cards" id="duo-cards">
     <h3 data-i18n="catFamous"></h3>
     <button data-game="chess" class="catFamous"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sy m-hop" d="M22 56h24M26 48h18M28 48c-2-8 4-12 6-18l-8 3-6-6 12-12 2-8 6 7c10 6 10 20 4 34"/></svg><span data-i18n="chess"></span></button>
     <button data-game="soccer" class="catFamous"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="so " d="M12 22V10h40v12"/><g class="m-kick"><circle class="sy " cx="32" cy="46" r="12"/><path class="fy " d="M32 40l6 4-2 7h-8l-2-7z"/></g></svg><span data-i18n="soccer"></span></button>
@@ -384,6 +386,31 @@ footer{display:flex;justify-content:center;margin:1.2rem 0}
     <button data-game="nim" class="catPuzzle"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="sy " x="6" y="44" width="52" height="12" rx="6"/><rect class="so m-slide" x="14" y="30" width="36" height="12" rx="6"/><rect class="sx m-hop" x="22" y="16" width="20" height="12" rx="6"/></svg><span data-i18n="nim"></span></button>
     <button data-game="chomp" class="catPuzzle"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sy m-shake" d="M10 12h30q-2 10 8 10 0 10 8 10v22H10zM32 12v42M10 32h46"/><circle class="fx m-blink" cx="22" cy="22" r="3"/></svg><span data-i18n="chomp"></span></button>
   </div>
+  <div class="cards" id="party-cards">
+    <h3 data-i18n="partyCatTeams"></h3>
+    <button data-party="charades" class="catAction"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="m-swing"><circle class="sy" cx="32" cy="14" r="7"/><path class="so" d="M32 22v18M14 18l18 10 18-10M32 40L20 58M32 40l12 18"/></g></svg><span data-i18n="charades"></span></button>
+    <button data-party="headsup" class="catAction"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="so" cx="32" cy="40" r="17"/><rect class="sy m-hop" x="14" y="8" width="36" height="16" rx="4"/><path class="sx" d="M24 46q8 6 16 0"/></svg><span data-i18n="headsup"></span></button>
+    <button data-party="taboo" class="catAction"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sy" d="M10 12h44v30H30L18 54V42h-8z"/><path class="sx m-blink" d="M22 20l20 16M42 20L22 36"/></svg><span data-i18n="taboo"></span></button>
+    <button data-party="threeStages" class="catAction"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="sx m-hop" x="6" y="40" width="16" height="16" rx="3"/><rect class="sy m-hop d1" x="24" y="26" width="16" height="30" rx="3"/><rect class="so m-hop d2" x="42" y="10" width="16" height="46" rx="3"/></svg><span data-i18n="threeStages"></span></button>
+    <button data-party="teamDraw" class="catAction"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="so" x="8" y="8" width="48" height="36" rx="5"/><path class="sy m-draw" d="M16 34q8-18 16-6t16-8"/><path class="dim" d="M20 44l-6 14M44 44l6 14"/></svg><span data-i18n="teamDraw"></span></button>
+    <button data-party="wordBomb" class="catAction"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="sx m-shake" cx="28" cy="40" r="17"/><path class="sy" d="M40 28l8-10"/><circle class="fy m-blink" cx="51" cy="14" r="5"/></svg><span data-i18n="wordBomb"></span></button>
+    <h3 data-i18n="partyCatRoles"></h3>
+    <button data-party="spy" class="catStrategy"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sy" d="M8 30h48M18 30l4-18h20l4 18"/><circle class="so m-pulse" cx="22" cy="44" r="8"/><circle class="so m-pulse" cx="42" cy="44" r="8"/><path class="so" d="M30 44h4"/></svg><span data-i18n="spy"></span></button>
+    <button data-party="oddWord" class="catStrategy"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="fo" cx="16" cy="20" r="8"/><circle class="fo" cx="48" cy="20" r="8"/><circle class="fo" cx="16" cy="46" r="8"/><rect class="fx m-shake" x="40" y="38" width="16" height="16" rx="3"/></svg><span data-i18n="oddWord"></span></button>
+    <button data-party="mafia" class="catStrategy"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sy m-rock" d="M44 40A20 20 0 1 1 26 10a16 16 0 0 0 18 30z"/><path class="sx m-blink" d="M46 12v10M41 17h10"/></svg><span data-i18n="mafia"></span></button>
+    <h3 data-i18n="partyCatTalk"></h3>
+    <button data-party="truthDare" class="catPuzzle"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="sy m-spin" x="26" y="6" width="12" height="52" rx="6"/><circle class="fx" cx="10" cy="32" r="4"/><circle class="fo" cx="54" cy="32" r="4"/></svg><span data-i18n="truthDare"></span></button>
+    <button data-party="mostLikely" class="catPuzzle"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="sy m-hop" cx="32" cy="16" r="9"/><path class="so" d="M10 56l14-18M54 56L40 38M32 58V38"/></svg><span data-i18n="mostLikely"></span></button>
+    <button data-party="thisThat" class="catPuzzle"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="sx m-nudge" d="M26 20H8l8-8M8 20l8 8"/><path class="so m-slide" d="M38 44h18l-8-8M56 44l-8 8"/></svg><span data-i18n="thisThat"></span></button>
+    <button data-party="nameCity" class="catPuzzle"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="sy" x="12" y="8" width="40" height="48" rx="4"/><path class="so m-draw" d="M20 20h24M20 32h24M20 44h14"/></svg><span data-i18n="nameCity"></span></button>
+    <button data-party="fiveSeconds" class="catPuzzle"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="so" cx="32" cy="36" r="20"/><path class="sy m-spin" d="M32 36V24"/><path class="sx" d="M26 8h12M32 8v8"/></svg><span data-i18n="fiveSeconds"></span></button>
+  </div>
+</section>
+<section id="party" hidden>
+  <h2 id="party-title"></h2>
+  <div id="party-play"></div>
+  <div class="controls"><button id="party-how" type="button" data-i18n="howTo"></button></div>
+  <p><a href="./" data-i18n="back"></a></p>
 </section>
 <section id="game" hidden>
   <p id="mode" hidden></p>
@@ -409,7 +436,7 @@ footer{display:flex;justify-content:center;margin:1.2rem 0}
   </div>
   <p><a href="./" data-i18n="back"></a></p>
 </section>
-<footer><button id="version" type="button" data-i18n="versionButton" data-args='{"v":"1.3.0"}'></button></footer>
+<footer><button id="version" type="button" data-i18n="versionButton" data-args='{"v":"1.4.0"}'></button></footer>
 <dialog id="help" aria-labelledby="help-title"><h2 id="help-title"></h2><p id="help-text"></p><form method="dialog"><button data-i18n="gotIt"></button></form></dialog>
 <dialog id="mic-ask" class="sheet" aria-labelledby="mic-ask-text"><div class="big" aria-hidden="true">🎙️</div><p id="mic-ask-text"></p><p><button id="mic-allow" type="button" data-i18n="micAllow"></button> <button id="mic-later" type="button" data-i18n="micLater"></button></p></dialog>
 <div id="burst" aria-hidden="true"></div>

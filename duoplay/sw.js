@@ -25,7 +25,9 @@ games/memory-bot.js games/memory.css games/memory.js games/memory.strings.js gam
 games/mines-bot.js games/mines.css games/mines.js games/mines.strings.js games/nim-bot.js games/nim-coach.js
 games/nim.css games/nim.js games/nim.strings.js games/number-bot.js games/number-view.js games/number.css
 games/number.js games/number.strings.js games/obstruct-bot.js games/obstruct-view.js games/obstruct.css
-games/obstruct.js games/obstruct.strings.js games/options.js games/pool-bot.js games/pool.css
+games/obstruct.js games/obstruct.strings.js games/options.js games/party-canvas.js games/party-cards.js games/party-kit.js games/party-mafia.js
+games/party-roles.js games/party-rounds.js games/party-teams.js games/party-view.js games/party.css
+games/party.js games/party.strings.js games/pool-bot.js games/pool.css
 games/pool.strings.js games/rps-bot.js games/rps-view.js games/rps.css games/rps.js games/rps.strings.js
 games/ships-bot.js games/ships-view.js games/ships.css games/ships.js games/ships.strings.js
 games/snake-bot.js games/snake-maps.js games/snake-view.js games/snake.css games/snake.js
